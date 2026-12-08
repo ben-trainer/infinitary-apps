@@ -5682,9 +5682,9 @@
 "settingsUsageRecentTokensLegend" = "輸入不含快取的 token。總計中每個類別只算一次。";
 "settingsUsageRecentUsdLegend" = "類別估計只使用已記錄的價格，涵蓋範圍可能與總計不同。";
 "settingsUsageRecordsOf" = "%2$@ 筆紀錄中的 %1$@ 筆";
-"settingsUsageReportingRefused" = "你大副電腦上的 Claude 工作沒有送達其 Claude Code 設定指定的 %1$@。%1$@ 一直拒收回報。請檢查公司給你的 Claude Code 回報設定。";
-"settingsUsageReportingSecure" = "你大副電腦上的 Claude 工作沒有送達其 Claude Code 設定指定的 %1$@。程式一直無法與 %1$@ 建立安全連線。請檢查公司給你的 Claude Code 回報設定。";
-"settingsUsageReportingUnreachable" = "你大副電腦上的 Claude 工作沒有送達其 Claude Code 設定指定的 %1$@。程式一直連不上 %1$@。";
+"settingsUsageReportingRefused" = "船員的用量沒有送達你大副電腦上的 Claude Code 設定指定的 %1$@。%1$@ 一直拒收回報。請檢查公司給你的 Claude Code 回報設定。";
+"settingsUsageReportingSecure" = "船員的用量沒有送達你大副電腦上的 Claude Code 設定指定的 %1$@。程式一直無法與 %1$@ 建立安全連線。請檢查公司給你的 Claude Code 回報設定。";
+"settingsUsageReportingUnreachable" = "船員的用量沒有送達你大副電腦上的 Claude Code 設定指定的 %1$@。程式一直連不上 %1$@。";
 "settingsUsageReportsClaudeTo" = "依照你大副電腦上的 Claude Code 設定，Claude 在那台電腦上的工作也會回報給 %1$@。其他電腦依各自的設定。";
 "settingsUsageReportsConnectionTo" = "依照你在設定 → 智慧等級中的回報連線，船員的用量也會回報給 %1$@。";
 "settingsUsageReportsTo" = "依照你大副電腦上的 Claude Code 設定，船員的用量也會回報給 %1$@：在那台電腦上完成的 Claude 工作，以及其他所有模型的工作。其他電腦上的 Claude 工作依各自的設定。";

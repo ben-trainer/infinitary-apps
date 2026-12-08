@@ -6302,9 +6302,9 @@
     <string name="settingsUsageRecentTokensLegend">Đầu vào không bao gồm token từ bộ nhớ đệm. Tổng số tính mỗi hạng mục một lần.</string>
     <string name="settingsUsageRecentUsdLegend">Ước tính theo hạng mục chỉ dùng đơn giá đã ghi nhận. Độ bao phủ có thể khác với tổng số.</string>
     <string name="settingsUsageRecordsOf">%1$s/%2$s mục ghi</string>
-    <string name="settingsUsageReportingRefused">Công việc Claude trên máy tính của thuyền phó không tới được %1$s theo cài đặt Claude Code. %1$s liên tục từ chối các báo cáo. Hãy kiểm tra cài đặt báo cáo công ty cấp cho bạn cho Claude Code.</string>
-    <string name="settingsUsageReportingSecure">Công việc Claude trên máy tính của thuyền phó không tới được %1$s theo cài đặt Claude Code. Ứng dụng liên tục không thể kết nối an toàn tới %1$s. Hãy kiểm tra cài đặt báo cáo công ty cấp cho bạn cho Claude Code.</string>
-    <string name="settingsUsageReportingUnreachable">Công việc Claude trên máy tính của thuyền phó không tới được %1$s theo cài đặt Claude Code. Ứng dụng liên tục không thể liên lạc với %1$s.</string>
+    <string name="settingsUsageReportingRefused">Mức sử dụng của thủy thủ đoàn không tới được %1$s theo cài đặt Claude Code trên máy tính của thuyền phó. %1$s liên tục từ chối các báo cáo. Hãy kiểm tra cài đặt báo cáo công ty cấp cho bạn cho Claude Code.</string>
+    <string name="settingsUsageReportingSecure">Mức sử dụng của thủy thủ đoàn không tới được %1$s theo cài đặt Claude Code trên máy tính của thuyền phó. Ứng dụng liên tục không thể kết nối an toàn tới %1$s. Hãy kiểm tra cài đặt báo cáo công ty cấp cho bạn cho Claude Code.</string>
+    <string name="settingsUsageReportingUnreachable">Mức sử dụng của thủy thủ đoàn không tới được %1$s theo cài đặt Claude Code trên máy tính của thuyền phó. Ứng dụng liên tục không thể liên lạc với %1$s.</string>
     <string name="settingsUsageReportsClaudeTo">Công việc Claude trên máy tính của thuyền phó cũng được báo cáo tới %1$s, theo cài đặt Claude Code của máy đó. Các máy tính khác tuân theo cài đặt riêng của chúng.</string>
     <string name="settingsUsageReportsConnectionTo">Mức sử dụng của thủy thủ đoàn cũng được báo cáo tới %1$s, theo kết nối báo cáo của bạn trong Cài đặt → Trí tuệ.</string>
     <string name="settingsUsageReportsTo">Mức sử dụng của thủy thủ đoàn cũng được báo cáo tới %1$s, theo cài đặt Claude Code trên máy tính của thuyền phó: công việc Claude chạy ở đó và công việc của mọi mô hình khác. Công việc Claude trên các máy tính khác tuân theo cài đặt riêng của chúng.</string>

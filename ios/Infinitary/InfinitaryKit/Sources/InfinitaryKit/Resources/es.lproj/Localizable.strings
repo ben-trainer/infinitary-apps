@@ -5682,9 +5682,9 @@
 "settingsUsageRecentTokensLegend" = "La entrada excluye los tokens en caché. El total cuenta cada categoría una sola vez.";
 "settingsUsageRecentUsdLegend" = "Las estimaciones por categoría usan solo precios registrados. Su cobertura puede ser distinta de la del total.";
 "settingsUsageRecordsOf" = "%1$@ de %2$@ registros";
-"settingsUsageReportingRefused" = "El trabajo de Claude en la computadora de tu primer oficial no está llegando a %1$@, adonde lo envían sus ajustes de Claude Code. %1$@ sigue rechazando los informes. Revisa los ajustes de informes de Claude Code que te dio tu empresa.";
-"settingsUsageReportingSecure" = "El trabajo de Claude en la computadora de tu primer oficial no está llegando a %1$@, adonde lo envían sus ajustes de Claude Code. La app sigue sin poder conectarse de forma segura a %1$@. Revisa los ajustes de informes de Claude Code que te dio tu empresa.";
-"settingsUsageReportingUnreachable" = "El trabajo de Claude en la computadora de tu primer oficial no está llegando a %1$@, adonde lo envían sus ajustes de Claude Code. La app sigue sin poder llegar a %1$@.";
+"settingsUsageReportingRefused" = "El uso de tu tripulación no está llegando a %1$@, adonde lo envían los ajustes de Claude Code en la computadora de tu primer oficial. %1$@ sigue rechazando los informes. Revisa los ajustes de informes de Claude Code que te dio tu empresa.";
+"settingsUsageReportingSecure" = "El uso de tu tripulación no está llegando a %1$@, adonde lo envían los ajustes de Claude Code en la computadora de tu primer oficial. La app sigue sin poder conectarse de forma segura a %1$@. Revisa los ajustes de informes de Claude Code que te dio tu empresa.";
+"settingsUsageReportingUnreachable" = "El uso de tu tripulación no está llegando a %1$@, adonde lo envían los ajustes de Claude Code en la computadora de tu primer oficial. La app sigue sin poder llegar a %1$@.";
 "settingsUsageReportsClaudeTo" = "El trabajo de Claude en la computadora de tu primer oficial también se informa a %1$@, como piden sus ajustes de Claude Code. Las demás computadoras siguen sus propios ajustes.";
 "settingsUsageReportsConnectionTo" = "El uso de tu tripulación también se informa a %1$@, como pide tu conexión de informes en Configuración → Inteligencia.";
 "settingsUsageReportsTo" = "El uso de tu tripulación también se informa a %1$@, como piden los ajustes de Claude Code en la computadora de tu primer oficial: el trabajo de Claude hecho allí y el trabajo de cualquier otro modelo. El trabajo de Claude en otras computadoras sigue sus propios ajustes.";

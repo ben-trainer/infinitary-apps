@@ -6302,9 +6302,9 @@
     <string name="settingsUsageRecentTokensLegend">输入不含缓存的 token。总计中每个类别只算一次。</string>
     <string name="settingsUsageRecentUsdLegend">类别估算只使用已记录的价格，覆盖范围可能与总计不同。</string>
     <string name="settingsUsageRecordsOf">%2$s 条记录中的 %1$s 条</string>
-    <string name="settingsUsageReportingRefused">你大副电脑上的 Claude 工作没有送达其 Claude Code 设置指定的 %1$s。%1$s 一直拒收报告。请检查公司给你的 Claude Code 报告设置。</string>
-    <string name="settingsUsageReportingSecure">你大副电脑上的 Claude 工作没有送达其 Claude Code 设置指定的 %1$s。应用一直无法与 %1$s 建立安全连接。请检查公司给你的 Claude Code 报告设置。</string>
-    <string name="settingsUsageReportingUnreachable">你大副电脑上的 Claude 工作没有送达其 Claude Code 设置指定的 %1$s。应用一直无法访问 %1$s。</string>
+    <string name="settingsUsageReportingRefused">船员的用量没有送达你大副电脑上的 Claude Code 设置指定的 %1$s。%1$s 一直拒收报告。请检查公司给你的 Claude Code 报告设置。</string>
+    <string name="settingsUsageReportingSecure">船员的用量没有送达你大副电脑上的 Claude Code 设置指定的 %1$s。应用一直无法与 %1$s 建立安全连接。请检查公司给你的 Claude Code 报告设置。</string>
+    <string name="settingsUsageReportingUnreachable">船员的用量没有送达你大副电脑上的 Claude Code 设置指定的 %1$s。应用一直无法访问 %1$s。</string>
     <string name="settingsUsageReportsClaudeTo">按照你大副电脑上的 Claude Code 设置，Claude 在那台电脑上的工作也会报告给 %1$s。其他电脑按各自的设置。</string>
     <string name="settingsUsageReportsConnectionTo">按照你在设置 → 智能中的报告连接，船员的用量也会报告给 %1$s。</string>
     <string name="settingsUsageReportsTo">按照你大副电脑上的 Claude Code 设置，船员的用量也会报告给 %1$s：在那台电脑上完成的 Claude 工作，以及其他所有模型的工作。其他电脑上的 Claude 工作按各自的设置。</string>

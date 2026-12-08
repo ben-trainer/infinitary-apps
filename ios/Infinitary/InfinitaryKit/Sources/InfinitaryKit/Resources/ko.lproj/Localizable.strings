@@ -5684,9 +5684,9 @@
 "settingsUsageRecentTokensLegend" = "입력에는 캐시된 토큰이 빠져 있어요. 합계는 각 항목을 한 번만 세요.";
 "settingsUsageRecentUsdLegend" = "항목별 추정은 기록된 가격만 써요. 그래서 다루는 범위가 합계와 다를 수 있어요.";
 "settingsUsageRecordsOf" = "기록 %2$@개 중 %1$@개";
-"settingsUsageReportingRefused" = "일등항해사의 컴퓨터에서 하는 Claude 작업이 그 컴퓨터의 Claude Code 설정이 지정한 %1$@에 전달되지 않고 있어요. %1$@에서 보고를 계속 거부하고 있어요. 회사에서 받은 Claude Code 보고 설정을 확인하세요.";
-"settingsUsageReportingSecure" = "일등항해사의 컴퓨터에서 하는 Claude 작업이 그 컴퓨터의 Claude Code 설정이 지정한 %1$@에 전달되지 않고 있어요. 앱이 %1$@에 계속 안전하게 연결하지 못하고 있어요. 회사에서 받은 Claude Code 보고 설정을 확인하세요.";
-"settingsUsageReportingUnreachable" = "일등항해사의 컴퓨터에서 하는 Claude 작업이 그 컴퓨터의 Claude Code 설정이 지정한 %1$@에 전달되지 않고 있어요. 앱이 %1$@에 계속 닿지 못하고 있어요.";
+"settingsUsageReportingRefused" = "크루의 사용량이 일등항해사 컴퓨터의 Claude Code 설정이 지정한 %1$@에 전달되지 않고 있어요. %1$@에서 보고를 계속 거부하고 있어요. 회사에서 받은 Claude Code 보고 설정을 확인하세요.";
+"settingsUsageReportingSecure" = "크루의 사용량이 일등항해사 컴퓨터의 Claude Code 설정이 지정한 %1$@에 전달되지 않고 있어요. 앱이 %1$@에 계속 안전하게 연결하지 못하고 있어요. 회사에서 받은 Claude Code 보고 설정을 확인하세요.";
+"settingsUsageReportingUnreachable" = "크루의 사용량이 일등항해사 컴퓨터의 Claude Code 설정이 지정한 %1$@에 전달되지 않고 있어요. 앱이 %1$@에 계속 닿지 못하고 있어요.";
 "settingsUsageReportsClaudeTo" = "일등항해사의 컴퓨터에서 하는 Claude 작업은 그 컴퓨터의 Claude Code 설정에 따라 %1$@에도 보고됩니다. 다른 컴퓨터는 각자의 설정을 따릅니다.";
 "settingsUsageReportsConnectionTo" = "설정 → 지능의 보고 연결에 따라 선원들의 사용량은 %1$@에도 보고됩니다.";
 "settingsUsageReportsTo" = "일등항해사 컴퓨터의 Claude Code 설정에 따라 크루의 사용량은 %1$@에도 보고됩니다. 그 컴퓨터에서 한 Claude 작업과 다른 모든 모델의 작업입니다. 다른 컴퓨터의 Claude 작업은 각자의 설정을 따릅니다.";

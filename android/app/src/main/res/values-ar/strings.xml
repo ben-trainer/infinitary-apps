@@ -7332,9 +7332,9 @@
     <string name="settingsUsageRecentTokensLegend">لا يشمل الإدخال الرموز المخزّنة مؤقتًا. يحسب المجموع كل فئة مرة واحدة.</string>
     <string name="settingsUsageRecentUsdLegend">تعتمد تقديرات الفئات على الأسعار المسجّلة فقط. قد تختلف تغطيتها عن المجموع.</string>
     <string name="settingsUsageRecordsOf">%1$s من أصل %2$s سجل</string>
-    <string name="settingsUsageReportingRefused">لا يصل عمل Claude على حاسوب نائب القبطان إلى %1$s، وهو ما تحدده إعدادات Claude Code عليه. لا يزال %1$s يرفض التقارير. راجع إعدادات التقارير الخاصة بـ Claude Code التي أعطتك إياها شركتك.</string>
-    <string name="settingsUsageReportingSecure">لا يصل عمل Claude على حاسوب نائب القبطان إلى %1$s، وهو ما تحدده إعدادات Claude Code عليه. لا يزال يتعذر على التطبيق إنشاء اتصال آمن بـ %1$s. راجع إعدادات التقارير الخاصة بـ Claude Code التي أعطتك إياها شركتك.</string>
-    <string name="settingsUsageReportingUnreachable">لا يصل عمل Claude على حاسوب نائب القبطان إلى %1$s، وهو ما تحدده إعدادات Claude Code عليه. لا يزال يتعذر على التطبيق الوصول إلى %1$s.</string>
+    <string name="settingsUsageReportingRefused">لا يصل استخدام طاقمك إلى %1$s، وهو ما تحدده إعدادات Claude Code على حاسوب نائب القبطان. لا يزال %1$s يرفض التقارير. راجع إعدادات التقارير الخاصة بـ Claude Code التي أعطتك إياها شركتك.</string>
+    <string name="settingsUsageReportingSecure">لا يصل استخدام طاقمك إلى %1$s، وهو ما تحدده إعدادات Claude Code على حاسوب نائب القبطان. لا يزال يتعذر على التطبيق إنشاء اتصال آمن بـ %1$s. راجع إعدادات التقارير الخاصة بـ Claude Code التي أعطتك إياها شركتك.</string>
+    <string name="settingsUsageReportingUnreachable">لا يصل استخدام طاقمك إلى %1$s، وهو ما تحدده إعدادات Claude Code على حاسوب نائب القبطان. لا يزال يتعذر على التطبيق الوصول إلى %1$s.</string>
     <string name="settingsUsageReportsClaudeTo">يُبلَّغ عن عمل Claude على حاسوب نائب القبطان أيضًا إلى %1$s، كما تطلب إعدادات Claude Code عليه. تتبع الحواسيب الأخرى إعداداتها الخاصة.</string>
     <string name="settingsUsageReportsConnectionTo">يُبلَّغ عن استخدام طاقمك أيضًا إلى %1$s، كما يطلب اتصال التقارير في الإعدادات ← الذكاء.</string>
     <string name="settingsUsageReportsTo">يُبلَّغ عن استخدام طاقمك أيضًا إلى %1$s، كما تطلب إعدادات Claude Code على حاسوب نائب القبطان: عمل Claude المنجز هناك، وعمل كل نموذج آخر. يتبع عمل Claude على الحواسيب الأخرى إعداداتها الخاصة.</string>

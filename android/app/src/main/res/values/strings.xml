@@ -6508,9 +6508,9 @@
     <string name="settingsUsageRecentTokensLegend">Input excludes cached tokens. Total counts each category once.</string>
     <string name="settingsUsageRecentUsdLegend">Category estimates use recorded prices only. Their coverage can differ from the total.</string>
     <string name="settingsUsageRecordsOf">%1$s of %2$s records</string>
-    <string name="settingsUsageReportingRefused">Claude work on your first mate’s computer is not reaching %1$s, which its Claude Code settings name. %1$s keeps turning the reports away. Check the reporting settings your company gave you for Claude Code.</string>
-    <string name="settingsUsageReportingSecure">Claude work on your first mate’s computer is not reaching %1$s, which its Claude Code settings name. The app keeps failing to connect to %1$s securely. Check the reporting settings your company gave you for Claude Code.</string>
-    <string name="settingsUsageReportingUnreachable">Claude work on your first mate’s computer is not reaching %1$s, which its Claude Code settings name. The app keeps failing to reach %1$s.</string>
+    <string name="settingsUsageReportingRefused">Your crew’s usage is not reaching %1$s, which the Claude Code settings on your first mate’s computer name. %1$s keeps turning the reports away. Check the reporting settings your company gave you for Claude Code.</string>
+    <string name="settingsUsageReportingSecure">Your crew’s usage is not reaching %1$s, which the Claude Code settings on your first mate’s computer name. The app keeps failing to connect to %1$s securely. Check the reporting settings your company gave you for Claude Code.</string>
+    <string name="settingsUsageReportingUnreachable">Your crew’s usage is not reaching %1$s, which the Claude Code settings on your first mate’s computer name. The app keeps failing to reach %1$s.</string>
     <string name="settingsUsageReportsClaudeTo">Claude work on your first mate’s computer is also reported to %1$s, as its Claude Code settings ask. Other computers follow their own settings.</string>
     <string name="settingsUsageReportsConnectionTo">Your crew’s usage is also reported to %1$s, as your reporting connection in Settings → Intelligence asks.</string>
     <string name="settingsUsageReportsTo">Your crew’s usage is also reported to %1$s, as the Claude Code settings on your first mate’s computer ask: Claude work done there, and every other model’s work. Claude work on other computers follows their own settings.</string>

@@ -5682,9 +5682,9 @@
 "settingsUsageRecentTokensLegend" = "Input excludes cached tokens. Total counts each category once.";
 "settingsUsageRecentUsdLegend" = "Category estimates use recorded prices only. Their coverage can differ from the total.";
 "settingsUsageRecordsOf" = "%1$@ of %2$@ records";
-"settingsUsageReportingRefused" = "Claude work on your first mate’s computer is not reaching %1$@, which its Claude Code settings name. %1$@ keeps turning the reports away. Check the reporting settings your company gave you for Claude Code.";
-"settingsUsageReportingSecure" = "Claude work on your first mate’s computer is not reaching %1$@, which its Claude Code settings name. The app keeps failing to connect to %1$@ securely. Check the reporting settings your company gave you for Claude Code.";
-"settingsUsageReportingUnreachable" = "Claude work on your first mate’s computer is not reaching %1$@, which its Claude Code settings name. The app keeps failing to reach %1$@.";
+"settingsUsageReportingRefused" = "Your crew’s usage is not reaching %1$@, which the Claude Code settings on your first mate’s computer name. %1$@ keeps turning the reports away. Check the reporting settings your company gave you for Claude Code.";
+"settingsUsageReportingSecure" = "Your crew’s usage is not reaching %1$@, which the Claude Code settings on your first mate’s computer name. The app keeps failing to connect to %1$@ securely. Check the reporting settings your company gave you for Claude Code.";
+"settingsUsageReportingUnreachable" = "Your crew’s usage is not reaching %1$@, which the Claude Code settings on your first mate’s computer name. The app keeps failing to reach %1$@.";
 "settingsUsageReportsClaudeTo" = "Claude work on your first mate’s computer is also reported to %1$@, as its Claude Code settings ask. Other computers follow their own settings.";
 "settingsUsageReportsConnectionTo" = "Your crew’s usage is also reported to %1$@, as your reporting connection in Settings → Intelligence asks.";
 "settingsUsageReportsTo" = "Your crew’s usage is also reported to %1$@, as the Claude Code settings on your first mate’s computer ask: Claude work done there, and every other model’s work. Claude work on other computers follows their own settings.";

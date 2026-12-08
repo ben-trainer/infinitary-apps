@@ -5682,9 +5682,9 @@
 "settingsUsageRecentTokensLegend" = "Đầu vào không bao gồm token từ bộ nhớ đệm. Tổng số tính mỗi hạng mục một lần.";
 "settingsUsageRecentUsdLegend" = "Ước tính theo hạng mục chỉ dùng đơn giá đã ghi nhận. Độ bao phủ có thể khác với tổng số.";
 "settingsUsageRecordsOf" = "%1$@/%2$@ mục ghi";
-"settingsUsageReportingRefused" = "Công việc Claude trên máy tính của thuyền phó không tới được %1$@ theo cài đặt Claude Code. %1$@ liên tục từ chối các báo cáo. Hãy kiểm tra cài đặt báo cáo công ty cấp cho bạn cho Claude Code.";
-"settingsUsageReportingSecure" = "Công việc Claude trên máy tính của thuyền phó không tới được %1$@ theo cài đặt Claude Code. Ứng dụng liên tục không thể kết nối an toàn tới %1$@. Hãy kiểm tra cài đặt báo cáo công ty cấp cho bạn cho Claude Code.";
-"settingsUsageReportingUnreachable" = "Công việc Claude trên máy tính của thuyền phó không tới được %1$@ theo cài đặt Claude Code. Ứng dụng liên tục không thể liên lạc với %1$@.";
+"settingsUsageReportingRefused" = "Mức sử dụng của thủy thủ đoàn không tới được %1$@ theo cài đặt Claude Code trên máy tính của thuyền phó. %1$@ liên tục từ chối các báo cáo. Hãy kiểm tra cài đặt báo cáo công ty cấp cho bạn cho Claude Code.";
+"settingsUsageReportingSecure" = "Mức sử dụng của thủy thủ đoàn không tới được %1$@ theo cài đặt Claude Code trên máy tính của thuyền phó. Ứng dụng liên tục không thể kết nối an toàn tới %1$@. Hãy kiểm tra cài đặt báo cáo công ty cấp cho bạn cho Claude Code.";
+"settingsUsageReportingUnreachable" = "Mức sử dụng của thủy thủ đoàn không tới được %1$@ theo cài đặt Claude Code trên máy tính của thuyền phó. Ứng dụng liên tục không thể liên lạc với %1$@.";
 "settingsUsageReportsClaudeTo" = "Công việc Claude trên máy tính của thuyền phó cũng được báo cáo tới %1$@, theo cài đặt Claude Code của máy đó. Các máy tính khác tuân theo cài đặt riêng của chúng.";
 "settingsUsageReportsConnectionTo" = "Mức sử dụng của thủy thủ đoàn cũng được báo cáo tới %1$@, theo kết nối báo cáo của bạn trong Cài đặt → Trí tuệ.";
 "settingsUsageReportsTo" = "Mức sử dụng của thủy thủ đoàn cũng được báo cáo tới %1$@, theo cài đặt Claude Code trên máy tính của thuyền phó: công việc Claude chạy ở đó và công việc của mọi mô hình khác. Công việc Claude trên các máy tính khác tuân theo cài đặt riêng của chúng.";
