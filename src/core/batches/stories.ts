@@ -219,10 +219,16 @@ export class BatchStories {
           ]
         : [],
     );
-    const carried = outside.length ? BATCH_DESCRIPTION_WORDS.outside(outside) : undefined;
+    const kept = open.members.flatMap((member) =>
+      member.generatedKept?.length ? [{ title: member.title, files: member.generatedKept }] : [],
+    );
+    const notes = [
+      ...(outside.length ? [BATCH_DESCRIPTION_WORDS.outside(outside)] : []),
+      ...(kept.length ? [BATCH_DESCRIPTION_WORDS.generatedKept(kept)] : []),
+    ];
     if (open.members.length === 1)
       return {
-        body: [stories[0]?.projectText, carried, stories[0]?.region].filter(Boolean).join("\n\n"),
+        body: [stories[0]?.projectText, ...notes, stories[0]?.region].filter(Boolean).join("\n\n"),
         comments: [],
         missing: stories[0] ? [] : open.members,
       };
@@ -233,7 +239,7 @@ export class BatchStories {
       })),
       this.limits(forge),
       trial ? open.members.at(-1)?.title : undefined,
-      carried,
+      notes,
     );
     return {
       body,

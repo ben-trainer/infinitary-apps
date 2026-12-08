@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "a2bd90b80cf750dc"
+    "b08873da881b5a8e"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
@@ -217,6 +217,9 @@ Quand rien ne fait avancer un lot retenu, votre second l’apprend une fois et l
 Pendant qu’une réparation travaille ou qu’un correctif attend votre approbation, le panneau **Lots** affiche seulement l’état (avec **Examiner le correctif** ou **Ouvrir sa carte** quand une carte vous attend), et les actions manuelles restent dans **Réglages → Projets** sous **Intervenir vous-même**.
 Le panneau dit ce qui se passe, comme **en réparation depuis 14 min** ou **vous attend depuis 14 min**, qui a la prochaine étape et la dernière ligne du compte rendu de la réparation, et n’affiche sa barre de vérifications que pendant que des vérifications tournent.
 Sa carte de détails, depuis le bouton d’en-tête du panneau, liste chaque vérification échouée, le correctif et les modifications du lot, et comment chaque modification en attente s’accorde avec le prochain lot, y compris lorsqu’elle est vérifiée sur l’instantané d’un lot retenu sans mêler le travail en attente à sa réparation.
+
+Quand les vérifications de votre projet réécrivent ses fichiers générés sur un lot (les fichiers que son `.gitattributes` marque `linguist-generated`), un changement qui n'entre en conflit avec le lot que dans de tels fichiers y entre quand même.
+Ces fichiers gardent la copie du lot, le lot les réécrit, et la description de la demande de tirage groupée les nomme.
 
 **Demander avant de fusionner** décide qui fusionne.
 Il est activé pour un nouveau projet, si bien que le travail terminé attend votre feu vert.

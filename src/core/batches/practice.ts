@@ -256,7 +256,8 @@ export class BatchPractice {
     const refsCurrent =
       lastStack < 0 ||
       (await stackRefsStand(repo.path, repo.origin ?? "origin", refs.slice(0, lastStack + 1)));
-    const key = () => JSON.stringify([main, onto, stackKey, refsCurrent]);
+    const regenerates = record.regenerated !== undefined;
+    const key = () => JSON.stringify([main, onto, stackKey, refsCurrent, regenerates]);
     if (this.practiced.get(repo.id) === key()) return;
     const inOpen = (taskId: string) =>
       open?.members.find((member) => member.taskId === taskId)?.head;
@@ -276,6 +277,7 @@ export class BatchPractice {
       at: this.host.options.now(),
       onto,
       ...(record.ways ? { mergeCommits: record.ways.merge } : {}),
+      ...(regenerates ? { regenerates } : {}),
       keep: PRACTICE_HEAD_REF,
       merged: mergedWith,
       ...(this.host.options.unmergedBase ? { unmergedBase: this.host.options.unmergedBase } : {}),
@@ -358,7 +360,7 @@ export class BatchPractice {
         !left.stackFrom &&
         !open &&
         !change.onBatch &&
-        (await versionsClash(repo.path, main, change.head, from));
+        (await versionsClash(repo.path, main, change.head, from, regenerates));
       const ahead = mainClash
         ? []
         : result.members.filter((member) =>
@@ -383,7 +385,7 @@ export class BatchPractice {
       // rebuild, so its crewmate rebuilds once, on a version that carries both.
       let waitsOnEarlier: BatchChange | undefined;
       for (const before of mainClash ? [] : earlier)
-        if (await versionsClash(repo.path, before.head, change.head, from)) {
+        if (await versionsClash(repo.path, before.head, change.head, from, regenerates)) {
           waitsOnEarlier = before;
           break;
         }
@@ -431,7 +433,10 @@ export class BatchPractice {
           const inVersion = change.onBatch?.members.some(
             (built) => built.taskId === member.taskId && built.head === member.head,
           );
-          if (!inVersion && (await versionsClash(repo.path, member.head, change.head, from))) {
+          if (
+            !inVersion &&
+            (await versionsClash(repo.path, member.head, change.head, from, regenerates))
+          ) {
             reason = LEFT_OUT_WORDS.aheadInLine(member.title);
             break;
           }

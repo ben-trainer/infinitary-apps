@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "a2bd90b80cf750dc"
+    "b08873da881b5a8e"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
@@ -217,6 +217,9 @@ Cuando nada está moviendo un lote retenido, tu primer oficial se entera una vez
 Mientras una reparación está en marcha o una corrección espera tu aprobación, el panel **Lotes** muestra solo el estado (con **Revisar la corrección** o **Abrir su tarjeta** cuando una tarjeta te espera), y las acciones manuales quedan en **Configuración → Proyectos** bajo **Intervenir tú mismo**.
 El panel dice qué está pasando, como **reparando 14 min** o **te necesita 14 min**, quién tiene el siguiente paso y la última línea del informe de la reparación, y muestra su barra de comprobaciones solo mientras se ejecutan comprobaciones.
 Su tarjeta de detalles, desde el botón de la cabecera del panel, enumera cada comprobación fallida, la corrección y los cambios del lote, y cómo encaja cada cambio en espera en el siguiente lote, incluso cuando se comprueba contra la instantánea de un lote retenido sin mezclar el trabajo en espera con su reparación.
+
+Cuando las comprobaciones de tu proyecto vuelven a escribir sus archivos generados en un lote (los archivos que su `.gitattributes` marca como `linguist-generated`), un cambio que choca con el lote solo en esos archivos entra de todos modos.
+Esos archivos conservan la copia del lote, el lote los vuelve a escribir y la descripción de la solicitud de incorporación de cambios del lote los nombra.
 
 **Preguntar antes de fusionar** decide quién fusiona.
 Está activado para un proyecto nuevo, así que el trabajo terminado espera tu palabra.

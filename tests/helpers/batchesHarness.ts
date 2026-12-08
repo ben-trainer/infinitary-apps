@@ -484,6 +484,8 @@ export function setup(
   const clashingOpen = new Set<string>();
   /** Who wrote a change's own commits, as git reads its branch (combine.test.ts, `changeCredit`). */
   const credits = new Map<string, BatchCredit>();
+  /** The generated files a change's merge kept the batch's copy of, as git reads it (combine.generated.test.ts). */
+  const generatedKept = new Map<string, string[]>();
   /** The credited people a change's landed commit no longer names (combine.test.ts, `missingCredit`). */
   const lostCredit = new Map<string, CreditPerson[]>();
   /** Whether a push leaves the app and never comes back, as when it stops or the network drops. */
@@ -511,6 +513,10 @@ export function setup(
     pushes: [] as { branch: string; head: string; expected: string | null }[],
     /** The held versions each combine was given (`CombineInput.held`). */
     combinedOn: [] as (readonly string[] | undefined)[],
+    /** Whether each combine settles a clash only in generated files (`CombineInput.regenerates`). */
+    combinedRegenerates: [] as (boolean | undefined)[],
+    /** Whether each line pass try did (`clashesWithBatch`'s `regenerates`). */
+    triedRegenerates: [] as (boolean | undefined)[],
     excludedHeads: [] as (readonly string[] | undefined)[],
     landedReads: 0,
     /** The commit the host said each merge wrote, as the credit check was given it (`missingCredit`). */
@@ -606,6 +612,7 @@ export function setup(
               }),
             clashes: async (input) => {
               heard.tried.push({ head: input.head, batch: input.batch });
+              heard.triedRegenerates.push(input.regenerates);
               return clashingOpen.has(input.head);
             },
           }
@@ -614,6 +621,7 @@ export function setup(
         duringCombine?.();
         duringCombine = undefined;
         heard.combinedOn.push(input.held);
+        heard.combinedRegenerates.push(input.regenerates);
         heard.excludedHeads.push(input.excludeHeads);
         const base = host.branches.get(input.defaultBranch) as string;
         let head = base;
@@ -689,10 +697,12 @@ export function setup(
           head = id(`${head} ${change.head} ${input.at}`);
           commits.push({ sha: head, title: change.title });
           const credit = credits.get(change.taskId);
+          const kept = generatedKept.get(change.taskId);
           members.push({
             ...change,
             commit: head,
             ...(credit ? { credit } : {}),
+            ...(kept ? { generatedKept: kept } : {}),
           });
         }
         host.carried.set(head, commits);
@@ -772,6 +782,7 @@ export function setup(
     broughtUp,
     builtOn,
     credits,
+    generatedKept,
     lostCredit,
     /** Pushes from now on never come back, or come back again. */
     stopPushes(stop: boolean) {

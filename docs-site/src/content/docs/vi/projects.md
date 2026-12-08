@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "a2bd90b80cf750dc"
+    "b08873da881b5a8e"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
@@ -217,6 +217,9 @@ Khi không có gì đang đẩy một lô đang tạm giữ tiến lên, thuyề
 Trong khi một tác vụ sửa chữa đang xử lý hoặc một bản sửa đang chờ bạn phê duyệt, bảng **Lô** chỉ hiển thị trạng thái (với **Xem bản sửa** hoặc **Mở thẻ** khi có một thẻ đang chờ bạn), và các thao tác can thiệp bằng tay vẫn nằm trong **Cài đặt → Dự án** dưới **Tự can thiệp**.
 Bảng cho biết điều đang diễn ra, như **đang sửa 14 phút** hoặc **đang chờ bạn 14 phút**, ai giữ bước tiếp theo và dòng báo cáo mới nhất của tác vụ sửa chữa, và chỉ hiện thanh kiểm tra trong khi các bước kiểm tra đang chạy.
 Thẻ chi tiết của bảng, mở từ nút trên đầu bảng, liệt kê từng bước kiểm tra thất bại, bản sửa và các thay đổi trong lô, cùng cách từng thay đổi đang chờ vừa với lô tiếp theo, kể cả khi được kiểm tra với ảnh chụp của một lô đang tạm giữ mà không trộn công việc đang chờ vào phần sửa chữa của lô đó.
+
+Khi các kiểm tra của dự án bạn viết lại các tệp được sinh ra trên một lô (các tệp mà `.gitattributes` của dự án đánh dấu `linguist-generated`), một thay đổi chỉ xung đột với lô ở những tệp như vậy vẫn được đưa vào.
+Những tệp đó giữ bản của lô, lô viết lại chúng, và phần mô tả của pull request theo lô nêu tên chúng.
 
 **Hỏi trước khi gộp** quyết định ai gộp.
 Tùy chọn này bật với một dự án mới, nên công việc đã hoàn thành sẽ chờ lời của bạn.

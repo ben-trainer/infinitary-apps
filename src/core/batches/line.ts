@@ -642,7 +642,7 @@ function inTurn(
 }
 
 export function asChange(member: BatchMember): BatchChange {
-  const { commit: _commit, appliedParent: _parent, ...change } = member;
+  const { commit: _commit, appliedParent: _parent, generatedKept: _kept, ...change } = member;
   return change;
 }
 

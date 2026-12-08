@@ -1,5 +1,8 @@
+import { randomUUID } from "node:crypto";
+import { rm } from "node:fs/promises";
+import { resolve } from "node:path";
 import type { BatchChange } from "@shared/batches";
-import { APP_GIT_IDENTITY, git, REMOTE_TIMEOUT_MS } from "../workspace/git";
+import { APP_GIT_IDENTITY, generatedPaths, git, REMOTE_TIMEOUT_MS } from "../workspace/git";
 
 const CONFLICT = 1;
 type Endpoint = { head: string; base: string };
@@ -34,6 +37,103 @@ export async function mergedTree(
     if ((caught as { code?: unknown }).code === CONFLICT) return null;
     throw caught;
   }
+}
+
+/** A merge's tree, and the clashing files it settled by keeping `ours`'s copy (`settledTree`). */
+export type Settled = { tree: string; kept: string[] };
+
+/**
+ * `mergedTree`, where a project whose batches regenerate (`regenerates`)
+ * settles a clash only in files it marks generated (docs/forge.md, "A clash
+ * only in generated files"): when every clashing path is marked
+ * `linguist-generated` by both `ours`'s and `theirs`'s `.gitattributes` and is
+ * a file on both sides, those paths keep `ours`'s whole copy and every other
+ * path is git's merge, since the batch's generated commit writes them again.
+ * A deletion, a path marked on one side alone or any other clashing path stays
+ * a clash, null, as does every clash where the project's batches never
+ * regenerated: a file kept stale there would merge stale.
+ */
+export async function settledTree(
+  repoDir: string,
+  ours: string,
+  theirs: string,
+  regenerates: boolean | undefined,
+): Promise<Settled | null> {
+  if (!regenerates) {
+    const tree = await mergedTree(repoDir, ours, theirs);
+    return tree === null ? null : { tree, kept: [] };
+  }
+  let output: string;
+  try {
+    output = await git(
+      repoDir,
+      ["merge-tree", "--write-tree", "-z", "--name-only", "--no-messages", ours, theirs],
+      { trim: false },
+    );
+  } catch (caught) {
+    if ((caught as { code?: unknown }).code !== CONFLICT) throw caught;
+    output = String((caught as { stdout?: unknown }).stdout ?? "");
+  }
+  // The merged tree, then on a clash each clashing path, every field ending in NUL.
+  const [merged, ...listed] = output.split("\0");
+  if (!merged) return null;
+  const paths = [...new Set(listed.filter(Boolean))].sort();
+  if (paths.length === 0) return { tree: merged, kept: [] };
+  const [marked, theirsMarked] = await Promise.all([
+    generatedPaths(repoDir, ours, paths),
+    generatedPaths(repoDir, theirs, paths),
+  ]);
+  if (!paths.every((path) => marked.has(path) && theirsMarked.has(path))) return null;
+  const [kept, theirsFiles] = await Promise.all([
+    files(repoDir, ours, paths),
+    files(repoDir, theirs, paths),
+  ]);
+  if (!paths.every((path) => kept.has(path) && theirsFiles.has(path))) return null;
+  const index = resolve(
+    repoDir,
+    await git(repoDir, [
+      "rev-parse",
+      "--git-path",
+      `infinitary-settled-${randomUUID().slice(0, 8)}.index`,
+    ]),
+  );
+  const env = { GIT_INDEX_FILE: index };
+  try {
+    await git(repoDir, ["read-tree", merged], { env });
+    await git(
+      repoDir,
+      [
+        "update-index",
+        "--add",
+        ...paths.flatMap((path) => ["--cacheinfo", `${kept.get(path)},${path}`]),
+      ],
+      { env },
+    );
+    return { tree: await git(repoDir, ["write-tree"], { env }), kept: paths };
+  } finally {
+    await rm(index, { force: true });
+  }
+}
+
+/**
+ * Each of `paths` that `at` holds as a regular file, with its `mode,object`: a
+ * directory, a link or a submodule there is no copy to keep.
+ */
+async function files(
+  repoDir: string,
+  at: string,
+  paths: readonly string[],
+): Promise<Map<string, string>> {
+  const listed = await git(repoDir, ["ls-tree", "-z", "--full-tree", at, "--", ...paths], {
+    env: { GIT_LITERAL_PATHSPECS: "1" },
+    trim: false,
+  });
+  const found = new Map<string, string>();
+  for (const entry of listed.split("\0")) {
+    const match = /^(100644|100755) blob ([0-9a-f]+)\t(.*)$/s.exec(entry);
+    if (match) found.set(match[3] as string, `${match[1]},${match[2]}`);
+  }
+  return found;
 }
 
 /** Intermediate bases without an admission of their own need an independent default-branch boundary. */

@@ -118,6 +118,12 @@ export const batchMemberSchema = batchChangeSchema.extend({
   appliedParent: z.string().optional(),
   commit: z.string(),
   credit: batchCreditSchema.optional(),
+  /**
+   * The files its merge with the batch clashed in, all marked generated on both sides, that
+   * kept the batch's copy for the batch's generated commit to write again (docs/forge.md, "A
+   * clash only in generated files"). Absent when there were none.
+   */
+  generatedKept: z.array(z.string()).optional(),
 });
 export type BatchMember = z.infer<typeof batchMemberSchema>;
 
@@ -529,6 +535,12 @@ export const batchRecordSchema = z.object({
    * until the task closes.
    */
   rebuilds: z.array(batchRebuildSchema).optional(),
+  /**
+   * When a batch of this project last took a generated commit (epoch ms; docs/forge.md, "A
+   * generated commit"): from then on its batches settle a clash only in files both sides mark
+   * generated ("A clash only in generated files"). An older app ignores it.
+   */
+  regenerated: z.number().optional(),
   /**
    * The refs, outside the project's branches, where the app published a
    * practice version for a crewmate to rebuild on, until it deletes each

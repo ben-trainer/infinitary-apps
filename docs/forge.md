@@ -1461,6 +1461,19 @@ A commit that changes any other file, builds on another version, or comes while 
 After a rebase merge the receipts skip it by its subject, and a squash of a batch of one, where nothing else is allowed, carries it in that change's commit (`landedCommits`).
 This repository's batch runs the phone's generators and the app parts list's this way (`docs/testing.md`, "The swept batch").
 
+### A clash only in generated files
+
+A project's batch record keeps when one of its batches last took a generated commit (`BatchRecord.regenerated`), set by `Batches.takeGenerated` and by a held batch's early run taking one (`followTrial`, `src/core/batches/trial.ts`).
+From then on, a change whose merge with the batch clashes only in files that both the batch's version so far and the change's own version mark `linguist-generated`, and that both still hold as files, goes into the batch rather than being left out (`settledTree`, `src/core/batches/stackReplay.ts`).
+Those files keep the batch's whole copy and every other file is git's merge; the batch's generated commit then writes them again from the combined sources.
+A clashing file marked on one side alone, deleted on either side or not marked at all, and every clash in a project whose batches never took a generated commit, stays a clash as before, since there nothing would write a kept copy again and the batch could merge it stale.
+A change whose only work was those files is left out as changing nothing.
+The same reading answers every clash the combine and the line pass read: the ordinary merge, a held batch's fix carried from its held version, a change rebuilt on an open batch, the change ahead that a left-out change clashes with, the line's try against the open batch (`clashesWithBatch`) and a practice combine's (`versionsClash`).
+Checking that a stacked branch is carried, a verified stack replay and an outside pull request keep plain `merge-tree`, since none of them writes the batch's own copy.
+The member keeps the files it kept (`BatchMember.generatedKept`), and the batch pull request's description names them in one line (`BATCH_DESCRIPTION_WORDS.generatedKept`).
+
+Evidence: `src/core/batches/settledTree.bounded.test.ts` (every case of the rule for up to two files, real git), `combine.generated.test.ts` (real git: an ordinary change, a held batch's fix on a recombined version, a change rebuilt on the open batch and the line's try against it, each clash the rule leaves out), `batches.generated.test.ts` and `batches.trial.test.ts` (the record's time and the flag each combine and try reads) and `batches.stories.test.ts` (the description's line).
+
 ### A change rebuilt on an open batch
 
 A change that clashes with the open batch is answered while that batch is checked, rather than after it merges, so a large change is brought up to date once instead of on every batch that leaves it out.

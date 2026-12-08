@@ -369,6 +369,8 @@
         "!src/core/batches/combine.stack.test.ts",
         "!src/core/orchestrator/stackApproval.test.ts",
         "!src/core/batches/combine.held.test.ts",
+        "!src/core/batches/combine.generated.test.ts",
+        "!src/core/batches/settledTree.bounded.test.ts",
         "!src/core/batches/combine.outside.test.ts",
         "!src/core/batches/combine.credit.test.ts",
         "!src/core/batches/practice.test.ts",

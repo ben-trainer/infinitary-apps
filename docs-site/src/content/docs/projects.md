@@ -191,6 +191,9 @@ While a repair is working or a fix waits for your approval, the **Batches** pane
 The panel says what is happening, such as **repairing 14m** or **needs you 14m**, who has the next step and the repair's latest report, and shows its checks bar only while checks are running.
 Its details card, from the panel's header button, lists each failed check, the fix and the changes in the batch, and how each waiting change fits the next batch, including when checked against a held batch's snapshot without mixing waiting work into its repair.
 
+When your project's checks write its generated files again on a batch (the files its `.gitattributes` marks `linguist-generated`), a change that clashes with the batch only in such files still goes in.
+Those files keep the batch's copy, the batch writes them again, and the batch pull request's description names them.
+
 **Ask before merging** decides who merges.
 It is on for a new project, so finished work waits for your word.
 Turn it off, and work that passes the checks may merge without asking you.
