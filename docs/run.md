@@ -95,7 +95,7 @@ On Windows, where one program cannot ask another to stop cleanly, Stop writes `r
 On every system, a stop for one run alone - a window that lets the command go, or Start it here over a run started by hand - writes `run-stop-for.json` naming that run by its process and start, never a signal to its process number, which another program may have taken by the time it arrives; only that run honours it.
 A run reads these files, and a force stop asked of it, only once its folder and saved data are accepted, so a run that refuses its folder ends with them as they were, and one still starting reads a stop asked meanwhile once it has started.
 It listens for those signals itself from its start, so a module that listens later (Pi's sign-in store, through signal-exit) never ends the process before the core stops, as in the work mode (`src/main/work.ts`).
-Once Electron is ready it puts its own handler for those signals in the system's place, which quits as a plain quit does and would lose the stop's reason, so the run then takes every listener for them off and puts it back in its order, and the signals come to it again (`src/main/app.ts`).
+Once Electron is ready it puts its own handler for those signals in the system's place, which quits as a plain quit does and would lose the stop's reason, so the run then takes every listener for them off and puts it back in its order, and the signals come to it again (`src/main/runLife.ts`).
 
 When it cannot start, it says why on its error output and exits 1, where the app with its window would open a page of its own (`RUN_WORDS`, `src/main/runCommand.ts`):
 
@@ -216,7 +216,7 @@ The program is the app's executable, or the AppImage file its runtime names (`AP
 A program that cannot be read, as while an update moves the app into place, is read again a minute later.
 A development run may stand in the program with `INFINITARY_RUN_PROGRAM` and how often it is read with `INFINITARY_RUN_PROGRAM_EVERY_MS`; an installed app reads neither.
 
-An update the command's own first mate installs ends the same way (INF-3660's plan, the captain's answer update=window-installs): its updater saves the crew's work, replaces the program, and where the app with its window would start itself again, the command says the same two lines and exits 75, for whatever started it to start the new version (`endUpdated`, `src/main/app.ts`).
+An update the command's own first mate installs ends the same way (INF-3660's plan, the captain's answer update=window-installs): its updater saves the crew's work, replaces the program, and where the app with its window would start itself again, the command says the same two lines and exits 75, for whatever started it to start the new version (`endUpdated`, `src/main/runLife.ts`).
 A run a Mac's agent started does not leave that next start to `KeepAlive`, which launchd may hold in its on-demand-only mode: once its crew stopped it asks launchd to start its own job again with `kickstart -k`, which ends it with a stop signal and starts the job anew (`restartOwnJob`, `src/core/helper/runAgent.ts`).
 A command never starts itself again: it would come back as a window.
 On Windows the installer runs only once the command has ended, and opens the new copy's window, which starts the command again (`docs/alpha.md`, "Updates on Windows").
