@@ -12,6 +12,7 @@ import { resizeWindow } from "./layout";
 import { DISCARD_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { taskKey } from "./rails";
+import { noteDone } from "./stack";
 
 /**
  * INF-10492, the captain's pick C, "Galaxy: the orbits unwind into two spiral
@@ -85,6 +86,8 @@ test("each formation becomes a galaxy past 48 crew on its own count, and home gl
       await input.click();
       await input.fill(`${DISCARD_PROMPT_MARKER}${title}`);
       await input.press("Enter");
+      // The drop note covers the stage and pauses its frame loop until the note closes.
+      await noteDone(page).click();
       await expect.poll(() => galaxies(page), { timeout: 60_000 }).toEqual([large]);
       await expect(page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
         "data-gliding-fleets",
