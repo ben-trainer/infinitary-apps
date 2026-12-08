@@ -4844,6 +4844,8 @@
     <string name="settingsDevicesTailscaleOffPlace">꺼짐. Infinitary에서 %1$s을(를) Tailscale 네트워크에 직접 연결합니다.</string>
     <string name="settingsDevicesTailscaleOnPlace">%1$s의 Tailscale</string>
     <string name="settingsDevicesTailscaleOtherTailnet">다른 Tailscale 네트워크(%3$s)에 있습니다. 다른 네트워크에서는 %1$s이(가) %2$s에 연결할 수 없습니다.</string>
+    <string name="settingsDevicesTailscalePhoneInApp">Infinitary에서 Tailscale에 있습니다.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">%1$s의 Infinitary에서 설정, 기기에서 켜세요.</string>
     <string name="settingsDevicesTailscaleSignIn">Tailscale에 로그인</string>
     <string name="settingsDevicesTailscaleSignOut">로그아웃</string>
     <string name="settingsDevicesTailscaleStarting">Tailscale 시작 중…</string>
@@ -4868,8 +4870,6 @@
     <string name="settingsDevicesUpdate">업데이트</string>
     <string name="settingsDevicesUpdateFailed">그곳의 Infinitary를 업데이트할 수 없어요.</string>
     <string name="settingsDevicesVersionMark">Infinitary %1$s</string>
-    <string name="settingsDevicesTailscalePhoneInApp">Infinitary에서 Tailscale에 있습니다.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOn">%1$s의 Infinitary에서 설정, 기기에서 켜세요.</string>
     <plurals name="settingsDevicesWayCount">
         <item quantity="other">컴퓨터 %1$s대</item>
     </plurals>

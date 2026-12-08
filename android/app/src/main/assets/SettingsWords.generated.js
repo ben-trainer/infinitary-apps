@@ -19448,22 +19448,6 @@ ${events}` : prompt;
       strictObject({ kind: literal("never-ran") })
     ]).optional()
   });
-  const updateChannelSchema = _enum(["stable", "alpha"]);
-  const updateWorkSchema = object({
-    state: _enum(["saving", "resuming"]),
-    /**
-     * Saving: each task whose running work the update waits for, by its
-     * title. Resuming: each task whose work has not started again.
-     */
-    tasks: array(string()),
-    /**
-     * Saving: when the save's limit passes (`UPDATE_SAVE_LIMIT_MS`), in
-     * milliseconds since the epoch, after which the update is let go.
-     * Absent from an older core, and from a save with no limit.
-     */
-    until: number().optional()
-  });
-  const updateLetGoSchema = object({ tasks: array(string()) });
   const tailscaleStateSchema = _enum(["off", "starting", "needs-login", "running", "error"]);
   strictObject({
     nodeName: string().max(255).optional(),
@@ -19513,6 +19497,22 @@ ${events}` : prompt;
       request: tuple([])
     }
   });
+  const updateChannelSchema = _enum(["stable", "alpha"]);
+  const updateWorkSchema = object({
+    state: _enum(["saving", "resuming"]),
+    /**
+     * Saving: each task whose running work the update waits for, by its
+     * title. Resuming: each task whose work has not started again.
+     */
+    tasks: array(string()),
+    /**
+     * Saving: when the save's limit passes (`UPDATE_SAVE_LIMIT_MS`), in
+     * milliseconds since the epoch, after which the update is let go.
+     * Absent from an older core, and from a save with no limit.
+     */
+    until: number().optional()
+  });
+  const updateLetGoSchema = object({ tasks: array(string()) });
   strictObject({ now: literal(true).optional() });
   object({
     currentVersion: string(),
@@ -19890,6 +19890,14 @@ ${events}` : prompt;
      * computer's built-in Tailscale device. Display-only; never decides admission.
      */
     tailscaleCaller: string().min(1).max(255).optional(),
+    /**
+     * A phone's own Tailscale, as it last said it while connected since this
+     * computer started (`phone-tailscale`; docs/devices.md, "Who is on
+     * Tailscale"); absent from a phone that has not said it, such as one on an
+     * older app, and from every other device. A view that does not list
+     * `phone-tailscale` is sent the list without it.
+     */
+    phoneTailscale: phoneTailscaleSchema.optional(),
     /** How many tasks run there now. */
     tasks: number().int().nonnegative().optional(),
     /** The projects whose Runs on names it. */
@@ -19906,14 +19914,6 @@ ${events}` : prompt;
      * Firstmate set up there.
      */
     removal: deviceRemovalStageSchema.optional(),
-    /**
-     * A phone's own Tailscale, as it last said it while connected since this
-     * computer started (`phone-tailscale`; docs/devices.md, "Who is on
-     * Tailscale"); absent from a phone that has not said it, such as one on an
-     * older app, and from every other device. A view that does not list
-     * `phone-tailscale` is sent the list without it.
-     */
-    phoneTailscale: phoneTailscaleSchema.optional(),
     /**
      * A computer that runs work, joined again under a new key (docs/devices.md,
      * "Joined again"): the ids of earlier entries that run work, are out of

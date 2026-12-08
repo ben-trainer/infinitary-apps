@@ -5360,6 +5360,8 @@
     <string name="settingsDevicesTailscaleOffPlace">Выключено. Подключите компьютер %1$s к вашей сети Tailscale прямо из Infinitary.</string>
     <string name="settingsDevicesTailscaleOnPlace">Tailscale на компьютере %1$s</string>
     <string name="settingsDevicesTailscaleOtherTailnet">В другой сети Tailscale: %3$s. Из другой сети %1$s не сможет подключиться: %2$s будет недоступен.</string>
+    <string name="settingsDevicesTailscalePhoneInApp">В Tailscale в Infinitary.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">Включите его в Infinitary на устройстве %1$s: Настройки, Устройства.</string>
     <string name="settingsDevicesTailscaleSignIn">Войти в Tailscale</string>
     <string name="settingsDevicesTailscaleSignOut">Выйти</string>
     <string name="settingsDevicesTailscaleStarting">Запуск Tailscale…</string>
@@ -5384,8 +5386,6 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">Этот компьютер</string>
     <string name="settingsDevicesThisComputerAloneDetail">Другие ваши устройства появятся, когда компьютер %1$s ответит.</string>
-    <string name="settingsDevicesTailscalePhoneInApp">В Tailscale в Infinitary.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOn">Включите его в Infinitary на устройстве %1$s: Настройки, Устройства.</string>
     <string name="settingsDevicesTryAgain">Повторить</string>
     <string name="settingsDevicesTryAgainFailed">Не удалось повторить.</string>
     <string name="settingsDevicesTryAgainNamed">Снова попробовать связаться с компьютером %1$s</string>

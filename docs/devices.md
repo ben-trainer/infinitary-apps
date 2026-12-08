@@ -2214,9 +2214,9 @@ Each device is one of:
 - **Signing in**: its built-in Tailscale is on and waits for its sign-in.
 - **On another tailnet**: its built-in Tailscale runs on another tailnet; it counts as off, and its row names that tailnet.
 - **Off**: none of these.
-- **Unknown**: a computer or phone on an older Infinitary that does not report, or a device on the first mate's computer itself, which reaches it over loopback; unknown never warns of its own, and its line turns only while the first mate's computer is off.
+- **Unknown**: a computer or phone on an older Infinitary that does not report, an Android phone, whose app does not yet say it (`docs/android.md`'s parity ledger puts the `tailscale` part in Phase 2), or a device on the first mate's computer itself, which reaches it over loopback; unknown never warns of its own, and its line turns only while the first mate's computer is off.
 
-A phone counts as on while Tailscale in its app runs, on through the Tailscale app while it holds a private-network address of its own, and off otherwise (docs/ios.md, "Tailscale in this app").
+An iPhone or iPad counts as on while Tailscale in its app runs, on through the Tailscale app while it holds a private-network address of its own, and off otherwise (docs/ios.md, "Tailscale in this app").
 It says so with `inf:devices:phone-tailscale`, `{ inApp, privateNetwork }`, only to a first mate's computer that lists `phone-tailscale`, at each welcome and whenever it reads differently; only that paired phone may say it, and `DevicePairing` keeps it beside the phone's entry as `phoneTailscale` until this computer restarts or the phone is removed.
 A phone's row adds "Tailscale on iPhone" with no switch, since only the phone turns it on: "On Tailscale in Infinitary.", the Tailscale app's line, or "Not on Tailscale.
 On another network, iPhone cannot reach this computer." then "Turn it on in Infinitary on iPhone, under Settings, Devices." in `--warn`.

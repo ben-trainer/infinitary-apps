@@ -5188,6 +5188,8 @@
     <string name="settingsDevicesTailscaleOffPlace">Desactivado. Une %1$s directamente a tu red de Tailscale desde Infinitary.</string>
     <string name="settingsDevicesTailscaleOnPlace">Tailscale en %1$s</string>
     <string name="settingsDevicesTailscaleOtherTailnet">En otra red de Tailscale, %3$s. Desde otra red, %1$s no puede llegar a %2$s.</string>
+    <string name="settingsDevicesTailscalePhoneInApp">En Tailscale dentro de Infinitary.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">Actívalo en Infinitary en %1$s, en Configuración, Dispositivos.</string>
     <string name="settingsDevicesTailscaleSignIn">Iniciar sesión en Tailscale</string>
     <string name="settingsDevicesTailscaleSignOut">Cerrar sesión</string>
     <string name="settingsDevicesTailscaleStarting">Iniciando Tailscale…</string>
@@ -5212,8 +5214,6 @@
     <string name="settingsDevicesThisComputerAloneDetail">Tus otros dispositivos aparecen cuando %1$s responda.</string>
     <string name="settingsDevicesTryAgain">Volver a intentar</string>
     <string name="settingsDevicesTryAgainFailed">No se pudo volver a intentar.</string>
-    <string name="settingsDevicesTailscalePhoneInApp">En Tailscale dentro de Infinitary.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOn">Actívalo en Infinitary en %1$s, en Configuración, Dispositivos.</string>
     <string name="settingsDevicesTryAgainNamed">Volver a intentar conectar con %1$s</string>
     <string name="settingsDevicesUpdate">Actualizar</string>
     <string name="settingsDevicesUpdateFailed">No se pudo actualizar Infinitary allí.</string>

@@ -4844,6 +4844,8 @@
     <string name="settingsDevicesTailscaleOffPlace">已关闭。直接通过 Infinitary 将 %1$s 加入你的 Tailscale 网络。</string>
     <string name="settingsDevicesTailscaleOnPlace">%1$s 上的 Tailscale</string>
     <string name="settingsDevicesTailscaleOtherTailnet">在另一个 Tailscale 网络 %3$s 上。在其他网络中，%1$s 无法连接 %2$s。</string>
+    <string name="settingsDevicesTailscalePhoneInApp">在 Infinitary 中使用 Tailscale。</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">请在 %1$s 上的 Infinitary 中打开它：设置，设备。</string>
     <string name="settingsDevicesTailscaleSignIn">登录 Tailscale</string>
     <string name="settingsDevicesTailscaleSignOut">退出登录</string>
     <string name="settingsDevicesTailscaleStarting">正在启动 Tailscale…</string>
@@ -4868,8 +4870,6 @@
     <string name="settingsDevicesUpdate">更新</string>
     <string name="settingsDevicesUpdateFailed">无法更新那里的 Infinitary。</string>
     <string name="settingsDevicesVersionMark">Infinitary %1$s</string>
-    <string name="settingsDevicesTailscalePhoneInApp">在 Infinitary 中使用 Tailscale。</string>
-    <string name="settingsDevicesTailscalePhoneTurnOn">请在 %1$s 上的 Infinitary 中打开它：设置，设备。</string>
     <plurals name="settingsDevicesWayCount">
         <item quantity="other">%1$s 台电脑</item>
     </plurals>

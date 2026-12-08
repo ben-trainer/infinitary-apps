@@ -5016,6 +5016,8 @@
     <string name="settingsDevicesTailscaleOffPlace">Off. Join %1$s directly to your Tailscale network from Infinitary.</string>
     <string name="settingsDevicesTailscaleOnPlace">Tailscale on %1$s</string>
     <string name="settingsDevicesTailscaleOtherTailnet">On another Tailscale network, %3$s. On another network, %1$s cannot reach %2$s.</string>
+    <string name="settingsDevicesTailscalePhoneInApp">On Tailscale in Infinitary.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">Turn it on in Infinitary on %1$s, under Settings, Devices.</string>
     <string name="settingsDevicesTailscaleSignIn">Sign in to Tailscale</string>
     <string name="settingsDevicesTailscaleSignOut">Sign out</string>
     <string name="settingsDevicesTailscaleStarting">Starting Tailscale…</string>
@@ -5040,8 +5042,6 @@
     <string name="settingsDevicesTryAgainFailed">Could not try again.</string>
     <string name="settingsDevicesTryAgainNamed">Try again to reach %1$s</string>
     <string name="settingsDevicesUpdate">Update</string>
-    <string name="settingsDevicesTailscalePhoneInApp">On Tailscale in Infinitary.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOn">Turn it on in Infinitary on %1$s, under Settings, Devices.</string>
     <string name="settingsDevicesUpdateFailed">Could not update Infinitary there.</string>
     <string name="settingsDevicesVersionMark">Infinitary %1$s</string>
     <plurals name="settingsDevicesWayCount">
