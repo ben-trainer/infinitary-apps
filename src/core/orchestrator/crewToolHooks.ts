@@ -352,8 +352,8 @@ export class CrewToolHooks {
       };
     }
     if (!taskCommands) return {};
-    const browser = browsers?.forTask(task.id);
     const browserRoute = availableBrowsers?.forTask(task.id);
+    const browser = browsers ? browserRoute : undefined;
     // Every crewmate here reaches the integrations (docs/integrations.md)
     // and the files on the captain's other computers (docs/files.md).
     const reach = integrations?.forTask(task.id);

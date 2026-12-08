@@ -37,6 +37,8 @@ type HomeBrowserOptions = {
   disabled?: () => boolean;
   taskDisabled?: (task: string) => boolean;
   computerDisabled?: (device: string) => boolean | undefined;
+  browserPolicyReported?: PlacedBrowsersOptions["browserPolicyReported"];
+  legacyGrant?: PlacedBrowsersOptions["legacyGrant"];
   browserCapability?: (device: string) => boolean | undefined;
   stores?: HomeBrowsers;
 };
@@ -92,6 +94,9 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
     homeDisabled: () => options.disabled?.() === true,
     taskDisabled: (task) => options.taskDisabled?.(task) === true,
     computerDisabled: (device) => options.computerDisabled?.(device),
+    browserPolicyReported: options.browserPolicyReported,
+    legacyGrant: options.legacyGrant,
+    cancelSavedHandoffs: (task) => cardStack()?.cardActions.cancelBrowserHandoffs(task),
     browserCapability: (device) => options.browserCapability?.(device),
     deviceOf: (taskId) => tasks.get(taskId)?.deviceId,
     activeTasks: () => tasks.listActive().map((task) => task.id),

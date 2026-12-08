@@ -569,10 +569,11 @@ export type PlacedBrowserSink = {
     freshWithoutBrowser?: boolean,
     browserOpen?: boolean,
   ) => Promise<void>;
+  openingBrowser?: (taskId: string) => void;
   afterOpen?: (deviceId: string, taskId: string, freshWithoutBrowser?: boolean) => Promise<void>;
   disabledFor?: (task: string) => boolean;
-  legacyRefreshRequired?: (deviceId: string, taskId: string) => boolean;
-  legacyRefreshed?: (deviceId: string, taskId: string) => void;
+  legacyRefreshRequired?: (deviceId: string, taskId: string) => string | undefined;
+  legacyRefreshed?: (deviceId: string, taskId: string, token: string) => void;
   /** The captain's private sites list, lent to a task's browser there as it opens a page. */
   privateSiteList?: (taskId: string) => string[];
   automaticSignIn?: (

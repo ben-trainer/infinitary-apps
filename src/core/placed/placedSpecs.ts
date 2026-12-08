@@ -2,7 +2,6 @@
 import { offeringKey } from "@shared/modelSlots";
 import { backendForProvider } from "@shared/providers";
 import { type PlacedSpec, placedSpecSchema, workOrders } from "@shared/work";
-import { DeviceOutOfReachError } from "../connection/connection";
 import {
   ComputerBehindError,
   type ContractChangeName,
@@ -13,7 +12,6 @@ import type { SessionBackend, SessionShape, SessionSpec } from "../session/sessi
 import { sameNames } from "../session/workRecovery";
 import {
   FRESH_OPEN,
-  NotOpenThere,
   OPEN_NOT_OPENED,
   type PlacedBrowserSink,
   REATTACH_ONLY_OPEN,
@@ -212,7 +210,9 @@ export async function openWithBrowserPolicy(
   browser: PlacedBrowserSink | undefined,
   dispatch: () => Promise<unknown>,
 ) {
-  await browser?.beforeWork?.(device, task, browserless, spec.browser === true);
+  const issuesBrowser = spec.browser === true && !spec.reattach;
+  await browser?.beforeWork?.(device, task, browserless, issuesBrowser);
+  if (issuesBrowser) browser?.openingBrowser?.(task);
   let opened = false;
   try {
     const result = openOutcome(
@@ -220,45 +220,33 @@ export async function openWithBrowserPolicy(
       spec,
     );
     opened = "state" in result;
-    if (opened && spec.fresh) browser?.legacyRefreshed?.(device, task);
     return result;
   } finally {
     await browser?.afterOpen?.(device, task, browserless && opened);
   }
 }
 
-export async function refreshPlacedBrowserGrant(options: {
-  device: string;
-  task: string;
-  browser?: PlacedBrowserSink | undefined;
-  spec: PlacedSpec | undefined;
-  browserNow: boolean;
-  resume: string | undefined;
-  supportsFresh: boolean;
-  open: (spec: PlacedSpec) => ReturnType<typeof openWithBrowserPolicy>;
-}) {
-  const { device, task, browser, spec, browserNow, resume, supportsFresh, open } = options;
-  const revoked = browser?.legacyRefreshRequired?.(device, task);
-  if (!spec || (!revoked && (!browserNow || spec.browser))) return undefined;
+export function requireGrantRefresh(device: string, name: string, supportsFresh: boolean): void {
   if (!supportsFresh)
     throw new ComputerBehindError(
-      "Update Infinitary to refresh this task’s commands.",
+      `${name} must be updated before it can refresh this task’s commands.`,
       device,
       FRESH_OPEN,
     );
-  const { browser: _browser, ...rest } = spec;
-  const asked: PlacedSpec = {
-    ...rest,
-    ...(browserNow ? { browser: true } : {}),
-    ...(resume ? { resume } : {}),
-    fresh: true,
-  };
-  const result = await open(asked).catch((error: unknown) => {
-    if (error instanceof ComputerBehindError || error instanceof DeviceOutOfReachError) throw error;
-    throw new NotOpenThere(task);
-  });
-  if (!("state" in result)) throw new NotOpenThere(task);
-  return { state: result.state, spec: confirmedSpec({ ...asked, fresh: undefined }, result.state) };
+}
+
+export function placedGrantRefresh(
+  browser: PlacedBrowserSink | undefined,
+  device: string,
+  task: string,
+  placed: PlacedSpec | undefined,
+  eligible: boolean,
+): { browser: boolean; revocation?: string } | undefined {
+  const allowed = eligible && !browser?.disabledFor?.(task);
+  const revocation = browser?.legacyRefreshRequired?.(device, task);
+  if (revocation || (allowed && placed && !placed.browser))
+    return { browser: allowed, ...(revocation ? { revocation } : {}) };
+  return undefined;
 }
 
 export function routedSpec(
@@ -357,6 +345,7 @@ export async function askReopen<S>(
     reattachOnly: boolean;
     held: boolean;
     refused: boolean;
+    replace?: boolean;
     ours(): boolean;
     ask(spec: PlacedSpec): Promise<OpenOutcome<S>>;
     route(attach: boolean): Promise<ReopenRoute | "wait" | "stale" | undefined> | undefined;
@@ -369,7 +358,8 @@ export async function askReopen<S>(
     if (progress.anew) o.creating();
     return o.ask(spec);
   };
-  if (o.reattachOnly) {
+  if (o.replace) progress.anew = true;
+  else if (o.reattachOnly) {
     if (!o.refused) {
       const kept = await o.ask({ ...opened, reattach: true });
       if (!("needsOpen" in kept) || !o.ours()) return kept;
@@ -377,7 +367,7 @@ export async function askReopen<S>(
     progress.anew = true;
   } else progress.anew = true; // An older computer may open anew anywhere.
   if (!o.ours()) return undefined;
-  const routed = await o.route(!o.reattachOnly && o.held);
+  const routed = await o.route(!o.replace && !o.reattachOnly && o.held);
   if (routed === "stale" || !o.ours()) return undefined;
   if (
     routed === "wait" ||

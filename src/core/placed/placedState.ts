@@ -112,6 +112,37 @@ export type Placed = {
   reopenOwed: boolean;
 };
 
+/** A prompt waits for its session's accepted reopen, not for the adoption attempt to end. */
+export function trackPlacedReopen(
+  placed: Placed,
+  reopening: Promise<boolean>,
+  now: number,
+): Promise<void> {
+  placed.adoptingSince = now;
+  const clear = () => {
+    if (placed.reopening === settled) placed.reopening = undefined;
+  };
+  const settled = reopening
+    .then(
+      (open) => {
+        if (open) clear();
+        return open;
+      },
+      (error: unknown) => {
+        clear();
+        throw error;
+      },
+    )
+    .finally(() => {
+      placed.adopting = undefined;
+      placed.adoptingSince = undefined;
+    });
+  placed.reopening = settled;
+  const result = settled.then(() => undefined);
+  placed.adopting = result.catch(() => undefined);
+  return result;
+}
+
 /** A computer first heard of: out of reach since `startedAt`, its first roster awaited. */
 export function newDevice(deviceId: string, startedAt: number): Device {
   const device: Device = {

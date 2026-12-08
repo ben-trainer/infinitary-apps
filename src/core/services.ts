@@ -834,10 +834,10 @@ export async function createServices(
   const homeBrowserDisabled = () => policy.current().effective.disableBrowser;
   const browserDisabled = (taskId: string) => {
     const device = tasks.get(taskId)?.deviceId;
-    return (
-      strictestPolicy(policy.current().effective, saidPolicies.of(device ?? "")?.effective ?? null)
-        .disableBrowser || browsersThere?.workerPolicyUnknown(device ?? "") === true
-    );
+    return strictestPolicy(
+      policy.current().effective,
+      saidPolicies.of(device ?? "")?.effective ?? null,
+    ).disableBrowser;
   };
   const browserOptions = {
     host,
@@ -851,6 +851,8 @@ export async function createServices(
     taskDisabled: browserDisabled,
     browserCapability: (device: string) => placed.browserCapability(device),
     computerDisabled: (device: string) => saidPolicies.of(device)?.effective.disableBrowser,
+    browserPolicyReported: (device: string) => saidPolicies.reportedInContact(device),
+    legacyGrant: (task: string) => placed.legacyBrowserGrant(task),
   };
   const browserData = createHomeBrowserStores(browserOptions);
   const readBrowsers = () =>
@@ -870,7 +872,7 @@ export async function createServices(
   });
   saidPolicies.subscribe(refreshBrowserPolicy);
   workDevices.onWorkDevice(({ deviceId, contact }) => {
-    if (contact === "gone") saidPolicies.forget(deviceId);
+    if (contact === "gone") saidPolicies.disconnected(deviceId);
   });
   const taskCommands = await openTaskChannel({
     host,

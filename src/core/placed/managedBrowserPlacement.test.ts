@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { PROTOCOL_VERSION } from "@shared/ipc";
+import { policyOf } from "@shared/managedPolicy";
 import { browserOrders } from "@shared/workBrowsers";
 import { expect, it, vi } from "vitest";
 import { deferred } from "../../../tests/helpers/deferred";
@@ -9,7 +10,9 @@ import { FakePage } from "../../../tests/helpers/taskBrowserStandIn";
 import { AXI_KEY_ENV } from "../axi/channel";
 import { DeviceOutOfReachError, type WorkDeviceContact } from "../connection/connection";
 import { ComputerBrowsers } from "../helper/browsers";
+import { SaidPolicies } from "../policy/computerPolicies";
 import { PlacedBrowsers } from "./placedBrowsers";
+import { PlacedLedger } from "./placedLedger";
 
 it("the enterprise controls plan revokes a legacy shell even when its task has not reported a page", async () => {
   const dir = scratchDir("infinitary-legacy-browser-policy-");
@@ -38,7 +41,6 @@ it("the enterprise controls plan revokes a legacy shell even when its task has n
     let connected = false;
     let failedInReach = false;
     let hear: ((contact: WorkDeviceContact) => void) | undefined;
-    const couldNotRevoke = deferred<void>();
     const retrying = deferred<void>();
     const cancelled = deferred<void>();
     const onReturned = vi.fn(() => cancelled.resolve());
@@ -71,11 +73,10 @@ it("the enterprise controls plan revokes a legacy shell even when its task has n
       note: () => {},
       onChange: () => {},
       onReturned,
-      log: () => (connected ? retrying : couldNotRevoke).resolve(),
+      log: () => retrying.resolve(),
     });
     disabled = true;
     home.policyChanged("work-computer");
-    await couldNotRevoke.promise;
     expect(existsSync(shell.env[AXI_KEY_ENV] ?? "")).toBe(true);
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     try {
@@ -111,10 +112,10 @@ it("the enterprise controls plan revokes a legacy shell even when its task has n
           cancelled: { session: held.session, generation: held.generation },
         }),
       );
-      expect(home.legacyRefreshRequired("work-computer", task)).toBe(false);
+      expect(home.legacyRefreshRequired("work-computer", task)).toBeUndefined();
       disabled = false;
       await expect(home.beforeWork("work-computer", task)).resolves.toBeUndefined();
-      expect(home.legacyRefreshRequired("work-computer", task)).toBe(true);
+      expect(home.legacyRefreshRequired("work-computer", task)).toBeTypeOf("string");
     } finally {
       home.dispose();
       vi.useRealTimers();
@@ -124,40 +125,115 @@ it("the enterprise controls plan revokes a legacy shell even when its task has n
   }
 });
 
-it("the enterprise controls plan does not carry a browserless exemption into a browser grant", async () => {
-  let workerPolicy: boolean | undefined;
+it("holds a new legacy browser grant until a report without discarding the current browserless shell", async () => {
+  const task = "website-review";
+  const device = "work-computer";
+  const said = new SaidPolicies();
   const orders: string[] = [];
+  let contact: ((event: WorkDeviceContact) => void) | undefined;
   const home = new PlacedBrowsers({
     devices: {
       version: () => ({ contract: PROTOCOL_VERSION, takesWork: true, changes: ["managed-policy"] }),
       ask: async (_device, channel) => {
         orders.push(channel);
-        return { ok: true };
+        return channel === "inf:task-browser:facts" ? { facts: [] } : { ok: true };
       },
-      onWorkDevice: () => () => {},
+      onWorkDevice: (listen) => {
+        contact = listen;
+        return () => {};
+      },
     },
-    computerDisabled: () => workerPolicy,
-    deviceOf: () => "work-computer",
+    computerDisabled: () => said.of(device)?.effective.disableBrowser,
+    browserPolicyReported: () => said.reportedInContact(device),
+    activeTasks: () => [task],
+    deviceOf: () => device,
     nameOf: () => "Work computer",
     note: () => {},
     onChange: () => {},
     onReturned: () => {},
   });
+  const stop = said.subscribe((id) => home.policyChanged(id));
+  const restrictive = policyOf([
+    {
+      kind: "file",
+      state: "read",
+      location: "/etc/infinitary/managed-policy.json",
+      values: { disableBrowser: true, disableRemoteAccess: true },
+      unknownKeys: [],
+    },
+  ]);
   try {
-    const task = "website-review";
-    await expect(home.beforeWork("work-computer", task)).rejects.toThrow("disableBrowser");
-    await home.beforeWork("work-computer", task, true);
-    await home.afterOpen("work-computer", task, true);
-    await expect(home.beforeWork("work-computer", task)).resolves.toBeUndefined();
-    expect(orders).toEqual([]);
+    contact?.({ deviceId: device, contact: "in-reach" });
+    const granted = vi.fn();
+    const pending = home.beforeWork(device, task, false, true).then(granted);
+    await home.beforeWork(device, task, true);
+    await home.afterOpen(device, task, true);
+    await home.beforeWork(device, task);
+    expect(granted).not.toHaveBeenCalled();
+    expect(orders).toEqual(["inf:task-browser:facts"]);
 
-    workerPolicy = false;
-    await home.beforeWork("work-computer", task, false, true);
-    workerPolicy = true;
-    await home.afterOpen("work-computer", task);
-    await expect(home.beforeWork("work-computer", task)).rejects.toThrow("disableBrowser");
-    expect(orders).toEqual(["inf:task-browser:close", "inf:task-browser:stop"]);
+    said.heard(device, restrictive);
+    await expect(pending).rejects.toThrow("disableBrowser");
+    await expect(home.beforeWork(device, task, false, true)).rejects.toThrow("disableBrowser");
+    await expect(home.beforeWork(device, task)).resolves.toBeUndefined();
+    expect(orders).toEqual(["inf:task-browser:facts"]);
+    contact?.({ deviceId: device, contact: "gone" });
+    said.disconnected(device);
+    expect(said.of(device)).toEqual(restrictive);
+    expect(said.reportedInContact(device)).toBe(false);
+    contact?.({ deviceId: device, contact: "in-reach" });
+    said.heard(device, restrictive);
+    expect(said.reportedInContact(device)).toBe(true);
+    said.heard(device, policyOf([]));
+    await home.beforeWork(device, task, false, true);
+    home.openingBrowser(task);
+    said.heard(device, restrictive);
+    await home.afterOpen(device, task);
+    await expect(home.beforeWork(device, task)).rejects.toThrow("disableBrowser");
+    expect(orders).toContain("inf:task-browser:close");
   } finally {
+    stop();
     home.dispose();
+  }
+});
+
+it("keeps a possibly revoked legacy key across restart when the close reply is lost", async () => {
+  const dir = scratchDir("infinitary-browser-revocation-");
+  const device = "work-computer";
+  const task = "website-review";
+  const cancelled = vi.fn();
+  let disabled = true;
+  const options = {
+    devices: {
+      version: () => ({ contract: PROTOCOL_VERSION, takesWork: true, changes: [] }),
+      ask: async () => {
+        throw new Error("The worker closed the browser, but its reply was lost.");
+      },
+      onWorkDevice: () => () => {},
+    },
+    legacyGrant: () => new PlacedLedger(dir),
+    cancelSavedHandoffs: cancelled,
+    homeDisabled: () => disabled,
+    deviceOf: () => device,
+    nameOf: () => "Work computer",
+    note: () => {},
+    onChange: () => {},
+    onReturned: () => {},
+    log: () => {},
+  };
+  const before = new PlacedBrowsers(options);
+  await before.afterOpen(device, task);
+  before.dispose();
+  disabled = false;
+  const after = new PlacedBrowsers(options);
+  try {
+    const revocation = after.legacyRefreshRequired(device, task);
+    expect(revocation).toBeTypeOf("string");
+    if (!revocation) throw new Error("The legacy key was not marked for replacement.");
+    expect(cancelled).not.toHaveBeenCalled();
+    after.legacyRefreshed(device, task, revocation);
+    expect(new PlacedLedger(dir).browserRevocation()).toBeUndefined();
+  } finally {
+    after.dispose();
   }
 });
