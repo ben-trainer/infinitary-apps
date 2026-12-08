@@ -659,6 +659,10 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
     const count = map.locator("[data-topology-tailscale]");
     const line = (id: string) => map.locator(`[data-topology-line="${id}"]`);
     await expect(map.locator('[data-layout="map"]')).toBeVisible();
+    // This computer turns built-in Tailscale on, so a gap on a line is the phone's own.
+    const homeWay = pro.page.locator('[data-device-way="tailscale"]').first();
+    await pressKey(homeWay.getByRole("switch", { name: "Built-in Tailscale" }), "Space");
+    await expect(homeWay).toHaveAttribute("data-on", "yes");
     await expect(line(iphone.id)).toHaveText(m.settingsDevicesMapLive());
     await expect(count).toHaveText(m.settingsDevicesMapTailscaleCount({ count: "1", total: "3" }));
 
