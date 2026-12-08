@@ -120,6 +120,7 @@ export async function settledTree(
  * rename, stays a clash, as does a conflict that lists no file, which git's manual says is not
  * a clean merge.
  */
+// i18n-exempt: git's stable message kinds, read from its output and never shown to a person
 const SETTLEABLE = new Set(["Auto-merging", "CONFLICT (contents)", "CONFLICT (binary)"]);
 
 /**
