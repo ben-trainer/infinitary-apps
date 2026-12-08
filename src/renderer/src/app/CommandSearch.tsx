@@ -104,7 +104,11 @@ function SearchPanel({
         query,
         (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
         bindings,
-        { devices: shell.devicesShown, secrets: shell.secretsShown },
+        {
+          devices: shell.devicesShown,
+          secrets: shell.secretsShown,
+          browserDisabled: shell.browserDisabled,
+        },
         panels,
         thisDesktop().keys,
         // The crew's pages are project groups while the crew animation is grouped by project.

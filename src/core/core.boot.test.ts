@@ -176,6 +176,25 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     expect(existsSync(join(userDataDir, "auth", "models.json"))).toBe(false);
   }, 60_000);
 
+  it("keeps browser data management but starts no task browser when the enterprise policy disables it", async () => {
+    const policyDir = scratchDir("infinitary-core-policy-");
+    writeFileSync(join(policyDir, "managed-policy.json"), '{"disableBrowser":true}');
+    vi.stubEnv("INFINITARY_MANAGED_POLICY_DIR", policyDir);
+    try {
+      const open = vi.fn<HostTaskBrowser["open"]>();
+      const booted = await boot(false, false, { browser: { open } });
+      expect(booted.services.browsers).toBeUndefined();
+      expect(await booted.dispatch("inf:browser:reopen", ["task"])).toMatchObject({ ok: false });
+      expect(await booted.dispatch("inf:browser:private-sites", [])).toEqual({
+        available: true,
+        sites: [],
+      });
+      expect(open).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  }, 60_000);
+
   it("every build keeps task browsers on a host that has one, and a host with none keeps none", async () => {
     // The captain lifted the development gate (2026-10-07): an installed
     // build keeps task browsers exactly as a development one does. Only a

@@ -816,6 +816,11 @@ export function TaskBrowserView({
     onDrawn();
   }, [onDrawn]);
 
+  const returnToRecord = useShellStore((s) => s.openRecord);
+  const browserDisabled = useShellStore((s) => s.browserDisabled) || detail?.browserDisabled;
+  useEffect(() => {
+    if (browserDisabled) returnToRecord(taskId, from);
+  }, [browserDisabled, returnToRecord, taskId, from]);
   const fact = detail?.browser;
   const room = usePageRoom(taskId, maximized, fact?.state === "open");
   const driver: TaskBrowserDriver = detail ? browserDriverOf(detail, fact) : "nobody";

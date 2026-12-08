@@ -49,6 +49,7 @@ export type TaskProtocolOptions = {
   /** Shared posture-owner facts, not another per-row owner lookup. */
   waitFacts?: (record: TaskRecord) => TaskWaitFacts;
   /** The task's own browser on this Mac, as the captain reads it (docs/task-browser.md). */
+  browserDisabled?: (taskId: string) => boolean;
   browser?: (taskId: string) => TaskBrowserFact | undefined;
   /**
    * What the task's crewmate did, oldest first, read from its kept session

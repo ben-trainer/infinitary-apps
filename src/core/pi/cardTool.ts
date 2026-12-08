@@ -35,6 +35,7 @@ import { cutText } from "@shared/textCut";
 import { parseWithZodRefusal, zodRefusal } from "@shared/zodRefusal";
 import { type Static, type TSchema, Type } from "typebox";
 import { type AppToolWordsMode, appTool } from "../axi/appToolWords";
+import { withoutBrowserActions } from "../browser/browserPolicy";
 import { browserCommand } from "../browser/commandWords";
 import { cardMutationText } from "../orchestrator/cardMutationText";
 import {
@@ -59,7 +60,6 @@ import {
   OutcomeUnknownError,
   stringEnum,
   type ToolOutput,
-  zodParameter,
 } from "../session/tools";
 import { parsePlanParts } from "../tasks/planChain";
 import { MAX_CARD_BODY_LENGTH, readCardBodyFile } from "./cardBodyFile";
@@ -1224,7 +1224,10 @@ async function emitCard(
     ...(pictures.length ? { pictures } : {}),
     ...(files.length ? { files } : {}),
     ...live,
-    actions: (params.actions ?? []).map(emittedAction),
+    actions: (options.browserButton || firstmate
+      ? (params.actions ?? [])
+      : withoutBrowserActions(params.actions ?? [])
+    ).map(emittedAction),
     ...(id ? { id } : {}),
     ...(params.width ? { width: params.width } : {}),
     ...(params.holds_place ? { holdsPlace: true } : {}),

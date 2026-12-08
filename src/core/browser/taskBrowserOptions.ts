@@ -35,6 +35,8 @@ export type CrewmateBrowser = {
 
 export type TaskBrowsersOptions = {
   host: HostTaskBrowser;
+  /** The effective policy of this browser’s home and the computer where it runs. */
+  disabled?: () => boolean;
   /** Where a task's pictures go: its evidence folder, outside the working copy. */
   evidenceDir: (taskId: string) => string;
   /**

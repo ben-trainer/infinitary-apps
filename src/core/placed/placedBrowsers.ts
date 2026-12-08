@@ -24,6 +24,7 @@ import {
   browserOrders,
 } from "@shared/workBrowsers";
 import { askingView } from "../askedFromAView";
+import { browserPolicyRefusal, browserPolicyResult } from "../browser/browserPolicy";
 import { siteNamed } from "../browser/browserRecord";
 import type { BrowserAnswer } from "../browser/crewmateCommands";
 import type { PrivateSites } from "../browser/privateSites";
@@ -39,7 +40,7 @@ import type {
 } from "../browser/taskBrowsers";
 import { signInSite } from "../browser/webSignIns";
 import { DeviceOutOfReachError } from "../connection/connection";
-import { contractChange, listsChange } from "../connection/contractChanges";
+import { ComputerBehindError, contractChange, listsChange } from "../connection/contractChanges";
 import type { PlacedBrowserSink } from "./crewMachines";
 import type { WorkDevices } from "./workDevices";
 
@@ -71,6 +72,7 @@ import type { WorkDevices } from "./workDevices";
  */
 
 /** A computer that keeps its own signed-in sites (`kept-sign-ins.md`). */
+const BROWSER_POLICY = contractChange("task-browser-policy");
 const KEPT_SIGN_INS = contractChange("kept-sign-ins");
 
 /** A computer that puts a page's asks to the captain (`browser-asks.md`). */
@@ -86,8 +88,12 @@ const OVER_HTTP = contractChange("browser-open-over-http");
 
 export type PlacedBrowsersOptions = {
   devices: Pick<WorkDevices, "ask" | "onWorkDevice" | "version">;
+  homeDisabled?: () => boolean;
+  taskDisabled?: (taskId: string) => boolean;
+  computerDisabled?: (deviceId: string) => boolean;
   /** The computer a task runs on, by its record; null or absent for this Mac. */
   deviceOf: (taskId: string) => string | null | undefined;
+  activeTasks?: () => readonly string[];
   /** A computer's name, as the captain reads it. */
   nameOf: (deviceId: string) => string;
   /** Every computer that runs work for this Mac, by id, for Settings' list of signed-in sites. */
@@ -115,6 +121,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   private readonly facts = new Map<string, Heard>();
   private readonly watchers = new Map<string, Set<BrowserFrameSink>>();
   /** Tasks whose crewmate's turn that computer was last told runs. */
+  private readonly policyOrders = new Map<string, Promise<void>>();
   private readonly turning = new Set<string>();
   /** The room a maximized view gives each task's page, with the view that asked. */
   private readonly sizes = new Map<string, { sink: BrowserFrameSink; size: TaskBrowserSize }>();
@@ -125,6 +132,87 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     options.devices.onWorkDevice((contact) => {
       if (contact.contact === "in-reach") void this.reached(contact.deviceId);
     });
+  }
+
+  policyChanged(deviceId?: string): void {
+    if (deviceId === undefined) {
+      for (const device of this.options.computers?.() ?? [])
+        void this.sendPolicy(device).catch((error) => this.policySendFailed(error));
+    }
+    for (const [task, heard] of this.facts) {
+      if (deviceId !== undefined && heard.deviceId !== deviceId) continue;
+      this.options.onChange(task);
+    }
+  }
+
+  async beforeWork(deviceId: string): Promise<void> {
+    if (!this.options.homeDisabled?.()) return;
+    if (!this.supportsPolicy(deviceId))
+      throw new ComputerBehindError(browserPolicyRefusal().text, deviceId, BROWSER_POLICY);
+    await this.sendPolicy(deviceId);
+  }
+
+  private policySendFailed(error: unknown): void {
+    // i18n-exempt: a host diagnostic, not shown in the app.
+    this.log(`could not send the browser policy: ${messageOf(error)}`);
+  }
+
+  private supportsPolicy(deviceId: string): boolean {
+    return listsChange(this.options.devices.version(deviceId)?.changes, BROWSER_POLICY);
+  }
+
+  /** An open already in flight can issue a legacy key after the policy changed. */
+  async afterOpen(deviceId: string, task: string): Promise<void> {
+    if (this.options.homeDisabled?.() && !this.supportsPolicy(deviceId))
+      await this.revokeLegacyTask(deviceId, task).catch((error) => this.policySendFailed(error));
+  }
+
+  private async revokeLegacyTask(deviceId: string, task: string): Promise<void> {
+    const fact = this.facts.get(task)?.fact;
+    // Legacy keys grant the whole channel; only the browser close order revokes a key
+    // without closing the session or running the task's stops.
+    browserOrders["inf:task-browser:close"].response.parse(
+      await this.options.devices.ask(deviceId, "inf:task-browser:close", [{ task }]),
+    );
+    // A page the captain opened is deliberately left running by a normal task close.
+    // Stop also catches a page whose launch was in flight when the key was removed.
+    browserOrders["inf:task-browser:stop"].response.parse(
+      await this.options.devices.ask(deviceId, "inf:task-browser:stop", [{ task }]),
+    );
+    if (fact?.state === "open" && !fact.own && fact.control) {
+      this.options.onReturned(task, {
+        site: fact.site,
+        once: `${fact.session}:${task}:${fact.generation}:disableBrowser`,
+      });
+    }
+  }
+
+  private sendPolicy(deviceId: string): Promise<void> {
+    if (!this.supportsPolicy(deviceId)) {
+      if (!this.options.homeDisabled?.()) return Promise.resolve();
+      const tasks = new Set([...(this.options.activeTasks?.() ?? []), ...this.facts.keys()]);
+      return Promise.all(
+        [...tasks]
+          .filter((task) => this.options.deviceOf(task) === deviceId)
+          .map((task) =>
+            this.revokeLegacyTask(deviceId, task).catch((error) => this.policySendFailed(error)),
+          ),
+      ).then(() => undefined);
+    }
+    const disabled = this.options.homeDisabled?.() === true;
+    const prior = this.policyOrders.get(deviceId) ?? Promise.resolve();
+    const sent = prior
+      .catch(() => undefined)
+      .then(async () => {
+        browserOrders["inf:task-browser:policy"].response.parse(
+          await this.options.devices.ask(deviceId, "inf:task-browser:policy", [{ disabled }]),
+        );
+      })
+      .finally(() => {
+        if (this.policyOrders.get(deviceId) === sent) this.policyOrders.delete(deviceId);
+      });
+    this.policyOrders.set(deviceId, sent);
+    return sent;
   }
 
   /** Whether a task runs on another computer, so its browser is there. */
@@ -147,10 +235,11 @@ export class PlacedBrowsers implements PlacedBrowserSink {
 
   /** Its page is served there with no saved start, as that computer last said. */
   unstarted(taskId: string): boolean {
-    return this.facts.get(taskId)?.unstarted === true;
+    return !this.options.taskDisabled?.(taskId) && this.facts.get(taskId)?.unstarted === true;
   }
 
   heardFrame(task: string, frame: InvokeRequest<"inf:work:browser-frame">[0]["frame"]): void {
+    if (this.options.taskDisabled?.(task)) return;
     for (const sink of this.watchers.get(task) ?? []) sink(frame);
   }
 
@@ -192,6 +281,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
 
   /** An open browser there carries that computer's name, so its kept-profile words name where a sign-in stays. */
   fact(taskId: string): TaskBrowserFact | undefined {
+    if (this.options.taskDisabled?.(taskId)) return undefined;
     const heard = this.facts.get(taskId);
     if (heard?.fact.state !== "open") return heard?.fact;
     return { ...heard.fact, computer: this.options.nameOf(heard.deviceId) };
@@ -415,7 +505,14 @@ export class PlacedBrowsers implements PlacedBrowserSink {
             const answer = browserOrders["inf:task-browser:sign-ins"].response.parse(
               await this.options.devices.ask(deviceId, "inf:task-browser:sign-ins", []),
             );
-            return { deviceId, name, signIns: answer.signIns };
+            return {
+              deviceId,
+              name,
+              signIns: answer.signIns,
+              ...(this.options.computerDisabled?.(deviceId)
+                ? { browserDisabled: true as const }
+                : {}),
+            };
           } catch {
             return { deviceId, name, signIns: [], unreachable: true };
           }
@@ -430,6 +527,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     id: string,
     automatic: boolean,
   ): Promise<TaskBrowserCommandResult> {
+    if (this.options.computerDisabled?.(deviceId)) return Promise.resolve(browserPolicyResult());
     return this.atComputer(deviceId, "inf:task-browser:sign-in-rule", [{ site, id, automatic }]);
   }
 
@@ -486,9 +584,10 @@ export class PlacedBrowsers implements PlacedBrowserSink {
    * opens later reads it then.
    */
   privateSitesChanged(sites: readonly string[]): void {
+    if (this.options.homeDisabled?.()) return;
     const devices = new Set<string>();
-    for (const { deviceId, fact } of this.facts.values())
-      if (fact.state === "open") devices.add(deviceId);
+    for (const [task, { deviceId, fact }] of this.facts)
+      if (fact.state === "open" && !this.options.taskDisabled?.(task)) devices.add(deviceId);
     for (const deviceId of devices) this.lendSites(deviceId, sites);
   }
 
@@ -560,9 +659,19 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   ): void {
     // A computer speaks only for the tasks it holds.
     if (this.options.deviceOf(task) !== deviceId) return;
+    const previous = this.facts.get(task)?.fact;
     if (fact) this.facts.set(task, { deviceId, fact, ...(unstarted ? { unstarted } : {}) });
     else this.facts.delete(task);
     this.options.onChange(task);
+    // A legacy command that had already passed its key check can finish opening after close.
+    // Its newly reported page is stopped even though the key is now gone.
+    if (
+      fact?.state === "open" &&
+      (previous?.state !== "open" ||
+        previous.session !== fact.session ||
+        previous.generation !== fact.generation)
+    )
+      void this.afterOpen(deviceId, task);
   }
 
   /**
@@ -570,6 +679,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
    * last heard of its tasks, and what the views here watch, asked again.
    */
   private async reached(deviceId: string): Promise<void> {
+    await this.sendPolicy(deviceId).catch((error) => this.policySendFailed(error));
     let answer: BrowserOrderResponse<"inf:task-browser:facts">;
     try {
       answer = browserOrders["inf:task-browser:facts"].response.parse(
@@ -588,7 +698,13 @@ export class PlacedBrowsers implements PlacedBrowserSink {
       for (const task of said.keys())
         this.tell(task, "inf:task-browser:turn", { running: this.turning.has(task) });
     // A change made while it was out of reach reaches its open browsers now.
-    if (this.options.privateSites && answer.facts.some((entry) => entry.fact?.state === "open"))
+    if (
+      this.options.privateSites &&
+      !this.options.homeDisabled?.() &&
+      answer.facts.some(
+        (entry) => entry.fact?.state === "open" && !this.options.taskDisabled?.(entry.task),
+      )
+    )
       this.lendSites(deviceId, this.options.privateSites.list());
     for (const task of this.watchers.keys()) {
       if (this.options.deviceOf(task) !== deviceId) continue;
@@ -604,6 +720,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     fields: Omit<BrowserOrderRequest<C>[0], "task">,
   ): Promise<BrowserOrderResponse<C> | { ok: false; text: string }> {
     const deviceId = this.options.deviceOf(taskId);
+    if (this.options.taskDisabled?.(taskId)) return browserPolicyResult();
     if (!deviceId) return { ok: false, text: "This task's browser is not running." };
     try {
       const answer = await this.options.devices.ask(deviceId, channel, [
@@ -874,6 +991,11 @@ export class HomeBrowsers {
   }
 
   /** This app quits: its own browsers go; a browser on another computer goes with that computer's run. */
+  policyChanged(deviceId?: string): void {
+    if (deviceId === undefined) this.local.policyChanged();
+    this.there.policyChanged(deviceId);
+  }
+
   closeAll(): void {
     this.local.closeAll();
   }

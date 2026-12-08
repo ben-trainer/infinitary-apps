@@ -30,6 +30,7 @@ export type Roster = {
   tasks: Map<string, PlacedRosterTask>;
   /** It keeps its tasks' own browsers (docs/task-browser.md, "On another computer"). */
   browsers: boolean;
+  taskCommands: boolean;
 };
 
 export type Device = {

@@ -30,6 +30,7 @@ import { resolveWorkComputer } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
 import { asAView, askedFromAView } from "./askedFromAView";
 import { batchesViewOf } from "./batches/viewSources";
+import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browserPolicy";
 import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
 import { privateSiteChannels } from "./browser/privateSites";
 import { prepareComposerTurn } from "./composerTurn";
@@ -202,6 +203,13 @@ export type CoreDispatcherOptions = {
 
 export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispatch {
   const { services, host, emit, ownWindow } = options;
+  const readBrowserData = () => services.browserData ?? services.browsers;
+  const withoutDisabledBrowser = <
+    T extends Parameters<typeof withoutBrowserAttachment>[0] & { taskId?: string | undefined },
+  >(
+    card: T,
+  ): T =>
+    card.taskId && services.browserDisabled?.(card.taskId) ? withoutBrowserAttachment(card) : card;
   const browserViews = new BrowserViews(() => services.browsers);
   const customApiFile = () => {
     if (!options.customApiFile) throw new Error("This computer reads no connection file.");
@@ -716,7 +724,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:devices:custom:recheck": (deviceId, accountId) =>
       signInActions["inf:accounts:custom:recheck"](accountId, deviceId),
 
-    "inf:cards:list": () => services.supervisor.cards.ended.stack(),
+    "inf:cards:list": () => services.supervisor.cards.ended.stack().map(withoutDisabledBrowser),
 
     // INF-2553: a captain's choice or close goes out to every view before its
     // result does, so a view settling its prediction on the next snapshot
@@ -804,6 +812,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       if (!repo) return { refusal: "This page's project is no longer in Settings → Projects." };
       const found = projectPageFile(repo.path, page.path);
       if ("refusal" in found) return { refusal: found.refusal };
+      if (services.browserDisabled?.(page.taskId)) return { refusal: browserPolicyResult().text };
       if (!services.browsers) return { refusal: NO_TASK_BROWSERS };
       const opened = await services.browsers.openPage(page.taskId, {
         folder: repo.path,
@@ -1095,7 +1104,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     // The signed-in sites each computer keeps (docs/task-browser.md, "Signed-in sites").
     "inf:browser:sign-ins": async () =>
-      services.browsers ? services.browsers.signInsView() : { available: false, signIns: [] },
+      readBrowserData()?.signInsView() ?? { available: false, signIns: [] },
 
     "inf:browser:sign-ins:automatic": async (site, id, automatic, deviceId) =>
       services.browsers
@@ -1103,15 +1112,15 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         : { ok: false, text: NO_TASK_BROWSERS },
 
     "inf:browser:sign-ins:remove": async (site, deviceId) =>
-      services.browsers
-        ? services.browsers.removeSavedSignIn(site, deviceId)
-        : { ok: false, text: NO_TASK_BROWSERS },
+      readBrowserData()?.removeSavedSignIn(site, deviceId) ?? { ok: false, text: NO_TASK_BROWSERS },
 
     "inf:browser:sign-ins:remove-all": async (deviceId) =>
-      services.browsers
-        ? services.browsers.removeAllSavedSignIns(deviceId)
-        : { ok: false, text: NO_TASK_BROWSERS },
-    ...privateSiteChannels(() => services.browsers?.privateSites, NO_TASK_BROWSERS),
+      readBrowserData()?.removeAllSavedSignIns(deviceId) ?? { ok: false, text: NO_TASK_BROWSERS },
+    ...privateSiteChannels(() => readBrowserData()?.privateSites, NO_TASK_BROWSERS),
+    "inf:browser:private-sites:add": (site) =>
+      services.policy.current().effective.disableBrowser
+        ? browserPolicyResult()
+        : (services.browsers?.privateSites.add(site) ?? { ok: false, text: NO_TASK_BROWSERS }),
 
     ...projectHandlers(services),
 

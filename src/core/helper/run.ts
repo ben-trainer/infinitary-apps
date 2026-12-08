@@ -318,6 +318,7 @@ export type StartHelperOptions = {
     ask: (channel: WorkInvokeChannel, args: unknown, signal?: AbortSignal) => Promise<unknown>;
     tell: (channel: WorkInvokeChannel, args: unknown) => Promise<unknown>;
     browser?: ComputerBrowserParts;
+    policy?: import("../policy/managedPolicy").ManagedPolicyOwner;
     accounts: () => Promise<ComputerAccounts>;
     /** This computer's own sign-ins when it keeps or is making any, never loaded for nothing. */
     signedIn: () => Promise<ComputerAccounts> | undefined;
@@ -768,13 +769,14 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   const holding = (): Promise<Conversations> => {
     // As with the sign-ins: conversations loaded after a stop would never close.
     if (stopped && !conversations) return Promise.reject(new Error("This computer is stopping."));
-    conversations ??= leftSignedOut
-      .then(() =>
+    conversations ??= Promise.all([leftSignedOut, policyOwner])
+      .then(([, policy]) =>
         (
           options.conversations ??
           (async (start) => (await import("./conversations")).startConversations(start))
         )({
           dataDir,
+          policy,
           tasks: placedTasks,
           ...(placedClaudePolicy ? { placedClaudePolicy } : {}),
           load: loadLine,

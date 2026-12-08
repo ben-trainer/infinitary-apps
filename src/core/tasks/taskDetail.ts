@@ -259,6 +259,7 @@ export function taskDetailOf(
     }),
     ...(isUnstartedWork(record) ? { dropEffects: tasks.dropEffects(id) } : {}),
     ...(browser ? { browser } : {}),
+    ...(options.browserDisabled?.(id) ? { browserDisabled: true as const } : {}),
   };
 }
 

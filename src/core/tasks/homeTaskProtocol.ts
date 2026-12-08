@@ -22,7 +22,14 @@ import type { TaskService } from "./taskService";
 export type LateTaskFacts = Partial<
   Pick<
     TaskProtocolOptions,
-    "workPosture" | "waitFacts" | "browser" | "cost" | "runsOn" | "place" | "computerMove"
+    | "workPosture"
+    | "waitFacts"
+    | "browserDisabled"
+    | "browser"
+    | "cost"
+    | "runsOn"
+    | "place"
+    | "computerMove"
   >
 > & {
   /** Task readers can run during async boot, before the supervisor restores the stack. */
@@ -87,6 +94,7 @@ export function startHomeTaskProtocol({
     waitFacts: (record) => late.waitFacts?.(record) ?? { job: false, timerOwned: false },
     // Each task's own browser, on a host with one.
     browser: (taskId) => late.browser?.(taskId),
+    browserDisabled: (taskId) => late.browserDisabled?.(taskId) === true,
     // What a crewmate did, from its kept session.
     actions: (record) => crewActions.of(record),
     said: (record) => crewActions.said(record),

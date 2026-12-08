@@ -45,6 +45,7 @@ import {
 } from "@shared/vocabulary";
 import { NEVER_SENT_AGAIN, type WriteAsk } from "@shared/writeAsk";
 import { appTool } from "../axi/appToolWords";
+import { withoutBrowserActions } from "../browser/browserPolicy";
 import { contractChange } from "../connection/contractChanges";
 import type { CaptainPlace } from "../devices/captainPlaces";
 import { crewmateCardPicturesDir } from "../paths";
@@ -869,13 +870,20 @@ export class CrewmateCards {
       sinceSeen: sinceSeenGiven,
       ...declared
     } = input;
+    const browserDisabled = this.options.browserDisabled?.(task.id) === true;
+    if (browserDisabled && declared.actions) {
+      declared.actions = withoutBrowserActions(declared.actions);
+    }
     const sinceSeen = sinceSeenGiven?.trim() || undefined;
-    const handoff = this.browser.browserHandoffOf(declared.actions ?? [], browserHandoff);
+    const handoff = browserDisabled
+      ? undefined
+      : this.browser.browserHandoffOf(declared.actions ?? [], browserHandoff);
     // A browser button with a page opens that page from the project
     // (docs/task-browser.md, "A page from the project"); without one it is
     // the door to the browser the task holds now.
-    const attachment =
-      browserPage !== undefined
+    const attachment = browserDisabled
+      ? undefined
+      : browserPage !== undefined
         ? this.browser.pageAttachment(task.id, browserButton, browserPage, handoff !== undefined)
         : this.browser.browserAttachment(task.id, browserButton, handoff !== undefined);
     const finished = this.withCompletionActions(task.id, {

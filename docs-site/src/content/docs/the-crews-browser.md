@@ -8,6 +8,8 @@ It opens websites and pages your project serves, reads them, clicks and types in
 You can watch it work, take control when a page needs a person, and hand it back.
 A purchase, a booking or anything else that commits you is always yours to make.
 
+If your organization turns off task browsers on either the home computer or the computer running the task, the task has no Browser tab. An open task browser closes. Links and sign-ins you open still use your default browser. You can still remove saved website sign-ins and private sites in Settings.
+
 <img class="picture-dark" src="/pictures/browser-dark.webp" alt="A task's card on its Browser tab while you have control: Return control sits at the start of the address bar above a made-up club page, the line under it says the crewmate cannot see the page, and the crewmate's decision card beside it asks you to sign in to the club page." width="1272" height="636" />
 <img class="picture-light" src="/pictures/browser-light.webp" alt="A task's card on its Browser tab while you have control: Return control sits at the start of the address bar above a made-up club page, the line under it says the crewmate cannot see the page, and the crewmate's decision card beside it asks you to sign in to the club page." width="1272" height="636" />
 

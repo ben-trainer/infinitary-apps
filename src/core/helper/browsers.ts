@@ -9,6 +9,7 @@ import {
   isBrowserOrderChannel,
 } from "@shared/workBrowsers";
 import { AxiChannel, type TaskShell } from "../axi/channel";
+import { browserPolicyResult } from "../browser/browserPolicy";
 import type { GuardLookup } from "../browser/connectionGuard";
 import { keptPagesIn } from "../browser/keptPages";
 import { PageStarts } from "../browser/pageStarts";
@@ -58,6 +59,7 @@ import { keepsThere, taskStopsCommand } from "../tasks/taskStops";
 export type ComputerBrowsersOptions = {
   /** This computer's browser engine (`src/main/host/taskBrowser.ts`). */
   host: HostTaskBrowser;
+  policy?: Pick<import("../policy/managedPolicy").ManagedPolicyOwner, "current" | "subscribe">;
   /** Starts the process one command runs in (`src/main/host/axiProcess.ts`). */
   spawner: HostChildSpawner;
   /** The launcher's folder (`resources/axi-bin`). */
@@ -109,14 +111,18 @@ export class ComputerBrowsers {
   /** A picture being sent per task, and the newest one that came meanwhile. */
   private readonly sending = new Map<string, { next?: HostBrowserFrame }>();
   private closed = false;
+  private readonly unsubscribePolicy: (() => void) | undefined;
   readonly browsers: TaskBrowsers;
 
   private constructor(
     private readonly options: ComputerBrowsersOptions,
     private readonly channel: AxiChannel,
+    private readonly disabled: () => boolean,
+    private readonly setHomeDisabled: (value: boolean) => void,
   ) {
     this.browsers = new TaskBrowsers({
       host: options.host,
+      disabled,
       evidenceDir: options.evidenceDir,
       ...(options.workingCopy ? { workingCopy: options.workingCopy } : {}),
       ...(options.lookup ? { lookup: options.lookup } : {}),
@@ -163,18 +169,30 @@ export class ComputerBrowsers {
           await options.tell("inf:work:private-sites", [{ task }]),
         ).sites,
     });
+    this.unsubscribePolicy = options.policy?.subscribe(() => this.policyChanged());
+  }
+
+  private policyChanged(): void {
+    if (this.disabled()) this.dropped();
+    this.browsers.policyChanged();
   }
 
   /** The browsers and their channel, listening on this computer's loopback. */
   static async open(options: ComputerBrowsersOptions): Promise<ComputerBrowsers> {
+    let homeDisabled = false;
+    const disabled = () =>
+      homeDisabled || options.policy?.current().effective.disableBrowser === true;
     const channel = await AxiChannel.open({
+      browserDisabled: disabled,
       spawner: options.spawner,
       binDir: options.binDir,
       version: options.version,
       keysDir: options.keysDir,
       ...(options.answering ? { answering: options.answering } : {}),
     });
-    return new ComputerBrowsers(options, channel);
+    return new ComputerBrowsers(options, channel, disabled, (value) => {
+      homeDisabled = value;
+    });
   }
 
   /**
@@ -199,7 +217,7 @@ export class ComputerBrowsers {
       keeps?: boolean | undefined;
     },
   ): { browser?: CrewmateBrowser; shell: TaskShell } {
-    const browser = tools.browser ? this.browsers.forTask(task) : undefined;
+    const browser = tools.browser && !this.disabled() ? this.browsers.forTask(task) : undefined;
     const shell = this.channel.grant(task, {
       ...(tools.load && this.options.load ? { load: this.options.load.forTask(task) } : {}),
       ...(browser ? { browser } : {}),
@@ -247,6 +265,7 @@ export class ComputerBrowsers {
   closeAll(): void {
     if (this.closed) return;
     this.closed = true;
+    this.unsubscribePolicy?.();
     for (const task of [...this.watching.keys()]) this.unwatch(task);
     this.browsers.closeAll();
     this.channel.close();
@@ -265,6 +284,12 @@ export class ComputerBrowsers {
   private async act(channel: BrowserOrderChannel, request: unknown): Promise<unknown> {
     const browsers = this.browsers;
     switch (channel) {
+      case "inf:task-browser:policy": {
+        const [{ disabled }] = request as BrowserOrderRequest<"inf:task-browser:policy">;
+        this.setHomeDisabled(disabled);
+        this.policyChanged();
+        return { ok: true };
+      }
       case "inf:task-browser:facts":
         return {
           // A restart here forgets which browsers spoke; a page kept with a held task still answers.
@@ -277,7 +302,7 @@ export class ComputerBrowsers {
         };
       case "inf:task-browser:watch": {
         const [{ task, watching }] = request as BrowserOrderRequest<"inf:task-browser:watch">;
-        if (watching) this.watch(task);
+        if (watching && !this.disabled()) this.watch(task);
         else this.unwatch(task);
         return { ok: true };
       }
@@ -354,7 +379,9 @@ export class ComputerBrowsers {
       case "inf:task-browser:sign-in-rule": {
         const [{ site, id, automatic }] =
           request as BrowserOrderRequest<"inf:task-browser:sign-in-rule">;
-        return browsers.allowAutomaticSignIn(site, id, automatic);
+        return this.disabled()
+          ? browserPolicyResult()
+          : browsers.allowAutomaticSignIn(site, id, automatic);
       }
       case "inf:task-browser:sign-in-remove": {
         const [{ site }] = request as BrowserOrderRequest<"inf:task-browser:sign-in-remove">;
@@ -364,7 +391,7 @@ export class ComputerBrowsers {
         return browsers.removeAllSavedSignIns();
       case "inf:task-browser:private-sites": {
         const [{ sites }] = request as BrowserOrderRequest<"inf:task-browser:private-sites">;
-        browsers.privateSitesChanged(sites);
+        if (!this.disabled()) browsers.privateSitesChanged(sites);
         return { ok: true };
       }
       case "inf:task-browser:close": {

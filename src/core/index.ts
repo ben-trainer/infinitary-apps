@@ -259,7 +259,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       const placedCopies = services.placed.stopCopies();
       // Every task browser goes with the app, its site data with it, and
       // the task channel with its keys.
-      services.browsers?.closeAll();
+      (services.browserData ?? services.browsers)?.closeAll();
       services.taskCommands?.close();
       // Every MCP server program the app started stops with it.
       void services.integrations.dispose();

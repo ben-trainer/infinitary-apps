@@ -813,42 +813,48 @@ export type CrewSupervisorOptions = {
    * has no browser. Its fact names the browser a card's browser button
    * opens ("From a card").
    */
-  browsers?: {
-    forTask: (taskId: string) => CrewmateBrowser;
-    fact: (taskId: string) => TaskBrowserFact | undefined;
-    /** The task's browser is in the captain's hands: the idle ladder reads it as his turn. */
-    withCaptain: (taskId: string) => boolean;
-    /** A crewmate's card asks the captain to take over (docs/task-browser.md, "Asking for help"). */
-    requestHelp: (
-      taskId: string,
-      request: TaskBrowserRequest & { site: string },
-    ) => Promise<{ ok: true; handle: TaskBrowserHandle } | { ok: false; text: string }>;
-    /** The captain's click on a request card's open-browser action. */
-    takeControl: (taskId: string, handle?: TaskBrowserHandle) => Promise<TaskBrowserCommandResult>;
-    /**
-     * The saved sign-in a request card on this site may offer
-     * (docs/task-browser.md, "Signed-in sites"); absent where none.
-     */
-    savedSignInFor?: (taskId: string, site: string) => OfferedSignIn | undefined;
-    /**
-     * The crewmate's request card says the saved sign-in its browser was
-     * given did not sign the page in: that save keeps the mark. False when
-     * the browser uses none for the site.
-     */
-    markSavedSignInFailed?: (taskId: string, site: string) => boolean;
-    /**
-     * A turn of the task's crewmate began or ended (docs/task-browser.md,
-     * "Starting a page again"): a build the host started lives through it.
-     */
-    turn?: (taskId: string, running: boolean) => void;
-    /** The task's browser shows a page this computer serves with no saved start for it. */
-    unstarted?: (taskId: string) => boolean;
-    /** The captain's click on a request card's saved sign-in. */
-    grantSavedSignIn?: (
-      taskId: string,
-      handle: TaskBrowserHandle,
-    ) => Promise<TaskBrowserCommandResult>;
-  };
+  browsers?:
+    | {
+        forTask: (taskId: string) => CrewmateBrowser;
+        fact: (taskId: string) => TaskBrowserFact | undefined;
+        /** The task's browser is in the captain's hands: the idle ladder reads it as his turn. */
+        withCaptain: (taskId: string) => boolean;
+        /** A crewmate's card asks the captain to take over (docs/task-browser.md, "Asking for help"). */
+        requestHelp: (
+          taskId: string,
+          request: TaskBrowserRequest & { site: string },
+        ) => Promise<{ ok: true; handle: TaskBrowserHandle } | { ok: false; text: string }>;
+        /** The captain's click on a request card's open-browser action. */
+        takeControl: (
+          taskId: string,
+          handle?: TaskBrowserHandle,
+        ) => Promise<TaskBrowserCommandResult>;
+        /**
+         * The saved sign-in a request card on this site may offer
+         * (docs/task-browser.md, "Signed-in sites"); absent where none.
+         */
+        savedSignInFor?: (taskId: string, site: string) => OfferedSignIn | undefined;
+        /**
+         * The crewmate's request card says the saved sign-in its browser was
+         * given did not sign the page in: that save keeps the mark. False when
+         * the browser uses none for the site.
+         */
+        markSavedSignInFailed?: (taskId: string, site: string) => boolean;
+        /**
+         * A turn of the task's crewmate began or ended (docs/task-browser.md,
+         * "Starting a page again"): a build the host started lives through it.
+         */
+        turn?: (taskId: string, running: boolean) => void;
+        /** The task's browser shows a page this computer serves with no saved start for it. */
+        unstarted?: (taskId: string) => boolean;
+        /** The captain's click on a request card's saved sign-in. */
+        grantSavedSignIn?: (
+          taskId: string,
+          handle: TaskBrowserHandle,
+        ) => Promise<TaskBrowserCommandResult>;
+      }
+    | undefined;
+  browserDisabled?: (taskId: string) => boolean;
   broadcastEvent: (event: FmEvent) => void;
   /**
    * Asks for the work presentation's pass, which reads every live row's

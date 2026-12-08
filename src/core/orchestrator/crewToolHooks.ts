@@ -315,7 +315,7 @@ export class CrewToolHooks {
     | "stops"
   > {
     const {
-      browsers,
+      browsers: availableBrowsers,
       taskCommands,
       integrations,
       machines,
@@ -325,6 +325,7 @@ export class CrewToolHooks {
       stops,
       feedback,
     } = this.core.options;
+    const browsers = this.core.options.browserDisabled?.(task.id) ? undefined : availableBrowsers;
     const hasLoad = load?.available(machine) === true;
     if (machine !== LOCAL_MACHINE_ID) {
       const command =

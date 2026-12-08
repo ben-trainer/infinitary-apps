@@ -48,7 +48,7 @@ async function quiesce(services: CoreServices, stopCopies: () => void): Promise<
   const firstmate = services.firstmate.dispose();
   const crew = services.supervisor.disposeAll();
   const placedCopies = services.placed.stopCopies();
-  services.browsers?.closeAll();
+  (services.browserData ?? services.browsers)?.closeAll();
   services.taskCommands?.close();
   void services.integrations.dispose();
   services.taskProtocol.dispose();

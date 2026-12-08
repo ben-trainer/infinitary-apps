@@ -24,17 +24,29 @@ import { WebSignIns } from "./webSignIns";
  * the captain reads and drives it from here (docs/task-browser.md, "On
  * another computer"), wherever this Mac keeps task browsers of its own.
  */
-export function startTaskBrowsers(options: {
+type HomeBrowserOptions = {
   host: Pick<HostCapabilities, "app" | "browser">;
   paths: AppPaths;
-  tasks: Pick<TaskService, "get" | "note">;
+  tasks: Pick<TaskService, "get" | "note" | "listActive">;
   /** The computers that run work, which hold the browsers of their tasks. */
   workDevices: PlacedBrowsersOptions["devices"];
   devices: Pick<DevicePairing, "list">;
   /** The card stack, which hears the captain's Return control; absent until the supervisor holds it. */
   cardStack: () => Pick<CrewSupervisor, "cardActions"> | undefined;
   broadcastEvent: (event: FmEvent) => void;
-}): HomeBrowsers | undefined {
+  disabled?: () => boolean;
+  taskDisabled?: (task: string) => boolean;
+  computerDisabled?: (device: string) => boolean;
+  stores?: HomeBrowsers;
+};
+
+export function startTaskBrowsers(options: HomeBrowserOptions): HomeBrowsers | undefined {
+  if (options.disabled?.()) return undefined;
+  return options.stores ?? createHomeBrowserStores(options);
+}
+
+/** Keeps management of saved data available without granting browser access. */
+export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowsers | undefined {
   const { host, paths, tasks, broadcastEvent, cardStack } = options;
   if (!host.browser) return undefined;
   const webSignIns = new WebSignIns(paths.webSignInsDir);
@@ -43,6 +55,7 @@ export function startTaskBrowsers(options: {
   const privateSites = new PrivateSites(paths.privateSitesFile);
   const localBrowsers = new TaskBrowsers({
     host: host.browser,
+    disabled: () => options.disabled?.() === true,
     ...browserLookup(host.app.packaged),
     evidenceDir: (taskId) => crewmateEvidenceDir(paths, taskId),
     // A page's request for a file takes one from the task's working copy alone.
@@ -75,7 +88,11 @@ export function startTaskBrowsers(options: {
   });
   const placedBrowsers = new PlacedBrowsers({
     devices: options.workDevices,
+    homeDisabled: () => options.disabled?.() === true,
+    taskDisabled: (task) => options.taskDisabled?.(task) === true,
+    computerDisabled: (device) => options.computerDisabled?.(device) === true,
     deviceOf: (taskId) => tasks.get(taskId)?.deviceId,
+    activeTasks: () => tasks.listActive().map((task) => task.id),
     nameOf: (deviceId) =>
       options.devices.list().find((device) => device.id === deviceId)?.name ?? "That computer",
     // Each computer that runs work keeps its own signed-in sites, which Settings lists.
@@ -117,11 +134,13 @@ export async function openTaskChannel(options: {
   shellGroups?: Pick<ShellGroups, "add">;
   /** The task browsers, which go with their tasks. */
   browsers: Pick<HomeBrowsers, "fact" | "waits" | "forgetWait" | "closeTask"> | undefined;
+  browserDisabled?: (taskId: string) => boolean;
 }): Promise<AxiChannel | undefined> {
   const { host, tasks, browsers } = options;
   const taskCommands = host.axiProcess
     ? await AxiChannel.open({
         spawner: host.axiProcess,
+        ...(options.browserDisabled ? { browserDisabled: options.browserDisabled } : {}),
         binDir: options.axiBinDir,
         version: host.app.version,
         keysDir: options.paths.taskChannelDir,

@@ -3,6 +3,7 @@ import { switches } from "@shared/firstMates";
 import * as m from "@shared/i18n/messages.generated";
 import {
   CARD_CHOICE_COMMANDS,
+  isBrowserCommand,
   isPanelCommandId,
   isShellCommand,
   type PanelCommandId,
@@ -71,8 +72,7 @@ export type RefusalState = Pick<
   | "secretsCrewOff"
   | "pendingCardActions"
   | "lastTurn"
-> &
-  Partial<
+> & { browserDisabled?: boolean } & Partial<
     Pick<
       ShellState,
       | "replyNotes"
@@ -592,6 +592,7 @@ export function commandRefusal(
   facts: WindowFacts,
 ): string | null {
   if (!isPanelCommandId(id) && !isShellCommand(id)) return null;
+  if (s.browserDisabled && isBrowserCommand(id)) return m.settingsPolicyBrowserOff();
   if (s.pickingDictationKey) return m.refuseSettingsIsWaitingForADictationKey();
   if (s.recordingKeys) return m.refuseSettingsIsRecordingAKey();
   if (id !== "commands.search" && s.commandSearchOpen) return m.refuseCommandSearchIsOpen();

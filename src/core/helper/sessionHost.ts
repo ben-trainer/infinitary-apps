@@ -2,7 +2,6 @@ import { randomUUID } from "node:crypto";
 import { rm } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { UseOnLeftOut } from "@shared/accountUseOn";
-import type { CutOff } from "@shared/authFailure";
 import { hearsClientJobEnds } from "@shared/contractFeatures";
 import { crewSpeedSchema } from "@shared/crewSpeed";
 import { HOME } from "@shared/deviceNames";
@@ -241,6 +240,7 @@ export type SessionHostOptions = {
    * browsers, and its roster says so.
    */
   commands?: {
+    keepsBrowserEngine?: boolean;
     grant: (
       task: string,
       tools: {
@@ -777,7 +777,9 @@ export class SessionHost {
     return {
       tasksDir: this.options.tasks.tasksDir,
       ...(copies ? { worktreesDir: copies.worktreesDir } : {}),
-      ...(this.options.commands ? { browsers: true } : {}),
+      ...(this.options.commands
+        ? { taskCommands: true, browsers: this.options.commands.keepsBrowserEngine !== false }
+        : {}),
       ...(personal ? { personal } : {}),
       tasks: [...tasks].sort().map((task) => {
         const held = this.hold(task);

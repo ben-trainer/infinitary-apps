@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "0c94c7b0c508c877"
+    "e3dbd9d04b967d55"
   "#a-tasks-own-browser":
     "61545bfb88717a0f"
   "#how-it-finds-pages":
@@ -32,6 +32,8 @@ Un équipier peut avoir son propre navigateur pour sa tâche.
 Il ouvre des sites web et des pages que sert votre projet, les lit, y clique et y tape, et en prend des images pour la fiche de la tâche.
 Vous pouvez le regarder travailler, prendre le contrôle quand une page a besoin d’une personne, et le lui rendre.
 Un achat, une réservation ou toute autre chose qui vous engage reste toujours à faire par vous.
+
+Si votre organisation désactive les navigateurs de tâche sur l’ordinateur principal ou sur celui qui exécute la tâche, celle-ci n’a pas d’onglet Navigateur. Tout navigateur de tâche ouvert se ferme. Les liens et les connexions que vous ouvrez utilisent toujours votre navigateur par défaut. Vous pouvez toujours supprimer les connexions aux sites et les sites privés enregistrés dans les réglages.
 
 <img class="picture-dark" src="/pictures/browser-dark.webp" alt="La carte d’une tâche sur son onglet Navigateur pendant que vous avez le contrôle : Rendre le contrôle se trouve au début de la barre d’adresse, au-dessus d’une page de club inventée, la ligne en dessous indique que l’équipier ne voit pas la page, et la carte de décision de l’équipier à côté vous demande de vous connecter à la page du club." width="1272" height="636" />
 <img class="picture-light" src="/pictures/browser-light.webp" alt="La carte d’une tâche sur son onglet Navigateur pendant que vous avez le contrôle : Rendre le contrôle se trouve au début de la barre d’adresse, au-dessus d’une page de club inventée, la ligne en dessous indique que l’équipier ne voit pas la page, et la carte de décision de l’équipier à côté vous demande de vous connecter à la page du club." width="1272" height="636" />

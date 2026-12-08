@@ -520,6 +520,7 @@ export const computerSignInsSchema = z.object({
   name: z.string(),
   signIns: z.array(savedSignInSchema),
   unreachable: z.literal(true).optional(),
+  browserDisabled: z.literal(true).optional(),
 });
 export type ComputerSignIns = z.infer<typeof computerSignInsSchema>;
 

@@ -229,7 +229,9 @@ export type CoreServices = {
    * on another computer as the captain reads and drives it from here.
    * Absent on a host with none.
    */
-  browsers?: HomeBrowsers;
+  browsers?: HomeBrowsers | undefined;
+  browserData?: HomeBrowsers;
+  browserDisabled?: (taskId: string) => boolean;
   /** The task channel its crewmate's commands reach it by (docs/axi-commands.md); absent with no browser. */
   taskCommands?: AxiChannel;
   /** The launch marker safe mode reads (Step 5); a clean quit settles it. */

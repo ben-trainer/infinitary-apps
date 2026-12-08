@@ -54,7 +54,13 @@ export type CommandRisk = "view" | "edit" | "navigate" | "close";
 
 /** A Settings section a build may not offer, and whether this one does; one unread is not offered. */
 export type CommandSection = "devices" | "secrets";
-export type CommandSections = Partial<Record<CommandSection, boolean>>;
+export type CommandSections = Partial<Record<CommandSection, boolean>> & {
+  browserDisabled?: boolean;
+};
+
+export function isBrowserCommand(id: string): boolean {
+  return id === "cards.show-browser" || id.startsWith("browser.");
+}
 
 export type KeyboardCommand = {
   /** What the command does, in the words a person reads in a list of commands. */

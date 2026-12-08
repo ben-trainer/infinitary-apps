@@ -658,3 +658,5 @@ export function ariaKeyShortcuts(
     );
   return names.length > 0 ? names.join(" ") : undefined;
 }
+
+export { isBrowserCommand } from "./keyboardCommands";

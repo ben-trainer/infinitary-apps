@@ -17,6 +17,7 @@ import { STOPS_COMMAND } from "@shared/leftoverPrograms";
 import { LOAD_COMMAND } from "@shared/load";
 import { RESOURCE_REFRESH_MS } from "@shared/resources";
 import { HERE } from "../../shared/deviceNames";
+import { browserPolicyRefusal } from "../browser/browserPolicy";
 import { BROWSER_COMMAND } from "../browser/commandWords";
 import type { CrewmateBrowser } from "../browser/taskBrowsers";
 import type { FeedbackAnswer, TaskFeedback } from "../feedback/feedbackCommand";
@@ -192,6 +193,8 @@ type OpAnswer =
   | AppToolAnswer;
 
 export type AxiChannelOptions = {
+  /** A stale browser command must refuse even if the rest of its shell still has a key. */
+  browserDisabled?: (taskId: string) => boolean;
   /** Starts the process that runs one command: a utility process in the app, a fork in tests. */
   spawner: HostChildSpawner;
   /** The folder holding the launcher and its `infinitary-<tool>-axi` names (`resources/axi-bin`). */
@@ -626,6 +629,11 @@ export class AxiChannel {
     const tool = ownTaskCommand(form.get("tool") ?? "");
     const deadline = shellDeadline(received, form.get("cap"), form.get("started"));
     const appSpecs = isAppToolCommand(tool) ? this.appSpecsFor(grant, tool) : undefined;
+    if (tool === BROWSER_COMMAND && this.options.browserDisabled?.(grant.taskId)) {
+      grant.parked.delete(tool);
+      answer(failed(browserPolicyRefusal().text, "REFUSED"));
+      return;
+    }
     const has =
       (tool === BROWSER_COMMAND && grant.tools.browser !== undefined) ||
       (tool === INTEGRATIONS_COMMAND && grant.tools.integrations !== undefined) ||
@@ -1293,6 +1301,7 @@ export class AxiChannel {
     message: AxiCallMessage,
     cwd: string,
   ): Promise<ChannelAnswer> {
+    if (this.options.browserDisabled?.(grant.taskId)) return browserPolicyRefusal();
     const browser = grant.tools.browser;
     const op = message.op as BrowserOp;
     if (!browser || !OPS.has(op)) {

@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "0c94c7b0c508c877"
+    "e3dbd9d04b967d55"
   "#a-tasks-own-browser":
     "61545bfb88717a0f"
   "#how-it-finds-pages":
@@ -32,6 +32,8 @@ Một thủy thủ có thể có trình duyệt riêng cho tác vụ của mình
 Thủy thủ mở các trang web và các trang mà dự án của bạn phục vụ, đọc chúng, nhấp và gõ trong đó, và chụp ảnh chúng cho hồ sơ của tác vụ.
 Bạn có thể theo dõi thủy thủ làm việc, tiếp quản khi một trang cần một người, và trao lại.
 Một lần mua hàng, một lần đặt chỗ hay bất cứ điều gì khác ràng buộc bạn luôn là việc của bạn.
+
+Nếu tổ chức của bạn tắt trình duyệt tác vụ trên máy tính chính hoặc máy tính chạy tác vụ, tác vụ sẽ không có thẻ Trình duyệt. Trình duyệt tác vụ đang mở sẽ đóng lại. Các liên kết và trang đăng nhập do bạn mở vẫn dùng trình duyệt mặc định. Bạn vẫn có thể xóa thông tin đăng nhập trang web và các trang web riêng tư đã lưu trong Cài đặt.
 
 <img class="picture-dark" src="/pictures/browser-dark.webp" alt="Thẻ của một tác vụ ở thẻ mục Trình duyệt khi bạn đang điều khiển: Trả lại quyền điều khiển nằm ở đầu thanh địa chỉ phía trên một trang câu lạc bộ dựng sẵn, dòng bên dưới cho biết thủy thủ không nhìn thấy trang, và thẻ quyết định của thủy thủ bên cạnh đề nghị bạn đăng nhập vào trang câu lạc bộ." width="1272" height="636" />
 <img class="picture-light" src="/pictures/browser-light.webp" alt="Thẻ của một tác vụ ở thẻ mục Trình duyệt khi bạn đang điều khiển: Trả lại quyền điều khiển nằm ở đầu thanh địa chỉ phía trên một trang câu lạc bộ dựng sẵn, dòng bên dưới cho biết thủy thủ không nhìn thấy trang, và thẻ quyết định của thủy thủ bên cạnh đề nghị bạn đăng nhập vào trang câu lạc bộ." width="1272" height="636" />

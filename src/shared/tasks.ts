@@ -996,6 +996,7 @@ export const taskDetailSchema = taskViewSchema.extend({
    * on another computer.
    */
   browser: taskBrowserFactSchema.optional(),
+  browserDisabled: z.literal(true).optional(),
 });
 export type TaskDetail = z.infer<typeof taskDetailSchema>;
 
