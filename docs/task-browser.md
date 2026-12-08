@@ -1051,6 +1051,7 @@ A prepared working copy with no conversation can start with a fresh browserless 
 The home remembers browserless legacy grants across restart and reattachment only when a fresh open confirms issuance after the last close.
 An open reply that crosses a close cannot establish a working key.
 A fresh browserless open is tried again after that close, before sending words.
+Accepting the new shell clears only the close it replaced, so lifting the restriction does not interrupt guidance to that running turn.
 When a task changes computers, its waiting work leaves the former computer’s policy gate without releasing other tasks.
 The home records any legacy key it asks the worker to revoke, even if it does not receive an answer.
 If the policy lifts before the close is confirmed, the home reads the worker’s browser state before cancelling any ended handoff.

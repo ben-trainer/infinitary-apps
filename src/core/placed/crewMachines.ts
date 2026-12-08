@@ -571,12 +571,13 @@ export type PlacedBrowserSink = {
   ) => Promise<void>;
   openingBrowser?: (taskId: string) => void;
   revocationToken?: (deviceId: string, taskId: string) => string | undefined;
+  /** False retries the fresh open; a token identifies the close its new shell supersedes. */
   afterOpen?: (
     deviceId: string,
     taskId: string,
     freshWithoutBrowser?: boolean,
     beforeOpen?: string,
-  ) => Promise<false | undefined>;
+  ) => Promise<false | string | undefined>;
   disabledFor?: (task: string) => boolean;
   legacyRefreshRequired?: (deviceId: string, taskId: string) => string | undefined;
   legacyRefreshed?: (deviceId: string, taskId: string, token: string) => void;

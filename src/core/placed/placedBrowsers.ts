@@ -363,7 +363,10 @@ export class PlacedBrowsers implements PlacedBrowserSink {
 
   legacyRefreshed(deviceId: string, taskId: string, token: string): void {
     if (
-      this.legacyRefreshRequired(deviceId, taskId) !== token ||
+      this.options.deviceOf(taskId) !== deviceId ||
+      this.revocationToken(deviceId, taskId) !== token ||
+      (this.browserlessOn(taskId) !== deviceId &&
+        this.legacyRefreshRequired(deviceId, taskId) !== token) ||
       this.unconfirmedRevocation(deviceId, taskId)
     )
       return;
@@ -452,7 +455,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     task: string,
     freshWithoutBrowser?: boolean,
     beforeOpen?: string,
-  ): Promise<false | undefined> {
+  ): Promise<false | string | undefined> {
     if (this.options.deviceOf(task) !== deviceId || this.supportsPolicy(deviceId)) return;
     if (freshWithoutBrowser) {
       // The worker can grant before it finishes opening. If close crossed this
@@ -466,7 +469,8 @@ export class PlacedBrowsers implements PlacedBrowserSink {
       (this.browserlessOn(task) !== deviceId || this.facts.get(task)?.fact.state === "open")
     )
       await this.syncPolicy(deviceId, task).catch(() => undefined);
-    if (freshWithoutBrowser && this.revocationToken(deviceId, task) !== beforeOpen) return false;
+    if (freshWithoutBrowser)
+      return this.revocationToken(deviceId, task) === beforeOpen ? beforeOpen : false;
   }
 
   private async revokeLegacyTask(deviceId: string, task: string): Promise<void> {

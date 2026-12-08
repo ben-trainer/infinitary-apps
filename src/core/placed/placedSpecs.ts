@@ -178,7 +178,7 @@ export function sameModel(
 }
 
 export type OpenOutcome<S> =
-  | { state: S }
+  | { state: S; browserlessReplacement?: string }
   | { needsOpen: true }
   | { notOpened: string; leftOut?: true };
 
@@ -239,7 +239,8 @@ export async function openWithBrowserPolicy(
       "state" in result && browserless && requestsShell,
       token,
     );
-    if (accepted !== false) return result;
+    if (accepted === false) continue;
+    return accepted && "state" in result ? { ...result, browserlessReplacement: accepted } : result;
   }
 }
 

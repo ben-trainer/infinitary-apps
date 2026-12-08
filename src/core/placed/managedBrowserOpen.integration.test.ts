@@ -8,6 +8,7 @@ import {
   api,
   CODEX_MEDIUM_STARTER,
   computerAccount,
+  gate,
   model,
   placedWorldHooks,
   said,
@@ -273,7 +274,7 @@ it("routes a cold resume to a new shell before delivering its first prompt", asy
   expect(grants().browserRevocation()).toBeUndefined();
 }, 20_000);
 
-it("starts a prepared copy on a restricted legacy worker and replaces a key closed before the open reply", async () => {
+it("starts a prepared copy on a restricted legacy worker and replaces a key closed before the open reply without losing guidance on lift", async () => {
   const task = "footer-review";
   let browsers: PlacedBrowsers | undefined;
   const at = await world(undefined, {
@@ -295,6 +296,10 @@ it("starts a prepared copy on a restricted legacy worker and replaces a key clos
   let reconnecting = false;
   let contact: ((event: WorkDeviceContact) => void) | undefined;
   let opens = 0;
+  let disabled = true;
+  const finalResponse = gate();
+  const guidance = "Check the footer link too.";
+  const delivered = vi.fn();
   const copyRoster = deferred<void>();
   const revoked = deferred<void>();
   browsers = new PlacedBrowsers({
@@ -306,7 +311,7 @@ it("starts a prepared copy on a restricted legacy worker and replaces a key clos
         return () => {};
       },
     },
-    homeDisabled: () => true,
+    homeDisabled: () => disabled,
     browserPolicyReported: () => true,
     legacyGrant: () => grants,
     deviceOf: (id) => home.tasks.get(id)?.deviceId,
@@ -356,6 +361,10 @@ it("starts a prepared copy on a restricted legacy worker and replaces a key clos
       revoked.resolve();
     }
     if (channel === "inf:session:prompt") trace.push("prompt answered");
+    if (channel === "inf:session:steer") {
+      expect(args).toMatchObject([{ task, text: guidance }]);
+      delivered(result);
+    }
     return result;
   });
   try {
@@ -372,7 +381,7 @@ it("starts a prepared copy on a restricted legacy worker and replaces a key clos
           },
         ],
       },
-      { text: "The footer is ready." },
+      { text: "The footer is ready.", held: finalResponse.held },
     ]);
     await at.start(task);
     await expect.poll(() => api.requests.length).toBe(requests + 2);
@@ -386,7 +395,18 @@ it("starts a prepared copy on a restricted legacy worker and replaces a key clos
       "prompt answered",
     ]);
     expect(grants.browserlessGrant()).toBe(at.deviceId);
+    expect(grants.browserRevocation()).toBeUndefined();
+    const replacementKey = keys();
+    disabled = false;
+    browsers.policyChanged(at.deviceId);
+    const sending = home.supervisor.steer.steerCrewmate(task, guidance, "captain");
+    void sending.catch(() => undefined);
+    await expect.poll(() => delivered.mock.calls).toEqual([[{ delivered: true }]]);
+    await sending;
+    expect(keys()).toEqual(replacementKey);
+    expect(opens).toBe(2);
   } finally {
+    finalResponse.open();
     orders.mockRestore();
     browsers.dispose();
   }

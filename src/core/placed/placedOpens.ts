@@ -152,7 +152,7 @@ export class PlacedOpens {
     const { reattach: _reattach, notOpened: _notOpened, fresh: _fresh, ...opened } = placedSpec;
     if (sameModel(state.model, opened.model)) placed.spec = confirmedSpec(opened, state);
     // The first prompt can retire this marker because routing accepted the conversation before giving it words.
-    let acceptedReplacement = refresh;
+    let acceptedReplacement = outcome.browserlessReplacement ?? refresh;
     placed.reopenOwed = state.streaming;
     // The conversation as it lives there: a live one kept on another backend
     // than this asked for resumes and is followed as that backend's.
@@ -330,8 +330,9 @@ export class PlacedOpens {
         });
         if (spec === false || !ours()) return false;
         if (spec) placed.spec = spec;
-        if (refresh?.revocation)
-          this.options.browsers?.()?.legacyRefreshed?.(deviceId, placed.task, refresh.revocation);
+        const replacement = answer.browserlessReplacement ?? refresh?.revocation;
+        if (replacement)
+          this.options.browsers?.()?.legacyRefreshed?.(deviceId, placed.task, replacement);
         session.reopened(state);
         if (!session.letGo) this.reach.host()?.reopened(placed.task);
         return true;
