@@ -51,7 +51,14 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     userDataDir = scratchDir("infinitary-parity-");
     process.env.PI_OFFLINE = "1";
     quotaFixture("infinitary-parity-quota-", []);
-    core = await startCore(fakeHost(userDataDir).host);
+    core = await startCore({
+      ...fakeHost(userDataDir).host,
+      browser: {
+        open: async () => {
+          throw new Error("Settings must not open a task browser.");
+        },
+      },
+    });
   }, 60_000);
 
   afterAll(async () => {
@@ -928,42 +935,27 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   });
 
   it("removes a private site on the list, and leaves no line for one it never held", async () => {
-    let sites = ["wiki.corp.example"];
-    const store = {
-      list: () => sites,
-      add: (site: string) => {
-        sites = [...sites, site];
-        return { ok: true as const, sites };
-      },
-      remove: (site: string) => {
-        sites = sites.filter((each) => each !== site);
-        return { ok: true as const, sites };
-      },
-    };
-    const had = core.services.browsers;
-    // Stands in for the task browsers' own list where this core keeps none.
-    const browsers = had ?? ({ privateSites: store } as unknown as NonNullable<typeof had>);
-    const privateSites = had ? vi.spyOn(had, "privateSites", "get") : undefined;
-    privateSites?.mockReturnValue(store as never);
-    core.services.browsers = browsers;
-    try {
-      const removed = await asked(
-        "private-site-remove",
-        { site: "wiki.corp.example" },
-        "Take wiki.corp.example off the private sites.",
-      );
-      expect(sites).toEqual([]);
-      expect(removed.lines).toEqual(["removed wiki.corp.example from private sites"]);
-      const absent = await asked(
-        "private-site-remove",
-        { site: "wiki.corp.example" },
-        "Take wiki.corp.example off the private sites.",
-      );
-      expect(absent.lines).toEqual([]);
-    } finally {
-      privateSites?.mockRestore();
-      core.services.browsers = had;
-    }
+    const site = "wiki.corp.example";
+    expect(await core.dispatch("inf:browser:private-sites:add", [site])).toEqual({
+      ok: true,
+      sites: [site],
+    });
+    const removed = await asked(
+      "private-site-remove",
+      { site },
+      "Take wiki.corp.example off the private sites.",
+    );
+    expect(await core.dispatch("inf:browser:private-sites", [])).toEqual({
+      available: true,
+      sites: [],
+    });
+    expect(removed.lines).toEqual(["removed wiki.corp.example from private sites"]);
+    const absent = await asked(
+      "private-site-remove",
+      { site },
+      "Take wiki.corp.example off the private sites.",
+    );
+    expect(absent.lines).toEqual([]);
   });
 
   it("stops no copy a computer does not keep, leaving no line", async () => {
