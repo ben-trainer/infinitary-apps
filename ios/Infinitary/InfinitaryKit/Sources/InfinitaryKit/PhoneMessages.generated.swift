@@ -23,12 +23,10 @@ public enum PhoneMessages {
     public static func `accountsAntigravityMissingApp`(`here`: String) -> String { PhoneWords.format("accountsAntigravityMissingApp", [`here`]) }
     public static func `accountsAntigravityModelNotOffered`(`model`: String) -> String { PhoneWords.format("accountsAntigravityModelNotOffered", [`model`]) }
     public static func `accountsAntigravityModelUnconfirmed`() -> String { PhoneWords.format("accountsAntigravityModelUnconfirmed", []) }
-    public static func `accountsAntigravityNoGemini`() -> String { PhoneWords.format("accountsAntigravityNoGemini", []) }
     public static func `accountsAntigravityNoModel`() -> String { PhoneWords.format("accountsAntigravityNoModel", []) }
     public static func `accountsAntigravityNoOneShot`() -> String { PhoneWords.format("accountsAntigravityNoOneShot", []) }
     public static func `accountsAntigravityNoReader`() -> String { PhoneWords.format("accountsAntigravityNoReader", []) }
     public static func `accountsAntigravityNoTools`(`here`: String) -> String { PhoneWords.format("accountsAntigravityNoTools", [`here`]) }
-    public static func `accountsAntigravityNotGemini`(`model`: String) -> String { PhoneWords.format("accountsAntigravityNotGemini", [`model`]) }
     public static func `accountsAntigravityNotNow`() -> String { PhoneWords.format("accountsAntigravityNotNow", []) }
     public static func `accountsAntigravityOrchestrator`(`model`: String) -> String { PhoneWords.format("accountsAntigravityOrchestrator", [`model`]) }
     public static func `accountsAntigravitySeatNotIsolated`(`here`: String) -> String { PhoneWords.format("accountsAntigravitySeatNotIsolated", [`here`]) }
@@ -6594,12 +6592,10 @@ extension PhoneWords {
         "accountsAntigravityMissingApp": ["here"],
         "accountsAntigravityModelNotOffered": ["model"],
         "accountsAntigravityModelUnconfirmed": [],
-        "accountsAntigravityNoGemini": [],
         "accountsAntigravityNoModel": [],
         "accountsAntigravityNoOneShot": [],
         "accountsAntigravityNoReader": [],
         "accountsAntigravityNoTools": ["here"],
-        "accountsAntigravityNotGemini": ["model"],
         "accountsAntigravityNotNow": [],
         "accountsAntigravityOrchestrator": ["model"],
         "accountsAntigravitySeatNotIsolated": ["here"],

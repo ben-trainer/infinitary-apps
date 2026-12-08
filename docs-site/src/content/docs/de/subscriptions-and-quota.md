@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "28abd3412a9a3a92"
+    "67dd8a20324632ef"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -109,7 +109,7 @@ Die Bedingungen von Anthropic erlauben nicht, eine Anmeldung zu teilen, und sein
 
 ## Dein Google-AI-Tarif über Antigravity {#your-google-ai-plan-through-antigravity}
 
-Wenn Googles Antigravity CLI (`agy`) auf deinem Computer installiert ist, bietet **Konto hinzufügen** auch **Antigravity** an, damit deine Crewmitglieder mit den Gemini-Modellen deines Google-AI-Tarifs arbeiten können.
+Wenn Googles Antigravity CLI (`agy`) auf deinem Computer installiert ist, bietet **Konto hinzufügen** auch **Antigravity** an, damit deine Crewmitglieder mit den Modellen deines Google-AI-Tarifs arbeiten können.
 Infinitary führt Antigravity CLI aus, das Google getrennt von seiner Antigravity-App und -IDE installiert.
 Ohne es ist der Chip **Antigravity** ausgegraut mit **zuerst Antigravity CLI installieren**, und der Link **Antigravity CLI installieren** daneben öffnet [Googles Installationsseite](https://antigravity.google/docs/getting-started/?tab=cli).
 Auf einem Mac mit der Antigravity-App oder -IDE, aber ohne Antigravity CLI, sagt der Chip das, wenn du darauf verweilst.
@@ -118,7 +118,7 @@ Ein gekoppelter Arbeitscomputer kann auch seine eigene Antigravity-Installation 
 Aktualisiere beide Computer und wähle dann **Antigravity** unter den Optionen zum Hinzufügen eines Kontos für diesen Computer.
 Öffne den Google-Link auf dem Hauptcomputer und füge den Code in den Einstellungen ein, um dieses Konto in einem eigenen Ordner auf dem Arbeitscomputer anzumelden.
 Um das Google-Konto des Arbeitscomputers zu wechseln, wähle dort im Menü seines Kontos **Mit einem anderen Google-Konto anmelden**; das meldet sich im eigenen Ordner dieses Kontos an und lässt Antigravity im Terminal dieses Computers unverändert.
-Auch dein erster Offizier kann damit arbeiten: Wähle unter **Modell des ersten Offiziers** ein Gemini-Modell.
+Auch dein erster Offizier kann damit arbeiten: Wähle unter **Modell des ersten Offiziers** ein Modell.
 Solange er über Antigravity läuft, liest dein erster Offizier Gmail, Kalender und andere Google-Inhalte nicht selbst, weil Antigravity eine eigene Kopie des Gesprächs behält, die **Google-Inhalte löschen** nicht erreicht; deine Crewmitglieder lesen sie weiterhin.
 Bevor du dich anmeldest, zeigt Infinitary, was Googles Bedingungen sagen: Sie erlauben einer anderen App, Antigravity unverändert auszuführen, und wenn Google entscheidet, dass eine Nutzung gegen die Bedingungen verstößt, kann es deinen Zugang zu Antigravity sperren, wogegen du Einspruch einlegen kannst.
 Antigravitys eigene Google-Anmeldung meldet jedes Konto in einem eigenen Ordner in Infinitary an, getrennt von der Antigravity-Anmeldung deines Terminals, sodass Infinitary dein Passwort oder deine Tokens nie sieht.
@@ -127,8 +127,9 @@ Auf jedem Computer ist immer nur ein Antigravity-Konto aktiv, und Infinitary wec
 Sobald ein Computer zwei oder mehr hat, zeigt **Intelligenz** in den Einstellungen sie als eine Gruppe mit **jeweils eines**, mit einem leuchtenden Punkt neben dem Konto in Gebrauch und **nicht aktiv** bei den anderen.
 Zum Wechseln drücke den Punkt eines anderen Kontos oder wähle in seinem Menü **Als aktiv festlegen** und bestätige, oder klicke auf die Wechselkarte, wenn das aktive Konto aufgebraucht ist.
 Bestehende Antigravity-Konten nutzen weiter die Anmeldung deines Terminals, bis du dich auf der Karte von Infinitary einmal neu anmeldest.
-Infinitary fragt Antigravity beim Start, alle paar Stunden und wenn du in den Einstellungen **Intelligenz** öffnest, welche Gemini-Modelle dein aktiver Tarif anbietet, ohne eine Nachricht zu senden, sodass ein Modell, das Google deinem aktiven Tarif hinzufügt, von selbst erscheint; andere Antigravity-Zeilen prüfen erst, wenn du in ihrem Menü **Nach neuen Modellen suchen** wählst.
+Infinitary fragt Antigravity beim Start, alle paar Stunden und wenn du in den Einstellungen **Intelligenz** öffnest, welche Modelle dein aktiver Tarif anbietet, ohne eine Nachricht zu senden, sodass ein Modell, das Google deinem aktiven Tarif hinzufügt, von selbst erscheint; andere Antigravity-Zeilen prüfen erst, wenn du in ihrem Menü **Nach neuen Modellen suchen** wählst.
 Die Orchestrator-Modelle von Antigravity werden ausgelassen, weil sie nur in Antigravity funktionieren.
+Bietet dein Tarif Claude-Modelle an, werden sie neben den Gemini-Modellen aufgelistet, sodass ein Crewmitglied oder dein erster Offizier darauf arbeiten kann.
 Um in einer bestehenden Zeile ein anderes Google-Konto zu nutzen, wähle im Menü des Kontos **Mit einem anderen Google-Konto anmelden**; es meldet sich im eigenen Ordner dieser Zeile an und lässt dein Antigravity im Terminal unverändert.
 Das Kontingent des aktiven Kontos wird alle fünf Minuten gelesen, solange deine Crew oder dein erster Offizier damit arbeitet; andere Antigravity-Konten werden nur gelesen, wenn du **Intelligenz** öffnest oder auf **Aktualisieren** drückst, sowie einmal, wenn das aktive Konto aufgebraucht ist, damit die Wechselkarte ein Konto mit freiem Kontingent vorschlagen kann.
 

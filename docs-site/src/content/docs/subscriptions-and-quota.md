@@ -64,7 +64,7 @@ Anthropic's terms don't allow sharing a sign-in, and its plan limits assume ordi
 
 ## Your Google AI plan through Antigravity
 
-If Google's Antigravity CLI (`agy`) is installed on your computer, **Add account** also offers **Antigravity**, so your crewmates can work on the Gemini models in your Google AI plan.
+If Google's Antigravity CLI (`agy`) is installed on your computer, **Add account** also offers **Antigravity**, so your crewmates can work on the models in your Google AI plan.
 Infinitary runs Antigravity CLI, which Google installs separately from its Antigravity app and IDE.
 Without it, the **Antigravity** chip is greyed out with **install Antigravity CLI first**, and the **Install Antigravity CLI** link beside it opens [Google's install page](https://antigravity.google/docs/getting-started/?tab=cli).
 On a Mac with the Antigravity app or IDE but no Antigravity CLI, resting on the chip says so.
@@ -73,7 +73,7 @@ A paired computer that runs work can also use its own Antigravity installation a
 Choose **Antigravity** under that computer’s **Add account** controls after updating both computers.
 Open the Google link at the home and paste the code back in Settings to sign that account into its own folder on the work computer.
 To switch the work computer's Google account, choose **Sign in with another Google account** in its account's menu there; it signs into that account's own folder and leaves that computer's terminal Antigravity as it is.
-Your first mate can run on it too: pick a Gemini model under **First mate model**.
+Your first mate can run on it too: pick a model under **First mate model**.
 While it runs on Antigravity, your first mate does not read Gmail, Calendar or other Google content itself, because Antigravity keeps its own copy of the conversation, which **Delete Google content** cannot reach; your crewmates still read it.
 Before you sign in, Infinitary shows what Google's terms say: they let another app run Antigravity unchanged, and if Google decides a use breaks its terms, it can suspend your Antigravity access, which you can appeal.
 Antigravity's own Google sign-in signs each account into its own folder inside Infinitary, separate from the Antigravity sign-in your terminal uses, so Infinitary never sees your password or tokens.
@@ -82,8 +82,9 @@ Only one Antigravity account is active at a time on each computer, and Infinitar
 Once a computer has two or more, **Intelligence** in Settings draws them as one group marked **one at a time**, with a lit dot beside the account in use and **not active** on the others.
 To switch, press another account's dot or choose **Make active** in its menu and confirm, or click the switch card when the active account runs out.
 Existing Antigravity accounts keep using your terminal's sign-in until you sign in once more on the card Infinitary raises.
-Infinitary asks Antigravity which Gemini models your active plan offers when it starts, every few hours and when you open **Intelligence** in Settings, without sending a message, so a model Google adds to your active plan shows up on its own; other Antigravity rows check when you choose **Check for new models** in their menu.
+Infinitary asks Antigravity which models your active plan offers when it starts, every few hours and when you open **Intelligence** in Settings, without sending a message, so a model Google adds to your active plan shows up on its own; other Antigravity rows check when you choose **Check for new models** in their menu.
 Antigravity's Orchestrator models are left out because they work only inside Antigravity.
+When your plan offers Claude models, they are listed beside the Gemini ones, so a crewmate or your first mate can run on them.
 To use another Google account on an existing row, choose **Sign in with another Google account** in the account's menu; it signs into that row's own folder and leaves your terminal's Antigravity untouched.
 The active account's allowance is read every five minutes while your crew or first mate works on it; other Antigravity accounts are read only when you open **Intelligence** or press **Refresh**, and once when the active account runs out so the switch card can name one with room.
 

@@ -19,13 +19,11 @@
     <string name="accountsAntigravityMissing">%1$s 上尚未安裝 Antigravity CLI（agy）。安裝後即可在這裡使用你的 Google AI 方案。Google 的 Antigravity 應用程式和 IDE 不包含它。</string>
     <string name="accountsAntigravityMissingApp">%1$s 上有 Google 的 Antigravity 應用程式或 IDE，但沒有 Infinitary 執行的 Antigravity CLI（agy）。安裝後即可在這裡使用你的 Google AI 方案。</string>
     <string name="accountsAntigravityModelNotOffered">此登入下 Antigravity 不提供模型 %1$s。</string>
-    <string name="accountsAntigravityModelUnconfirmed">Antigravity 沒有確認 Gemini 模型，所以 Infinitary 沒有傳送任何工作給它。</string>
-    <string name="accountsAntigravityNoGemini">此登入下 Antigravity 不提供任何 Gemini 模型。</string>
+    <string name="accountsAntigravityModelUnconfirmed">Antigravity 沒有確認該模型，因此 Infinitary 沒有向它傳送任何工作。</string>
     <string name="accountsAntigravityNoModel">Antigravity 沒有提供可選的模型。</string>
     <string name="accountsAntigravityNoOneShot">Antigravity 執行船員和大副，不執行 App 的單次提問。</string>
     <string name="accountsAntigravityNoReader">Antigravity 無法執行讀取外部資料的船員，因為它的工具無法限制為唯讀。</string>
     <string name="accountsAntigravityNoTools">%1$s 上的 Antigravity 無法存取 Infinitary 的工具。請更新 Antigravity，然後重新開始任務。</string>
-    <string name="accountsAntigravityNotGemini">Infinitary 只用 Gemini 模型執行 Antigravity，而 %1$s 不是 Gemini 模型。</string>
     <string name="accountsAntigravityNotNow">暫不</string>
     <string name="accountsAntigravityOrchestrator">%1$s 只能在 Antigravity 內使用，因此 Infinitary 無法執行它。</string>
     <string name="accountsAntigravitySeatNotIsolated">%1$s 上的 Antigravity 向你的大副提供了 Infinitary 沒有給它的工具，所以 Infinitary 停止了這一輪。請更新 Antigravity，然後再試一次。</string>
@@ -41,7 +39,7 @@
     <string name="accountsAntigravityTurnLimitUnknown">未提供原因</string>
     <string name="accountsAntigravityWarningAllowed">Google 的條款允許其他 App 原樣執行 Antigravity，例如作為子代理，Infinitary 就是這樣使用它。</string>
     <string name="accountsAntigravityWarningFaq">Google 的常見問題與其條款說法一致。</string>
-    <string name="accountsAntigravityWarningRuns">船員會透過 %1$s 上的 Antigravity 和你自己的 Google 登入，使用你方案中的 Gemini 模型。</string>
+    <string name="accountsAntigravityWarningRuns">船員透過 %1$s 上的 Antigravity 和你自己的 Google 登入，使用你方案中的模型。</string>
     <string name="accountsAntigravityWarningSignIn">由 Google 自己的程式為你登入，Infinitary 永遠看不到你的密碼或權杖。</string>
     <string name="accountsAntigravityWarningSuspend">如果 Google 認定某種使用違反其條款，可能會暫停你的 Antigravity 存取權，你可以提出申訴。你的 Google 帳戶不受影響。</string>
     <string name="accountsAntigravityWarningTitle">使用你的 Google AI 方案</string>

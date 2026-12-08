@@ -5,12 +5,14 @@ import type { PushedWindow } from "../quota/pushedQuota";
  * (`agy -p /usage --output-format json`): one JSON document whose
  * `command.data.groups` each name a family of models and hold its limits
  * (`buckets`), each with a `window` ("weekly"), the `remaining_fraction`
- * of it and its `reset_time`. Only the Gemini group counts, since crewmates
- * run on Gemini models only; its weekly limit becomes the `seven_day` plan
- * window the rest of the app already reads (docs/quota.md). A limit of
- * another length is left out, and a report with no Gemini limit, or one
- * whose groups or limits are not lists, reads as nothing, never as an empty
- * allowance, so the last reading stays.
+ * of it and its `reset_time`. The Gemini group's weekly limit becomes the
+ * `seven_day` plan window the rest of the app already reads (docs/quota.md);
+ * the Claude and GPT group has windows of its own (a week and five hours),
+ * which the account's one plan window does not show, so it is left out
+ * here rather than folded into a meter that would then match neither pool.
+ * A limit of another length is left out, and a report with no Gemini limit,
+ * or one whose groups or limits are not lists, reads as nothing, never as an
+ * empty allowance, so the last reading stays.
  */
 export function parseUsageReport(stdout: string, now: number): PushedWindow[] | undefined {
   const report = parse(stdout);

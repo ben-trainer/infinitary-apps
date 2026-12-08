@@ -2,7 +2,7 @@ import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CrewSpeed } from "@shared/crewSpeed";
 import { backendForProvider } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
-import { isOfferedAntigravityModel } from "../antigravity/acpReading";
+import { isRunnableAntigravityModel } from "../antigravity/acpReading";
 import type { ManagedAuth } from "../quota/auth";
 import {
   createQuotaHttp,
@@ -90,8 +90,8 @@ export function railVerdict(input: {
  * list named there (`accountList`), and this Mac, which holds the models
  * the captain kept, judges the list with the same rail and the same
  * protected ids before it narrows anything. Antigravity rows are also
- * filtered by `isOfferedAntigravityModel` so an older work computer that
- * still reports hidden models shows none here.
+ * filtered by `isRunnableAntigravityModel` so an older work computer that
+ * still reports hidden Orchestrator models shows none here.
  */
 export function narrowServedThere(
   signIns: ComputerSignIns | null,
@@ -104,7 +104,7 @@ export function narrowServedThere(
     row.models.some(
       (model) =>
         model.provider === ANTIGRAVITY_PROVIDER_ID &&
-        !isOfferedAntigravityModel({ id: model.id, name: model.name ?? model.id }),
+        !isRunnableAntigravityModel({ id: model.id, name: model.name ?? model.id }),
     ),
   );
   if (!hasAccountList && !hasHiddenAntigravity) return signIns;
@@ -123,13 +123,13 @@ export function narrowServedThere(
         models.some(
           (model) =>
             model.provider === ANTIGRAVITY_PROVIDER_ID &&
-            !isOfferedAntigravityModel({ id: model.id, name: model.name ?? model.id }),
+            !isRunnableAntigravityModel({ id: model.id, name: model.name ?? model.id }),
         )
       ) {
         models = models.filter(
           (model) =>
             model.provider !== ANTIGRAVITY_PROVIDER_ID ||
-            isOfferedAntigravityModel({ id: model.id, name: model.name ?? model.id }),
+            isRunnableAntigravityModel({ id: model.id, name: model.name ?? model.id }),
         );
       }
       const providerId = signIns.accounts.find(

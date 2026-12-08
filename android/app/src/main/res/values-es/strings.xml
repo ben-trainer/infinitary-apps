@@ -19,13 +19,11 @@
     <string name="accountsAntigravityMissing">Antigravity CLI (agy) no está instalado en %1$s. Instálalo para usar tu plan de Google AI aquí. La app y el IDE de Antigravity de Google no lo incluyen.</string>
     <string name="accountsAntigravityMissingApp">La app o el IDE de Antigravity de Google está en %1$s, pero no Antigravity CLI (agy), que es lo que ejecuta Infinitary. Instálalo para usar tu plan de Google AI aquí.</string>
     <string name="accountsAntigravityModelNotOffered">Antigravity no ofrece el modelo %1$s con este inicio de sesión.</string>
-    <string name="accountsAntigravityModelUnconfirmed">Antigravity no confirmó el modelo Gemini, así que Infinitary no le envió trabajo.</string>
-    <string name="accountsAntigravityNoGemini">Antigravity no ofrece ningún modelo Gemini con este inicio de sesión.</string>
+    <string name="accountsAntigravityModelUnconfirmed">Antigravity no confirmó el modelo, así que Infinitary no le envió ningún trabajo.</string>
     <string name="accountsAntigravityNoModel">Antigravity no ofreció ningún modelo para elegir.</string>
     <string name="accountsAntigravityNoOneShot">Antigravity ejecuta a los tripulantes y al primer oficial, no las preguntas sueltas de la app.</string>
     <string name="accountsAntigravityNoReader">Antigravity no puede ejecutar un tripulante que lee datos de fuera, porque sus herramientas no se pueden limitar a leer.</string>
     <string name="accountsAntigravityNoTools">El Antigravity de %1$s no puede acceder a las herramientas de Infinitary. Actualiza Antigravity y vuelve a iniciar la tarea.</string>
-    <string name="accountsAntigravityNotGemini">Infinitary usa Antigravity solo con modelos Gemini, y %1$s no es uno de ellos.</string>
     <string name="accountsAntigravityNotNow">Ahora no</string>
     <string name="accountsAntigravityOrchestrator">%1$s solo funciona dentro de Antigravity, así que Infinitary no puede ejecutarlo.</string>
     <string name="accountsAntigravitySeatNotIsolated">El Antigravity de %1$s ofreció a tu primer oficial herramientas que Infinitary no le dio, así que Infinitary detuvo el turno. Actualiza Antigravity y vuelve a intentarlo.</string>
@@ -41,7 +39,7 @@
     <string name="accountsAntigravityTurnLimitUnknown">sin motivo indicado</string>
     <string name="accountsAntigravityWarningAllowed">Las condiciones de Google permiten que otras apps ejecuten Antigravity sin modificarlo, por ejemplo como subagente, que es como lo usa Infinitary.</string>
     <string name="accountsAntigravityWarningFaq">Las preguntas frecuentes de Google dicen lo mismo que sus condiciones.</string>
-    <string name="accountsAntigravityWarningRuns">Los tripulantes usan los modelos Gemini de tu plan, a través de Antigravity en %1$s y tu propio inicio de sesión de Google.</string>
+    <string name="accountsAntigravityWarningRuns">Los tripulantes usan los modelos de tu plan, a través de Antigravity en %1$s y tu propio inicio de sesión de Google.</string>
     <string name="accountsAntigravityWarningSignIn">El propio programa de Google inicia tu sesión, e Infinitary nunca ve tu contraseña ni tus tokens.</string>
     <string name="accountsAntigravityWarningSuspend">Si Google decide que un uso incumple sus condiciones, puede suspender tu acceso a Antigravity, y puedes apelar. Tu cuenta de Google no se ve afectada.</string>
     <string name="accountsAntigravityWarningTitle">Usa tu plan de Google AI</string>

@@ -19,8 +19,8 @@ import { AntigravityHome, OFFERS_FRESH_MS } from "./antigravityHome";
  * and B, the account lists B at start, after a pass and after Settings
  * opens, with no conversation. The stand-in's log shows only initialize,
  * session/new with no tool servers and session/close. Signed-out, silent,
- * exiting, malformed and non-Gemini answers change nothing, and --login
- * never runs." The account store, served lists, vault and backend are the
+ * exiting, malformed and Orchestrator-only answers change nothing, and
+ * --login never runs." The account store, served lists, vault and backend are the
  * app's own; the program is the scripted stand-in run as a child process
  * (`tests/helpers/agyCommandStandIn.ts`), never a real Google sign-in.
  */
@@ -195,9 +195,9 @@ describe("Antigravity's background offer check", () => {
     ["exiting", { exitAt: "session/new", turns: [] }, "stopped"],
     ["malformed", { malformedAt: "session/new", turns: [] }, "other"],
     [
-      "offering no Gemini model",
-      { models: [{ id: "claude-sonnet", name: "Claude Sonnet" }], turns: [] },
-      "no-gemini",
+      "offering only an Orchestrator model",
+      { models: [{ id: "gemini-pro-orchestrator", name: "Orchestrator (Carbon)" }], turns: [] },
+      "no-model",
     ],
   ] satisfies [string, AgyScenario, string][])(
     "keeps the offers and tier, records no sign-out and logs once when the program is %s",

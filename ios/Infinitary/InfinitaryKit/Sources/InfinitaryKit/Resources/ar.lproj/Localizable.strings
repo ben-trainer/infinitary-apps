@@ -17,13 +17,11 @@
 "accountsAntigravityMissing" = "Antigravity CLI ‏(agy) غير مثبّت على %1$@. ثبّته لاستخدام خطة Google AI هنا. تطبيق Antigravity وبيئة التطوير IDE من Google لا يتضمّنانه.";
 "accountsAntigravityMissingApp" = "تطبيق Antigravity أو بيئة التطوير IDE من Google موجود على %1$@، لكن Antigravity CLI ‏(agy) الذي يشغّله Infinitary غير مثبّت. ثبّته لاستخدام خطة Google AI هنا.";
 "accountsAntigravityModelNotOffered" = "لا يقدّم Antigravity النموذج %1$@ مع تسجيل الدخول هذا.";
-"accountsAntigravityModelUnconfirmed" = "لم يؤكد Antigravity نموذج Gemini، لذلك لم يرسل إليه Infinitary أي عمل.";
-"accountsAntigravityNoGemini" = "لا يقدّم Antigravity أي نموذج Gemini مع تسجيل الدخول هذا.";
+"accountsAntigravityModelUnconfirmed" = "لم يؤكّد Antigravity النموذج، لذلك لم يرسل إليه Infinitary أي عمل.";
 "accountsAntigravityNoModel" = "لم يقدّم Antigravity أي نموذج للاختيار.";
 "accountsAntigravityNoOneShot" = "يشغّل Antigravity أفراد الطاقم ونائب القبطان، لا أسئلة التطبيق المنفردة.";
 "accountsAntigravityNoReader" = "لا يستطيع Antigravity تشغيل فرد طاقم يقرأ بيانات من الخارج، لأن أدواته لا يمكن قصرها على القراءة.";
 "accountsAntigravityNoTools" = "لا يستطيع Antigravity على %1$@ الوصول إلى أدوات Infinitary. حدّث Antigravity، ثم ابدأ المهمة من جديد.";
-"accountsAntigravityNotGemini" = "يشغّل Infinitary ‏Antigravity على نماذج Gemini فقط، و%1$@ ليس منها.";
 "accountsAntigravityNotNow" = "ليس الآن";
 "accountsAntigravityOrchestrator" = "يعمل %1$@ داخل Antigravity فقط، لذا لا يستطيع Infinitary تشغيله.";
 "accountsAntigravitySeatNotIsolated" = "قدّم Antigravity على %1$@ لنائب القبطان أدوات لم يعطه إياها Infinitary، لذلك أوقف Infinitary الدور. حدّث Antigravity ثم حاول مرة أخرى.";
@@ -39,7 +37,7 @@
 "accountsAntigravityTurnLimitUnknown" = "بلا سبب مذكور";
 "accountsAntigravityWarningAllowed" = "تسمح شروط Google للتطبيقات الأخرى بتشغيل Antigravity دون تعديل، مثلًا كوكيل فرعي، وهكذا يستخدمه Infinitary.";
 "accountsAntigravityWarningFaq" = "تقول الأسئلة الشائعة من Google الشيء نفسه الذي تقوله شروطها.";
-"accountsAntigravityWarningRuns" = "يعمل أفراد الطاقم على نماذج Gemini في خطتك، عبر Antigravity على %1$@ وتسجيل دخولك إلى Google.";
+"accountsAntigravityWarningRuns" = "يعمل أفراد طاقمك على النماذج في باقتك، عبر Antigravity على %1$@ وتسجيل دخولك إلى Google.";
 "accountsAntigravityWarningSignIn" = "يسجّل برنامج Google نفسه دخولك، ولا يرى Infinitary كلمة مرورك أو رموزك أبدًا.";
 "accountsAntigravityWarningSuspend" = "إذا رأت Google أن استخدامًا ما يخالف شروطها، فيمكنها تعليق وصولك إلى Antigravity، ويمكنك الاعتراض. لا يتأثر حسابك على Google.";
 "accountsAntigravityWarningTitle" = "استخدم خطة Google AI الخاصة بك";

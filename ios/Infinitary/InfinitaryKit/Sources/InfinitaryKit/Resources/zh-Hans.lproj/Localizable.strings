@@ -17,13 +17,11 @@
 "accountsAntigravityMissing" = "%1$@ 上未安装 Antigravity CLI（agy）。安装后即可在这里使用你的 Google AI 套餐。Google 的 Antigravity 应用和 IDE 不包含它。";
 "accountsAntigravityMissingApp" = "%1$@ 上有 Google 的 Antigravity 应用或 IDE，但没有 Infinitary 运行的 Antigravity CLI（agy）。安装后即可在这里使用你的 Google AI 套餐。";
 "accountsAntigravityModelNotOffered" = "此登录下 Antigravity 不提供模型 %1$@。";
-"accountsAntigravityModelUnconfirmed" = "Antigravity 没有确认 Gemini 模型，所以 Infinitary 没有给它发送任何工作。";
-"accountsAntigravityNoGemini" = "此登录下 Antigravity 不提供任何 Gemini 模型。";
+"accountsAntigravityModelUnconfirmed" = "Antigravity 没有确认该模型，因此 Infinitary 没有向它发送任何工作。";
 "accountsAntigravityNoModel" = "Antigravity 没有提供可选的模型。";
 "accountsAntigravityNoOneShot" = "Antigravity 运行船员和大副，不运行应用的单次提问。";
 "accountsAntigravityNoReader" = "Antigravity 无法运行读取外部数据的船员，因为它的工具无法限制为只读。";
 "accountsAntigravityNoTools" = "%1$@ 上的 Antigravity 无法访问 Infinitary 的工具。请更新 Antigravity，然后重新开始任务。";
-"accountsAntigravityNotGemini" = "Infinitary 只用 Gemini 模型运行 Antigravity，而 %1$@ 不是 Gemini 模型。";
 "accountsAntigravityNotNow" = "暂不";
 "accountsAntigravityOrchestrator" = "%1$@ 只能在 Antigravity 内使用，因此 Infinitary 无法运行它。";
 "accountsAntigravitySeatNotIsolated" = "%1$@ 上的 Antigravity 向你的大副提供了 Infinitary 没有给它的工具，所以 Infinitary 停止了这一轮。请更新 Antigravity，然后重试。";
@@ -39,7 +37,7 @@
 "accountsAntigravityTurnLimitUnknown" = "未给出原因";
 "accountsAntigravityWarningAllowed" = "Google 的条款允许其他应用原样运行 Antigravity，例如作为子代理，Infinitary 就是这样使用它的。";
 "accountsAntigravityWarningFaq" = "Google 的常见问题与其条款说法一致。";
-"accountsAntigravityWarningRuns" = "船员通过 %1$@ 上的 Antigravity 和你自己的 Google 登录，使用你套餐中的 Gemini 模型。";
+"accountsAntigravityWarningRuns" = "船员通过 %1$@ 上的 Antigravity 和你自己的 Google 登录，使用你套餐中的模型。";
 "accountsAntigravityWarningSignIn" = "由 Google 自己的程序为你登录，Infinitary 永远看不到你的密码或令牌。";
 "accountsAntigravityWarningSuspend" = "如果 Google 认定某种使用违反其条款，可能会暂停你的 Antigravity 访问权限，你可以申诉。你的 Google 账号不受影响。";
 "accountsAntigravityWarningTitle" = "使用你的 Google AI 套餐";

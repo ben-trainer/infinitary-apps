@@ -19,13 +19,11 @@
     <string name="accountsAntigravityMissing">Antigravity CLI ‏(agy) غير مثبّت على %1$s. ثبّته لاستخدام خطة Google AI هنا. تطبيق Antigravity وبيئة التطوير IDE من Google لا يتضمّنانه.</string>
     <string name="accountsAntigravityMissingApp">تطبيق Antigravity أو بيئة التطوير IDE من Google موجود على %1$s، لكن Antigravity CLI ‏(agy) الذي يشغّله Infinitary غير مثبّت. ثبّته لاستخدام خطة Google AI هنا.</string>
     <string name="accountsAntigravityModelNotOffered">لا يقدّم Antigravity النموذج %1$s مع تسجيل الدخول هذا.</string>
-    <string name="accountsAntigravityModelUnconfirmed">لم يؤكد Antigravity نموذج Gemini، لذلك لم يرسل إليه Infinitary أي عمل.</string>
-    <string name="accountsAntigravityNoGemini">لا يقدّم Antigravity أي نموذج Gemini مع تسجيل الدخول هذا.</string>
+    <string name="accountsAntigravityModelUnconfirmed">لم يؤكّد Antigravity النموذج، لذلك لم يرسل إليه Infinitary أي عمل.</string>
     <string name="accountsAntigravityNoModel">لم يقدّم Antigravity أي نموذج للاختيار.</string>
     <string name="accountsAntigravityNoOneShot">يشغّل Antigravity أفراد الطاقم ونائب القبطان، لا أسئلة التطبيق المنفردة.</string>
     <string name="accountsAntigravityNoReader">لا يستطيع Antigravity تشغيل فرد طاقم يقرأ بيانات من الخارج، لأن أدواته لا يمكن قصرها على القراءة.</string>
     <string name="accountsAntigravityNoTools">لا يستطيع Antigravity على %1$s الوصول إلى أدوات Infinitary. حدّث Antigravity، ثم ابدأ المهمة من جديد.</string>
-    <string name="accountsAntigravityNotGemini">يشغّل Infinitary ‏Antigravity على نماذج Gemini فقط، و%1$s ليس منها.</string>
     <string name="accountsAntigravityNotNow">ليس الآن</string>
     <string name="accountsAntigravityOrchestrator">يعمل %1$s داخل Antigravity فقط، لذا لا يستطيع Infinitary تشغيله.</string>
     <string name="accountsAntigravitySeatNotIsolated">قدّم Antigravity على %1$s لنائب القبطان أدوات لم يعطه إياها Infinitary، لذلك أوقف Infinitary الدور. حدّث Antigravity ثم حاول مرة أخرى.</string>
@@ -41,7 +39,7 @@
     <string name="accountsAntigravityTurnLimitUnknown">بلا سبب مذكور</string>
     <string name="accountsAntigravityWarningAllowed">تسمح شروط Google للتطبيقات الأخرى بتشغيل Antigravity دون تعديل، مثلًا كوكيل فرعي، وهكذا يستخدمه Infinitary.</string>
     <string name="accountsAntigravityWarningFaq">تقول الأسئلة الشائعة من Google الشيء نفسه الذي تقوله شروطها.</string>
-    <string name="accountsAntigravityWarningRuns">يعمل أفراد الطاقم على نماذج Gemini في خطتك، عبر Antigravity على %1$s وتسجيل دخولك إلى Google.</string>
+    <string name="accountsAntigravityWarningRuns">يعمل أفراد طاقمك على النماذج في باقتك، عبر Antigravity على %1$s وتسجيل دخولك إلى Google.</string>
     <string name="accountsAntigravityWarningSignIn">يسجّل برنامج Google نفسه دخولك، ولا يرى Infinitary كلمة مرورك أو رموزك أبدًا.</string>
     <string name="accountsAntigravityWarningSuspend">إذا رأت Google أن استخدامًا ما يخالف شروطها، فيمكنها تعليق وصولك إلى Antigravity، ويمكنك الاعتراض. لا يتأثر حسابك على Google.</string>
     <string name="accountsAntigravityWarningTitle">استخدم خطة Google AI الخاصة بك</string>

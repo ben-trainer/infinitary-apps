@@ -34,9 +34,9 @@ import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 import { ACP_AUTH_REQUIRED, AcpConnection, AcpError, AcpTimeout, isRecord } from "./acpConnection";
 import {
   antigravityModelRefusal,
-  chooseGeminiModel,
+  chooseAntigravityModel,
   contentText,
-  isOfferedAntigravityModel,
+  isRunnableAntigravityModel,
   type ModelChoice,
   modelChoiceOf,
   type OfferedModel,
@@ -68,7 +68,8 @@ import { agyCut, agyFieldGuide, agyNotEnabled } from "./toolBudget";
  * Client Protocol over its stdin and stdout), on the person's own Google
  * sign-in, which only the program holds (INF-3776, the captain's approved
  * plan). Infinitary never reads that sign-in, never calls Google itself,
- * names itself as itself and offers Gemini models only.
+ * names itself as itself and runs every model the program offers that
+ * Infinitary can run, its Orchestrator pairings aside.
  *
  * The program runs its own coding tools; the app's tools reach it as a
  * loopback MCP server with a key of its own (`AcpToolServer`). Every
@@ -926,7 +927,7 @@ export class AntigravitySession implements ModelSession {
     if (!this.toolServer.takeListed()) throw new Error(ANTIGRAVITY_WORDS.noTools);
   }
 
-  /** The Gemini model and the thinking level the conversation runs at, set once per attachment. */
+  /** The model and the thinking level the conversation runs at, set once per attachment. */
   private async chooseModel(live: Live, opened: unknown): Promise<void> {
     const choice: ModelChoice = modelChoiceOf(opened);
     // The models the program offers this sign-in, the account's own list.
@@ -934,7 +935,7 @@ export class AntigravitySession implements ModelSession {
       this.deps.onOffered?.(this.spec.binding.accountId, choice.offered);
     }
     const wanted = this.spec.model?.id ?? this.model?.id;
-    const chosen = chooseGeminiModel(choice, wanted);
+    const chosen = chooseAntigravityModel(choice, wanted);
     if (typeof chosen === "string") throw new Error(chosen);
     this.modelConfigId = choice.configId;
     const models =
@@ -990,8 +991,8 @@ export class AntigravitySession implements ModelSession {
         },
       );
     }
-    // Gemini only: the model the program said last, by any reply or update
-    // during startup, is the one the prompt runs on; anything else sends none.
+    // The model the program said last, by any reply or update during
+    // startup, is the one the prompt runs on; anything else sends none.
     if (said.current !== chosen.id) {
       const other = said.current
         ? (choice.offered.find((model) => model.id === said.current) ?? {
@@ -1000,7 +1001,7 @@ export class AntigravitySession implements ModelSession {
           })
         : undefined;
       throw new Error(
-        other && !isOfferedAntigravityModel(other)
+        other && !isRunnableAntigravityModel(other)
           ? antigravityModelRefusal(other)
           : m.accountsAntigravityModelUnconfirmed(),
       );
@@ -1279,7 +1280,7 @@ export class AntigravitySession implements ModelSession {
     }
   }
 
-  /** The program said which model answers now; a non-Gemini one is never asked for. */
+  /** The program said which model answers now; one Infinitary cannot run is never asked for. */
   private noteModel(update: Record<string, unknown>): void {
     const choice = updatedModelChoice(update);
     if (!choice?.current) return;
@@ -1287,13 +1288,13 @@ export class AntigravitySession implements ModelSession {
       id: choice.current,
       name: this.model?.id === choice.current ? this.model.name : choice.current,
     };
-    if (isOfferedAntigravityModel(known)) {
+    if (isRunnableAntigravityModel(known)) {
       this.serve(known);
       return;
     }
-    // Gemini only (INF-3776, kept by INF-7957): no work goes on off Gemini.
-    // A running turn ends at once and the program is stopped, so the next
-    // prompt reattaches and chooses a Gemini model again or refuses
+    // No work goes on off an Orchestrator model, which works only inside
+    // Antigravity. A running turn ends at once and the program is stopped,
+    // so the next prompt reattaches and chooses a model again or refuses
     // (`chooseModel`).
     // i18n-exempt: a log line for developers
     this.note(`the program moved the conversation to ${known.id}; stopping it`);

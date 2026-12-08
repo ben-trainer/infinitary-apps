@@ -10,6 +10,7 @@ Google's Antigravity terms (`https://antigravity.google/terms`) let another app 
 A use Google judges against its terms can cost the person their Antigravity access, which they can appeal, and leaves their Google account alone.
 Google's FAQ (`https://antigravity.google/docs/faq`) says the same in its answers on third-party software and headless use, so the sign-in links to both and says they agree.
 A new sign-in starts Gemini 4 Hydrogen, Neon and Carbon in the crewmate levels (`STARTER_SLOTS`, `docs/model-lists.md`), so automatic routing sends unattended crew work there.
+The Claude models the program offers are listed but start in no level, so a person places one when they want it, and the first mate can be pinned to one.
 Unattended work is the added risk to a person's Antigravity access that INF-3776 named; a person who wants Antigravity to run only a model they name takes its models out of every level.
 Each Antigravity account connected must be the person's own Google AI plan, never shared or pooled across users.
 Only one Antigravity account runs at a time per computer (`accountMode: "one_active"`), and nothing rotates between accounts by itself: another account becomes active only when the person clicks Make active on its row or on the switch card.
@@ -19,12 +20,14 @@ Only one Antigravity account runs at a time per computer (`accountMode: "one_act
 The program holds the person's Google sign-in, and only the program uses it.
 Infinitary never reads the program's saved sign-in, never calls Google itself, never names itself as another client, never switches the program's sign-in unless the person asks ("Signing in"), and never touches its AI credits setting.
 It names itself `infinitary` in the protocol's `initialize`.
-It offers Gemini models only, leaving out Antigravity's Orchestrator models (which pair a planner and executor inside Antigravity's own `/model` picker and work only inside Antigravity): a session moves off a non-Gemini or Orchestrator default to a Gemini model the sign-in offers, and refuses a non-Gemini or Orchestrator model asked for by name (`isOfferedAntigravityModel`, `antigravityModelRefusal`).
-A program that lists no models keeps its own model only when that one is Gemini.
-Startup ends by confirming the model: the model the program said last, by a reply or a model update for the conversation being opened, counted in the order their lines arrive (`onAnswer` on `AcpConnection.request`), must be the chosen Gemini one, or no prompt is sent.
+It runs every model the program offers, its Orchestrator models aside (they pair a planner and executor inside Antigravity's own `/model` picker and work only inside Antigravity): a session moves off an Orchestrator default to a model it can run, and refuses an Orchestrator model asked for by name (`isRunnableAntigravityModel`, `antigravityModelRefusal`).
+The captain lifted the earlier Gemini-only rule so the Claude models the program offers on a Google AI plan run crewmates and the first mate too; Google's ACP page offers those models only to the editors it lists, which the terms paragraph above covers.
+A program that lists no models keeps its own model only when Infinitary can run it.
+Startup ends by confirming the model: the model the program said last, by a reply or a model update for the conversation being opened, counted in the order their lines arrive (`onAnswer` on `AcpConnection.request`), must be the chosen one, or no prompt is sent.
 Each conversation confirms its own model: what the program said for a conversation it failed to reopen, or for any other, counts for nothing.
-A model selector's answer names its current model, so one that names another model is refused with the Gemini-only words, and one that names none confirms nothing and is refused as unconfirmed; `session/set_model` answers nothing, and its success is the switch.
-When the program moves a conversation to another model on its own, the session ends a running turn at once with the Gemini-only words and stops the program, so the next prompt starts it again and chooses a Gemini model or refuses.
+A model selector's answer names its current model, so one that names another model is refused: with the Orchestrator words when it names an Orchestrator, else as unconfirmed.
+One that names none confirms nothing and is refused as unconfirmed; `session/set_model` answers nothing, and its success is the switch.
+When the program moves a conversation to an Orchestrator model on its own, the session ends a running turn at once with the Orchestrator words and stops the program, so the next prompt starts it again and chooses a model it can run or refuses.
 An unsafe data reader never runs on Antigravity: its session must be fenced to reads (`docs/agents-reach.md`), which the program's own tools cannot be, so routing leaves Antigravity's models out for a reader (`providerFencesReaders`) and the factory refuses a fenced session before the program starts.
 Tests use scripted stand-ins for the program (`tests/helpers/agyStandIn.ts` for `agy acp`, `tests/helpers/agyCommandStandIn.ts` for its sign-in and usage report), never a real Google sign-in.
 
@@ -46,6 +49,7 @@ A missing program, an older one, one that says it has no MCP over HTTP or never 
 The Agent Client Protocol is JSON-RPC 2.0, one message per line on the program's stdin and stdout (`acpConnection.ts`).
 A session opens with `session/new`, or reopens its recorded conversation with `session/resume` (or `session/load` on a program that offers only that), and chooses its model and thinking level with `session/set_config_option`.
 Each model offers its own thinking levels, and `session/new` lists only the opening model's, so after switching models the session reads the levels from the program's next full option list (the switch's answer or a `config_option_update`); it sends the asked level or the nearest below it the chosen model offers, sends none when that model offers none or the program never lists its levels, and clips each later turn's level to the same list.
+The program names Low, Medium, High and Extra high beside a model, and the Models board offers all four for an Antigravity model (`antigravityReasoningCapabilities`), so a Claude model can run at Extra high.
 Each of those exchanges, and `initialize`, waits two minutes at most for the program's answer; a program that stays silent is stopped and the session refused, so a hung program never holds the task.
 A recorded conversation the program cannot reopen starts a new one; the session then names the new conversation, and the crew carries it as a conversation that could not be reopened: a note on the task's record, and the restart notice with the brief on its first prompt (`CrewSessions.openCrewmate`).
 A turn is one `session/prompt`; the program streams `session/update` notifications for words, thinking and tool calls, and answers the prompt with its stop reason and usage.
@@ -169,23 +173,23 @@ Apart from the token-file check and the check on the person's press, a session t
 
 ## The model list
 
-An Antigravity account serves the shipped Gemini list (`ANTIGRAVITY_MODELS`, `antigravityModels.ts`) until the program has named the models it offers that sign-in.
-Each session hands over the models the program offered when its conversation opened, and `AntigravityOffers` keeps the offered Gemini models (excluding any model whose id or name says Orchestrator) as the account's list, read by the served-models catalog (`docs/model-lists.md`); a changed list re-reads the account's served list.
+An Antigravity account serves the shipped list (`ANTIGRAVITY_MODELS`, `antigravityModels.ts`) until the program has named the models it offers that sign-in.
+Each session hands over the models the program offered when its conversation opened, and `AntigravityOffers` keeps the offered models Infinitary can run (every one except a model whose id or name says Orchestrator) as the account's list, read by the served-models catalog (`docs/model-lists.md`); a changed list re-reads the account's served list.
 `AntigravityOffers` holds the list only while the app runs.
 
 The background offer check (`AntigravityAuthBackend.checkOffers`, run by `AntigravityHome.checkOffers`) asks the program without a conversation for the active Antigravity account only, so a model Google adds to the active plan reaches the lists with no session and no press (INF-8664's approved plan, the captain's answer "on its own, plus that menu item", scoped to the active account by INF-9071 part 3); inactive rows check only when the person presses Check for new models.
 It runs `agy acp --gemini-dir <folder>` (`initialize`, `session/new` with no tool servers, `session/close`, 20-second limit, no prompt, `usageEnv`): on `<account>/home/.gemini` with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` (keeping the folder intact, and returning `signed-out` without spawning if the token file is missing) for a folder account, or in a temporary `offer-check` folder inside the account's folder (removed afterwards) for a legacy terminal account.
 It runs after the startup sweep, on each catalog pass (`CATALOG_REFRESH_EVERY_MS`, `docs/model-lists.md`), and when the person opens Settings → Intelligence (`inf:quota:opened`) while the account's offers and its last check are over ten minutes old (`OFFERS_FRESH_MS`); that last trigger is never awaited.
-A session it opened that offers a Gemini model hands its Gemini models to `AntigravityOffers` and saves a plan tier the program named in `antigravity-tier.json`, whose one writer stays the backend, and the row reads it again.
-Any other answer (the protocol's sign-in error, the time limit, an exit, a malformed answer, or no Gemini model offered) keeps the offers and the tier in hand and logs once until its reason changes.
+A session it opened that offers a model Infinitary can run hands those models to `AntigravityOffers` and saves a plan tier the program named in `antigravity-tier.json`, whose one writer stays the backend, and the row reads it again.
+Any other answer (the protocol's sign-in error, the time limit, an exit, a malformed answer, or no model Infinitary can run offered) keeps the offers and the tier in hand and logs once until its reason changes.
 The check never runs `agy acp --login`, `agy -p /usage` or `agy models`, opens no browser, reads no saved sign-in and records no cut-off: sessions and the person's press stay the only judges of the sign-in.
 It leaves a paused account and one with a `signed_out` cut-off alone, does nothing on a computer without the program or while the program's own sign-in runs, and checks one account at a time; a trigger while a pass runs joins that pass.
 The row's Check for new models (`AntigravityHome.checkAccount`, `docs/model-lists.md`, "Checking one account now") runs the same check for that one account now, whatever its age, after any pass already running, and answers how it ended for the row: checked, signed out (the protocol's sign-in error, or a `signed_out` cut-off), too slow, the program missing, busy while the sign-in runs, or failed.
 
 The program asks Google which models a sign-in may use, so the offer changes on Google's side whatever the program's version.
-The shipped list names the model choice of the program's recorded `session/new` answer, `tests/fixtures/antigravity/session-new.json`, and `antigravityHome.integration.test.ts` holds the list to that answer and runs a new account's first turn on it.
+The shipped list names the models of the program's recorded `session/new` answer, `tests/fixtures/antigravity/session-new.json`, and `antigravityHome.integration.test.ts` holds the list to that answer and runs a new account's first turn on it.
 A shipped model Google no longer offers is refused when the account's first session opens ("Antigravity does not offer the model … on this sign-in"); that session has already handed over the program's list, which re-reads the account's served list, so later work routes to a model it offers.
-When the offer changes, record the program's new `session/new` answer into the fixture and name its model choice in `ANTIGRAVITY_MODELS`.
+When the offer changes, record the program's new `session/new` answer into the fixture and name its models in `ANTIGRAVITY_MODELS`.
 
 ## The allowance
 
@@ -207,7 +211,7 @@ A stopped run that leads no job, or whose job Windows would not end, is ended wi
 A sign-in check that takes longer than fifteen seconds, or a report that takes longer than thirty, is stopped, and two seconds later it is killed and the read ends, even while a program it started still holds its output open.
 The program turns its update off only for `true`, never `1`, and a print-mode run with the update left on starts its updater, which replaces the person's installed program (its `acp` runs never start it); the account switch takes `true` too.
 Its JSON names each model group (`command.data.groups`) with its limits (`buckets`), each a `window` ("weekly"), a `remaining_fraction` and a `reset_time`.
-The Gemini group's weekly limit becomes the account's `seven_day` window in the pushed quota store (`usageReport.ts`, `docs/quota.md`), shown with its age like any pushed reading; the other group (Claude and GPT models) and a limit with any other window name are left out, and with no reading the row says nothing was read rather than drawing a meter.
+The Gemini group's weekly limit becomes the account's `seven_day` window in the pushed quota store (`usageReport.ts`, `docs/quota.md`), shown with its age like any pushed reading; the other group (Claude and GPT models) has windows of its own, a week and five hours, which the account's one plan window does not show, so it and a limit with any other window name are left out, and with no reading the row says nothing was read rather than drawing a meter.
 A report whose groups or limits are not lists reads as nothing, so the last reading stays.
 A running session is never asked: the report is a separate run of the program.
 A spent plan stops work through the typed `refusal` stop, above.
@@ -217,7 +221,7 @@ A spent plan stops work through the typed `refusal` stop, above.
 A paired computer that runs work offers Antigravity under its own Add account controls when both computers support it.
 It uses its own installed Antigravity and Google sign-in, never the home’s sign-in.
 After the terms, a new account signs directly into its own folder on the work computer: the Google link appears at the home and the pasted code goes back to the work computer (an existing folder account with a token file checks its folder first unless signing in with another Google account).
-Its tier, weekly allowance, and Gemini model offers are read on that computer.
+Its tier, weekly allowance, and model offers are read on that computer.
 A crewmate there resumes on the same computer; a signed-out account cannot take new work until it is signed in again.
 Its row's menu offers "Sign in with another Google account" as the home's row does: `inf:accounts:sign-in` with `another` and that computer's `deviceId` reaches it as `inf:sign-ins:start` with `another` (`computer-sign-in-another`), which runs `agy acp --login` into that row's own folder there with no check and forgets the saved tier.
 Its line names that computer and says that computer's terminal Antigravity stays as it is.
