@@ -4214,6 +4214,18 @@ public enum PhoneMessages {
     public static func `settingsControllingLeaveRunsWork`(`name`: String) -> String { PhoneWords.format("settingsControllingLeaveRunsWork", [`name`]) }
     public static func `settingsControllingLeaving`() -> String { PhoneWords.format("settingsControllingLeaving", []) }
     public static func `settingsControllingNewLink`() -> String { PhoneWords.format("settingsControllingNewLink", []) }
+    public static func `settingsControllingReachFailed`() -> String { PhoneWords.format("settingsControllingReachFailed", []) }
+    public static func `settingsControllingReachHint`(`name`: String, `port`: String) -> String { PhoneWords.format("settingsControllingReachHint", [`name`, `port`]) }
+    public static func `settingsControllingReachLabel`(`name`: String) -> String { PhoneWords.format("settingsControllingReachLabel", [`name`]) }
+    public static func `settingsControllingReachNoAnswer`(`address`: String) -> String { PhoneWords.format("settingsControllingReachNoAnswer", [`address`]) }
+    public static func `settingsControllingReachNoRoute`(`name`: String) -> String { PhoneWords.format("settingsControllingReachNoRoute", [`name`]) }
+    public static func `settingsControllingReachNotAddress`() -> String { PhoneWords.format("settingsControllingReachNotAddress", []) }
+    public static func `settingsControllingReachOpen`(`name`: String) -> String { PhoneWords.format("settingsControllingReachOpen", [`name`]) }
+    public static func `settingsControllingReachOtherKey`(`address`: String, `name`: String) -> String { PhoneWords.format("settingsControllingReachOtherKey", [`address`, `name`]) }
+    public static func `settingsControllingReachPlaceholder`() -> String { PhoneWords.format("settingsControllingReachPlaceholder", []) }
+    public static func `settingsControllingReachReached`(`address`: String, `name`: String) -> String { PhoneWords.format("settingsControllingReachReached", [`address`, `name`]) }
+    public static func `settingsControllingReachTry`() -> String { PhoneWords.format("settingsControllingReachTry", []) }
+    public static func `settingsControllingReachTrying`() -> String { PhoneWords.format("settingsControllingReachTrying", []) }
     public static func `settingsControllingSay`(`name`: String) -> String { PhoneWords.format("settingsControllingSay", [`name`]) }
     public static func `settingsControllingStay`() -> String { PhoneWords.format("settingsControllingStay", []) }
     public static func `settingsControllingWorkGoes`(`name`: String) -> String { PhoneWords.format("settingsControllingWorkGoes", [`name`]) }
@@ -4330,6 +4342,11 @@ public enum PhoneMessages {
     public static func `settingsDevicesAddPhone`() -> String { PhoneWords.format("settingsDevicesAddPhone", []) }
     public static func `settingsDevicesAddUser`() -> String { PhoneWords.format("settingsDevicesAddUser", []) }
     public static func `settingsDevicesAddWays`() -> String { PhoneWords.format("settingsDevicesAddWays", []) }
+    public static func `settingsDevicesAddedBy`(`device`: String, `when`: String) -> String { PhoneWords.format("settingsDevicesAddedBy", [`device`, `when`]) }
+    public static func `settingsDevicesAddedLabel`() -> String { PhoneWords.format("settingsDevicesAddedLabel", []) }
+    public static func `settingsDevicesAddedRemoveFailed`() -> String { PhoneWords.format("settingsDevicesAddedRemoveFailed", []) }
+    public static func `settingsDevicesAddedRemoveNamed`(`address`: String) -> String { PhoneWords.format("settingsDevicesAddedRemoveNamed", [`address`]) }
+    public static func `settingsDevicesAddedSay`(`home`: String) -> String { PhoneWords.format("settingsDevicesAddedSay", [`home`]) }
     public static func `settingsDevicesAddingDetail`(`address`: String) -> String { PhoneWords.format("settingsDevicesAddingDetail", [`address`]) }
     public static func `settingsDevicesAddressAddSay`(`sshOn`: String) -> String { PhoneWords.format("settingsDevicesAddressAddSay", [`sshOn`]) }
     public static func `settingsDevicesAddressAddSayAs`(`sshOn`: String, `user`: String) -> String { PhoneWords.format("settingsDevicesAddressAddSayAs", [`sshOn`, `user`]) }
@@ -10785,6 +10802,18 @@ extension PhoneWords {
         "settingsControllingLeaveRunsWork": ["name"],
         "settingsControllingLeaving": [],
         "settingsControllingNewLink": [],
+        "settingsControllingReachFailed": [],
+        "settingsControllingReachHint": ["name", "port"],
+        "settingsControllingReachLabel": ["name"],
+        "settingsControllingReachNoAnswer": ["address"],
+        "settingsControllingReachNoRoute": ["name"],
+        "settingsControllingReachNotAddress": [],
+        "settingsControllingReachOpen": ["name"],
+        "settingsControllingReachOtherKey": ["address", "name"],
+        "settingsControllingReachPlaceholder": [],
+        "settingsControllingReachReached": ["address", "name"],
+        "settingsControllingReachTry": [],
+        "settingsControllingReachTrying": [],
         "settingsControllingSay": ["name"],
         "settingsControllingStay": [],
         "settingsControllingWorkGoes": ["name"],
@@ -10901,6 +10930,11 @@ extension PhoneWords {
         "settingsDevicesAddPhone": [],
         "settingsDevicesAddUser": [],
         "settingsDevicesAddWays": [],
+        "settingsDevicesAddedBy": ["device", "when"],
+        "settingsDevicesAddedLabel": [],
+        "settingsDevicesAddedRemoveFailed": [],
+        "settingsDevicesAddedRemoveNamed": ["address"],
+        "settingsDevicesAddedSay": ["home"],
         "settingsDevicesAddingDetail": ["address"],
         "settingsDevicesAddressAddSay": ["sshOn"],
         "settingsDevicesAddressAddSayAs": ["sshOn", "user"],

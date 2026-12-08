@@ -6435,6 +6435,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "device-update": ["other-computer", "Installs a new version on another computer"],
     "device-sign-in": ["credential", "Signs another computer in to a subscription"],
     "device-address": ["not-a-setting", "A link carries every address; nothing is chosen"],
+    "device-added-address": ["other-computer", "Changes where other computers look for this one"],
     "device-tailscale": [
       "consent",
       // i18n-exempt: inventory reason read by panel-changes check, never shown
@@ -107478,6 +107479,388 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `To control it again, make a new link there.`;
   }
+  function settingsControllingReachFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت تجربة هذا العنوان. يُرجى المحاولة مرة أخرى.`;
+      case "de":
+        return `Diese Adresse konnte nicht versucht werden. Bitte versuche es erneut.`;
+      case "es":
+        return `No se pudo probar esa dirección. Inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible d’essayer cette adresse. Veuillez réessayer.`;
+      case "ja":
+        return `そのアドレスを試せませんでした。もう一度お試しください。`;
+      case "ko":
+        return `그 주소를 시도하지 못했어요. 다시 시도해 주세요.`;
+      case "pt-BR":
+        return `Não foi possível tentar esse endereço. Tente de novo.`;
+      case "ru":
+        return `Не удалось проверить этот адрес. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không thể thử địa chỉ đó. Vui lòng thử lại.`;
+      case "zh-Hans":
+        return `无法尝试该地址。请重试。`;
+      case "zh-Hant":
+        return `無法嘗試該位址。請再試一次。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ţŕý ţĥáţ áððŕéšš. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not try that address. Please try again.‬`;
+    }
+    return `Could not try that address. Please try again.`;
+  }
+  function settingsControllingReachHint(input2) {
+    const name = input2.name;
+    const port = input2.port;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يُتصل بالمضيف وحده على المنفذ ${port}. يحتفظ هذا الحاسوب بالعنوان فقط إذا أجاب ${name} هناك بمفتاحه الخاص.`;
+      case "de":
+        return `Ein Host allein wird an Port ${port} gewählt. Dieser Computer behält die Adresse nur, wenn ${name} dort mit seinem eigenen Schlüssel antwortet.`;
+      case "es":
+        return `Un host solo se marca en el puerto ${port}. Esta computadora guarda la dirección solo si ${name} responde allí con su propia clave.`;
+      case "fr":
+        return `Un hôte seul est appelé sur le port ${port}. Cet ordinateur garde l’adresse seulement si ${name} y répond avec sa propre clé.`;
+      case "ja":
+        return `ホストだけの場合はポート ${port} に接続します。${name} がそこで自身の鍵で応答した場合にのみ、このコンピューターはアドレスを保存します。`;
+      case "ko":
+        return `호스트만 입력하면 포트 ${port}로 연결해요. ${name}이 그곳에서 자신의 키로 응답할 때만 이 컴퓨터가 주소를 저장해요.`;
+      case "pt-BR":
+        return `Um host sozinho é discado na porta ${port}. Este computador guarda o endereço só se ${name} responder lá com a própria chave.`;
+      case "ru":
+        return `Если указан только хост, используется порт ${port}. Этот компьютер сохранит адрес, только если ${name} ответит там своим собственным ключом.`;
+      case "vi":
+        return `Chỉ có máy chủ thì sẽ gọi ở cổng ${port}. Máy tính này chỉ giữ địa chỉ nếu ${name} trả lời ở đó bằng khóa của chính nó.`;
+      case "zh-Hans":
+        return `只填主机时会连接端口 ${port}。只有 ${name} 在那里用自己的密钥应答，这台电脑才会保留这个地址。`;
+      case "zh-Hant":
+        return `只填主機時會連線連接埠 ${port}。只有 ${name} 在那裡用自己的金鑰回應，這台電腦才會保留這個位址。`;
+      case "en-XA":
+        return `[Å ĥöšţ áļöñé îš ðîáļéð áţ þöŕţ ${port}. Ţĥîš çöɱþûţéŕ ķééþš ţĥé áððŕéšš öñļý îƒ ${name} áñšŵéŕš ţĥéŕé ŵîţĥ îţš öŵñ ķéý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A host alone is dialed at port ‬${port}‮. This computer keeps the address only if ‬${name}‮ answers there with its own key.‬`;
+    }
+    return `A host alone is dialed at port ${port}. This computer keeps the address only if ${name} answers there with its own key.`;
+  }
+  function settingsControllingReachLabel(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عنوان ${name}`;
+      case "de":
+        return `Adresse von ${name}`;
+      case "es":
+        return `Dirección de ${name}`;
+      case "fr":
+        return `Adresse de ${name}`;
+      case "ja":
+        return `${name} のアドレス`;
+      case "ko":
+        return `${name}의 주소`;
+      case "pt-BR":
+        return `Endereço de ${name}`;
+      case "ru":
+        return `Адрес компьютера ${name}`;
+      case "vi":
+        return `Địa chỉ của ${name}`;
+      case "zh-Hans":
+        return `${name} 的地址`;
+      case "zh-Hant":
+        return `${name} 的位址`;
+      case "en-XA":
+        return `[Åððŕéšš öƒ ${name} ~~~~]`;
+      case "ar-XB":
+        return `‮Address of ‬${name}`;
+    }
+    return `Address of ${name}`;
+  }
+  function settingsControllingReachNoAnswer(input2) {
+    const address = input2.address;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُجب شيء على ${address}. لم يُحتفظ بشيء.`;
+      case "de":
+        return `Unter ${address} hat nichts geantwortet. Nichts wurde behalten.`;
+      case "es":
+        return `Nada respondió en ${address}. No se guardó nada.`;
+      case "fr":
+        return `Rien n’a répondu à ${address}. Rien n’a été gardé.`;
+      case "ja":
+        return `${address} では何も応答しませんでした。何も保存していません。`;
+      case "ko":
+        return `${address}에서 아무것도 응답하지 않았어요. 아무것도 저장하지 않았어요.`;
+      case "pt-BR":
+        return `Nada respondeu em ${address}. Nada foi guardado.`;
+      case "ru":
+        return `По адресу ${address} никто не ответил. Ничего не сохранено.`;
+      case "vi":
+        return `Không có gì trả lời ở ${address}. Không giữ lại gì.`;
+      case "zh-Hans":
+        return `${address} 没有任何应答。没有保留任何内容。`;
+      case "zh-Hant":
+        return `${address} 沒有任何回應。沒有保留任何內容。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ áñšŵéŕéð áţ ${address}. Ñöţĥîñĝ ŵáš ķéþţ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing answered at ‬${address}‮. Nothing was kept.‬`;
+    }
+    return `Nothing answered at ${address}. Nothing was kept.`;
+  }
+  function settingsControllingReachNoRoute(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يصل هذا الحاسوب إلى ${name} عبر SSH الخاص به فقط، لذا لا يفيد عنوان آخر.`;
+      case "de":
+        return `Dieser Computer erreicht ${name} nur über dessen SSH, daher hilft eine andere Adresse nicht.`;
+      case "es":
+        return `Esta computadora llega a ${name} solo por su SSH, así que otra dirección no ayuda.`;
+      case "fr":
+        return `Cet ordinateur joint ${name} seulement par son SSH, une autre adresse n’y change donc rien.`;
+      case "ja":
+        return `このコンピューターは ${name} にそのSSH経由でのみ接続するため、別のアドレスは役に立ちません。`;
+      case "ko":
+        return `이 컴퓨터는 ${name}의 SSH로만 연결하므로 다른 주소는 도움이 되지 않아요.`;
+      case "pt-BR":
+        return `Este computador alcança ${name} só pelo SSH dele, então outro endereço não ajuda.`;
+      case "ru":
+        return `Этот компьютер связывается с ${name} только через его SSH, поэтому другой адрес не поможет.`;
+      case "vi":
+        return `Máy tính này chỉ kết nối ${name} qua SSH của nó, nên một địa chỉ khác không giúp được.`;
+      case "zh-Hans":
+        return `这台电脑只通过 ${name} 的 SSH 连接它，所以其他地址没有帮助。`;
+      case "zh-Hant":
+        return `這台電腦只透過 ${name} 的 SSH 連線它，所以其他位址沒有幫助。`;
+      case "en-XA":
+        return `[Ţĥîš çöɱþûţéŕ ŕéáçĥéš ${name} öñļý ţĥŕöûĝĥ îţš ŠŠĤ, šö áñöţĥéŕ áððŕéšš çáññöţ ĥéļþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This computer reaches ‬${name}‮ only through its SSH, so another address cannot help.‬`;
+    }
+    return `This computer reaches ${name} only through its SSH, so another address cannot help.`;
+  }
+  function settingsControllingReachNotAddress() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا ليس عنوانًا. اكتب مضيفًا، مثل 192.168.1.20، أو المضيف:المنفذ.`;
+      case "de":
+        return `Das ist keine Adresse. Gib einen Host ein, etwa 192.168.1.20, oder Host:Port.`;
+      case "es":
+        return `Eso no es una dirección. Escribe un host, como 192.168.1.20, o host:puerto.`;
+      case "fr":
+        return `Ce n’est pas une adresse. Saisissez un hôte, comme 192.168.1.20, ou hôte:port.`;
+      case "ja":
+        return `アドレスではありません。192.168.1.20 のようなホスト、または ホスト:ポート を入力してください。`;
+      case "ko":
+        return `주소가 아니에요. 192.168.1.20 같은 호스트나 호스트:포트를 입력하세요.`;
+      case "pt-BR":
+        return `Isso não é um endereço. Digite um host, como 192.168.1.20, ou host:porta.`;
+      case "ru":
+        return `Это не адрес. Введите хост, например 192.168.1.20, или хост:порт.`;
+      case "vi":
+        return `Đó không phải là địa chỉ. Hãy nhập một máy chủ, chẳng hạn 192.168.1.20, hoặc máy chủ:cổng.`;
+      case "zh-Hans":
+        return `这不是地址。请输入主机，例如 192.168.1.20，或 主机:端口。`;
+      case "zh-Hant":
+        return `這不是位址。請輸入主機，例如 192.168.1.20，或 主機:連接埠。`;
+      case "en-XA":
+        return `[Ţĥáţ îš ñöţ áñ áððŕéšš. Ţýþé á ĥöšţ, šûçĥ áš 192.168.1.20, öŕ ĥöšţ:þöŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That is not an address. Type a host, such as 192.168.1.20, or host:port.‬`;
+    }
+    return `That is not an address. Type a host, such as 192.168.1.20, or host:port.`;
+  }
+  function settingsControllingReachOpen(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الوصول إلى ${name} على عنوان آخر`;
+      case "de":
+        return `${name} unter einer anderen Adresse erreichen`;
+      case "es":
+        return `Llegar a ${name} en otra dirección`;
+      case "fr":
+        return `Joindre ${name} à une autre adresse`;
+      case "ja":
+        return `別のアドレスで ${name} に接続`;
+      case "ko":
+        return `다른 주소로 ${name}에 연결`;
+      case "pt-BR":
+        return `Alcançar ${name} em outro endereço`;
+      case "ru":
+        return `Связаться с ${name} по другому адресу`;
+      case "vi":
+        return `Kết nối ${name} ở địa chỉ khác`;
+      case "zh-Hans":
+        return `通过其他地址连接 ${name}`;
+      case "zh-Hant":
+        return `透過其他位址連線 ${name}`;
+      case "en-XA":
+        return `[Ŕéáçĥ ${name} áţ áñöţĥéŕ áððŕéšš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Reach ‬${name}‮ at another address‬`;
+    }
+    return `Reach ${name} at another address`;
+  }
+  function settingsControllingReachOtherKey(input2) {
+    const address = input2.address;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجاب حاسوب آخر على ${address}، وليس ${name}. لم يُحتفظ بشيء.`;
+      case "de":
+        return `Unter ${address} hat ein anderer Computer geantwortet, nicht ${name}. Nichts wurde behalten.`;
+      case "es":
+        return `Otra computadora respondió en ${address}, no ${name}. No se guardó nada.`;
+      case "fr":
+        return `Un autre ordinateur a répondu à ${address}, pas ${name}. Rien n’a été gardé.`;
+      case "ja":
+        return `${address} で応答したのは ${name} ではなく別のコンピューターです。何も保存していません。`;
+      case "ko":
+        return `${address}에서 ${name}이 아닌 다른 컴퓨터가 응답했어요. 아무것도 저장하지 않았어요.`;
+      case "pt-BR":
+        return `Outro computador respondeu em ${address}, não ${name}. Nada foi guardado.`;
+      case "ru":
+        return `По адресу ${address} ответил другой компьютер, а не ${name}. Ничего не сохранено.`;
+      case "vi":
+        return `Một máy tính khác đã trả lời ở ${address}, không phải ${name}. Không giữ lại gì.`;
+      case "zh-Hans":
+        return `在 ${address} 应答的是另一台电脑，不是 ${name}。没有保留任何内容。`;
+      case "zh-Hant":
+        return `在 ${address} 回應的是另一台電腦，不是 ${name}。沒有保留任何內容。`;
+      case "en-XA":
+        return `[Åñöţĥéŕ çöɱþûţéŕ áñšŵéŕéð áţ ${address}, ñöţ ${name}. Ñöţĥîñĝ ŵáš ķéþţ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Another computer answered at ‬${address}‮, not ‬${name}‮. Nothing was kept.‬`;
+    }
+    return `Another computer answered at ${address}, not ${name}. Nothing was kept.`;
+  }
+  function settingsControllingReachPlaceholder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المضيف أو المضيف:المنفذ`;
+      case "de":
+        return `Host oder Host:Port`;
+      case "es":
+        return `host o host:puerto`;
+      case "fr":
+        return `hôte ou hôte:port`;
+      case "ja":
+        return `ホスト または ホスト:ポート`;
+      case "ko":
+        return `호스트 또는 호스트:포트`;
+      case "pt-BR":
+        return `host ou host:porta`;
+      case "ru":
+        return `хост или хост:порт`;
+      case "vi":
+        return `máy chủ hoặc máy chủ:cổng`;
+      case "zh-Hans":
+        return `主机 或 主机:端口`;
+      case "zh-Hant":
+        return `主機 或 主機:連接埠`;
+      case "en-XA":
+        return `[ĥöšţ öŕ ĥöšţ:þöŕţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮host or host:port‬`;
+    }
+    return `host or host:port`;
+  }
+  function settingsControllingReachReached(input2) {
+    const address = input2.address;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجاب ${name} على ${address} بمفتاحه الخاص. يصل إليه هذا الحاسوب هناك الآن.`;
+      case "de":
+        return `${name} hat unter ${address} mit seinem eigenen Schlüssel geantwortet. Dieser Computer erreicht ihn jetzt dort.`;
+      case "es":
+        return `${name} respondió en ${address} con su propia clave. Esta computadora llega a ella allí ahora.`;
+      case "fr":
+        return `${name} a répondu à ${address} avec sa propre clé. Cet ordinateur le joint là désormais.`;
+      case "ja":
+        return `${name} が ${address} で自身の鍵で応答しました。このコンピューターは今後そこに接続します。`;
+      case "ko":
+        return `${name}이 ${address}에서 자신의 키로 응답했어요. 이제 이 컴퓨터는 그곳으로 연결해요.`;
+      case "pt-BR":
+        return `${name} respondeu em ${address} com a própria chave. Este computador o alcança lá agora.`;
+      case "ru":
+        return `${name} ответил по адресу ${address} своим собственным ключом. Теперь этот компьютер связывается с ним там.`;
+      case "vi":
+        return `${name} đã trả lời ở ${address} bằng khóa của chính nó. Giờ máy tính này kết nối với nó ở đó.`;
+      case "zh-Hans":
+        return `${name} 在 ${address} 用自己的密钥应答了。这台电脑现在通过那里连接它。`;
+      case "zh-Hant":
+        return `${name} 在 ${address} 用自己的金鑰回應了。這台電腦現在透過那裡連線它。`;
+      case "en-XA":
+        return `[${name} áñšŵéŕéð áţ ${address} ŵîţĥ îţš öŵñ ķéý. Ţĥîš çöɱþûţéŕ ŕéáçĥéš îţ ţĥéŕé ñöŵ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ answered at ‬${address}‮ with its own key. This computer reaches it there now.‬`;
+    }
+    return `${name} answered at ${address} with its own key. This computer reaches it there now.`;
+  }
+  function settingsControllingReachTry() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جرّبه`;
+      case "de":
+        return `Ausprobieren`;
+      case "es":
+        return `Probar`;
+      case "fr":
+        return `Essayer`;
+      case "ja":
+        return `試す`;
+      case "ko":
+        return `시도`;
+      case "pt-BR":
+        return `Tentar`;
+      case "ru":
+        return `Проверить`;
+      case "vi":
+        return `Thử`;
+      case "zh-Hans":
+        return `试一试`;
+      case "zh-Hant":
+        return `試試看`;
+      case "en-XA":
+        return `[Ţŕý îţ ~~]`;
+      case "ar-XB":
+        return `‮Try it‬`;
+    }
+    return `Try it`;
+  }
+  function settingsControllingReachTrying() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ التجربة...`;
+      case "de":
+        return `Wird versucht ...`;
+      case "es":
+        return `Probando...`;
+      case "fr":
+        return `Essai...`;
+      case "ja":
+        return `試しています...`;
+      case "ko":
+        return `시도하는 중...`;
+      case "pt-BR":
+        return `Tentando...`;
+      case "ru":
+        return `Проверка…`;
+      case "vi":
+        return `Đang thử…`;
+      case "zh-Hans":
+        return `正在尝试...`;
+      case "zh-Hant":
+        return `正在嘗試…`;
+      case "en-XA":
+        return `[Ţŕýîñĝ... ~~~]`;
+      case "ar-XB":
+        return `‮Trying...‬`;
+    }
+    return `Trying...`;
+  }
   function settingsControllingSay(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -111125,6 +111508,165 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Add it by a link or a command.‬`;
     }
     return `Add it by a link or a command.`;
+  }
+  function settingsDevicesAddedBy(input2) {
+    const device = input2.device;
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضافه ${device} ${when}`;
+      case "de":
+        return `hinzugefügt von ${device} ${when}`;
+      case "es":
+        return `agregada por ${device} ${when}`;
+      case "fr":
+        return `ajoutée par ${device} ${when}`;
+      case "ja":
+        return `${device} が追加 ${when}`;
+      case "ko":
+        return `${device}이 추가 ${when}`;
+      case "pt-BR":
+        return `adicionado por ${device} ${when}`;
+      case "ru":
+        return `добавил ${device} ${when}`;
+      case "vi":
+        return `do ${device} thêm ${when}`;
+      case "zh-Hans":
+        return `由 ${device} 添加 ${when}`;
+      case "zh-Hant":
+        return `由 ${device} 新增 ${when}`;
+      case "en-XA":
+        return `[áððéð ƀý ${device} ${when} ~~~~]`;
+      case "ar-XB":
+        return `‮added by ‬${device}‮ ‬${when}`;
+    }
+    return `added by ${device} ${when}`;
+  }
+  function settingsDevicesAddedLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عناوين أعطتها أجهزتك`;
+      case "de":
+        return `Adressen von deinen Geräten`;
+      case "es":
+        return `Direcciones que dieron tus dispositivos`;
+      case "fr":
+        return `Adresses données par vos appareils`;
+      case "ja":
+        return `デバイスが伝えたアドレス`;
+      case "ko":
+        return `기기가 알려 준 주소`;
+      case "pt-BR":
+        return `Endereços que seus dispositivos deram`;
+      case "ru":
+        return `Адреса от ваших устройств`;
+      case "vi":
+        return `Địa chỉ thiết bị của bạn đã đưa`;
+      case "zh-Hans":
+        return `你的设备提供的地址`;
+      case "zh-Hant":
+        return `你的裝置提供的位址`;
+      case "en-XA":
+        return `[Åððŕéššéš ýöûŕ ðéṽîçéš ĝáṽé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Addresses your devices gave‬`;
+    }
+    return `Addresses your devices gave`;
+  }
+  function settingsDevicesAddedRemoveFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت إزالة هذا العنوان. يُرجى المحاولة مرة أخرى.`;
+      case "de":
+        return `Diese Adresse konnte nicht entfernt werden. Bitte versuche es erneut.`;
+      case "es":
+        return `No se pudo quitar esa dirección. Inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible de retirer cette adresse. Veuillez réessayer.`;
+      case "ja":
+        return `そのアドレスを削除できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `그 주소를 제거하지 못했어요. 다시 시도해 주세요.`;
+      case "pt-BR":
+        return `Não foi possível remover esse endereço. Tente de novo.`;
+      case "ru":
+        return `Не удалось удалить этот адрес. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không thể gỡ bỏ địa chỉ đó. Vui lòng thử lại.`;
+      case "zh-Hans":
+        return `无法移除该地址。请重试。`;
+      case "zh-Hant":
+        return `無法移除該位址。請再試一次。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ŕéɱöṽé ţĥáţ áððŕéšš. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not remove that address. Please try again.‬`;
+    }
+    return `Could not remove that address. Please try again.`;
+  }
+  function settingsDevicesAddedRemoveNamed(input2) {
+    const address = input2.address;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة ${address}`;
+      case "de":
+        return `${address} entfernen`;
+      case "es":
+        return `Quitar ${address}`;
+      case "fr":
+        return `Retirer ${address}`;
+      case "ja":
+        return `${address} を削除`;
+      case "ko":
+        return `${address} 제거`;
+      case "pt-BR":
+        return `Remover ${address}`;
+      case "ru":
+        return `Удалить ${address}`;
+      case "vi":
+        return `Gỡ bỏ ${address}`;
+      case "zh-Hans":
+        return `移除 ${address}`;
+      case "zh-Hant":
+        return `移除 ${address}`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ${address} ~~~]`;
+      case "ar-XB":
+        return `‮Remove ‬${address}`;
+    }
+    return `Remove ${address}`;
+  }
+  function settingsDevicesAddedSay(input2) {
+    const home = input2.home;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجرّب أجهزتك هذه بعد عناوين ${home}، الذي لا يستمع عليها: كل عنوان يصل إليه عبر شيء في المنتصف، مثل منفذ مُعاد توجيهه.`;
+      case "de":
+        return `Deine Geräte versuchen diese nach den Adressen von ${home}, der nicht auf ihnen lauscht: Jede erreicht ihn über etwas dazwischen, etwa einen weitergeleiteten Port.`;
+      case "es":
+        return `Tus dispositivos las prueban después de las direcciones de ${home}, que no escucha en ellas: cada una llega a ella a través de algo intermedio, como un puerto reenviado.`;
+      case "fr":
+        return `Vos appareils les essaient après les adresses de ${home}, qui n’écoute pas sur elles : chacune le joint par un intermédiaire, comme un port redirigé.`;
+      case "ja":
+        return `デバイスは ${home} のアドレスの後にこれらを試します。${home} はこれらで待ち受けません。それぞれ、転送したポートなどの中継を通じて届きます。`;
+      case "ko":
+        return `기기는 ${home}의 주소 다음에 이 주소들을 시도해요. ${home}은 이 주소들에서 수신하지 않아요. 각 주소는 전달된 포트처럼 중간에 있는 무언가를 거쳐 닿아요.`;
+      case "pt-BR":
+        return `Seus dispositivos tentam estes depois dos endereços de ${home}, que não escuta neles: cada um o alcança por algo no meio, como uma porta encaminhada.`;
+      case "ru":
+        return `Ваши устройства пробуют эти адреса после адресов компьютера ${home}, который их не прослушивает: каждый ведёт к нему через что-то посередине, например через перенаправленный порт.`;
+      case "vi":
+        return `Thiết bị của bạn thử các địa chỉ này sau các địa chỉ của ${home}, máy không lắng nghe trên chúng: mỗi địa chỉ đến máy qua một thứ ở giữa, chẳng hạn một cổng được chuyển tiếp.`;
+      case "zh-Hans":
+        return `你的设备会在 ${home} 自己的地址之后尝试这些地址。${home} 不在这些地址上监听：每个地址都经过中间的某个东西到达它，例如转发的端口。`;
+      case "zh-Hant":
+        return `你的裝置會在 ${home} 自己的位址之後嘗試這些位址。${home} 不在這些位址上監聽：每個位址都經過中間的某個東西到達它，例如轉送的連接埠。`;
+      case "en-XA":
+        return `[Ýöûŕ ðéṽîçéš ţŕý ţĥéšé áƒţéŕ ţĥé áððŕéššéš öƒ ${home}, ŵĥîçĥ ðöéš ñöţ ļîšţéñ öñ ţĥéɱ: éáçĥ ŕéáçĥéš îţ ţĥŕöûĝĥ šöɱéţĥîñĝ îñ ƀéţŵééñ, šûçĥ áš á ƒöŕŵáŕðéð þöŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your devices try these after the addresses of ‬${home}‮, which does not listen on them: each reaches it through something in between, such as a forwarded port.‬`;
+    }
+    return `Your devices try these after the addresses of ${home}, which does not listen on them: each reaches it through something in between, such as a forwarded port.`;
   }
   function settingsDevicesAddingDetail(input2) {
     const address = input2.address;
@@ -188800,6 +189342,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsControllingLeaveRunsWork,
     settingsControllingLeaving,
     settingsControllingNewLink,
+    settingsControllingReachFailed,
+    settingsControllingReachHint,
+    settingsControllingReachLabel,
+    settingsControllingReachNoAnswer,
+    settingsControllingReachNoRoute,
+    settingsControllingReachNotAddress,
+    settingsControllingReachOpen,
+    settingsControllingReachOtherKey,
+    settingsControllingReachPlaceholder,
+    settingsControllingReachReached,
+    settingsControllingReachTry,
+    settingsControllingReachTrying,
     settingsControllingSay,
     settingsControllingStay,
     settingsControllingWorkGoes,
@@ -188916,6 +189470,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesAddPhone,
     settingsDevicesAddUser,
     settingsDevicesAddWays,
+    settingsDevicesAddedBy,
+    settingsDevicesAddedLabel,
+    settingsDevicesAddedRemoveFailed,
+    settingsDevicesAddedRemoveNamed,
+    settingsDevicesAddedSay,
     settingsDevicesAddingDetail,
     settingsDevicesAddressAddSay,
     settingsDevicesAddressAddSayAs,
@@ -194109,6 +194668,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsControllingLeaveRunsWork": ["name"],
     "settingsControllingLeaving": [],
     "settingsControllingNewLink": [],
+    "settingsControllingReachFailed": [],
+    "settingsControllingReachHint": ["name", "port"],
+    "settingsControllingReachLabel": ["name"],
+    "settingsControllingReachNoAnswer": ["address"],
+    "settingsControllingReachNoRoute": ["name"],
+    "settingsControllingReachNotAddress": [],
+    "settingsControllingReachOpen": ["name"],
+    "settingsControllingReachOtherKey": ["address", "name"],
+    "settingsControllingReachPlaceholder": [],
+    "settingsControllingReachReached": ["address", "name"],
+    "settingsControllingReachTry": [],
+    "settingsControllingReachTrying": [],
     "settingsControllingSay": ["name"],
     "settingsControllingStay": [],
     "settingsControllingWorkGoes": ["name"],
@@ -194225,6 +194796,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesAddPhone": [],
     "settingsDevicesAddUser": [],
     "settingsDevicesAddWays": [],
+    "settingsDevicesAddedBy": ["device", "when"],
+    "settingsDevicesAddedLabel": [],
+    "settingsDevicesAddedRemoveFailed": [],
+    "settingsDevicesAddedRemoveNamed": ["address"],
+    "settingsDevicesAddedSay": ["home"],
     "settingsDevicesAddingDetail": ["address"],
     "settingsDevicesAddressAddSay": ["sshOn"],
     "settingsDevicesAddressAddSayAs": ["sshOn", "user"],
@@ -205686,6 +206262,22 @@ ${FRAME_KEYBOARD_SCRIPT}
       strictObject({ kind: literal("never-ran") })
     ]).optional()
   });
+  const hostLabel = "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?";
+  const HOST_NAME = new RegExp(`^(?=.{1,253}$)${hostLabel}(?:\\.${hostLabel})*$`, "i");
+  const IPV6 = /^[0-9a-f:.]{2,45}$/i;
+  const dialAddressSchema = string().refine((text) => splitDialAddress(text) !== null, {
+    // i18n-exempt: this is a schema diagnostic, not the localized recovery message.
+    message: "Expected host:port"
+  });
+  function splitDialAddress(text) {
+    const match = /^(?:\[([^\]]+)\]|([^:[\]]+)):(\d{1,5})$/.exec(text);
+    if (!match) return null;
+    const [, v6, name, portText] = match;
+    const port = Number(portText);
+    if (!Number.isInteger(port) || port < 1 || port > 65535) return null;
+    if (v6 !== void 0) return IPV6.test(v6) && v6.includes(":") ? { host: v6, port } : null;
+    return name !== void 0 && HOST_NAME.test(name) ? { host: name, port } : null;
+  }
   const updateChannelSchema = _enum(["stable", "alpha"]);
   const updateWorkSchema = object({
     state: _enum(["saving", "resuming"]),
@@ -205807,23 +206399,9 @@ ${FRAME_KEYBOARD_SCRIPT}
   const KEY_TEXT_PATTERN = /^[A-Za-z0-9_-]{43}$/;
   const keyTextSchema = string().regex(KEY_TEXT_PATTERN);
   const deviceNameSchema = string().trim().min(1).max(64).regex(/^[^\p{Cc}\p{Cf}\p{Zl}\p{Zp}]+$/u);
-  const hostLabel = "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?";
-  const HOST_NAME = new RegExp(`^(?=.{1,253}$)${hostLabel}(?:\\.${hostLabel})*$`, "i");
-  const IPV6 = /^[0-9a-f:.]{2,45}$/i;
-  const dialAddressSchema = string().refine((text) => splitDialAddress(text) !== null, {
-    message: "Expected host:port"
-  });
-  function splitDialAddress(text) {
-    const match = /^(?:\[([^\]]+)\]|([^:[\]]+)):(\d{1,5})$/.exec(text);
-    if (!match) return null;
-    const [, v6, name, portText] = match;
-    const port = Number(portText);
-    if (!Number.isInteger(port) || port < 1 || port > 65535) return null;
-    if (v6 !== void 0) return IPV6.test(v6) && v6.includes(":") ? { host: v6, port } : null;
-    return name !== void 0 && HOST_NAME.test(name) ? { host: name, port } : null;
-  }
   const homeViaSchema = literal("ssh");
   const PAIRING_LINK_ALSO_MAX = 8;
+  const ADDED_ADDRESSES_MAX = 2;
   strictObject({
     /** The kind the home made the link for. */
     kind: deviceKindSchema,
@@ -206192,7 +206770,26 @@ ${FRAME_KEYBOARD_SCRIPT}
      * PC): + A computer offers the link and the command instead of the address
      * form. Absent where it can.
      */
-    addsByAddress: literal(false).optional()
+    addsByAddress: literal(false).optional(),
+    /**
+     * Addresses a window gave this home after it reached the home there with
+     * the home's own key (docs/devices.md, "An address a window gave"),
+     * newest first: who gave each, by id and the name Devices shows, and
+     * when. Links and welcomes offer them after this computer's own; the
+     * connection never listens on them. Absent while there are none.
+     */
+    added: array(
+      strictObject({
+        address: dialAddressSchema,
+        by: string().min(1).max(64),
+        byName: string().min(1).max(128).optional(),
+        at: number().int().nonnegative()
+      })
+    ).max(ADDED_ADDRESSES_MAX).optional()
+  });
+  strictObject({
+    outcome: _enum(["reached", "other-key", "no-answer", "not-an-address", "no-route"]),
+    at: dialAddressSchema.optional()
   });
   strictObject({
     /** The address that answered last, dialed first. */
@@ -206421,6 +207018,14 @@ ${FRAME_KEYBOARD_SCRIPT}
        * waits for an update there (docs/view.md, "A first mate on an older version").
        */
       devicesNeedUpdateThere: literal(true).optional(),
+      /**
+       * This computer dials the first mate at addresses it keeps, rather than
+       * only through that computer's own SSH, so while it is out of reach
+       * Settings -> Devices offers Reach it at another address (docs/view.md,
+       * "Out of reach: another address"). Absent when Can control your first
+       * mate is off: the home refuses this window's hello at every address.
+       */
+      reachesAnother: literal(true).optional(),
       /**
        * The first mate there does not answer Settings -> Secrets from a view
        * (the `secrets-from-a-view` contract change), so Secrets says to update

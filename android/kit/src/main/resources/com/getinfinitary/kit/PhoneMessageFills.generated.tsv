@@ -4208,6 +4208,18 @@ settingsControllingLeaveNamed	name
 settingsControllingLeaveRunsWork	name	
 settingsControllingLeaving		
 settingsControllingNewLink		
+settingsControllingReachFailed		
+settingsControllingReachHint	name,port	
+settingsControllingReachLabel	name	
+settingsControllingReachNoAnswer	address	
+settingsControllingReachNoRoute	name	
+settingsControllingReachNotAddress		
+settingsControllingReachOpen	name	
+settingsControllingReachOtherKey	address,name	
+settingsControllingReachPlaceholder		
+settingsControllingReachReached	address,name	
+settingsControllingReachTry		
+settingsControllingReachTrying		
 settingsControllingSay	name	
 settingsControllingStay		
 settingsControllingWorkGoes	name	
@@ -4324,6 +4336,11 @@ settingsDevicesAddOtherWays
 settingsDevicesAddPhone		
 settingsDevicesAddUser		
 settingsDevicesAddWays		
+settingsDevicesAddedBy	device,when	
+settingsDevicesAddedLabel		
+settingsDevicesAddedRemoveFailed		
+settingsDevicesAddedRemoveNamed	address	
+settingsDevicesAddedSay	home	
 settingsDevicesAddingDetail	address	
 settingsDevicesAddressAddSay	sshOn	
 settingsDevicesAddressAddSayAs	sshOn,user	
