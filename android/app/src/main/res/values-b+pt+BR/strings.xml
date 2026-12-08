@@ -3925,6 +3925,7 @@
     <string name="placeOther">O outro computador</string>
     <string name="placePremiumModelWait">Aguardando: %1$s, o modelo indicado para esta tarefa, agora está em Premium, e Premium não foi pedido. O trabalho existente fica onde começou.</string>
     <string name="placeRunningAs">Rodando como %1$s</string>
+    <string name="placeSourceHomeWait">Aguardando o trabalho de %2$s voltar de %1$s. Ela começa sozinha assim que esse trabalho for salvo.</string>
     <string name="placeTaskWait">“%1$s”: %2$s</string>
     <string name="placeThisComputer">este computador</string>
     <string name="placeUseOnNoneHere">Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → Inteligência.</string>

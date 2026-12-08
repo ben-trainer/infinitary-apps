@@ -3671,6 +3671,7 @@
     <string name="placeOther">Máy tính kia</string>
     <string name="placePremiumModelWait">Đang chờ: %1$s, mô hình được chỉ định cho tác vụ này, hiện ở mức Cao cấp trong khi mức Cao cấp chưa được yêu cầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeRunningAs">Đang chạy dưới tên người dùng %1$s</string>
+    <string name="placeSourceHomeWait">Đang chờ công việc của %2$s được đưa về từ %1$s. Nó tự bắt đầu ngay khi công việc đó được lưu.</string>
     <string name="placeTaskWait">“%1$s”: %2$s</string>
     <string name="placeThisComputer">máy tính này</string>
     <string name="placeUseOnNoneHere">Không có tài khoản nào trên máy tính này được phép chạy công việc của dự án này. Hãy thêm dự án vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.</string>

@@ -21898,7 +21898,7 @@ ${events}` : prompt;
     words: string(),
     /**
      * The words as a fact, worded where they are shown; `words` is its English
-     * (docs/i18n.md, "Saved facts"). Only the premium-model and Use on waits carry one yet.
+     * (docs/i18n.md, "Saved facts"). Only the premium-model, Use on and source-home waits carry one yet.
      */
     said: saidPartSchema.optional(),
     /** When this kind of placement wait began; unchanged by fresh resource readings. */

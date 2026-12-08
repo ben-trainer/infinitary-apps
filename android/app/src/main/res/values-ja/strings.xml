@@ -3671,6 +3671,7 @@
     <string name="placeOther">別のコンピューター</string>
     <string name="placePremiumModelWait">待機中: このタスクに指定されたモデル %1$s が今はプレミアムに置かれていますが、プレミアムは頼まれていません。既存の作業は始まった場所に残ります。</string>
     <string name="placeRunningAs">%1$s として実行</string>
+    <string name="placeSourceHomeWait">%1$s から %2$s の作業が戻るのを待っています。その作業が保存されると自動で始まります。</string>
     <string name="placeTaskWait">「%1$s」: %2$s</string>
     <string name="placeThisComputer">このコンピューター</string>
     <string name="placeUseOnNoneHere">このコンピュータには、このプロジェクトの作業を実行できるアカウントがありません。設定 → インテリジェンス で、どれかのアカウントの使用先にこのプロジェクトを加えてください。</string>

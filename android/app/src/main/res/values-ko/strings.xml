@@ -3671,6 +3671,7 @@
     <string name="placeOther">다른 컴퓨터</string>
     <string name="placePremiumModelWait">대기 중: 이 작업에 지정된 모델 %1$s이(가) 지금 프리미엄에 있지만, 프리미엄은 요청되지 않았어요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeRunningAs">%1$s(으)로 실행</string>
+    <string name="placeSourceHomeWait">%1$s에서 %2$s의 작업이 돌아오기를 기다리는 중입니다. 그 작업이 저장되면 저절로 시작합니다.</string>
     <string name="placeTaskWait">\"%1$s\": %2$s</string>
     <string name="placeThisComputer">이 컴퓨터</string>
     <string name="placeUseOnNoneHere">이 컴퓨터에는 이 프로젝트의 작업을 실행할 수 있는 계정이 없습니다. 설정 → 지능에서 계정의 사용 범위에 이 프로젝트를 추가하세요.</string>

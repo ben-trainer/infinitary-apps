@@ -79263,6 +79263,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Running as ${user}`;
   }
+  function placeSourceHomeWait(input2) {
+    const computer = input2.computer;
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: يعود عمل ${task} من ${computer}. تبدأ من تلقاء نفسها بعد حفظ ذلك العمل.`;
+      case "de":
+        return `Wartet, bis die Arbeit von ${task} von ${computer} zurückkommt. Sie startet von selbst, sobald diese Arbeit gesichert ist.`;
+      case "es":
+        return `Esperando a que el trabajo de ${task} vuelva desde ${computer}. Empieza sola en cuanto ese trabajo quede guardado.`;
+      case "fr":
+        return `En attente du retour du travail de ${task} depuis ${computer}. Elle démarre d’elle-même dès que ce travail est enregistré.`;
+      case "ja":
+        return `${computer} から ${task} の作業が戻るのを待っています。その作業が保存されると自動で始まります。`;
+      case "ko":
+        return `${computer}에서 ${task}의 작업이 돌아오기를 기다리는 중입니다. 그 작업이 저장되면 저절로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando o trabalho de ${task} voltar de ${computer}. Ela começa sozinha assim que esse trabalho for salvo.`;
+      case "ru":
+        return `Ожидание: работа задачи ${task} возвращается с компьютера ${computer}. Задача начнётся сама, как только эта работа будет сохранена.`;
+      case "vi":
+        return `Đang chờ công việc của ${task} được đưa về từ ${computer}. Nó tự bắt đầu ngay khi công việc đó được lưu.`;
+      case "zh-Hans":
+        return `等待 ${task} 的工作从 ${computer} 传回。这项工作保存后，它会自动开始。`;
+      case "zh-Hant":
+        return `等待 ${task} 的工作從 ${computer} 傳回。這項工作儲存後，它會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ${task}'š ŵöŕķ ţö çöɱé ƀáçķ ƒŕöɱ ${computer}. Îţ šţáŕţš ƀý îţšéļƒ öñçé ţĥáţ ŵöŕķ îš šáṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for ‬${task}‮'s work to come back from ‬${computer}‮. It starts by itself once that work is saved.‬`;
+    }
+    return `Waiting for ${task}'s work to come back from ${computer}. It starts by itself once that work is saved.`;
+  }
   function placeTaskWait(input2) {
     const title = input2.title;
     const wait = input2.wait;
@@ -188697,6 +188730,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeOther,
     placePremiumModelWait,
     placeRunningAs,
+    placeSourceHomeWait,
     placeTaskWait,
     placeThisComputer,
     placeUseOnNoneHere,
@@ -194030,6 +194064,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeOther": [],
     "placePremiumModelWait": ["model"],
     "placeRunningAs": ["user"],
+    "placeSourceHomeWait": ["computer", "task"],
     "placeTaskWait": ["title", "wait"],
     "placeThisComputer": [],
     "placeUseOnNoneHere": [],
@@ -214745,7 +214780,7 @@ ${startersHtml()}`;
     words: string(),
     /**
      * The words as a fact, worded where they are shown; `words` is its English
-     * (docs/i18n.md, "Saved facts"). Only the premium-model and Use on waits carry one yet.
+     * (docs/i18n.md, "Saved facts"). Only the premium-model, Use on and source-home waits carry one yet.
      */
     said: saidPartSchema.optional(),
     /** When this kind of placement wait began; unchanged by fresh resource readings. */

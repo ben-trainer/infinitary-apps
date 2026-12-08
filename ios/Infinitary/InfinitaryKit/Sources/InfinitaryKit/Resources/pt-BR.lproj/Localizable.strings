@@ -3288,6 +3288,7 @@
 "placeOther" = "O outro computador";
 "placePremiumModelWait" = "Aguardando: %1$@, o modelo indicado para esta tarefa, agora está em Premium, e Premium não foi pedido. O trabalho existente fica onde começou.";
 "placeRunningAs" = "Rodando como %1$@";
+"placeSourceHomeWait" = "Aguardando o trabalho de %2$@ voltar de %1$@. Ela começa sozinha assim que esse trabalho for salvo.";
 "placeTaskWait" = "“%1$@”: %2$@";
 "placeThisComputer" = "este computador";
 "placeUseOnNoneHere" = "Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → Inteligência.";

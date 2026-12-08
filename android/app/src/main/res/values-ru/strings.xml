@@ -4052,6 +4052,7 @@
     <string name="placeOther">Другой компьютер</string>
     <string name="placePremiumModelWait">Ожидание: модель %1$s, указанная для этой задачи, теперь на уровне «Премиум», а премиум не запрашивался. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeRunningAs">Работает как %1$s</string>
+    <string name="placeSourceHomeWait">Ожидание: работа задачи %2$s возвращается с компьютера %1$s. Задача начнётся сама, как только эта работа будет сохранена.</string>
     <string name="placeTaskWait">«%1$s»: %2$s</string>
     <string name="placeThisComputer">этот компьютер</string>
     <string name="placeUseOnNoneHere">Ни один аккаунт на этом компьютере не может выполнять работу этого проекта. Добавьте проект в «Использовать в» у аккаунта в разделе Настройки → Интеллект.</string>

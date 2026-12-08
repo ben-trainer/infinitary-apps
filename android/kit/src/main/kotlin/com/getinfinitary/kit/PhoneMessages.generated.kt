@@ -3420,6 +3420,7 @@ object PhoneMessages {
     fun `placeOther`(): String = PhoneWords.format("placeOther", listOf())
     fun `placePremiumModelWait`(`model`: String): String = PhoneWords.format("placePremiumModelWait", listOf(`model`))
     fun `placeRunningAs`(`user`: String): String = PhoneWords.format("placeRunningAs", listOf(`user`))
+    fun `placeSourceHomeWait`(`computer`: String, `task`: String): String = PhoneWords.format("placeSourceHomeWait", listOf(`computer`, `task`))
     fun `placeTaskWait`(`title`: String, `wait`: String): String = PhoneWords.format("placeTaskWait", listOf(`title`, `wait`))
     fun `placeThisComputer`(): String = PhoneWords.format("placeThisComputer", listOf())
     fun `placeUseOnNoneHere`(): String = PhoneWords.format("placeUseOnNoneHere", listOf())

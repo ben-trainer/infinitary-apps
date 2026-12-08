@@ -3798,6 +3798,7 @@
     <string name="placeOther">The other computer</string>
     <string name="placePremiumModelWait">Waiting: %1$s, the model named for this task, is now at Premium, and premium was not asked for. Existing work stays where it started.</string>
     <string name="placeRunningAs">Running as %1$s</string>
+    <string name="placeSourceHomeWait">Waiting for %2$s\'s work to come back from %1$s. It starts by itself once that work is saved.</string>
     <string name="placeTaskWait">\"%1$s\": %2$s</string>
     <string name="placeThisComputer">this computer</string>
     <string name="placeUseOnNoneHere">No account on this computer may run this project\'s work. Add the project to an account\'s Use on in Settings → Intelligence.</string>

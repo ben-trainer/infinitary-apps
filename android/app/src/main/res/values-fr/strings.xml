@@ -3925,6 +3925,7 @@
     <string name="placeOther">L’autre ordinateur</string>
     <string name="placePremiumModelWait">En attente : %1$s, le modèle indiqué pour cette tâche, est désormais en Premium, et Premium n’a pas été demandé. Le travail existant reste là où il a commencé.</string>
     <string name="placeRunningAs">Sous l’utilisateur %1$s</string>
+    <string name="placeSourceHomeWait">En attente du retour du travail de %2$s depuis %1$s. Elle démarre d’elle-même dès que ce travail est enregistré.</string>
     <string name="placeTaskWait">« %1$s » : %2$s</string>
     <string name="placeThisComputer">cet ordinateur</string>
     <string name="placeUseOnNoneHere">Aucun compte de cet ordinateur ne peut faire tourner le travail de ce projet. Ajoutez le projet au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.</string>

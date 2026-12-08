@@ -3288,6 +3288,7 @@
 "placeOther" = "The other computer";
 "placePremiumModelWait" = "Waiting: %1$@, the model named for this task, is now at Premium, and premium was not asked for. Existing work stays where it started.";
 "placeRunningAs" = "Running as %1$@";
+"placeSourceHomeWait" = "Waiting for %2$@'s work to come back from %1$@. It starts by itself once that work is saved.";
 "placeTaskWait" = "\"%1$@\": %2$@";
 "placeThisComputer" = "this computer";
 "placeUseOnNoneHere" = "No account on this computer may run this project's work. Add the project to an account's Use on in Settings → Intelligence.";
