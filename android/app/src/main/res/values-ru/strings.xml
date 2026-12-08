@@ -1820,6 +1820,7 @@
     <string name="devicesPackageOnlyUpdate">Если там работает пакет Infinitary для Ubuntu на Ubuntu 24.04 или 26.04, обновите его через «Удаленный вход» в разделе «Устройства» на компьютере, где живёт ваш старпом. «Удаленный вход» может запросить пароль от аккаунта на том компьютере. В остальных случаях обновите Infinitary на том компьютере.</string>
     <string name="devicesPackageOrderCard">На нём работает пакет Infinitary для Ubuntu. Кнопка «Обновить» запросит здесь, в разделе «Устройства», пароль от аккаунта на том компьютере, а затем установит новый пакет через это подключение, без функции «Удаленный вход».</string>
     <string name="devicesPackageOrderMatch">На нём работает пакет Infinitary для Ubuntu. Кнопка «Синхронизировать» запросит пароль от аккаунта на том компьютере, а затем установит новый пакет через это подключение, без функции «Удаленный вход».</string>
+    <string name="devicesPhoneTailscaleOnlyPhone">Только сам сопряжённый телефон сообщает, в Tailscale ли он.</string>
     <string name="devicesReachAskAgain">Затем спросите снова.</string>
     <string name="devicesReachCheck">Проверьте адрес и что компьютер включён. Оба компьютера должны быть в одной сети или частной сети, например Tailscale.</string>
     <string name="devicesReachCheckNoKey">Убедитесь, что на порту %1$s работает SSH-сервер, а не другая служба.</string>
@@ -5383,6 +5384,8 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">Этот компьютер</string>
     <string name="settingsDevicesThisComputerAloneDetail">Другие ваши устройства появятся, когда компьютер %1$s ответит.</string>
+    <string name="settingsDevicesTailscalePhoneInApp">В Tailscale в Infinitary.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">Включите его в Infinitary на устройстве %1$s: Настройки, Устройства.</string>
     <string name="settingsDevicesTryAgain">Повторить</string>
     <string name="settingsDevicesTryAgainFailed">Не удалось повторить.</string>
     <string name="settingsDevicesTryAgainNamed">Снова попробовать связаться с компьютером %1$s</string>

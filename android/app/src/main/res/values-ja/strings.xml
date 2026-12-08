@@ -1637,6 +1637,7 @@
     <string name="devicesPackageOnlyUpdate">Ubuntu 24.04 または 26.04 で Infinitary の Ubuntu パッケージを使っている場合は、一等航海士がいるコンピューターの「デバイス」から「リモートログイン」経由でアップデートしてください。「リモートログイン」では、そのコンピューターのアカウントのパスワードを求められることがあります。それ以外の場合は、そのコンピューターで Infinitary をアップデートしてください。</string>
     <string name="devicesPackageOrderCard">Infinitary の Ubuntu パッケージを使っています。「アップデート」は、この「デバイス」でそのコンピューターのアカウントのパスワードを求め、この接続で新しいパッケージをインストールします。「リモートログイン」は使いません。</string>
     <string name="devicesPackageOrderMatch">Infinitary の Ubuntu パッケージを使っています。「合わせる」はそのコンピューターのアカウントのパスワードを求め、この接続で新しいパッケージをインストールします。「リモートログイン」は使いません。</string>
+    <string name="devicesPhoneTailscaleOnlyPhone">電話のTailscaleの状態は、ペアリングされたその電話だけが伝えます。</string>
     <string name="devicesReachAskAgain">その後、もう一度頼んでください。</string>
     <string name="devicesReachCheck">アドレスと、電源が入っていることを確認してください。両方のコンピューターが同じネットワーク、または Tailscale などの同じプライベートネットワークにある必要があります。</string>
     <string name="devicesReachCheckNoKey">ポート %1$s が別のサービスではなく、その SSH サーバーであることを確認してください。</string>
@@ -4867,6 +4868,8 @@
     <string name="settingsDevicesUpdate">更新</string>
     <string name="settingsDevicesUpdateFailed">そちらの Infinitary を更新できませんでした。</string>
     <string name="settingsDevicesVersionMark">Infinitary %1$s</string>
+    <string name="settingsDevicesTailscalePhoneInApp">InfinitaryでTailscaleに参加しています。</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">%1$sのInfinitaryで、設定のデバイスからオンにしてください。</string>
     <plurals name="settingsDevicesWayCount">
         <item quantity="other">%1$s台のコンピューター</item>
     </plurals>

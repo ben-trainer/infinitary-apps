@@ -171,6 +171,7 @@ enum class PhoneRequest(val raw: String) {
     `homeUpdateInstall`("inf:home-update:install"),
     `homeUpdateLater`("inf:home-update:later"),
     `devicesPush`("inf:devices:push"),
+    `devicesPhoneTailscale`("inf:devices:phone-tailscale"),
     `takeBack`("inf:conversation:take-back"),
     `crewGrouping`("inf:settings:crew-grouping:get"),
     `crewGroupingSet`("inf:settings:crew-grouping:set"),

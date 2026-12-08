@@ -1637,6 +1637,7 @@
     <string name="devicesPackageOnlyUpdate">Ubuntu 24.04 또는 26.04에서 Infinitary의 Ubuntu 패키지를 쓰고 있다면, 일등항해사가 있는 컴퓨터의 기기에서 원격 로그인으로 업데이트하세요. 원격 로그인은 그 컴퓨터 계정의 암호를 물어볼 수 있어요. 그렇지 않다면 그 컴퓨터에서 Infinitary를 업데이트하세요.</string>
     <string name="devicesPackageOrderCard">Infinitary의 Ubuntu 패키지를 쓰고 있어요. 업데이트하면 여기 기기에서 그 컴퓨터 계정의 암호를 묻고, 원격 로그인 없이 이 연결로 새 패키지를 설치해요.</string>
     <string name="devicesPackageOrderMatch">Infinitary의 Ubuntu 패키지를 쓰고 있어요. 맞추기는 그 컴퓨터 계정의 암호를 묻고, 원격 로그인 없이 이 연결로 새 패키지를 설치해요.</string>
+    <string name="devicesPhoneTailscaleOnlyPhone">휴대폰의 Tailscale 상태는 페어링된 그 휴대폰만 알릴 수 있습니다.</string>
     <string name="devicesReachAskAgain">그런 다음 다시 요청하세요.</string>
     <string name="devicesReachCheck">주소와 전원이 켜져 있는지 확인하세요. 두 컴퓨터가 같은 네트워크나 Tailscale 같은 같은 사설 네트워크에 있어야 해요.</string>
     <string name="devicesReachCheckNoKey">포트 %1$s가 다른 서비스가 아니라 그 컴퓨터의 SSH 서버인지 확인하세요.</string>
@@ -4867,6 +4868,8 @@
     <string name="settingsDevicesUpdate">업데이트</string>
     <string name="settingsDevicesUpdateFailed">그곳의 Infinitary를 업데이트할 수 없어요.</string>
     <string name="settingsDevicesVersionMark">Infinitary %1$s</string>
+    <string name="settingsDevicesTailscalePhoneInApp">Infinitary에서 Tailscale에 있습니다.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">%1$s의 Infinitary에서 설정, 기기에서 켜세요.</string>
     <plurals name="settingsDevicesWayCount">
         <item quantity="other">컴퓨터 %1$s대</item>
     </plurals>

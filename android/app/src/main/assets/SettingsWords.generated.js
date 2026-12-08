@@ -19464,6 +19464,55 @@ ${events}` : prompt;
     until: number().optional()
   });
   const updateLetGoSchema = object({ tasks: array(string()) });
+  const tailscaleStateSchema = _enum(["off", "starting", "needs-login", "running", "error"]);
+  strictObject({
+    nodeName: string().max(255).optional(),
+    dnsName: string().max(255).optional(),
+    loginName: string().max(255).optional(),
+    displayName: string().max(255).optional(),
+    tailscaleIP: string().max(64).optional()
+  });
+  const tailscaleStatusSchema = strictObject({
+    enabled: boolean(),
+    state: tailscaleStateSchema,
+    available: boolean(),
+    authUrl: string().max(2048).optional(),
+    account: string().max(255).optional(),
+    tailnet: string().max(255).optional(),
+    deviceName: string().max(255).optional(),
+    dnsName: string().max(255).optional(),
+    ips: array(string().max(64)).max(8),
+    keyExpiry: string().max(64).optional(),
+    magicDnsEnabled: boolean().optional(),
+    httpsEnabled: boolean().optional(),
+    certDomains: array(string().max(255)).max(8).optional(),
+    error: string().max(500).optional()
+  });
+  strictObject({
+    privateNetwork: boolean()
+  });
+  const phoneTailscaleSchema = strictObject({
+    inApp: boolean(),
+    privateNetwork: boolean()
+  });
+  strictObject({
+    deviceId: string().min(1).max(64),
+    status: tailscaleStatusSchema,
+    needsUpdate: literal(true).optional(),
+    /** It holds a private-network address of its own (`computer-private-network`). */
+    privateNetwork: literal(true).optional()
+  });
+  ({
+    "inf:tailscale:status": {
+      request: tuple([])
+    },
+    "inf:tailscale:set": {
+      request: tuple([strictObject({ enabled: boolean() })])
+    },
+    "inf:tailscale:logout": {
+      request: tuple([])
+    }
+  });
   strictObject({ now: literal(true).optional() });
   object({
     currentVersion: string(),
@@ -19857,6 +19906,14 @@ ${events}` : prompt;
      * Firstmate set up there.
      */
     removal: deviceRemovalStageSchema.optional(),
+    /**
+     * A phone's own Tailscale, as it last said it while connected since this
+     * computer started (`phone-tailscale`; docs/devices.md, "Who is on
+     * Tailscale"); absent from a phone that has not said it, such as one on an
+     * older app, and from every other device. A view that does not list
+     * `phone-tailscale` is sent the list without it.
+     */
+    phoneTailscale: phoneTailscaleSchema.optional(),
     /**
      * A computer that runs work, joined again under a new key (docs/devices.md,
      * "Joined again"): the ids of earlier entries that run work, are out of

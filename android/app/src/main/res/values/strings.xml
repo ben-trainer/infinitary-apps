@@ -1698,6 +1698,7 @@
     <string name="devicesPackageOnlyUpdate">If it runs Infinitary\'s Ubuntu package on Ubuntu 24.04 or 26.04, update it over Remote Login in Devices on the computer where your first mate lives. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.</string>
     <string name="devicesPackageOrderCard">It runs Infinitary\'s Ubuntu package. Update it asks for the password of its account there, here in Devices, then installs the new package over this connection, with no Remote Login.</string>
     <string name="devicesPackageOrderMatch">It runs Infinitary\'s Ubuntu package. Match asks for the password of its account there, then installs the new package over this connection, with no Remote Login.</string>
+    <string name="devicesPhoneTailscaleOnlyPhone">A phone\'s own Tailscale is said only by that paired phone.</string>
     <string name="devicesReachAskAgain">Then ask again.</string>
     <string name="devicesReachCheck">Check its address and that it is on. Both computers need the same network or private network, such as Tailscale.</string>
     <string name="devicesReachCheckNoKey">Check that port %1$s is its SSH server and not another service.</string>
@@ -5039,6 +5040,8 @@
     <string name="settingsDevicesTryAgainFailed">Could not try again.</string>
     <string name="settingsDevicesTryAgainNamed">Try again to reach %1$s</string>
     <string name="settingsDevicesUpdate">Update</string>
+    <string name="settingsDevicesTailscalePhoneInApp">On Tailscale in Infinitary.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">Turn it on in Infinitary on %1$s, under Settings, Devices.</string>
     <string name="settingsDevicesUpdateFailed">Could not update Infinitary there.</string>
     <string name="settingsDevicesVersionMark">Infinitary %1$s</string>
     <plurals name="settingsDevicesWayCount">

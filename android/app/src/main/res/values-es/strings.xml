@@ -1759,6 +1759,7 @@
     <string name="devicesPackageOnlyUpdate">Si usa el paquete de Ubuntu de Infinitary en Ubuntu 24.04 o 26.04, actualízala por Sesión remota en Dispositivos, en la computadora donde vive tu primer oficial. Sesión remota puede pedir la contraseña de su cuenta allí. Si no, actualiza Infinitary en esa computadora.</string>
     <string name="devicesPackageOrderCard">Usa el paquete de Ubuntu de Infinitary. Actualizar pide la contraseña de su cuenta allí, aquí en Dispositivos, y luego instala el paquete nuevo por esta conexión, sin Sesión remota.</string>
     <string name="devicesPackageOrderMatch">Usa el paquete de Ubuntu de Infinitary. Igualar pide la contraseña de su cuenta allí y luego instala el paquete nuevo por esta conexión, sin Sesión remota.</string>
+    <string name="devicesPhoneTailscaleOnlyPhone">Solo ese teléfono vinculado dice si está en Tailscale.</string>
     <string name="devicesReachAskAgain">Luego vuelve a pedirlo.</string>
     <string name="devicesReachCheck">Revisa su dirección y que esté encendida. Ambas computadoras necesitan la misma red o red privada, como Tailscale.</string>
     <string name="devicesReachCheckNoKey">Revisa que el puerto %1$s sea su servidor SSH y no otro servicio.</string>
@@ -5211,6 +5212,8 @@
     <string name="settingsDevicesThisComputerAloneDetail">Tus otros dispositivos aparecen cuando %1$s responda.</string>
     <string name="settingsDevicesTryAgain">Volver a intentar</string>
     <string name="settingsDevicesTryAgainFailed">No se pudo volver a intentar.</string>
+    <string name="settingsDevicesTailscalePhoneInApp">En Tailscale dentro de Infinitary.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">Actívalo en Infinitary en %1$s, en Configuración, Dispositivos.</string>
     <string name="settingsDevicesTryAgainNamed">Volver a intentar conectar con %1$s</string>
     <string name="settingsDevicesUpdate">Actualizar</string>
     <string name="settingsDevicesUpdateFailed">No se pudo actualizar Infinitary allí.</string>

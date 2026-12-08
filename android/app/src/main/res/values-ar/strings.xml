@@ -1942,6 +1942,7 @@
     <string name="devicesPackageOnlyUpdate">إذا كان يشغّل حزمة Ubuntu من Infinitary على Ubuntu 24.04 أو 26.04، فحدّثه عبر «تسجيل الدخول عن بُعد» من الأجهزة على الحاسوب الذي يقيم عليه نائب القبطان. قد يطلب «تسجيل الدخول عن بُعد» كلمة مرور حسابه هناك. وإلا، فحدّث Infinitary على ذلك الحاسوب.</string>
     <string name="devicesPackageOrderCard">يشغّل حزمة Ubuntu من Infinitary. يطلب «تحديثه» كلمة مرور حسابه هناك، هنا في الأجهزة، ثم يثبّت الحزمة الجديدة عبر هذا الاتصال، دون «تسجيل الدخول عن بُعد».</string>
     <string name="devicesPackageOrderMatch">يشغّل حزمة Ubuntu من Infinitary. تطلب «مطابقة» كلمة مرور حسابه هناك، ثم تثبّت الحزمة الجديدة عبر هذا الاتصال، دون «تسجيل الدخول عن بُعد».</string>
+    <string name="devicesPhoneTailscaleOnlyPhone">لا يقول Tailscale الخاص بالهاتف إلا ذلك الهاتف المقترن نفسه.</string>
     <string name="devicesReachAskAgain">ثم اطلب مجددًا.</string>
     <string name="devicesReachCheck">تحقق من عنوانه ومن أنه قيد التشغيل. يحتاج الحاسوبان إلى الشبكة نفسها أو الشبكة الخاصة نفسها، مثل Tailscale.</string>
     <string name="devicesReachCheckNoKey">تحقق من أن المنفذ %1$s هو خادم SSH الخاص به وليس خدمة أخرى.</string>
@@ -5727,6 +5728,8 @@
         <item quantity="two">تنتظر مهمتاه حتى يعود.</item>
         <item quantity="few">تنتظر %1$s مهام حتى يعود.</item>
         <item quantity="many">تنتظر %1$s مهمةً حتى يعود.</item>
+    <string name="settingsDevicesTailscalePhoneInApp">على Tailscale داخل Infinitary.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">شغّله في Infinitary على %1$s، ضمن الإعدادات، الأجهزة.</string>
         <item quantity="other">تنتظر %1$s مهمة حتى يعود.</item>
     </plurals>
     <string name="settingsDevicesThisComputerAlone">هذا الحاسوب</string>

@@ -1759,6 +1759,7 @@
     <string name="devicesPackageOnlyUpdate">S’il utilise le paquet Ubuntu d’Infinitary sous Ubuntu 24.04 ou 26.04, mettez-le à jour par Session à distance dans Appareils, sur l’ordinateur où vit votre second. Session à distance peut demander le mot de passe de son compte là-bas. Sinon, mettez à jour Infinitary sur cet ordinateur.</string>
     <string name="devicesPackageOrderCard">Il utilise le paquet Ubuntu d’Infinitary. Mettre à jour demande le mot de passe de son compte là-bas, ici dans Appareils, puis installe le nouveau paquet par cette connexion, sans Session à distance.</string>
     <string name="devicesPackageOrderMatch">Il utilise le paquet Ubuntu d’Infinitary. Aligner demande le mot de passe de son compte là-bas, puis installe le nouveau paquet par cette connexion, sans Session à distance.</string>
+    <string name="devicesPhoneTailscaleOnlyPhone">Seul ce téléphone associé indique s’il est sur Tailscale.</string>
     <string name="devicesReachAskAgain">Puis redemandez.</string>
     <string name="devicesReachCheck">Vérifiez son adresse et qu’il est allumé. Les deux ordinateurs doivent partager un réseau ou un réseau privé, comme Tailscale.</string>
     <string name="devicesReachCheckNoKey">Vérifiez que le port %1$s est bien son serveur SSH et pas un autre service.</string>
@@ -5211,6 +5212,8 @@
     <string name="settingsDevicesThisComputerAloneDetail">Vos autres appareils s’affichent dès que %1$s répond.</string>
     <string name="settingsDevicesTryAgain">Réessayer</string>
     <string name="settingsDevicesTryAgainFailed">Impossible de réessayer.</string>
+    <string name="settingsDevicesTailscalePhoneInApp">Sur Tailscale dans Infinitary.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">Activez-le dans Infinitary sur %1$s, dans Réglages, Appareils.</string>
     <string name="settingsDevicesTryAgainNamed">Réessayer de joindre %1$s</string>
     <string name="settingsDevicesUpdate">Mettre à jour</string>
     <string name="settingsDevicesUpdateFailed">Impossible de mettre à jour Infinitary là-bas.</string>

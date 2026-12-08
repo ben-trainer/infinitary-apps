@@ -1637,6 +1637,7 @@
     <string name="devicesPackageOnlyUpdate">Nếu máy chạy gói Ubuntu của Infinitary trên Ubuntu 24.04 hoặc 26.04, hãy cập nhật qua Đăng nhập từ xa trong Thiết bị trên máy tính nơi thuyền phó của bạn chạy. Đăng nhập từ xa có thể yêu cầu mật khẩu của tài khoản ở đó. Nếu không, hãy cập nhật Infinitary trên chính máy tính đó.</string>
     <string name="devicesPackageOrderCard">Máy đang chạy gói Ubuntu của Infinitary. Chọn Cập nhật sẽ hỏi mật khẩu của tài khoản ở đó ngay trong Thiết bị, rồi cài đặt gói mới qua kết nối này mà không cần Đăng nhập từ xa.</string>
     <string name="devicesPackageOrderMatch">Máy đang chạy gói Ubuntu của Infinitary. Chọn Khớp sẽ hỏi mật khẩu của tài khoản ở đó, rồi cài đặt gói mới qua kết nối này mà không cần Đăng nhập từ xa.</string>
+    <string name="devicesPhoneTailscaleOnlyPhone">Chỉ chính điện thoại đã ghép nối đó mới cho biết nó có dùng Tailscale không.</string>
     <string name="devicesReachAskAgain">Sau đó hỏi lại.</string>
     <string name="devicesReachCheck">Kiểm tra địa chỉ của máy và đảm bảo máy đang bật. Cả hai máy tính cần ở cùng một mạng hoặc mạng riêng như Tailscale.</string>
     <string name="devicesReachCheckNoKey">Kiểm tra xem cổng %1$s có đúng là máy chủ SSH của máy chứ không phải dịch vụ khác hay không.</string>
@@ -4867,6 +4868,8 @@
     <string name="settingsDevicesUpdate">Cập nhật</string>
     <string name="settingsDevicesUpdateFailed">Không thể cập nhật Infinitary ở đó.</string>
     <string name="settingsDevicesVersionMark">Infinitary %1$s</string>
+    <string name="settingsDevicesTailscalePhoneInApp">Đang dùng Tailscale trong Infinitary.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">Hãy bật trong Infinitary trên %1$s, ở Cài đặt, Thiết bị.</string>
     <plurals name="settingsDevicesWayCount">
         <item quantity="other">%1$s máy tính</item>
     </plurals>

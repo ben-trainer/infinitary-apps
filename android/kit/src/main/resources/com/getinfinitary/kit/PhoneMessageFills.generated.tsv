@@ -1512,6 +1512,7 @@ devicesPackageOnlyRetry
 devicesPackageOnlyUpdate		
 devicesPackageOrderCard		
 devicesPackageOrderMatch		
+devicesPhoneTailscaleOnlyPhone		
 devicesReachAskAgain		
 devicesReachCheck		
 devicesReachCheckNoKey	port	
@@ -4520,6 +4521,8 @@ settingsDevicesWayCount	count	count
 settingsDevicesWaysCopyCommand		
 settingsDevicesWaysCopyLink		
 settingsDevicesWaysFoot		
+settingsDevicesTailscalePhoneInApp		
+settingsDevicesTailscalePhoneTurnOn	device	
 settingsDevicesWaysInternet		
 settingsDevicesWaysInternetLine		
 settingsDevicesWaysLabel		
