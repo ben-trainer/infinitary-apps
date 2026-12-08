@@ -695,6 +695,7 @@ Local repo checks and Vitest runs ask for at most 4 processors (INF-9271 part 1,
   A run that ends or dies gives its hold back.
   A run stopped while it still waits leaves the line: a small supervisor outside the run's process group ends the waiting command once the run's end closes its input.
   Inside a run its caller already declared, phone and journey gates ride that hold and the line refuses them when the outer run declared less; `check:changed`, `unit-repeats --run`, and local `vitest run` ride `INFINITARY_LOAD_HOLD` directly without asking again.
+  A hold one of those three passed on belongs to its own gate's process group, never the caller's, so the line refuses a phone or journey gate under it; a unit test that starts a Playwright run through the e2e global setup gives that run a shell with no line (`tests/helpers/noLoadLine.ts`), and it starts at once, as in CI (`tests/run-temp-root.test.ts`, `tests/run-evidence-playwright.test.ts`).
 
 Where the shell has no line, the run says so and starts at once, asking nothing else (INF-2137, the captain's "completely remove fm-placer and any fallback logic now").
 The shell has no line when the command is not on its PATH, the shell has no task channel, or the app gives the task no line, as an app older than the line does.
