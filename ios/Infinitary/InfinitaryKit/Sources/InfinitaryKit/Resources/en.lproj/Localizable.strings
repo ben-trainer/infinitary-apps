@@ -3648,7 +3648,9 @@
 "secretsApprovalSecrets" = "Secrets";
 "secretsApprovalSends" = "Sends to";
 "secretsApprovalTaskMany" = "%1$@ with these secrets, running any script";
+"secretsApprovalTaskManyOn" = "%2$@ on %1$@ with these secrets, running any script";
 "secretsApprovalTaskOne" = "%1$@ with this secret, running any script";
+"secretsApprovalTaskOneOn" = "%2$@ on %1$@ with this secret, running any script";
 "secretsApprovalTitleApp" = "Give %1$@ to Infinitary?";
 "secretsApprovalTitleProgram" = "Give %2$@ to %1$@?";
 "secretsApprovalTitleProgramOne" = "Give the %1$@ to %2$@?";
@@ -5038,7 +5040,9 @@
 "settingsSecretsAdd" = "Add secret";
 "settingsSecretsAddedWithProgram" = "Added with the program";
 "settingsSecretsAllowedForItsTask" = "Allowed for its task";
+"settingsSecretsAllowedForItsTaskOn" = "Allowed for its task on %1$@";
 "settingsSecretsAllowedForTaskRow" = "%1$@ may use it for “%2$@”";
+"settingsSecretsAllowedForTaskRowOn" = "%2$@ on %1$@ may use it for “%3$@”";
 "settingsSecretsBackupNote" = "Save an encrypted copy and a separate recovery key. Keep them apart: anyone with both can read the saved values. There is no key reset.";
 "settingsSecretsBroughtFrom" = "Brought from %1$@";
 "settingsSecretsCancel" = "Cancel";

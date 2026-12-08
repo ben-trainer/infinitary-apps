@@ -3812,7 +3812,9 @@ public enum PhoneMessages {
     public static func `secretsApprovalSecrets`() -> String { PhoneWords.format("secretsApprovalSecrets", []) }
     public static func `secretsApprovalSends`() -> String { PhoneWords.format("secretsApprovalSends", []) }
     public static func `secretsApprovalTaskMany`(`program`: String) -> String { PhoneWords.format("secretsApprovalTaskMany", [`program`]) }
+    public static func `secretsApprovalTaskManyOn`(`computer`: String, `program`: String) -> String { PhoneWords.format("secretsApprovalTaskManyOn", [`computer`, `program`]) }
     public static func `secretsApprovalTaskOne`(`program`: String) -> String { PhoneWords.format("secretsApprovalTaskOne", [`program`]) }
+    public static func `secretsApprovalTaskOneOn`(`computer`: String, `program`: String) -> String { PhoneWords.format("secretsApprovalTaskOneOn", [`computer`, `program`]) }
     public static func `secretsApprovalTitleApp`(`secrets`: String) -> String { PhoneWords.format("secretsApprovalTitleApp", [`secrets`]) }
     public static func `secretsApprovalTitleProgram`(`program`: String, `secrets`: String) -> String { PhoneWords.format("secretsApprovalTitleProgram", [`program`, `secrets`]) }
     public static func `secretsApprovalTitleProgramOne`(`name`: String, `program`: String) -> String { PhoneWords.format("secretsApprovalTitleProgramOne", [`name`, `program`]) }
@@ -5238,7 +5240,9 @@ public enum PhoneMessages {
     public static func `settingsSecretsAdd`() -> String { PhoneWords.format("settingsSecretsAdd", []) }
     public static func `settingsSecretsAddedWithProgram`() -> String { PhoneWords.format("settingsSecretsAddedWithProgram", []) }
     public static func `settingsSecretsAllowedForItsTask`() -> String { PhoneWords.format("settingsSecretsAllowedForItsTask", []) }
+    public static func `settingsSecretsAllowedForItsTaskOn`(`computer`: String) -> String { PhoneWords.format("settingsSecretsAllowedForItsTaskOn", [`computer`]) }
     public static func `settingsSecretsAllowedForTaskRow`(`program`: String, `task`: String) -> String { PhoneWords.format("settingsSecretsAllowedForTaskRow", [`program`, `task`]) }
+    public static func `settingsSecretsAllowedForTaskRowOn`(`computer`: String, `program`: String, `task`: String) -> String { PhoneWords.format("settingsSecretsAllowedForTaskRowOn", [`computer`, `program`, `task`]) }
     public static func `settingsSecretsBackupNote`() -> String { PhoneWords.format("settingsSecretsBackupNote", []) }
     public static func `settingsSecretsBroughtFrom`(`tool`: String) -> String { PhoneWords.format("settingsSecretsBroughtFrom", [`tool`]) }
     public static func `settingsSecretsCancel`() -> String { PhoneWords.format("settingsSecretsCancel", []) }
@@ -10275,7 +10279,9 @@ extension PhoneWords {
         "secretsApprovalSecrets": [],
         "secretsApprovalSends": [],
         "secretsApprovalTaskMany": ["program"],
+        "secretsApprovalTaskManyOn": ["computer", "program"],
         "secretsApprovalTaskOne": ["program"],
+        "secretsApprovalTaskOneOn": ["computer", "program"],
         "secretsApprovalTitleApp": ["secrets"],
         "secretsApprovalTitleProgram": ["program", "secrets"],
         "secretsApprovalTitleProgramOne": ["name", "program"],
@@ -11701,7 +11707,9 @@ extension PhoneWords {
         "settingsSecretsAdd": [],
         "settingsSecretsAddedWithProgram": [],
         "settingsSecretsAllowedForItsTask": [],
+        "settingsSecretsAllowedForItsTaskOn": ["computer"],
         "settingsSecretsAllowedForTaskRow": ["program", "task"],
+        "settingsSecretsAllowedForTaskRowOn": ["computer", "program", "task"],
         "settingsSecretsBackupNote": [],
         "settingsSecretsBroughtFrom": ["tool"],
         "settingsSecretsCancel": [],

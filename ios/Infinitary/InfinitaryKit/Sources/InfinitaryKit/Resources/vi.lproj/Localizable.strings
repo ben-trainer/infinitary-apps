@@ -3648,7 +3648,9 @@
 "secretsApprovalSecrets" = "Các bí mật";
 "secretsApprovalSends" = "Gửi tới";
 "secretsApprovalTaskMany" = "%1$@ cùng các bí mật này, chạy bất kỳ tập lệnh nào";
+"secretsApprovalTaskManyOn" = "%2$@ trên %1$@ cùng các bí mật này, chạy bất kỳ tập lệnh nào";
 "secretsApprovalTaskOne" = "%1$@ cùng bí mật này, chạy bất kỳ tập lệnh nào";
+"secretsApprovalTaskOneOn" = "%2$@ trên %1$@ cùng bí mật này, chạy bất kỳ tập lệnh nào";
 "secretsApprovalTitleApp" = "Cấp %1$@ cho Infinitary?";
 "secretsApprovalTitleProgram" = "Cấp %2$@ cho %1$@?";
 "secretsApprovalTitleProgramOne" = "Cấp %1$@ cho %2$@?";
@@ -5038,7 +5040,9 @@
 "settingsSecretsAdd" = "Thêm bí mật";
 "settingsSecretsAddedWithProgram" = "Được thêm cùng chương trình";
 "settingsSecretsAllowedForItsTask" = "Được cho phép cho tác vụ của nó";
+"settingsSecretsAllowedForItsTaskOn" = "Được cho phép cho tác vụ của nó trên %1$@";
 "settingsSecretsAllowedForTaskRow" = "%1$@ có thể dùng mục này cho “%2$@”";
+"settingsSecretsAllowedForTaskRowOn" = "%2$@ trên %1$@ có thể dùng mục này cho “%3$@”";
 "settingsSecretsBackupNote" = "Lưu một bản sao đã mã hóa và một khóa khôi phục riêng biệt. Hãy cất giữ tách riêng: bất kỳ ai có cả hai đều có thể đọc các giá trị đã lưu. Không thể đặt lại khóa.";
 "settingsSecretsBroughtFrom" = "Chuyển từ %1$@";
 "settingsSecretsCancel" = "Hủy";

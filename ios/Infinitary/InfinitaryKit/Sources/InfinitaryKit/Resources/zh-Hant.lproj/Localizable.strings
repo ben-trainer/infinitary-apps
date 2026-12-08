@@ -3648,7 +3648,9 @@
 "secretsApprovalSecrets" = "機密";
 "secretsApprovalSends" = "傳送到";
 "secretsApprovalTaskMany" = "使用這些機密的 %1$@，可執行任何指令碼";
+"secretsApprovalTaskManyOn" = "%1$@ 上使用這些機密的 %2$@，可執行任何指令碼";
 "secretsApprovalTaskOne" = "使用此機密的 %1$@，可執行任何指令碼";
+"secretsApprovalTaskOneOn" = "%1$@ 上使用此機密的 %2$@，可執行任何指令碼";
 "secretsApprovalTitleApp" = "把 %1$@ 交給 Infinitary？";
 "secretsApprovalTitleProgram" = "將 %2$@ 交給 %1$@？";
 "secretsApprovalTitleProgramOne" = "將 %1$@ 交給 %2$@？";
@@ -5038,7 +5040,9 @@
 "settingsSecretsAdd" = "新增機密";
 "settingsSecretsAddedWithProgram" = "隨程式一起新增";
 "settingsSecretsAllowedForItsTask" = "已為其任務允許";
+"settingsSecretsAllowedForItsTaskOn" = "已在 %1$@ 上為其任務允許";
 "settingsSecretsAllowedForTaskRow" = "%1$@ 可在「%2$@」中使用";
+"settingsSecretsAllowedForTaskRowOn" = "%1$@ 上的 %2$@ 可在「%3$@」中使用";
 "settingsSecretsBackupNote" = "儲存一份加密副本和另外存放的復原金鑰。請把兩者分開保管：同時擁有兩者的人就能讀取儲存的值。金鑰無法重設。";
 "settingsSecretsBroughtFrom" = "從 %1$@ 匯入";
 "settingsSecretsCancel" = "取消";

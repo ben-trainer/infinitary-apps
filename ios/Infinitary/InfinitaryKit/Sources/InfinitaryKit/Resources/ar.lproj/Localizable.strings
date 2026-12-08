@@ -3648,7 +3648,9 @@
 "secretsApprovalSecrets" = "الأسرار";
 "secretsApprovalSends" = "يرسل إلى";
 "secretsApprovalTaskMany" = "%1$@ مع هذه الأسرار، مهما كان البرنامج النصي";
+"secretsApprovalTaskManyOn" = "%2$@ على %1$@ مع هذه الأسرار، مهما كان البرنامج النصي";
 "secretsApprovalTaskOne" = "%1$@ مع هذا السر، مهما كان البرنامج النصي";
+"secretsApprovalTaskOneOn" = "%2$@ على %1$@ مع هذا السر، مهما كان البرنامج النصي";
 "secretsApprovalTitleApp" = "هل تعطي %1$@ إلى Infinitary؟";
 "secretsApprovalTitleProgram" = "هل تعطي %2$@ إلى %1$@؟";
 "secretsApprovalTitleProgramOne" = "هل تعطي %1$@ إلى %2$@؟";
@@ -5038,7 +5040,9 @@
 "settingsSecretsAdd" = "إضافة سر";
 "settingsSecretsAddedWithProgram" = "أُضيف مع البرنامج";
 "settingsSecretsAllowedForItsTask" = "مسموح لمهمته";
+"settingsSecretsAllowedForItsTaskOn" = "مسموح لمهمته على %1$@";
 "settingsSecretsAllowedForTaskRow" = "يمكن لـ %1$@ استخدامه في «%2$@»";
+"settingsSecretsAllowedForTaskRowOn" = "يمكن لـ %2$@ على %1$@ استخدامه في «%3$@»";
 "settingsSecretsBackupNote" = "احفظ نسخة مشفّرة ومفتاح استرداد منفصلًا. أبقهما منفصلين: يستطيع أي شخص يملكهما معًا قراءة القيم المحفوظة. لا يمكن إعادة تعيين المفتاح.";
 "settingsSecretsBroughtFrom" = "جُلب من %1$@";
 "settingsSecretsCancel" = "إلغاء";

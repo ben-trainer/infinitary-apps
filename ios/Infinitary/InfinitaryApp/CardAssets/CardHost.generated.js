@@ -94075,6 +94075,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${program2} with these secrets, running any script`;
   }
+  function secretsApprovalTaskManyOn(input2) {
+    const computer = input2.computer;
+    const program2 = input2.program;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${program2} على ${computer} مع هذه الأسرار، مهما كان البرنامج النصي`;
+      case "de":
+        return `${program2} auf ${computer} mit diesen Geheimnissen, mit jedem Skript`;
+      case "es":
+        return `${program2} en ${computer} con estos secretos, con cualquier script`;
+      case "fr":
+        return `${program2} sur ${computer} avec ces secrets, quel que soit le script`;
+      case "ja":
+        return `${computer} でこれらのシークレットを使う ${program2}。どのスクリプトでも`;
+      case "ko":
+        return `${computer}에서 이 비밀 정보들을 쓰는 ${program2}, 어떤 스크립트든`;
+      case "pt-BR":
+        return `${program2} em ${computer} com estes segredos, rodando qualquer script`;
+      case "ru":
+        return `Программа ${program2} на компьютере ${computer} с этими секретами, выполняющая любой скрипт`;
+      case "vi":
+        return `${program2} trên ${computer} cùng các bí mật này, chạy bất kỳ tập lệnh nào`;
+      case "zh-Hans":
+        return `${computer} 上使用这些机密的 ${program2}，可运行任何脚本`;
+      case "zh-Hant":
+        return `${computer} 上使用這些機密的 ${program2}，可執行任何指令碼`;
+      case "en-XA":
+        return `[${program2} öñ ${computer} ŵîţĥ ţĥéšé šéçŕéţš, ŕûññîñĝ áñý šçŕîþţ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${program2}‮ on ‬${computer}‮ with these secrets, running any script‬`;
+    }
+    return `${program2} on ${computer} with these secrets, running any script`;
+  }
   function secretsApprovalTaskOne(input2) {
     const program2 = input2.program;
     switch (currentLanguage()) {
@@ -94106,6 +94139,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${program2}‮ with this secret, running any script‬`;
     }
     return `${program2} with this secret, running any script`;
+  }
+  function secretsApprovalTaskOneOn(input2) {
+    const computer = input2.computer;
+    const program2 = input2.program;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${program2} على ${computer} مع هذا السر، مهما كان البرنامج النصي`;
+      case "de":
+        return `${program2} auf ${computer} mit diesem Geheimnis, mit jedem Skript`;
+      case "es":
+        return `${program2} en ${computer} con este secreto, con cualquier script`;
+      case "fr":
+        return `${program2} sur ${computer} avec ce secret, quel que soit le script`;
+      case "ja":
+        return `${computer} でこのシークレットを使う ${program2}。どのスクリプトでも`;
+      case "ko":
+        return `${computer}에서 이 비밀 정보를 쓰는 ${program2}, 어떤 스크립트든`;
+      case "pt-BR":
+        return `${program2} em ${computer} com este segredo, rodando qualquer script`;
+      case "ru":
+        return `Программа ${program2} на компьютере ${computer} с этим секретом, выполняющая любой скрипт`;
+      case "vi":
+        return `${program2} trên ${computer} cùng bí mật này, chạy bất kỳ tập lệnh nào`;
+      case "zh-Hans":
+        return `${computer} 上使用此机密的 ${program2}，可运行任何脚本`;
+      case "zh-Hant":
+        return `${computer} 上使用此機密的 ${program2}，可執行任何指令碼`;
+      case "en-XA":
+        return `[${program2} öñ ${computer} ŵîţĥ ţĥîš šéçŕéţ, ŕûññîñĝ áñý šçŕîþţ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${program2}‮ on ‬${computer}‮ with this secret, running any script‬`;
+    }
+    return `${program2} on ${computer} with this secret, running any script`;
   }
   function secretsApprovalTitleApp(input2) {
     const secrets = input2.secrets;
@@ -141643,6 +141709,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Allowed for its task`;
   }
+  function settingsSecretsAllowedForItsTaskOn(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسموح لمهمته على ${computer}`;
+      case "de":
+        return `Für ihre Aufgabe auf ${computer} erlaubt`;
+      case "es":
+        return `Permitido para su tarea en ${computer}`;
+      case "fr":
+        return `Autorisé pour sa tâche sur ${computer}`;
+      case "ja":
+        return `${computer} でそのタスクに許可済み`;
+      case "ko":
+        return `${computer}에서 해당 작업에 허용됨`;
+      case "pt-BR":
+        return `Permitido para a tarefa em ${computer}`;
+      case "ru":
+        return `Разрешено для своей задачи на компьютере ${computer}`;
+      case "vi":
+        return `Được cho phép cho tác vụ của nó trên ${computer}`;
+      case "zh-Hans":
+        return `已在 ${computer} 上为其任务允许`;
+      case "zh-Hant":
+        return `已在 ${computer} 上為其任務允許`;
+      case "en-XA":
+        return `[Åļļöŵéð ƒöŕ îţš ţášķ öñ ${computer} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allowed for its task on ‬${computer}`;
+    }
+    return `Allowed for its task on ${computer}`;
+  }
   function settingsSecretsAllowedForTaskRow(input2) {
     const program2 = input2.program;
     const task = input2.task;
@@ -141675,6 +141773,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${program2}‮ may use it for “‬${task}‮”‬`;
     }
     return `${program2} may use it for “${task}”`;
+  }
+  function settingsSecretsAllowedForTaskRowOn(input2) {
+    const computer = input2.computer;
+    const program2 = input2.program;
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكن لـ ${program2} على ${computer} استخدامه في «${task}»`;
+      case "de":
+        return `${program2} auf ${computer} darf es für „${task}“ nutzen`;
+      case "es":
+        return `${program2} en ${computer} puede usarlo para «${task}»`;
+      case "fr":
+        return `${program2} sur ${computer} peut l’utiliser pour « ${task} »`;
+      case "ja":
+        return `${computer} の ${program2} は「${task}」で使えます`;
+      case "ko":
+        return `${computer}의 ${program2}이(가) “${task}”에 사용할 수 있어요`;
+      case "pt-BR":
+        return `${program2} em ${computer} pode usá-lo em “${task}”`;
+      case "ru":
+        return `${program2} на компьютере ${computer} может использовать его для задачи «${task}»`;
+      case "vi":
+        return `${program2} trên ${computer} có thể dùng mục này cho “${task}”`;
+      case "zh-Hans":
+        return `${computer} 上的 ${program2} 可在“${task}”中使用`;
+      case "zh-Hant":
+        return `${computer} 上的 ${program2} 可在「${task}」中使用`;
+      case "en-XA":
+        return `[${program2} öñ ${computer} ɱáý ûšé îţ ƒöŕ “${task}” ~~~~~~~~]`;
+      case "ar-XB":
+        return `${program2}‮ on ‬${computer}‮ may use it for “‬${task}‮”‬`;
+    }
+    return `${program2} on ${computer} may use it for “${task}”`;
   }
   function settingsSecretsBackupNote() {
     switch (currentLanguage()) {
@@ -184764,7 +184896,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsApprovalSecrets,
     secretsApprovalSends,
     secretsApprovalTaskMany,
+    secretsApprovalTaskManyOn,
     secretsApprovalTaskOne,
+    secretsApprovalTaskOneOn,
     secretsApprovalTitleApp,
     secretsApprovalTitleProgram,
     secretsApprovalTitleProgramOne,
@@ -186190,7 +186324,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsAdd,
     settingsSecretsAddedWithProgram,
     settingsSecretsAllowedForItsTask,
+    settingsSecretsAllowedForItsTaskOn,
     settingsSecretsAllowedForTaskRow,
+    settingsSecretsAllowedForTaskRowOn,
     settingsSecretsBackupNote,
     settingsSecretsBroughtFrom,
     settingsSecretsCancel,
@@ -189965,7 +190101,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsApprovalSecrets": [],
     "secretsApprovalSends": [],
     "secretsApprovalTaskMany": ["program"],
+    "secretsApprovalTaskManyOn": ["computer", "program"],
     "secretsApprovalTaskOne": ["program"],
+    "secretsApprovalTaskOneOn": ["computer", "program"],
     "secretsApprovalTitleApp": ["secrets"],
     "secretsApprovalTitleProgram": ["program", "secrets"],
     "secretsApprovalTitleProgramOne": ["name", "program"],
@@ -191391,7 +191529,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsAdd": [],
     "settingsSecretsAddedWithProgram": [],
     "settingsSecretsAllowedForItsTask": [],
+    "settingsSecretsAllowedForItsTaskOn": ["computer"],
     "settingsSecretsAllowedForTaskRow": ["program", "task"],
+    "settingsSecretsAllowedForTaskRowOn": ["computer", "program", "task"],
     "settingsSecretsBackupNote": [],
     "settingsSecretsBroughtFrom": ["tool"],
     "settingsSecretsCancel": [],

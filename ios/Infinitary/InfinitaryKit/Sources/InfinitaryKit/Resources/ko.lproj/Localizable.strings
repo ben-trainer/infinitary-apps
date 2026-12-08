@@ -3648,7 +3648,9 @@
 "secretsApprovalSecrets" = "비밀 정보";
 "secretsApprovalSends" = "보낼 곳";
 "secretsApprovalTaskMany" = "이 비밀 정보들을 쓰는 %1$@, 어떤 스크립트든";
+"secretsApprovalTaskManyOn" = "%1$@에서 이 비밀 정보들을 쓰는 %2$@, 어떤 스크립트든";
 "secretsApprovalTaskOne" = "이 비밀 정보를 쓰는 %1$@, 어떤 스크립트든";
+"secretsApprovalTaskOneOn" = "%1$@에서 이 비밀 정보를 쓰는 %2$@, 어떤 스크립트든";
 "secretsApprovalTitleApp" = "%1$@을(를) Infinitary에 줄까요?";
 "secretsApprovalTitleProgram" = "%2$@을(를) %1$@에 줄까요?";
 "secretsApprovalTitleProgramOne" = "%1$@을(를) %2$@에 줄까요?";
@@ -5040,7 +5042,9 @@
 "settingsSecretsAdd" = "비밀 정보 추가";
 "settingsSecretsAddedWithProgram" = "프로그램과 함께 추가함";
 "settingsSecretsAllowedForItsTask" = "해당 작업에 허용됨";
+"settingsSecretsAllowedForItsTaskOn" = "%1$@에서 해당 작업에 허용됨";
 "settingsSecretsAllowedForTaskRow" = "%1$@이(가) “%2$@”에 사용할 수 있어요";
+"settingsSecretsAllowedForTaskRowOn" = "%1$@의 %2$@이(가) “%3$@”에 사용할 수 있어요";
 "settingsSecretsBackupNote" = "암호화된 사본과 별도의 복구 키를 저장하세요. 둘은 따로 보관하세요: 둘 다 가진 사람은 저장된 값을 읽을 수 있어요. 키를 재설정하는 방법은 없어요.";
 "settingsSecretsBroughtFrom" = "%1$@에서 가져옴";
 "settingsSecretsCancel" = "취소";

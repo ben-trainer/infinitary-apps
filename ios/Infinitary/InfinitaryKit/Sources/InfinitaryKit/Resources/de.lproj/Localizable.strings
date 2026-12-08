@@ -3648,7 +3648,9 @@
 "secretsApprovalSecrets" = "Geheimnisse";
 "secretsApprovalSends" = "Sendet an";
 "secretsApprovalTaskMany" = "%1$@ mit diesen Geheimnissen, mit jedem Skript";
+"secretsApprovalTaskManyOn" = "%2$@ auf %1$@ mit diesen Geheimnissen, mit jedem Skript";
 "secretsApprovalTaskOne" = "%1$@ mit diesem Geheimnis, mit jedem Skript";
+"secretsApprovalTaskOneOn" = "%2$@ auf %1$@ mit diesem Geheimnis, mit jedem Skript";
 "secretsApprovalTitleApp" = "%1$@ an Infinitary geben?";
 "secretsApprovalTitleProgram" = "%2$@ an %1$@ geben?";
 "secretsApprovalTitleProgramOne" = "%1$@ an %2$@ geben?";
@@ -5038,7 +5040,9 @@
 "settingsSecretsAdd" = "Geheimnis hinzufügen";
 "settingsSecretsAddedWithProgram" = "Mit dem Programm hinzugefügt";
 "settingsSecretsAllowedForItsTask" = "Für ihre Aufgabe erlaubt";
+"settingsSecretsAllowedForItsTaskOn" = "Für ihre Aufgabe auf %1$@ erlaubt";
 "settingsSecretsAllowedForTaskRow" = "%1$@ darf es für „%2$@“ nutzen";
+"settingsSecretsAllowedForTaskRowOn" = "%2$@ auf %1$@ darf es für „%3$@“ nutzen";
 "settingsSecretsBackupNote" = "Sichere eine verschlüsselte Kopie und einen separaten Wiederherstellungsschlüssel. Bewahre sie getrennt auf: Wer beides hat, kann die gespeicherten Werte lesen. Der Schlüssel lässt sich nicht zurücksetzen.";
 "settingsSecretsBroughtFrom" = "Übernommen aus %1$@";
 "settingsSecretsCancel" = "Abbrechen";
