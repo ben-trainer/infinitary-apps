@@ -1,3 +1,5 @@
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
 import type { BatchChange } from "@shared/batches";
 import { describe, expect, it, vi } from "vitest";
 import { AT, change, type Host, host, run, write } from "../../../tests/helpers/combineHost";
@@ -198,6 +200,69 @@ describe("an ordinary change that clashes with the batch", () => {
     });
 
     expect(result.leftOut).toEqual([{ change: legend, reason: LEFT_OUT_WORDS.nothing }]);
+  });
+});
+
+// Git can report a clash of a kind no kept copy settles, such as a folder that one side split
+// into two while the other added a file to it, with or without a clash in a marked file beside
+// it, and with no file listed when that is the only clash; git's merge-tree manual says such an
+// answer is no clean merge (docs/forge.md, "A clash only in generated files").
+describe("a change whose clash git reports as a folder split", () => {
+  /** Main holds a chart folder of two files beside the marked card file. */
+  function chartFolder(at: Host): void {
+    marked(at);
+    write(at.work, "src/chart/axis.ts", "export const axis = 'x';\n");
+    write(at.work, "src/chart/legend.ts", "export const legend = true;\n");
+    run(at.work, "add", "-A");
+    run(at.work, "commit", "-m", "feat(chart): add the chart");
+    run(at.work, "push", "origin", "HEAD:refs/heads/main");
+  }
+
+  /** The change ahead moves the chart folder's two files into two new folders. */
+  function split(at: Host, files: Record<string, string>): BatchChange {
+    run(at.work, "checkout", "--quiet", "--detach", "origin/main");
+    for (const folder of ["src/axis", "src/legend"])
+      mkdirSync(join(at.work, folder), { recursive: true });
+    run(at.work, "mv", "src/chart/axis.ts", "src/axis/axis.ts");
+    run(at.work, "mv", "src/chart/legend.ts", "src/legend/legend.ts");
+    return change(at, {
+      taskId: "task-split",
+      title: "refactor(chart): split the chart folder",
+      files,
+      from: "HEAD",
+      approvedAt: 1_000,
+    });
+  }
+
+  it.each([
+    ["beside a clash in the marked file", true],
+    ["with no file listed", false],
+  ] as const)("stays out %s", async (_, touchesGenerated) => {
+    const at = host();
+    chartFolder(at);
+    const ahead = split(at, touchesGenerated ? { [GENERATED]: card("split", "bottom") } : {});
+    const later = change(at, {
+      taskId: "task-grid",
+      title: "feat(chart): add a grid",
+      files: {
+        "src/chart/grid.ts": "export const grid = true;\n",
+        ...(touchesGenerated ? { [GENERATED]: card("grid", "bottom") } : {}),
+      },
+      approvedAt: 2_000,
+    });
+
+    const result = await combine({
+      repoDir: at.home,
+      defaultBranch: "main",
+      changes: [ahead, later],
+      at: AT,
+      regenerates: true,
+    });
+
+    expect(result.members.map((member) => member.taskId)).toEqual(["task-split"]);
+    expect(result.leftOut.map((entry) => entry.reason)).toEqual([
+      LEFT_OUT_WORDS.ahead("refactor(chart): split the chart folder"),
+    ]);
   });
 });
 
