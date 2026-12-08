@@ -59,6 +59,11 @@ export class ComputerLoads {
       moving: (computerId: string) => string[];
       /** A task's priority as the home's record keeps it, 0 urgent to 3 low; unknown is normal (2). */
       priority?: (taskId: string) => number | undefined;
+      /**
+       * The priority of every open or active task placed on that computer that is not
+       * normal, so a task's first run there is ranked when it asks, not one order later.
+       */
+      priorities?: (computerId: string) => Record<string, number>;
       changed?: () => void;
       now?: () => number;
       /** Times what a computer's answer sets off here for the freeze recorder (`PassSteps.run`), tallied. */
@@ -265,9 +270,6 @@ export class ComputerLoads {
     // A run's age and its line's free room move on every reading; only runs that moved change the presentation.
     if (before?.known !== known || loadRunsKey(before.snapshot.runs) !== loadRunsKey(snapshot.runs))
       this.options.changed?.();
-    // A run that joined since the order was sent is ranked as normal there until it hears its priority.
-    if (snapshot.runs.some((run) => this.unsent(computerId, run.taskId)))
-      void this.resend(computerId);
     return true;
   }
 
@@ -287,7 +289,8 @@ export class ComputerLoads {
   /**
    * The task record changed these tasks. A line holding one whose priority
    * moved hears it now rather than at its next reading: this computer's line
-   * reconsiders, and each computer's line gets the order again. Running runs
+   * reconsiders, and a computer whose placed tasks' priorities differ from its
+   * newest order gets the order again. Running runs
    * are never touched; only the order of waiting runs follows.
    */
   prioritiesChanged(taskIds: readonly string[]): void {
@@ -303,28 +306,21 @@ export class ComputerLoads {
       this.localPriorities.set(taskId, priority);
     }
     if (reconsider) void this.refresh(null);
-    for (const [computerId, held] of this.held) {
-      if (!taskIds.some((taskId) => held.snapshot.runs.some((run) => run.taskId === taskId)))
-        continue;
-      if (taskIds.some((taskId) => this.unsent(computerId, taskId))) void this.resend(computerId);
+    for (const [computerId, sent] of this.sentPriorities) {
+      const now = this.prioritiesFor(computerId);
+      if (now.size !== sent.size || [...now].some(([taskId, level]) => sent.get(taskId) !== level))
+        void this.resend(computerId);
     }
   }
 
-  /** The priority of each task in that computer's newest answer that is not normal (2). */
+  /** The priority of each task placed on that computer that is not normal (2). */
   private prioritiesFor(computerId: string): Map<string, number> {
     const priorities = new Map<string, number>();
-    for (const run of this.held.get(computerId)?.snapshot.runs ?? []) {
-      if (priorities.has(run.taskId)) continue;
-      const priority = this.priorityOf(run.taskId);
-      if (priority !== NORMAL_PRIORITY) priorities.set(run.taskId, priority);
+    for (const [taskId, value] of Object.entries(this.options.priorities?.(computerId) ?? {})) {
+      const priority = loadPriority(value);
+      if (priority !== NORMAL_PRIORITY) priorities.set(taskId, priority);
     }
     return priorities;
-  }
-
-  /** Whether the task's priority differs from what that computer's newest order named. */
-  private unsent(computerId: string, taskId: string): boolean {
-    const sent = this.sentPriorities.get(computerId)?.get(taskId) ?? NORMAL_PRIORITY;
-    return this.priorityOf(taskId) !== sent;
   }
 
   private priorityOf(taskId: string): number {
@@ -376,4 +372,22 @@ export class ComputerLoads {
   private now(): number {
     return (this.options.now ?? (() => performance.now()))();
   }
+}
+
+/**
+ * The priority of each open or active task placed on that computer that is not
+ * normal (2), by task id: what the home's order names, so a task's first run
+ * there is ranked when it asks.
+ */
+export function placedPriorities(
+  records: readonly { id: string; deviceId?: string | null | undefined; priority?: number }[],
+  computerId: string,
+): Record<string, number> {
+  const priorities: Record<string, number> = {};
+  for (const record of records) {
+    if (record.deviceId !== computerId) continue;
+    const priority = loadPriority(record.priority);
+    if (priority !== NORMAL_PRIORITY) priorities[record.id] = priority;
+  }
+  return priorities;
 }

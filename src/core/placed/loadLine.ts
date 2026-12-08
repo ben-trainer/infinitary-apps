@@ -243,6 +243,8 @@ export class LoadLine {
    * Infinity is a window already over, as a restart leaves one.
    */
   private readonly used = new Map<string, number>();
+  /** The waiting runs this line restored from its saved holds, until its priorities are known. */
+  private restored: Set<string> | undefined;
   /** What the line had to give when it last compared the run first in line and it did not fit. */
   private room: { id: string; free: LoadDemand } | undefined;
   private failure: unknown;
@@ -314,18 +316,41 @@ export class LoadLine {
         this.held = dated;
       }
     }
-    // Any run that could have been first in line before the restart, the first
-    // waiting run of each priority, may already have used its window; none gets a new one.
+    this.restored = new Set(
+      this.held.filter((held) => held.state === "waiting").map((held) => held.id),
+    );
+    this.spendRestoredWindows();
+    this.watch();
+  }
+
+  /**
+   * The priorities this line reads are now its home's: a computer that runs work
+   * ranks every run as normal until its home's first order names them, so the
+   * restart rule runs again with the priorities it names, once.
+   */
+  prioritiesArrived(): void {
+    if (!this.restored) return;
+    this.spendRestoredWindows();
+    this.restored = undefined;
+  }
+
+  /**
+   * Any run that could have been first in line before the restart, the first
+   * restored waiting run of each priority, may already have used its window;
+   * none gets a new one.
+   */
+  private spendRestoredWindows(): void {
     const levels = new Set<number>();
     for (const held of this.held) {
-      if (held.state !== "waiting") continue;
+      if (held.state !== "waiting" || !this.restored?.has(held.id)) continue;
       const level = this.priorityOf(held.taskId);
       if (levels.has(level)) continue;
       levels.add(level);
-      this.used.set(held.id, Infinity);
+      // markFront keeps the front's window as now less its start, so the front's start moves instead.
+      if (this.front?.id === held.id) this.front = { id: held.id, since: -Infinity };
+      else this.used.set(held.id, Infinity);
     }
     this.markFront();
-    this.watch();
   }
 
   get active(): boolean {
@@ -1396,6 +1421,7 @@ export function workLoadLine(
       moving = new Set(request.moving);
       // A home without priorities sends none: every task here reads as normal.
       priorities = new Map(Object.entries(request.priorities ?? {}));
+      line.prioritiesArrived();
       line.reconsider();
       return line.snapshot();
     },

@@ -14,7 +14,7 @@ import type { WorkDeviceContact, WorkDeviceVersion } from "../connection/connect
 import { openDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { ComputerLoads } from "./computerLoads";
+import { ComputerLoads, placedPriorities } from "./computerLoads";
 import { LoadLine, workLoadLine } from "./loadLine";
 import { processesFromPs } from "./processResources";
 
@@ -373,15 +373,21 @@ describe("a computer's line ranked by the home's priorities", () => {
 `) ?? [];
 
   function computer() {
-    const rows = [...leader(4302), ...leader(4403), ...leader(4503)];
-    const work = workLoadLine({
-      stateFile: join(scratchDir("ranked-line-"), "holds.json"),
-      now: () => 0,
-      processes: async () => rows,
-      groupExists: () => true,
-    });
-    cleanups.push(() => work.line.dispose());
-    work.line.observe(busy, rows);
+    const rows = [...leader(4302), ...leader(4403), ...leader(4503), ...leader(4603)];
+    const stateFile = join(scratchDir("ranked-line-"), "holds.json");
+    const start = () => {
+      const started = workLoadLine({
+        stateFile,
+        now: () => 0,
+        processes: async () => rows,
+        groupExists: () => true,
+      });
+      cleanups.push(() => started.line.dispose());
+      started.line.observe(busy, rows);
+      return started;
+    };
+    let work = start();
+    // The home's record: each task's priority, every task placed on the computer "mini".
     const priorities = new Map<string, number>();
     const ask = vi.fn(async (_device: string, _channel: string, args: unknown) =>
       work.answer(args),
@@ -392,6 +398,7 @@ describe("a computer's line ranked by the home's priorities", () => {
       overrides: () => [],
       moving: () => [],
       priority: (taskId) => priorities.get(taskId),
+      priorities: () => Object.fromEntries([...priorities].filter(([, level]) => level !== 2)),
       work: {
         ask,
         inReach: () => true,
@@ -401,47 +408,49 @@ describe("a computer's line ranked by the home's priorities", () => {
       now: () => 0,
     });
     cleanups.push(() => home.dispose());
+    const claim = (taskId: string, pid: number, cpu: number) =>
+      work.line.forTask(taskId).claim({ pid, demand: { cpu, memoryBytes: gib } });
     const order = () =>
       work.line.snapshot().runs.map((run) => [run.taskId, run.state, run.ahead, run.priority]);
-    return { work, home, ask, priorities, reconsider, order };
+    const restart = () => {
+      work.line.dispose();
+      work = start();
+    };
+    return {
+      home,
+      ask,
+      priorities,
+      reconsider,
+      claim,
+      order,
+      restart,
+      answer: (args: unknown) => work.answer(args),
+    };
   }
 
-  it("sends only priorities not at normal, again as soon as a run joined there, and the line starts runs by them", async () => {
+  it("sends the priorities of the tasks placed there that are not normal, again when one changes, and the line starts runs by them", async () => {
     const f = computer();
     f.priorities.set("B", 2);
     f.priorities.set("C", 0);
-    const claim = (taskId: string, pid: number, cpu: number) =>
-      f.work.line.forTask(taskId).claim({ pid, demand: { cpu, memoryBytes: gib } });
-    // A takes 4 of 7.6 processors; B and C, 6 each, wait in the order they joined.
-    expect((await claim("A", 4302, 4)).state).toBe("running");
-    await claim("B", 4403, 6);
-    await claim("C", 4503, 6);
-    expect(f.order()).toEqual([
-      ["A", "running", 0, undefined],
-      ["B", "waiting", 0, undefined],
-      ["C", "waiting", 1, undefined],
-    ]);
-
-    // The first order knows no run there; its answer names C, so the order goes again at once.
     await f.home.refresh("mini");
-    await vi.waitFor(() => expect(f.ask).toHaveBeenCalledTimes(2));
     expect(f.ask.mock.calls.map(([, , args]) => args)).toEqual([
-      [{ overrides: [], moving: [] }],
       [{ overrides: [], moving: [], priorities: { C: 0 } }],
     ]);
-    await vi.waitFor(() =>
-      expect(f.order()).toEqual([
-        ["A", "running", 0, undefined],
-        ["B", "waiting", 1, undefined],
-        ["C", "waiting", 0, 0],
-      ]),
-    );
+    // A takes 4 of 7.6 processors; B and C need 6 each. C joined last but is urgent, so it leads.
+    expect((await f.claim("A", 4302, 4)).state).toBe("running");
+    await f.claim("B", 4403, 6);
+    await f.claim("C", 4503, 6);
+    expect(f.order()).toEqual([
+      ["A", "running", 0, undefined],
+      ["B", "waiting", 1, undefined],
+      ["C", "waiting", 0, 0],
+    ]);
 
     // The record raises B to urgent too: the order goes again, and B, which joined first, leads.
     f.priorities.set("B", 0);
     f.home.prioritiesChanged(["B"]);
-    await vi.waitFor(() => expect(f.ask).toHaveBeenCalledTimes(3));
-    expect(f.ask.mock.calls[2]?.[2]).toEqual([
+    await vi.waitFor(() => expect(f.ask).toHaveBeenCalledTimes(2));
+    expect(f.ask.mock.calls[1]?.[2]).toEqual([
       { overrides: [], moving: [], priorities: { B: 0, C: 0 } },
     ]);
     await vi.waitFor(() =>
@@ -451,17 +460,67 @@ describe("a computer's line ranked by the home's priorities", () => {
         ["C", "waiting", 1, 0],
       ]),
     );
-    // A change to a task in no line sends nothing.
+    // A change that leaves every placed task's priority as sent sends nothing.
     f.home.prioritiesChanged(["elsewhere"]);
-    expect(f.ask).toHaveBeenCalledTimes(3);
+    expect(f.ask).toHaveBeenCalledTimes(2);
 
     // An older home's order names no priorities: the line goes back to the order runs joined.
-    f.priorities.set("B", 2);
-    f.work.answer([{ overrides: [], moving: [] }]);
+    f.answer([{ overrides: [], moving: [] }]);
     expect(f.order()).toEqual([
       ["A", "running", 0, undefined],
       ["B", "waiting", 0, undefined],
       ["C", "waiting", 1, undefined],
+    ]);
+  });
+
+  it("ranks a low task's first run there when it asks, so it never passes a normal first in line", async () => {
+    const f = computer();
+    f.priorities.set("L", 3);
+    await f.home.refresh("mini");
+    // A takes 6 of 7.6 processors; B waits first for 6; L's 1.5 fits but is low.
+    expect((await f.claim("A", 4302, 6)).state).toBe("running");
+    await f.claim("B", 4403, 6);
+    expect(await f.claim("L", 4503, 1.5)).toMatchObject({
+      state: "waiting",
+      ahead: 1,
+      priority: 3,
+    });
+    expect(f.order()).toEqual([
+      ["A", "running", 0, undefined],
+      ["B", "waiting", 0, undefined],
+      ["L", "waiting", 1, 3],
+    ]);
+  });
+
+  it("gives an urgent run that was first in line before a restart no new window once the home's order arrives", async () => {
+    const f = computer();
+    f.priorities.set("U", 0);
+    f.priorities.set("V", 0);
+    await f.home.refresh("mini");
+    // A takes 6 of 7.6 processors; N (normal) joins first, then U (urgent), which leads.
+    expect((await f.claim("A", 4302, 6)).state).toBe("running");
+    await f.claim("N", 4403, 6);
+    await f.claim("U", 4503, 6);
+    expect(f.order()).toEqual([
+      ["A", "running", 0, undefined],
+      ["N", "waiting", 1, undefined],
+      ["U", "waiting", 0, 0],
+    ]);
+
+    // The computer restarts; until the home's next order every run there reads as normal.
+    f.restart();
+    await f.home.refresh("mini");
+    // V, urgent too, would fit beside A, but U's window ended with the restart: V waits behind it.
+    expect(await f.claim("V", 4603, 1.5)).toMatchObject({
+      state: "waiting",
+      ahead: 1,
+      priority: 0,
+    });
+    expect(f.order()).toEqual([
+      ["A", "running", 0, undefined],
+      ["N", "waiting", 2, undefined],
+      ["U", "waiting", 0, 0],
+      ["V", "waiting", 1, 0],
     ]);
   });
 
@@ -476,6 +535,30 @@ describe("a computer's line ranked by the home's priorities", () => {
     expect(f.reconsider).toHaveBeenCalledTimes(1);
     f.home.prioritiesChanged(["here"]);
     expect(f.reconsider).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads from the task record the priorities of the open tasks placed on a computer that are not normal", () => {
+    const db = openDatabase(scratchDir("placed-priorities-"));
+    cleanups.push(() => db.close());
+    const tasks = new TaskService({ db, strict: true });
+    const seeded = (id: string, deviceId: string, priority: number) => {
+      seedTask(tasks, {
+        id,
+        title: id,
+        intent: { goal: `${id}.`, userWords: `${id}.` },
+        status: "running",
+        branch: id,
+        deviceId,
+      });
+      tasks.updateFields(id, { priority }, "host");
+    };
+    seeded("urgent-here", "mini", 0);
+    seeded("low-here", "mini", 3);
+    seeded("normal-here", "mini", 2);
+    seeded("urgent-closed-here", "mini", 0);
+    tasks.close("urgent-closed-here", { status: "dropped", reason: "cancelled", actor: "host" });
+    seeded("urgent-elsewhere", "studio", 0);
+    expect(placedPriorities(tasks.listLive(), "mini")).toEqual({ "urgent-here": 0, "low-here": 3 });
   });
 
   it("follows a priority written to the task record: waiting runs reorder, a running run keeps running", async () => {

@@ -36,7 +36,7 @@ import { hostEnv } from "../hostEnv";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import type { AppPaths } from "../paths";
-import { ComputerLoads } from "../placed/computerLoads";
+import { ComputerLoads, placedPriorities } from "../placed/computerLoads";
 import { ComputerResourceFeed } from "../placed/computerResourceFeed";
 import { ComputerResources } from "../placed/computerResources";
 import { diskPausesAt } from "../placed/diskPauses";
@@ -273,6 +273,7 @@ export async function startHomeDevices(options: {
     overrides: (computerId) => tasks.passingOverridesForComputer(computerId, "load-line"),
     moving: (computerId) => tasks.movingOffComputer(computerId),
     priority: (taskId) => tasks.get(taskId)?.priority,
+    priorities: (computerId) => placedPriorities(tasks.listLive(), computerId),
   });
   computerLoads.follow(tasks);
   // Made once the supervisor holds the stack (`attachCrew`).
