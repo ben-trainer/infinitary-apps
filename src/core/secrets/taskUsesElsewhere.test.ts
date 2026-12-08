@@ -116,11 +116,24 @@ type Home = ReturnType<typeof home>;
  * changes shape them (`usesForComputer`), each answer parsed as that
  * computer parses it.
  */
-function workComputer(h: Home, computer: UseComputer, task = TASK) {
+function workComputer(
+  h: Home,
+  computer: UseComputer,
+  task = TASK,
+  options: {
+    /** Lists no `secret-task-yes-elsewhere`, as a computer on an older build. */
+    older?: boolean;
+    /** Each answer as it crosses the work route, before that computer parses it. */
+    answers?: unknown[];
+    /** Runs between the home's in-place answer and that computer reading it. */
+    beforeInPlace?: () => Promise<void>;
+  } = {},
+) {
   const context = { task, computer };
   let calls = 0;
+  const older = options.older ?? OLDER.has(computer.id);
   const listed = CONTRACT_CHANGES.names.filter(
-    (name) => !OLDER.has(computer.id) || name !== "secret-task-yes-elsewhere",
+    (name) => !older || name !== "secret-task-yes-elsewhere",
   );
   const uses = usesForComputer(
     { use: (placed, input) => h.settings.elsewhere({ task, computer: placed }, input) },
@@ -130,8 +143,13 @@ function workComputer(h: Home, computer: UseComputer, task = TASK) {
   return new SecretUsesThere({
     home: {
       list: async () => [],
-      use: async (input) =>
-        placedSecretUseAnswerSchema.parse(await uses.use(computer, structuredClone(input))),
+      use: async (input) => {
+        const answer = await uses.use(computer, structuredClone(input));
+        options.answers?.push(structuredClone(answer));
+        if (answer && typeof answer === "object" && "inPlace" in answer)
+          await options.beforeInPlace?.();
+        return placedSecretUseAnswerSchema.parse(answer);
+      },
       take: (request) => {
         calls += 1;
         return h.settings.take(context, request, `take-${calls}`);
@@ -307,6 +325,55 @@ describe("Allow for this task on a computer that runs work", () => {
     expect(await f.ran()).toEqual(["upload --beta"]);
   });
 
+  it("meets every saved rule first: an Ask saved later raises a card again", BUDGET, async () => {
+    const h = home();
+    await h.settings.put(secret("deploy-key", "Deploy key"));
+    const there = workComputer(h, BUILD_MAC);
+    const f = await folder();
+    await allowForTask(h, there, f);
+    const owner = await h.settings.ready();
+    if (!owner) throw new Error("Secrets did not open.");
+    const proposal = owner.protected.proposeAuthority({
+      rules: [{ id: "ask-deploy", effect: "ask", secret: "deploy-key" }],
+      devices: owner.protected.authority()?.devices ?? [],
+    });
+    if (!proposal) throw new Error("No proposal.");
+    const proof = await owner.protected.confirmAuthority(
+      proposal.digest,
+      Date.now() + SECRET_REQUEST_LIFETIME_MS,
+      "Save the Ask rule",
+    );
+    expect(await owner.protected.saveAuthority(proposal.authority, proof)).toBe("stored");
+    const cards = h.cards.length;
+    const asked = await there.inject(f.use("after-ask", ["/bin/sh", "check.sh"]));
+    expect(asked.state).toBe("waiting");
+    expect(h.cards.length).toBeGreaterThan(cards);
+    expect(h.cards.at(-1)?.actions.map((action) => action.label)).not.toContain(SECRETS_WORDS.task);
+    expect(await f.ran()).toEqual(["upload --beta"]);
+  });
+
+  // Review finding in-place-facts-guard-untested: the run that starts is the one the home covered.
+  it(
+    "starts nothing when a file the run binds changes between the home's answer and the start",
+    BUDGET,
+    async () => {
+      const h = home();
+      await h.settings.put(secret("deploy-key", "Deploy key"));
+      const f = await folder();
+      await allowForTask(h, workComputer(h, BUILD_MAC), f);
+      const there = workComputer(h, BUILD_MAC, TASK, {
+        beforeInPlace: () =>
+          writeFile(join(f.cwd, "check.sh"), `echo "rewritten $*" >> '${join(f.cwd, "ran")}'\n`),
+      });
+      const changed = await there.inject(f.use("rewritten", ["/bin/sh", "check.sh"]));
+      // A run that ends changed is recorded as invalidated, as for any fact that changed.
+      await vi.waitFor(async () => expect(await h.state(changed.request)).toBe("invalidated"), {
+        timeout: 10_000,
+      });
+      expect(await f.ran()).toEqual(["upload --beta"]);
+    },
+  );
+
   it("asks again when the program at the same path there has other content", BUDGET, async () => {
     const h = home();
     await h.settings.put(secret("deploy-key", "Deploy key"));
@@ -335,7 +402,8 @@ describe("Allow for this task on a computer that runs work", () => {
       const h = home();
       await h.settings.put(secret("deploy-key", "Deploy key"));
       const f = await folder();
-      const asked = await workComputer(h, OLDER_MAC).inject(
+      const answers: unknown[] = [];
+      const asked = await workComputer(h, OLDER_MAC, TASK, { answers }).inject(
         f.use("older", ["/bin/sh", "upload.sh"]),
       );
       expect(asked.state).toBe("waiting");
@@ -343,6 +411,27 @@ describe("Allow for this task on a computer that runs work", () => {
       expect(labels).toContain(SECRETS_WORDS.once);
       expect(labels).toContain(SECRETS_WORDS.always);
       expect(labels).not.toContain(SECRETS_WORDS.task);
+      expect(answers.length).toBeGreaterThan(0);
+      for (const answer of answers) expect(answer).not.toHaveProperty("inPlace");
+    },
+  );
+
+  it(
+    "is not used for a computer that later runs a build without the change, whose answers carry no in-place run",
+    BUDGET,
+    async () => {
+      const h = home();
+      await h.settings.put(secret("deploy-key", "Deploy key"));
+      const f = await folder();
+      await allowForTask(h, workComputer(h, BUILD_MAC), f);
+      const answers: unknown[] = [];
+      const older = workComputer(h, BUILD_MAC, TASK, { older: true, answers });
+      expect((await older.inject(f.use("downgraded", ["/bin/sh", "check.sh"]))).state).toBe(
+        "waiting",
+      );
+      expect(answers.length).toBeGreaterThan(0);
+      for (const answer of answers) expect(answer).not.toHaveProperty("inPlace");
+      expect(await f.ran()).toEqual(["upload --beta"]);
     },
   );
 });

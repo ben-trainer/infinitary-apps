@@ -57,10 +57,10 @@ No command may turn a reference into an agent-readable value.
 
 Every request is checked before its card, and the crew can run the same checks itself first, so the person fills in nothing (INF-1690's plan, piece 3).
 `check` takes the run `inject` would take, from the same shell folder, without a reason or an intent, and `ProtectedSecrets.check` makes the checks `prepare` makes: every named secret is one the crew can use, the working folder exists, no variable is one a recipient keeps from the host, the program is a file from the working folder or on the search path, and a script's `#!` line names an interpreter that resolves.
-It answers the first failed check as a typed `problem` (`secret`, `folder`, `variable`, `program`, `interpreter`, `unavailable` or `confirmation`, `UseCheckProblem` in `requests.ts`), or the checked run: the program and interpreter by real path, each file argument, the working folder, and the saved decision the exact run meets (`never`, `ask` or `allow`).
+It answers the first failed check as a typed `problem` (`secret`, `folder`, `variable`, `program`, `interpreter`, `unavailable` or `confirmation`, `UseCheckProblem` in `requests.ts`), or the checked run: the program and interpreter by real path, each file argument, the working folder, and the saved decision the exact run meets (`never`, `ask` or `allow`), where an `ask` the asking task's Allow for this task covers answers `allow`, as its use runs with no card, here and on a computer that runs work alike.
 An unknown and a hidden secret answer alike, and an answer names no value.
 It journals, approves, keeps and runs nothing, and removes the private copies it made while checking.
-The channel adds the host's words for the answer (`SECRETS_CHECK_WORDS`, `commandWords.ts`): what failed and what to change, or whether asking raises a card, runs at once under a saved decision, or is refused under a saved Never.
+The channel adds the host's words for the answer (`SECRETS_CHECK_WORDS`, `commandWords.ts`): what failed and what to change, or whether asking raises a card, runs at once under a saved decision or the task's allowance, or is refused under a saved Never.
 An `inject` that failed its checks still raises no card and answers `unavailable`, now with words that say so and point to `check`; its intent stays spent, so the next request takes a new `--id`.
 The older `inf:secrets:rehearse` request evaluates the same way for Settings, which no longer calls it; it goes with the contract's next major.
 
@@ -631,7 +631,7 @@ The press is the same as one for a run here: this computer's own window, its fre
 A later use from that task there meets the saved decisions on its computer-bound key first, then the allowance (`allowanceFor` in `prepareElsewhere`), by the program's path and digest that computer bound and the secrets' exact records.
 A covered use is journaled and runs with no card, and the home answers its `inject` with `inPlace: true` beside the receipt.
 That computer then binds the run again in place (`SecretUsesThere.bindInPlace`), starts nothing unless every fact equals the one it sent, takes the values once, and starts the script where it is, so the files beside it load; the program, or a script's interpreter, is checked again right before it starts.
-The crew's pre-check there (`checkElsewhere`) answers `allow` for a run the asking task's allowance covers.
+The crew's pre-check there (`checkElsewhere`) answers `allow` for a run the asking task's allowance covers, as the pre-check here does.
 A computer without the change hears no `inPlace` and keeps today's card.
 
 ## Journal and reconciliation

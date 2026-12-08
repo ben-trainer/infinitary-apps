@@ -1234,10 +1234,13 @@ export class ProtectedSecrets implements SecretsBackend {
       if ("refused" in recipient) return { problem: recipient.refused };
       const { facts } = recipient;
       const refs = entries.map((entry) => entry.ref);
-      const decision = ready.authority.evaluate(refs, recipient.operations).effect;
-      const held =
-        decision !== "ask" || this.allowanceFor(ready, asker, entries, recipient, undefined);
-      if (!held && (await secretAllowsWhere(this)) === "nowhere")
+      const saved = ready.authority.evaluate(refs, recipient.operations).effect;
+      // A run the asking task's allowance covers answers allow, as its use runs with no card.
+      const decision =
+        saved === "ask" && this.allowanceFor(ready, asker, entries, recipient, undefined)
+          ? "allow"
+          : saved;
+      if (decision === "ask" && (await secretAllowsWhere(this)) === "nowhere")
         return { problem: "confirmation" };
       return {
         decision,
