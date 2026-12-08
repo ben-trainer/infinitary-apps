@@ -63,7 +63,7 @@ const SWITCH_ICONS: Record<CardStageView, React.ReactNode> = {
   ),
   conversation: (
     <>
-      <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4h0.5A2.5 2.5 0 0 1 4 13.5Z" />
+      <path d="M4 8.5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3V14a3 3 0 0 1-3 3h-2.5L12 20l-2.5-3H7a3 3 0 0 1-3-3Z" />
     </>
   ),
 };
