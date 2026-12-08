@@ -88,7 +88,7 @@ A requested run's `linux-packages` are kept 1 day, while a release's stay 3 days
 `phone-results` from a failed phone check are kept 1 day, while a recording run's stay 3 days for its export.
 This keeps recent diagnostic evidence and same-run package handoffs without accumulating weeks of bundles and binaries.
 Phone result bundles upload only on failure or a recording request.
-A `source-desktop-*` upload from a run whose journeys passed holds only `source-results.json` and any recorded demo; a run that did not pass keeps the window and everything under `test-results/`.
+A `source-desktop-*` upload from a run whose journeys passed holds only `source-results.json`, any recorded demo and each test's `evidence/` folder (`testInfo.outputPath("evidence", name)`); a run that did not pass keeps the window and everything under `test-results/`.
 A failed run's `journeys-failures` and `e2e-failures-<lane>` are kept 7 days.
 The repository's default for an upload that names no retention is 14 days.
 Download diagnostic evidence or export a recording within those three days if a task needs to keep it longer.
@@ -1647,7 +1647,7 @@ It streams `main.stdout.log`, `main.stderr.log` and `provider.requests.jsonl` wh
 The provider record keeps decoded request bodies with sequence numbers and timestamps, including tool-result follow-ups, never authentication headers; a reused provider replays its history to the new launch's record.
 `launch.json` identifies the disposable userData and worker; no account store or whole HOME is copied.
 The existing failure uploads in `journeys.yml`, `source-journeys.yml`, `verify.yml` and the batch checks' confirm job already keep this run directory under `test-results/`.
-A passing Linux journey upload also keeps pictures saved under a test's `evidence/` output directory, alongside its results and demos.
+A passing Linux journey upload also keeps every file saved under a test's `evidence/` output directory, such as pictures or captured request bodies, alongside its results and demos.
 Main-process streams attach as soon as Playwright returns the launched process; a failure inside `electron.launch` itself has only Playwright's launch error, not these streams.
 On Linux, just before each close, the launcher also adds to `threads.txt` every process of the app and of the virtual screen, with each thread's name, its state and the kernel function it sleeps in (`appThreads` in `tests/e2e/launchDiagnostics.ts`).
 A window whose drawing process stops raises no error, and Playwright's failure picture then waits five seconds for a frame and gives up, so this record is what names the process and thread that held the window.
