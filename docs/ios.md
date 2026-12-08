@@ -1862,10 +1862,13 @@ Joining by link, several kept computers (`Stay on my choice`), and Shortcuts all
 The embedded Tailscale device runs while Infinitary is in front or a Shortcut runs, and stops with the connection when background time ends.
 When connected through the embedded Tailscale device, the reach line reads **Live over Tailscale** (`phoneReachLiveTailscale`).
 An expired key prompts **Sign in again** in the in-app sheet, and a person without an account sees that a free Tailscale account is needed with a link to `https://login.tailscale.com/start`.
-The phone tells the computer it shows whether it is on Tailscale, so that computer's Settings → Devices can mark it (`PhoneTailscaleReporter`; docs/devices.md, "Who is on Tailscale"): whether Tailscale in this app runs, and whether the phone holds an address in `100.64.0.0/10` of its own, which only the Tailscale app gives it, since Tailscale in this app runs in user space and adds none.
+The phone tells the computer it shows whether it is on Tailscale, so that computer's Settings → Devices can mark it (`PhoneTailscaleReporter`; docs/devices.md, "Who is on Tailscale"): whether Tailscale in this app runs, and whether the phone holds an address in `100.64.0.0/10` on a VPN tunnel interface (`utun*`), which only the Tailscale app gives it, since Tailscale in this app runs in user space and adds none.
+A cellular or Wi-Fi address in that range is a carrier's carrier-grade NAT, not Tailscale, and does not count.
 It sends `inf:devices:phone-tailscale` once at each welcome and again whenever its reading changes, looking every 15 seconds, and only to a computer whose welcome lists `phone-tailscale`; a send that fails is tried again at the next look.
+While Tailscale in this app is turned on and still starting, as it is each time the app comes to the front, it sends nothing, so the computer never reads it as off in that moment.
 It adds nothing to the phone's own screens.
-`InfinitaryKit/Tests/InfinitaryKitTests/PhoneTailscaleReportTests.swift` holds the range it reads and when it sends: at a welcome, again only on a change, again after a failed send, never to a computer without the change, and no more once that computer is not shown.
+`InfinitaryKit/Tests/InfinitaryKitTests/PhoneTailscaleReportTests.swift` holds the range and interfaces it reads and when it sends: at a welcome, again only on a change, again after a failed send, not while starting, never to a computer without the change, and no more once that computer is not shown.
+`testTailscaleInApp` (`PhoneJourney+Tailscale.swift`) shows the test home's device list holding the phone on Tailscale in this app after it joins through it.
 Simulator journeys exercise this surface through `PhoneTailscaleStandIn` (`INFINITARY_TEST_TAILSCALE`).
 
 App Review and export compliance notes:

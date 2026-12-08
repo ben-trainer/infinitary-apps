@@ -6,14 +6,35 @@ import XCTest
 /// does not list the change.
 final class PhoneTailscaleReportTests: XCTestCase {
     func testOnlyTheTailscaleAppsSharedRangeCountsAsItsAddress() {
-        XCTAssertTrue(PhonePrivateNetwork.holds(["192.168.1.24", "100.101.7.12"]))
-        XCTAssertTrue(PhonePrivateNetwork.holds(["100.64.0.1"]))
-        XCTAssertTrue(PhonePrivateNetwork.holds(["100.127.255.254"]))
-        XCTAssertFalse(PhonePrivateNetwork.holds(["100.63.255.255"]), "below 100.64.0.0/10")
-        XCTAssertFalse(PhonePrivateNetwork.holds(["100.128.0.1"]), "above 100.64.0.0/10")
-        XCTAssertFalse(PhonePrivateNetwork.holds(["192.168.1.24", "10.0.0.3", "172.20.10.2"]))
-        XCTAssertFalse(PhonePrivateNetwork.holds(["fd7a:115c:a1e0::1", "not an address"]))
+        XCTAssertTrue(PhonePrivateNetwork.holds([("en0", "192.168.1.24"), ("utun4", "100.101.7.12")]))
+        XCTAssertTrue(PhonePrivateNetwork.holds([("utun0", "100.64.0.1")]))
+        XCTAssertTrue(PhonePrivateNetwork.holds([("utun2", "100.127.255.254")]))
+        XCTAssertFalse(PhonePrivateNetwork.holds([("utun2", "100.63.255.255")]), "below 100.64.0.0/10")
+        XCTAssertFalse(PhonePrivateNetwork.holds([("utun2", "100.128.0.1")]), "above 100.64.0.0/10")
+        XCTAssertFalse(PhonePrivateNetwork.holds([("en0", "192.168.1.24"), ("utun1", "10.0.0.3"), ("pdp_ip0", "172.20.10.2")]))
+        XCTAssertFalse(PhonePrivateNetwork.holds([("utun3", "fd7a:115c:a1e0::1"), ("utun3", "not an address")]))
         XCTAssertFalse(PhonePrivateNetwork.holds([]))
+    }
+
+    /// Some carriers and networks hand out `100.64.0.0/10` for carrier-grade NAT; that address is no Tailscale.
+    func testACarrierAddressInTheSharedRangeIsNotTheTailscaleApp() {
+        XCTAssertFalse(PhonePrivateNetwork.holds([("pdp_ip0", "100.72.14.9")]), "a cellular carrier-grade NAT address")
+        XCTAssertFalse(PhonePrivateNetwork.holds([("en0", "100.80.3.17")]), "a Wi-Fi carrier-grade NAT address")
+        XCTAssertTrue(PhonePrivateNetwork.holds([("pdp_ip0", "100.72.14.9"), ("utun5", "100.88.1.2")]))
+    }
+
+    /// Each return to the front starts Tailscale in this app again just before the connection, so its welcome must not
+    /// read it as off.
+    func testNothingIsReadWhileTailscaleInThisAppIsStillStarting() {
+        XCTAssertNil(PhoneTailscaleReading.of(enabled: true, state: .starting, privateNetwork: false))
+        XCTAssertEqual(PhoneTailscaleReading.of(enabled: true, state: .running(ip: "100.64.0.42", dnsName: nil, keyExpiry: nil),
+                                                privateNetwork: false),
+                       PhoneTailscaleReading(inApp: true, privateNetwork: false))
+        XCTAssertEqual(PhoneTailscaleReading.of(enabled: true, state: .needsLogin(url: "https://login.tailscale.com/a/x"),
+                                                privateNetwork: true),
+                       PhoneTailscaleReading(inApp: false, privateNetwork: true))
+        XCTAssertEqual(PhoneTailscaleReading.of(enabled: false, state: .stopped, privateNetwork: false),
+                       PhoneTailscaleReading(inApp: false, privateNetwork: false))
     }
 
     func testTheArgumentNamesBothFacts() {
@@ -63,6 +84,21 @@ final class PhoneTailscaleReportTests: XCTestCase {
         try await waitFor { kept.count == 1 }
         try await Task.sleep(for: .milliseconds(40))
         XCTAssertEqual(tries, 2)
+        reporter.stop()
+    }
+
+    @MainActor
+    func testALookThatReadsNothingSendsNothingUntilItReads() async throws {
+        let reporter = PhoneTailscaleReporter()
+        var reading: PhoneTailscaleReading?
+        var sent: [PhoneTailscaleReading] = []
+        reporter.reached(takesReport: true, every: .milliseconds(5), alive: { true }, read: { reading },
+                         send: { sent.append($0) })
+        try await Task.sleep(for: .milliseconds(60))
+        XCTAssertEqual(sent, [], "nothing is sent while the reading is still starting")
+        reading = PhoneTailscaleReading(inApp: true, privateNetwork: false)
+        try await waitFor { sent.count == 1 }
+        XCTAssertEqual(sent, [PhoneTailscaleReading(inApp: true, privateNetwork: false)])
         reporter.stop()
     }
 

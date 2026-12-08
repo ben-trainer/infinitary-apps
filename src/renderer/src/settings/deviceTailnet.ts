@@ -73,8 +73,8 @@ export function readTailnets(
   return {
     home: tailnetOf(home, homePrivateNetwork),
     of: (device) => {
-      // A device on the first mate's own computer reaches it over loopback, so no tailnet stands between them.
       if (isPhone(device)) return phoneTailnet(device.phoneTailscale);
+      // A device on the first mate's own computer reaches it over loopback, so no tailnet stands between them.
       if (device.onThisMac) return { state: "unknown" };
       const entry = devices?.[device.id];
       if (!entry || entry.needsUpdate) return { state: "unknown" };

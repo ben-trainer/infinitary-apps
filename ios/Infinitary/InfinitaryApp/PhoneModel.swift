@@ -661,8 +661,9 @@ struct AddressJoin: Equatable {
                 takesReport: session.homeTakesPhoneTailscale,
                 alive: { [weak self, weak session] in session != nil && self?.connection === session },
                 read: { [weak self] in
-                    PhoneTailscaleReading(inApp: self?.tailscale.state.isRunning ?? false,
-                                          privateNetwork: PhonePrivateNetwork.holds(PhonePrivateNetwork.ownAddresses()))
+                    guard let tailscale = self?.tailscale else { return nil }
+                    return PhoneTailscaleReading.of(enabled: tailscale.enabled, state: tailscale.state,
+                                                    privateNetwork: PhonePrivateNetwork.holds(PhonePrivateNetwork.ownAddresses()))
                 },
                 send: { [weak session] reading in
                     guard let session else { return }
