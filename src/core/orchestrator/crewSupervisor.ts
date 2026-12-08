@@ -1454,10 +1454,6 @@ export class CrewSupervisor {
   }
 
   /**
-   * These tasks' computer is in reach again and caught up: what waited on
-   * their lanes goes now, and a start that waited for it may start.
-   */
-  /**
    * A closed task's work came home from the computer that ran it
    * (`PlacedCopies.retire`): the ready sweep starts any task that waited to
    * branch from it (`heldForSourceHome`).
@@ -1466,6 +1462,10 @@ export class CrewSupervisor {
     void this.watch.sweepGates(this.now());
   }
 
+  /**
+   * These tasks' computer is in reach again and caught up: what waited on
+   * their lanes goes now, and a start that waited for it may start.
+   */
   placedCaughtUp(taskIds: readonly string[]): void {
     for (const taskId of taskIds) {
       if (this.options.tasks.get(taskId)?.status !== "active") continue;

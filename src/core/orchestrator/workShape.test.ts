@@ -1188,22 +1188,18 @@ describe("branch_from a closed task whose work is still on another computer", ()
               const waits = sourceComingHome(tasks, record.key, "repo-1", "next");
               const where = JSON.stringify({ status, removed, elsewhere, hasBranch, saved });
               // A start begins at a branch on this Mac or at work saved here, never elsewhere.
-              if (!("refused" in start)) {
-                const home = present && !elsewhere && hasBranch;
-                expect(home || saved, where).toBe(true);
+              const home = present && !elsewhere && hasBranch;
+              expect("refused" in start, where).toBe(!(home || saved));
+              if (!("refused" in start))
                 expect(start.ref, where).toBe(home ? `inf/source-${cases - 1}` : keptRef);
-              }
               // Closed with its work only on another computer: it waits, never starts.
               const onItsWay = closed && present && elsewhere && !saved;
               expect(waits !== undefined, where).toBe(onItsWay);
-              if (onItsWay) expect("refused" in start, where).toBe(true);
-              // Open or running work there is refused, not waited for.
-              if (!closed && present && elsewhere && !saved)
-                expect("refused" in start && !waits, where).toBe(true);
-              // Filing takes what starts, what waits and work not started yet.
+              // Filing takes what starts, what waits and work not started yet;
+              // open or running work there is refused, not waited for.
               const filed = handOffShape(tasks, { branch_from: record.key }, "repo-1", "next");
               const unstarted = status === "queued";
-              expect("refused" in filed, where).toBe("refused" in start && !onItsWay && !unstarted);
+              expect("refused" in filed, where).toBe(!(home || saved || onItsWay || unstarted));
             }
     // Unstarted work has no copy and no save: 4 of its 16 combinations exist.
     expect(cases).toBe(4 + 3 * 16);

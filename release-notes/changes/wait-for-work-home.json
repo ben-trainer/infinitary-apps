@@ -9,7 +9,7 @@
       "picture": {
         "dark": "wait-for-work-home-dark.webp",
         "light": "wait-for-work-home-light.webp",
-        "alt": "A waiting task's tile saying it waits for another task's work to come home from Mac mini"
+        "alt": "A waiting task's tile saying it waits for another task's work to come back from Mac mini"
       },
       "provenance": { "origin": "change" }
     }

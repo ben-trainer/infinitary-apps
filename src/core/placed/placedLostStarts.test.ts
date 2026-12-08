@@ -285,12 +285,27 @@ describe("a task that branches from a part closed on the computer, over the real
         shape: {
           placement_wait: {
             kind: "other",
-            words: `Waiting for ${key}'s work to come home from Mac mini. It starts by itself once that work is saved.`,
+            words: `Waiting for ${key}'s work to come back from Mac mini. It starts by itself once that work is saved.`,
             said: { m: "placeSourceHomeWait", a: { task: key, computer: "Mac mini" } },
           },
         },
       });
     }
+    // Its Activity line says the same wait once, as a fact worded in the reader's language.
+    expect(
+      home.events.filter((event) => event.type === "firstmate_note" && event.taskId === "t-next"),
+    ).toEqual([
+      expect.objectContaining({
+        text: `"website": Waiting for ${key}'s work to come back from Mac mini. It starts by itself once that work is saved.`,
+        said: {
+          m: "placeTaskWait",
+          a: {
+            title: "website",
+            wait: { m: "placeSourceHomeWait", a: { task: key, computer: "Mac mini" } },
+          },
+        },
+      }),
+    ]);
 
     // The computer is back: the part's work is saved here, and the task starts on it.
     await home.listen();
