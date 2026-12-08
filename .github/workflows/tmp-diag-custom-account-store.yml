@@ -1,0 +1,51 @@
+name: tmp diag custom account store
+on:
+  push:
+    branches: [tmp/diag-custom-account-store]
+permissions:
+  contents: read
+jobs:
+  unit:
+    name: Unit tests group ${{ matrix.shard }}/3, round ${{ matrix.round }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+        round: [1, 2, 3]
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: Application Support/firstmate
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: Application Support/firstmate
+      - uses: ./Application Support/firstmate/.github/actions/pnpm
+        with:
+          working-directory: Application Support/firstmate
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: Application Support/firstmate/pnpm-lock.yaml
+      - uses: ./Application Support/firstmate/.github/actions/node-headers
+      - uses: ./Application Support/firstmate/.github/actions/electron-download
+        with:
+          working-directory: Application Support/firstmate
+      - run: pnpm install --frozen-lockfile
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      - id: tests
+        continue-on-error: true
+        shell: bash
+        timeout-minutes: 60
+        run: pnpm test --project pure --project unit --project unit-isolated --shard="${{ matrix.shard }}/3" 2>&1 | tee "$RUNNER_TEMP/linux-tests.log"
+        env:
+          SCRATCH_DIAG_OUT: ${{ runner.temp }}/scratch-diag.jsonl
+      - name: Show the diagnostic
+        if: always()
+        shell: bash
+        run: |
+          grep -A4 "temp entr" "$RUNNER_TEMP/linux-tests.log" || echo "no leak report"
+          echo "--- diagnostic lines: $(wc -l < "$RUNNER_TEMP/scratch-diag.jsonl" 2>/dev/null || echo 0)"
+          cat "$RUNNER_TEMP/scratch-diag.jsonl" 2>/dev/null || true
