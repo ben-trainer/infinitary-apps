@@ -303,6 +303,7 @@ export type CaptainFacts =
        * "Taking control"): its crewmate's one steer, to take a fresh look.
        */
       kind: "browser-returned";
+      cancelled?: true;
       /** The page's host and port, as the captain read it. */
       site: string;
       /** What the crewmate said it would do once control came back, when it asked. */
@@ -516,6 +517,9 @@ export const BROWSER_RETURNED_OPENING = "The captain returned control of this ta
  * returning does not grant.
  */
 function renderBrowserReturned(facts: Extract<WakeFacts, { kind: "browser-returned" }>): string {
+  if (facts.cancelled)
+    // i18n-exempt: a wake spoken only to the model.
+    return "The disableBrowser policy closed the task browser and cancelled its handoff. The captain did not act on its request.";
   const after = facts.after
     ? ` You said that next you would: ${facts.after.replace(/\.$/, "")}.`
     : "";

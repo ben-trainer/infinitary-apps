@@ -307,7 +307,9 @@ A task's browser on a computer that runs work (`docs/task-browser.md`, "On anoth
 The home gives a task there a browser only when that computer's roster says `browsers`.
 
 A crewmate there runs the integrations command (`docs/integrations.md`, "On a computer that runs work") over the `inf:work:integrations` read, its list and show, and the `inf:work:use-integration` change, its call, and the placed spec's `integrations`.
-The home sends `integrations` only to a computer whose roster says `browsers`, since the command rides the same task channel, and runs the current contract major.
+The home sends `integrations` only to a computer that runs the current contract major and reports `taskCommands`.
+When that field is absent, the home uses the older `browsers` flag for both capabilities.
+A worker that predates browser policy cannot revoke just one capability from an existing key; the home revokes that key and holds browser-capable sessions until it can enforce the policy.
 
 A crewmate there lists the home's Secrets catalog (`docs/secrets.md`, "Current command seam") over the metadata-only `inf:work:secrets` read and the placed spec's `secrets`; no work request asks for a use.
 The home sends `secrets` on the same terms as `integrations`, and its transport is included in the current work major.

@@ -352,6 +352,7 @@ export class CrewToolHooks {
     }
     if (!taskCommands) return {};
     const browser = browsers?.forTask(task.id);
+    const browserRoute = availableBrowsers?.forTask(task.id);
     // Every crewmate here reaches the integrations (docs/integrations.md)
     // and the files on the captain's other computers (docs/files.md).
     const reach = integrations?.forTask(task.id);
@@ -362,7 +363,7 @@ export class CrewToolHooks {
     // Every crewmate here can draft a /feedback report (docs/feedback.md).
     const taskFeedback = feedback?.forTask(task.id);
     if (
-      !browser &&
+      !browserRoute &&
       !reach &&
       !hasLoad &&
       !otherFiles &&
@@ -380,7 +381,7 @@ export class CrewToolHooks {
       ...(secretRequests ? { secrets: true as const } : {}),
       shell: taskCommands.grant(task.id, {
         ...(hasLoad && load ? { load: load.forTask(task.id) } : {}),
-        ...(browser ? { browser } : {}),
+        ...(browserRoute ? { browser: browserRoute } : {}),
         ...(reach ? { integrations: reach } : {}),
         ...(otherFiles ? { files: otherFiles } : {}),
         ...(secretRequests ? { secrets: secretRequests } : {}),

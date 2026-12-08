@@ -212,9 +212,9 @@ export class CardBrowserClicks {
    * request card still up for that browser goes first.
    */
   browserReturned(taskId: string, returned: BrowserReturned): void {
-    this.takeDownAnsweredRequests(taskId);
+    this.takeDownAnsweredRequests(taskId, returned.cancelled);
     // Words the captain left in the docked request's field ride this one wake.
-    const words = this.returnWords.get(taskId);
+    const words = returned.cancelled ? undefined : this.returnWords.get(taskId);
     this.returnWords.delete(taskId);
     if (this.core.options.inbox.woken(taskId, returned.once)) return;
     this.core.options.tasks.turns.endIdle(taskId);
@@ -222,6 +222,7 @@ export class CardBrowserClicks {
       facts: {
         kind: "browser-returned",
         site: returned.site,
+        ...(returned.cancelled ? { cancelled: true as const } : {}),
         ...(returned.after ? { after: returned.after } : {}),
         ...(returned.saved ? { saved: true as const } : {}),
         ...(words ? { words } : {}),
@@ -301,14 +302,17 @@ export class CardBrowserClicks {
    * carries any words he left in its field. A card naming an older browser
    * stays, since its click tells its crewmate that browser is gone.
    */
-  private takeDownAnsweredRequests(taskId: string): void {
+  private takeDownAnsweredRequests(taskId: string, cancelled?: TaskBrowserHandle): void {
     const fact = this.core.options.browsers?.fact(taskId);
     for (const open of [...this.core.cards.values()]) {
       const card = this.core.cards.shown(open.id);
       const attachment = card?.attachment;
       if (!card || card.taskId !== taskId || attachment?.kind !== "browser") continue;
-      if (!attachment.handoff || attachmentStanding(attachment, fact) !== "same") continue;
-      this.core.cards.takeDown(card.id, "browser-returned");
+      const same = cancelled
+        ? attachment.session === cancelled.session && attachment.generation === cancelled.generation
+        : attachmentStanding(attachment, fact) === "same";
+      if (!attachment.handoff || !same) continue;
+      this.core.cards.takeDown(card.id, cancelled ? "browser-gone" : "browser-returned");
     }
   }
 }

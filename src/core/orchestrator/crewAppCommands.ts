@@ -23,7 +23,7 @@ export function servesAppCommands(reach: Reach, backend: string, crewmate: Crewm
     return reach.taskCommands?.grantAppTools !== undefined;
   const machines = reach.machines;
   return (
-    machines?.keepsBrowsers?.(crewmate.machineId) === true &&
+    machines?.keepsTaskCommands?.(crewmate.machineId) === true &&
     machines.listsChange?.(crewmate.machineId, APP_TOOL_COMMANDS_OPEN) === true
   );
 }

@@ -58,7 +58,7 @@ import { keepsThere, taskStopsCommand } from "../tasks/taskStops";
 
 export type ComputerBrowsersOptions = {
   /** This computer's browser engine (`src/main/host/taskBrowser.ts`). */
-  host: HostTaskBrowser;
+  host?: HostTaskBrowser;
   policy?: Pick<import("../policy/managedPolicy").ManagedPolicyOwner, "current" | "subscribe">;
   /** Starts the process one command runs in (`src/main/host/axiProcess.ts`). */
   spawner: HostChildSpawner;
@@ -100,6 +100,7 @@ type Watching = { sink: BrowserFrameSink; unwatch: () => void };
 const PAGE_UNANSWERED = contractChange("page-unanswered");
 /** A home that hears a browser stop leave room for a refused task (`browser-slot-free.md`). */
 const BROWSER_SLOT_FREE = contractChange("browser-slot-free");
+const BROWSER_POLICY = contractChange("task-browser-policy");
 
 export class ComputerBrowsers {
   /** The tasks whose browser has said anything here: the facts the home asks for. */
@@ -121,7 +122,11 @@ export class ComputerBrowsers {
     private readonly setHomeDisabled: (value: boolean) => void,
   ) {
     this.browsers = new TaskBrowsers({
-      host: options.host,
+      host: options.host ?? {
+        open: async () => {
+          throw new Error("No browser engine.");
+        },
+      },
       disabled,
       evidenceDir: options.evidenceDir,
       ...(options.workingCopy ? { workingCopy: options.workingCopy } : {}),
@@ -133,14 +138,18 @@ export class ComputerBrowsers {
         this.tellFact(task);
       },
       // The captain's Return control wakes its crewmate once, from the home.
-      onReturned: (task, returned) =>
+      onReturned: (task, returned) => {
+        if (returned.cancelled && !listsChange(options.homeChanges?.() ?? null, BROWSER_POLICY))
+          return;
         this.event(task, {
           kind: "returned",
           site: returned.site,
+          ...(returned.cancelled ? { cancelled: returned.cancelled } : {}),
           ...(returned.after ? { after: returned.after } : {}),
           ...(returned.saved ? { saved: true as const } : {}),
           once: returned.once,
-        }),
+        });
+      },
       // Nothing answers at a task's page: its crewmate's one wake, from a
       // home that hears it (`page-unanswered.md`); an older one hears nothing.
       onUnanswered: (task, unanswered) => {
@@ -175,6 +184,10 @@ export class ComputerBrowsers {
   private policyChanged(): void {
     if (this.disabled()) this.dropped();
     this.browsers.policyChanged();
+  }
+
+  keepsBrowserEngine(): boolean {
+    return this.options.host !== undefined;
   }
 
   /** The browsers and their channel, listening on this computer's loopback. */
@@ -217,7 +230,10 @@ export class ComputerBrowsers {
       keeps?: boolean | undefined;
     },
   ): { browser?: CrewmateBrowser; shell: TaskShell } {
-    const browser = tools.browser && !this.disabled() ? this.browsers.forTask(task) : undefined;
+    const browser =
+      this.keepsBrowserEngine() && (tools.browser || this.disabled())
+        ? this.browsers.forTask(task)
+        : undefined;
     const shell = this.channel.grant(task, {
       ...(tools.load && this.options.load ? { load: this.options.load.forTask(task) } : {}),
       ...(browser ? { browser } : {}),
@@ -237,7 +253,7 @@ export class ComputerBrowsers {
           }
         : {}),
     });
-    return { ...(browser ? { browser } : {}), shell };
+    return { ...(browser && !this.disabled() ? { browser } : {}), shell };
   }
 
   /**

@@ -37,6 +37,7 @@ type HomeBrowserOptions = {
   disabled?: () => boolean;
   taskDisabled?: (task: string) => boolean;
   computerDisabled?: (device: string) => boolean;
+  browserCapability?: (device: string) => boolean | undefined;
   stores?: HomeBrowsers;
 };
 
@@ -91,6 +92,7 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
     homeDisabled: () => options.disabled?.() === true,
     taskDisabled: (task) => options.taskDisabled?.(task) === true,
     computerDisabled: (device) => options.computerDisabled?.(device) === true,
+    browserCapability: (device) => options.browserCapability?.(device),
     deviceOf: (taskId) => tasks.get(taskId)?.deviceId,
     activeTasks: () => tasks.listActive().map((task) => task.id),
     nameOf: (deviceId) =>
@@ -133,7 +135,10 @@ export async function openTaskChannel(options: {
   /** Where a Claude crewmate's shell that names itself is kept (docs/axi-commands.md, "Never the crew's"). */
   shellGroups?: Pick<ShellGroups, "add">;
   /** The task browsers, which go with their tasks. */
-  browsers: Pick<HomeBrowsers, "fact" | "waits" | "forgetWait" | "closeTask"> | undefined;
+  browsers:
+    | (Pick<HomeBrowsers, "fact" | "waits" | "forgetWait" | "closeTask"> &
+        Partial<Pick<HomeBrowsers, "lifecycleFact">>)
+    | undefined;
   browserDisabled?: (taskId: string) => boolean;
 }): Promise<AxiChannel | undefined> {
   const { host, tasks, browsers } = options;
@@ -166,7 +171,7 @@ export async function openTaskChannel(options: {
         if (tasks.get(taskId)?.deviceId) browsers?.forgetWait(taskId);
         // A browser stopped before the close still has a page Open again would
         // start, so its close is heard too; only one the close already ended is not.
-        const fact = browsers?.fact(taskId);
+        const fact = browsers?.lifecycleFact?.(taskId) ?? browsers?.fact(taskId);
         const browserLive = fact !== undefined && (fact.state === "open" || canOpenAgain(fact));
         // A crewmate the limit refused has no browser yet, but its wait goes with the close.
         const waits = browsers?.waits(taskId) ?? false;

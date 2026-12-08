@@ -368,6 +368,7 @@ export function WebsiteSignInsSection({ inSecrets = false }: { inSecrets?: boole
   }, []);
   useEffect(() => {
     void load();
+    return window.infinitary.policy?.onWorkerChange?.(() => void load());
   }, [load]);
   const remove = async (site: string, where: SignInPlace) => {
     setRemoving({ site, ...where });

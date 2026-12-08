@@ -1,6 +1,9 @@
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { TaskBrowsers } from "@core/browser/taskBrowsers";
+import { ComputerBrowsers } from "@core/helper/browsers";
 import type { HostBrowserOpen } from "@core/host";
-import { strictestPolicy } from "@shared/managedPolicy";
+import { createManagedPolicy } from "@core/policy/managedPolicy";
 import { describe, expect, it, vi } from "vitest";
 import { deferred } from "../../../tests/helpers/deferred";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -19,7 +22,10 @@ describe("the enterprise controls plan: neither task computer can loosen disable
       for (const home of [false, true]) {
         for (const worker of [false, true]) {
           const open = vi.fn(async (input: HostBrowserOpen) => new FakePage(input));
-          const browsers = new TaskBrowsers({
+          const dir = scratchDir("infinitary-policy-browser-");
+          const policyFile = join(dir, "managed-policy.json");
+          const policy = await createManagedPolicy({ standIns: { policyDir: dir } });
+          const computer = await ComputerBrowsers.open({
             host: {
               open: (input) =>
                 openInEngine(input, {
@@ -29,25 +35,45 @@ describe("the enterprise controls plan: neither task computer can loosen disable
                   log: () => undefined,
                 }),
             },
-            disabled: () =>
-              strictestPolicy(
-                { disableBrowser: home, disableRemoteAccess: false },
-                { disableBrowser: worker, disableRemoteAccess: false },
-              ).disableBrowser,
-            evidenceDir: () => scratchDir("infinitary-policy-browser-"),
+            policy,
+            version: "9.9.9-test",
+            binDir: join(dir, "bin"),
+            keysDir: join(dir, "keys"),
+            evidenceDir: () => dir,
+            spawner: {
+              spawn: () => {
+                throw new Error("This check starts no program.");
+              },
+            },
+            tell: async (channel) =>
+              channel === "inf:work:private-sites" ? { sites: [] } : undefined,
+            ask: async () => undefined,
+            log: () => {},
           });
           try {
-            const result = await browsers.forTask("task").navigate({ url: site });
+            const command = computer.grant("task", { browser: true }).browser;
+            expect(command).toBeDefined();
+            writeFileSync(policyFile, JSON.stringify({ disableBrowser: worker }));
+            await policy.refresh();
+            expect(await computer.answer("inf:task-browser:policy", [{ disabled: home }])).toEqual({
+              ok: true,
+            });
+            const result = await command?.navigate({ url: site });
             if (home || worker) {
               expect(result).toEqual({ text: disabledWords, refused: "refused" });
               expect(open).not.toHaveBeenCalled();
-              expect(browsers.fact("task")).toBeUndefined();
-            } else {
-              expect(open).toHaveBeenCalledOnce();
-              expect(browsers.fact("task")).toMatchObject({ state: "open", url: site });
+              writeFileSync(policyFile, '{"disableBrowser":false}');
+              await policy.refresh();
+              await computer.answer("inf:task-browser:policy", [{ disabled: false }]);
+              await command?.navigate({ url: site });
             }
+            expect(open).toHaveBeenCalledOnce();
+            expect(await computer.answer("inf:task-browser:facts", [])).toMatchObject({
+              facts: [{ task: "task", fact: { state: "open", url: site } }],
+            });
           } finally {
-            browsers.closeAll();
+            computer.closeAll();
+            policy.stop();
           }
         }
       }
@@ -106,11 +132,46 @@ describe("the enterprise controls plan: neither task computer can loosen disable
       expect(browsers.withCaptain("task")).toBe(false);
       expect(returned).toHaveBeenCalledExactlyOnceWith(
         "task",
-        expect.objectContaining({ site: "localhost:5173" }),
+        expect.objectContaining({
+          site: "localhost:5173",
+          cancelled: expect.objectContaining({ generation: 1 }),
+        }),
       );
       expect(await command.pages()).toEqual({ text: disabledWords, refused: "refused" });
     } finally {
       browsers.closeAll();
     }
   });
+});
+
+it("the enterprise controls plan closes a project server that finishes after policy revoked its page", async () => {
+  const dir = scratchDir("infinitary-policy-project-");
+  const serving = deferred<void>();
+  const ready = deferred<{ origin: string; folder: string; close: () => void }>();
+  let disabled = false;
+  const browsers = new TaskBrowsers({
+    host: { open: async (input) => new FakePage(input) },
+    disabled: () => disabled,
+    evidenceDir: () => dir,
+    serve: () => {
+      serving.resolve();
+      return ready.promise;
+    },
+  });
+  try {
+    await browsers.forTask("website-review").navigate({ url: site });
+    const open = browsers.openPage("website-review", { folder: dir, path: "index.html" });
+    await serving.promise;
+    disabled = true;
+    browsers.policyChanged();
+    const close = vi.fn();
+    ready.resolve({ origin: "http://127.0.0.1:5174", folder: dir, close });
+    expect(await open).toEqual({
+      ok: false,
+      text: "Off. The crew opens no web page in a browser of its own.",
+    });
+    expect(close).toHaveBeenCalledOnce();
+  } finally {
+    browsers.closeAll();
+  }
 });

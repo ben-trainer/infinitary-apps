@@ -1116,6 +1116,7 @@ export type FirstmateApi = {
   policy: {
     get: () => Promise<ManagedPolicy>;
     onChange: (listener: (policy: ManagedPolicy) => void) => () => void;
+    onWorkerChange: (listener: (event: null) => void) => () => void;
   };
   presence: {
     get: () => Promise<PresenceSettings>;

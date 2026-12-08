@@ -28,7 +28,12 @@ import { runbookSkillFilesSchema } from "./runbooks";
 import { sourceIdentitySchema } from "./selfSource";
 import { inputReadEventSchema, SESSION_IMAGES_MAX } from "./sessionOrders";
 import { placedCompactionSchema } from "./summaryPoint";
-import { heldSignInSchema, taskBrowserFactSchema, taskBrowserFrameSchema } from "./taskBrowser";
+import {
+  heldSignInSchema,
+  taskBrowserFactSchema,
+  taskBrowserFrameSchema,
+  taskBrowserHandleSchema,
+} from "./taskBrowser";
 import { toolObservationSchema } from "./toolCompletion";
 import { cardRefusalReasonSchema } from "./workCards";
 import {
@@ -711,6 +716,7 @@ export const workRequests = {
         z.object({ kind: z.literal("note"), text: z.string().min(1).max(2_000) }),
         z.object({
           kind: z.literal("returned"),
+          cancelled: taskBrowserHandleSchema.optional(),
           site: z.string(),
           after: z.string().optional(),
           saved: z.literal(true).optional(),

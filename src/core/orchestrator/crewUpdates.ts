@@ -1,5 +1,5 @@
 import { UPDATE_SAVE_LIMIT_MS } from "@shared/workUpdate";
-import type { ComputerBehindError, ContractChangeName } from "../connection/contractChanges";
+import type { ComputerBehindError } from "../connection/contractChanges";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { UpdateStops, type UpdateStopsOutcome } from "../session/updateStops";
 import { QUIT_SETTLE_MS, type TaskRuntime } from "./crewRuntime";
@@ -150,7 +150,10 @@ export class CrewUpdates {
    * The tasks whose turn their computer refused until it is updated
    * (`waitForUpdateThere`), each with the computer and the change it lacks.
    */
-  private readonly behind = new Map<string, { deviceId: string; change: ContractChangeName }>();
+  private readonly behind = new Map<
+    string,
+    Pick<ComputerBehindError, "deviceId" | "change" | "stillRequired">
+  >();
 
   constructor(
     private readonly options: Pick<
@@ -258,7 +261,7 @@ export class CrewUpdates {
       (taskId) =>
         this.behind.get(taskId)?.deviceId === behind.deviceId && this.waitsForUpdateThere(taskId),
     );
-    this.behind.set(task.id, { deviceId: behind.deviceId, change: behind.change });
+    this.behind.set(task.id, behind);
     if (first) this.options.recallUpdateCard?.(behind.deviceId);
     task.turn.hold({ computer, unstarted: true, behind: true });
     task.lastTurnError ??= behind.message;
@@ -285,6 +288,7 @@ export class CrewUpdates {
     if (
       record?.status !== "active" ||
       record.deviceId !== behind.deviceId ||
+      behind.stillRequired?.() === false ||
       !machines?.listsChange ||
       machines.listsChange(behind.deviceId, behind.change)
     ) {

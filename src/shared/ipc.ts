@@ -407,6 +407,7 @@ export const pushContract = {
   "inf:devices:tailscale": { payload: tailscaleStatusSchema, surface: "core" },
   // The first mate's computer's administrator policy changed (docs/managed-policy.md).
   "inf:policy": { payload: managedPolicySchema, surface: "core" },
+  "inf:policy:worker": { payload: z.null(), surface: "core" },
   "inf:devices:tailscale:devices": { payload: z.array(deviceTailscaleSchema), surface: "core" },
   // Where moving the first mate to another computer stands, whole, at each
   // change (docs/devices.md, "Moving the first mate").

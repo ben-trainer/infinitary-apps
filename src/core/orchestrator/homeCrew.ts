@@ -466,7 +466,7 @@ export function startHomeCrew({
             forTask: (taskId: string) => loadLine.forTask(taskId),
             available: (machine: string) =>
               machine === LOCAL_MACHINE_ID ||
-              (placed.keepsBrowsers(machine) && computerLoads.supports(machine)),
+              (placed.keepsTaskCommands(machine) && computerLoads.supports(machine)),
           },
         }
       : {}),

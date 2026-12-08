@@ -17,6 +17,8 @@ import { MOCK_PROVIDER_ID, mockModelsJson } from "../../tests/e2e/mockModels";
 import { fakeHost, listening, quotaFixture, waitFor } from "../../tests/helpers/bootedCore";
 import { recordNewerMigration } from "../../tests/helpers/database";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
+import { PrivateSites } from "./browser/privateSites";
+import { WebSignIns } from "./browser/webSignIns";
 import { createKeyIdentity } from "./devices/identity";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
 import { absentKeychain, type HostCapabilities, type HostTaskBrowser } from "./host";
@@ -185,10 +187,27 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       const booted = await boot(false, false, { browser: { open } });
       expect(booted.services.browsers).toBeUndefined();
       expect(await booted.dispatch("inf:browser:reopen", ["task"])).toMatchObject({ ok: false });
+      const paths = appPathsFor(userDataDir);
+      const signIns = new WebSignIns(paths.webSignInsDir);
+      signIns.record("aurora.example", { automatic: true });
+      const privateSites = new PrivateSites(paths.privateSitesFile);
+      privateSites.add("wiki.corp.example");
       expect(await booted.dispatch("inf:browser:private-sites", [])).toEqual({
         available: true,
-        sites: [],
+        sites: ["wiki.corp.example"],
       });
+      expect(await booted.dispatch("inf:browser:sign-ins", [])).toMatchObject({
+        available: true,
+        signIns: [{ site: "aurora.example", automatic: true }],
+      });
+      expect(
+        await booted.dispatch("inf:browser:sign-ins:remove", ["aurora.example"]),
+      ).toMatchObject({ ok: true });
+      expect(
+        await booted.dispatch("inf:browser:private-sites:remove", ["wiki.corp.example"]),
+      ).toEqual({ ok: true, sites: [] });
+      expect(signIns.list()).toEqual([]);
+      expect(privateSites.list()).toEqual([]);
       expect(open).not.toHaveBeenCalled();
     } finally {
       vi.unstubAllEnvs();

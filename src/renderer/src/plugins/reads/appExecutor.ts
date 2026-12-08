@@ -51,6 +51,7 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   "inf:quota": (_channel, listener) => window.infinitary.quota.onSnapshot(listener),
   // Settings -> General subscribes directly to the administrator policy.
   "inf:policy": (_channel, listener) => window.infinitary.policy.onChange(listener),
+  "inf:policy:worker": (_channel, listener) => window.infinitary.policy.onWorkerChange(listener),
   "inf:models:changed": (_channel, listener) =>
     window.infinitary.models.onChanged(() => listener({ ok: true })),
   "inf:cards": (_channel, listener) => window.infinitary.cards.onCards(listener),

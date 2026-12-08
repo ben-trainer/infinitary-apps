@@ -825,9 +825,7 @@ export class CrewSupervisor {
               waitingForMaintainers(record.delivery),
           }
         : {}),
-      ...(options.browsers
-        ? { browserWithCaptain: (taskId: string) => options.browsers?.withCaptain(taskId) === true }
-        : {}),
+      browserWithCaptain: (taskId) => options.browsers?.withCaptain(taskId) === true,
     });
     this.postures = new WorkPostures(options, {
       now: this.now,

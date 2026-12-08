@@ -166,6 +166,7 @@ export class ComputerBehindError extends Error {
     message: string,
     readonly deviceId: string,
     readonly change: ContractChangeName,
+    readonly stillRequired?: () => boolean,
   ) {
     super(message);
     this.name = "ComputerBehindError";

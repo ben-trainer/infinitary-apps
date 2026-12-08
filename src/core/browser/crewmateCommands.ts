@@ -3,6 +3,7 @@ import { HERE } from "@shared/deviceNames";
 import { FRESH_LOOK_WORDS } from "@shared/taskBrowser";
 import { FORM_RESEND, type HostLoadOutcome } from "../host";
 import { KEY_HIDDEN } from "../keyFormats";
+import { browserPolicyRefusal } from "./browserPolicy";
 import {
   addressOf,
   type Browser,
@@ -419,7 +420,11 @@ function loadLead(browser: Browser, outcome: HostLoadOutcome, done: string, href
 export class CrewmateCommands {
   constructor(private readonly core: BrowsersCore) {}
 
-  async navigate(taskId: string, input: BrowserNavigateInput): Promise<BrowserAnswer> {
+  async navigate(
+    taskId: string,
+    input: BrowserNavigateInput,
+    cancelled: () => boolean,
+  ): Promise<BrowserAnswer> {
     const given = [input.url, input.go, input.page].filter((value) => value !== undefined).length;
     if (given !== 1) {
       return invalid(
@@ -464,6 +469,7 @@ export class CrewmateCommands {
     }
     // The list as it stands now: one the captain just allowed opens at once.
     await this.core.readSites(taskId);
+    if (cancelled()) return browserPolicyRefusal();
     const check = checkOpenable(input.url as string, (host) => this.core.listed(host));
     if (!check.ok) return refused(check.reason);
     let browser = this.core.browsers.get(taskId);
@@ -482,6 +488,7 @@ export class CrewmateCommands {
         taskId,
         check.url.href,
         `opened its browser at ${check.url.origin}`,
+        { cancelled },
       );
       if (!browser)
         return refused(`${HERE.This} could not open a browser for this task right now.`);
@@ -493,6 +500,7 @@ export class CrewmateCommands {
           : `Your earlier browser ${why}, so this is a fresh one with nothing signed in. `
         : "";
     }
+    if (cancelled()) return browserPolicyRefusal();
     browser.did = openedWords(check.url, site);
     // A page on this Mac is reachable once opened; a public website always is.
     if (check.origin) browser.origins.add(check.origin);
@@ -500,9 +508,9 @@ export class CrewmateCommands {
     const href = check.url.href;
     return this.guarded(taskId, opened, "load the page", async () => {
       // A site its task may use in the kept profile opens there; any other opens outside it.
-      const outcome =
-        (await this.core.grants.openIn(taskId, opened, href)) ??
-        (await loadOwn(opened.current, opened.current.page.load(href)));
+      const inProfile = await this.core.grants.openIn(taskId, opened, href);
+      if (cancelled()) return browserPolicyRefusal();
+      const outcome = inProfile ?? (await loadOwn(opened.current, opened.current.page.load(href)));
       return answer(opened, () => `${fresh}${loadLead(opened, outcome, `Opened ${href}.`, href)}`);
     });
   }
