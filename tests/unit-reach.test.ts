@@ -446,6 +446,25 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
   });
 
+  // The split of mcpIntegration.test.ts keeps its key and sign-in cases
+  // selected for every change that selected them in the one file: they reach
+  // the binding through tests/helpers/mcpIntegrationHome.ts.
+  it("keeps the MCP binding's key and sign-in readers selected for the binding and what it imports", () => {
+    const readers = [
+      "src/core/integrations/providers/mcp/mcpIntegration.keys.test.ts",
+      "src/core/integrations/providers/mcp/mcpIntegration.signIn.test.ts",
+    ];
+    for (const owner of [
+      "src/core/integrations/providers/mcp/mcpIntegration.ts",
+      "src/core/integrations/providers/mcp/signIn.ts",
+      "src/core/secrets/programBroker.ts",
+    ]) {
+      expect(directUnitReach([owner], readers, root)).toEqual(readers);
+      expect(selectLinuxReach([owner], root).run).toEqual(expect.arrayContaining(readers));
+    }
+    expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
+  });
+
   it("does not broaden inventory coverage to unrelated files or the whole shared folder", () => {
     const inventory = "src/shared/actions.test.ts";
     expect(directUnitReach(["src/shared/voice.ts"], [inventory], root)).toEqual([]);
