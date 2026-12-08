@@ -16,6 +16,7 @@ import {
 import { requestCharacterNotice } from "../character/emoteSignal";
 import { changesOff } from "../devices/viewWords";
 import { leaveCard } from "./cardActions";
+import { readCardsAgain } from "./cardsReadAgain";
 import { forgetConversationVisit } from "./conversationVisit";
 import { pressesSoFar } from "./presses";
 import { focusHoldsBack, heldProjectFocus } from "./projectFocus";
@@ -330,19 +331,6 @@ function freshPanelCardId(open: readonly { panelCard: PanelCardEntry }[]): strin
   let n = open.length + 1;
   while (taken.has(`card-${n}`)) n += 1;
   return `card-${n}`;
-}
-
-/**
- * Reads the cards again and applies them, unless a push replaced the stack
- * while the read was out: that push is newer. `settled` runs in the same
- * callback, so what it sets lands in the same render as the cards.
- */
-export function readCardsAgain(get: ShellGet, settled?: () => void): Promise<void> {
-  const stackAtRead = get().cards;
-  return window.infinitary.cards.list().then((cards) => {
-    if (get().cards === stackAtRead) get().applyCards(cards);
-    settled?.();
-  });
 }
 
 /**
