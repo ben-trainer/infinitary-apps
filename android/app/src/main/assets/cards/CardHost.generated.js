@@ -213543,7 +213543,8 @@ ${startersHtml()}`;
     deviceId: string(),
     name: string(),
     signIns: array(savedSignInSchema),
-    unreachable: literal(true).optional()
+    unreachable: literal(true).optional(),
+    browserDisabled: literal(true).optional()
   });
   object({
     available: boolean(),
@@ -214599,7 +214600,8 @@ ${startersHtml()}`;
      * (docs/task-browser.md, "The view"); absent while it never had one, and
      * on another computer.
      */
-    browser: taskBrowserFactSchema.optional()
+    browser: taskBrowserFactSchema.optional(),
+    browserDisabled: literal(true).optional()
   });
   object({
     /** The seq the client's board must carry for this delta to apply. */

@@ -236,13 +236,14 @@ export class CardBrowserClicks {
   }
 
   /** A legacy worker can lose its page fact before home can read it; the saved request still names the handle. */
-  cancelBrowserHandoffs(taskId: string): void {
+  cancelBrowserHandoffs(taskId: string, stillHeld?: TaskBrowserHandle): void {
     for (const open of [...this.core.cards.values()]) {
       const card = this.core.cards.shown(open.id);
       const attachment = card?.attachment;
       if (card?.taskId !== taskId || attachment?.kind !== "browser" || !attachment.handoff)
         continue;
       const { session, generation } = attachment;
+      if (stillHeld?.session === session && stillHeld.generation === generation) continue;
       this.browserReturned(taskId, {
         site: "",
         cancelled: { session, generation },

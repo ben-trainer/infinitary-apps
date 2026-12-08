@@ -135,7 +135,7 @@ export class PlacedRequests {
     }
     if (channel === "inf:work:private-sites") {
       return {
-        sites: this.options.browsers?.()?.privateSiteList?.() ?? [],
+        sites: this.options.browsers?.()?.privateSiteList?.(asked.task) ?? [],
       } as InvokeResponse<C>;
     }
     const placed = this.reach.load(asked.task, deviceId);

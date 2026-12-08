@@ -38,6 +38,7 @@ import { isTurnReferencedFile, type TurnFile } from "@shared/pictureSets";
 import { unknownOpenCardRefusal } from "@shared/refusalList";
 import { SECRET_BRING_CARD_WORDS } from "@shared/secretBring";
 import { SECRET_ASK_CARD_WORDS } from "@shared/secrets";
+import type { TaskBrowserHandle } from "@shared/taskBrowser";
 import { ACTION_VALUE_MAX_BYTES } from "../../shared/plugins/bridge";
 import { askedFromAView, askingViewLists } from "../askedFromAView";
 import { THROUGH_THE_COMMAND, throughNow } from "../askedFromTheCommand";
@@ -1627,8 +1628,8 @@ export class CardActions {
     this.browsers.browserReturned(taskId, returned);
   }
 
-  cancelBrowserHandoffs(taskId: string): void {
-    this.browsers.cancelBrowserHandoffs(taskId);
+  cancelBrowserHandoffs(taskId: string, stillHeld?: TaskBrowserHandle): void {
+    this.browsers.cancelBrowserHandoffs(taskId, stillHeld);
   }
 
   pageUnanswered(taskId: string, unanswered: PageUnanswered): void {

@@ -1042,10 +1042,13 @@ The policy controls only Infinitary’s task browser, not browser tools a model 
 An older worker with an existing browser grant must update to keep receiving work while the restriction applies.
 A new task without a browser grant can still start.
 If a worker supports policy reporting but not enforcement, a missing current report alone does not close a browser or invalidate its existing grant.
-Browser-capable work waits for that worker’s report unless a known restriction already rules out browser access.
+Browser-capable work and new page commands wait for that worker’s report unless a known restriction already rules out browser access.
+A permissive report refreshes the private-site list for pages already open.
 An enforcing worker acknowledges the home’s latest policy on the current connection before work is sent.
 The home revokes legacy task command keys and closes browsers without closing the tasks or running their stops.
-The home keeps a record of any legacy key it asks the worker to revoke, even if it does not receive an answer.
+The home remembers confirmed browserless legacy grants across restart and reattachment.
+It records any legacy key it asks the worker to revoke, even if it does not receive an answer.
+If the policy lifts before the close is confirmed, the home reads the worker’s browser state before cancelling any ended handoff.
 When the restriction lifts, affected sessions reopen through normal routing and confirm the replacement grant before the next prompt.
 If the worker is disconnected when the home turns browsing off, the worker keeps the last policy it received.
 The home applies its new restriction when the worker reconnects.

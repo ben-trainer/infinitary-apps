@@ -1,7 +1,21 @@
-import { expect, it, vi } from "vitest";
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+import { beforeAll, expect, it, vi } from "vitest";
+import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
 import { deferred } from "../../../tests/helpers/deferred";
-import { model, placedWorldHooks, world } from "../../../tests/helpers/placedWorld";
+import { piStubRuntime } from "../../../tests/helpers/piStubRuntime";
+import {
+  api,
+  CODEX_MEDIUM_STARTER,
+  computerAccount,
+  model,
+  placedWorldHooks,
+  said,
+  THIS_MAC_ON_NEWER_CODEX,
+  world,
+} from "../../../tests/helpers/placedWorld";
 import type { WorkDeviceContact } from "../connection/connection";
+import { changesWithout } from "../connection/contractChanges";
 import { PlacedBrowsers } from "./placedBrowsers";
 
 placedWorldHooks({ now: Date.now, reset: () => {} });
@@ -98,50 +112,160 @@ it("the enterprise controls plan waits for the latest policy acknowledgement bef
   ]);
 }, 10_000);
 
-it("routes a revoked legacy shell through a fresh open before the next prompt", async () => {
-  let revoked = false;
-  const trace: string[] = [];
-  const at = await world(undefined, {
+it.each([
+  { reply: "confirmed", sends: true },
+  { reply: "malformed", sends: false },
+])(
+  "routes a revoked legacy shell and handles a $reply replacement before prompting",
+  async ({ sends }) => {
+    let revoked = false;
+    const trace: string[] = [];
+    const at = await world(undefined, {
+      browsers: () => ({
+        heardFact: () => {},
+        heardFrame: () => {},
+        heardEvent: () => {},
+        legacyRefreshRequired: () => (revoked ? "legacy-revocation" : undefined),
+        legacyRefreshed: () => {
+          trace.push("replacement accepted");
+          revoked = false;
+        },
+      }),
+    });
+    const task = "footer-review";
+    model([{ text: "The footer is ready." }, { text: "The header is ready too." }]);
+    await at.start(task);
+    const home = at.home();
+    await expect.poll(() => home.tasks.get(task)?.activity).toBe("idle");
+    const route = home.supervisor.reopenModel.bind(home.supervisor);
+    vi.spyOn(home.supervisor, "reopenModel").mockImplementation((...args) => {
+      trace.push("routed");
+      return route(...args);
+    });
+    const ask = home.devices.ask.bind(home.devices);
+    const replacement = deferred<void>();
+    vi.spyOn(home.devices, "ask").mockImplementation(async (id, channel, args, signal) => {
+      if (channel === "inf:session:open") {
+        expect(args).toEqual([
+          expect.objectContaining({ task, spec: expect.objectContaining({ fresh: true }) }),
+        ]);
+        trace.push("replacement dispatched");
+        const result = await ask(id, channel, args, signal);
+        replacement.resolve();
+        return sends ? result : {};
+      }
+      if (channel === "inf:session:prompt") trace.push("prompt dispatched");
+      return ask(id, channel, args, signal);
+    });
+    revoked = true;
+    const message = "Check the header too.";
+    const requests = api.requests.length;
+    await home.supervisor.steer.steerCrewmate(task, message, "captain");
+    await replacement.promise;
+    if (sends) {
+      await expect.poll(() => trace.includes("prompt dispatched"), { timeout: 3000 }).toBe(true);
+      expect(trace).toEqual([
+        "routed",
+        "replacement dispatched",
+        "replacement accepted",
+        "prompt dispatched",
+      ]);
+      expect(revoked).toBe(false);
+    } else {
+      await expect.poll(() => home.tasks.get(task)?.activity).toBe("idle");
+      expect(home.inbox.allFor(task).find((row) => row.text === message)).toMatchObject({
+        deliveredAt: null,
+        attempts: 0,
+      });
+      expect(home.placed.refusedHeld(task)).toBe(true);
+      expect(trace).not.toContain("prompt dispatched");
+      expect(api.requests).toHaveLength(requests);
+      expect(home.tasks.timeline(task).map(({ kind }) => kind)).not.toContain("turn_failed");
+    }
+  },
+  10_000,
+);
+
+let axiEntry: string;
+beforeAll(async () => {
+  axiEntry = await bundleAxiProcess();
+}, 60_000);
+
+it("routes a cold resume to a new shell before delivering its first prompt", async () => {
+  const task = "footer-review";
+  let at: Awaited<ReturnType<typeof world>>;
+  const grants = () => at.home().placed.legacyBrowserGrant(task);
+  const modelRef = { provider: "openai-codex", id: CODEX_MEDIUM_STARTER };
+  const accountId = "acct_codex_starter";
+  at = await world(undefined, {
+    routing: THIS_MAC_ON_NEWER_CODEX,
+    signedInTo: [computerAccount(accountId, modelRef.provider)],
+    served: [{ accountId, models: [{ ...modelRef, name: modelRef.id }] }],
+    runtime: await piStubRuntime(api.url, modelRef),
+    taskChannel: axiEntry,
+    taskBrowserOrders: true,
+    leftovers: true,
+    jobs: true,
+    changes: changesWithout("task-browser-policy") ?? [],
     browsers: () => ({
       heardFact: () => {},
       heardFrame: () => {},
       heardEvent: () => {},
-      legacyRefreshRequired: () => (revoked ? "legacy-revocation" : undefined),
-      legacyRefreshed: () => {
-        trace.push("replacement accepted");
-        revoked = false;
+      legacyRefreshRequired: () => grants().browserRevocation()?.token,
+      legacyRefreshed: (_device, _task, token) => {
+        if (grants().browserRevocation()?.token === token)
+          grants().keepBrowserRevocation(undefined);
       },
     }),
   });
-  const task = "footer-review";
-  model([{ text: "The footer is ready." }, { text: "The header is ready too." }]);
+  model([{ text: "The footer is ready." }]);
   await at.start(task);
-  const home = at.home();
-  await expect.poll(() => home.tasks.get(task)?.activity).toBe("idle");
-  const route = home.supervisor.reopenModel.bind(home.supervisor);
-  vi.spyOn(home.supervisor, "reopenModel").mockImplementation((...args) => {
-    trace.push("routed");
-    return route(...args);
+  await expect.poll(() => at.home().tasks.get(task)?.activity).toBe("idle");
+  const keys = () =>
+    readdirSync(join(at.dataDir, "task-channel")).filter((file) => file.endsWith(".key"));
+  const old = keys();
+  expect(old).toHaveLength(1);
+  grants().keepBrowserRevocation({ device: at.deviceId, token: "legacy-revocation" });
+  await at.home().devices.ask(at.deviceId, "inf:task-browser:close", [{ task }]);
+  expect(keys()).toEqual([]);
+  const orders: Array<{ fresh?: true; reattach?: true }> = [];
+  await at.restartHome(undefined, (home) => {
+    const ask = home.devices.ask.bind(home.devices);
+    vi.spyOn(home.devices, "ask").mockImplementation(async (id, channel, args, options) => {
+      if (channel === "inf:session:open") {
+        const [{ spec }] = args as [{ spec: { fresh?: true; reattach?: true } }];
+        orders.push({
+          ...(spec.fresh ? { fresh: true } : {}),
+          ...(spec.reattach ? { reattach: true } : {}),
+        });
+      }
+      return ask(id, channel, args, options);
+    });
   });
-  const ask = home.devices.ask.bind(home.devices);
-  vi.spyOn(home.devices, "ask").mockImplementation(async (id, channel, args, signal) => {
-    if (channel === "inf:session:open") {
-      expect(args).toEqual([
-        expect.objectContaining({ task, spec: expect.objectContaining({ fresh: true }) }),
-      ]);
-      trace.push("replacement dispatched");
-    }
-    if (channel === "inf:session:prompt") trace.push("prompt dispatched");
-    return ask(id, channel, args, signal);
-  });
-  revoked = true;
-  await home.supervisor.steer.steerCrewmate(task, "Check the header too.", "captain");
-  await expect.poll(() => trace.includes("prompt dispatched"), { timeout: 3000 }).toBe(true);
-  expect(trace).toEqual([
-    "routed",
-    "replacement dispatched",
-    "replacement accepted",
-    "prompt dispatched",
+  await at.inReach(task);
+  const { session } = await at.home().supervisor.sessions.resumeTask(task);
+  if (!session) throw new Error("The home did not accept the replacement conversation.");
+  expect(grants().browserRevocation()?.token).toBe("legacy-revocation");
+  model([
+    {
+      tools: [
+        {
+          name: "bash",
+          args: {
+            command: "infinitary-stops-axi add --label 'Close header preview' true",
+            description: "Register the preview stop",
+          },
+        },
+      ],
+    },
+    { text: "The header is ready." },
   ]);
-  expect(revoked).toBe(false);
-}, 10_000);
+  const requests = api.requests.length;
+  await session.prompt("Check the header too.");
+  await expect.poll(() => api.requests.length).toBe(requests + 2);
+  expect(said(api.requests.at(-1))).toContain("exit 0");
+  expect(orders).toEqual([{ fresh: true }]);
+  expect(keys()).toHaveLength(1);
+  expect(keys()).not.toEqual(old);
+  expect(grants().browserRevocation()).toBeUndefined();
+}, 20_000);

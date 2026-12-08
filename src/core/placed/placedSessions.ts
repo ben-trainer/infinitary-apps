@@ -385,7 +385,11 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   keepsBrowsers(machine: string): boolean {
-    return this.devices.get(machine)?.roster?.browsers === true;
+    return this.browserCapability(machine) === true;
+  }
+
+  browserCapability(machine: string): boolean | undefined {
+    return this.devices.get(machine)?.roster?.browsers;
   }
 
   takesRepoless(machine: string): boolean {
@@ -435,13 +439,13 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     return version ? speaksKnowledge(version.contract) : false;
   }
 
-  /**
-   * The integrations command rides the computer's task channel, which it has
-   * where its roster says it keeps task browsers, and its calls ride the
-   * work requests included on this contract major.
-   */
+  /** A work computer can keep its task channel without a browser engine. */
+  keepsTaskCommands(machine: string): boolean {
+    return this.devices.get(machine)?.roster?.taskCommands === true;
+  }
+
   takesIntegrations(machine: string): boolean {
-    return this.keepsBrowsers(machine) && this.options.devices.takesCurrentWork(machine);
+    return this.keepsTaskCommands(machine) && this.options.devices.takesCurrentWork(machine);
   }
 
   /**
@@ -457,7 +461,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
    * order there runs the stops and answers what it did (docs/leftover-programs.md).
    */
   takesStops(machine: string): boolean {
-    return this.keepsBrowsers(machine) && this.listsStops(machine);
+    return this.keepsTaskCommands(machine) && this.listsStops(machine);
   }
 
   /**
@@ -500,7 +504,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
    * metadata-only work request included in this major; no request there asks for a use.
    */
   takesSecrets(machine: string): boolean {
-    return this.keepsBrowsers(machine) && this.options.devices.takesCurrentWork(machine);
+    return this.takesIntegrations(machine);
   }
 
   /**
@@ -687,6 +691,10 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   refusedHeld(taskId: string): boolean {
     return this.ledgerOf(taskId).refused();
+  }
+
+  legacyBrowserGrant(taskId: string): PlacedLedger {
+    return this.ledgerOf(taskId);
   }
 
   private ledgerOf(taskId: string): PlacedLedger {
@@ -905,6 +913,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       ...(roster.worktreesDir ? { worktreesDir: roster.worktreesDir } : {}),
       tasks: new Map(roster.tasks.map((entry) => [entry.task, entry])),
       browsers: roster.browsers === true,
+      taskCommands: roster.taskCommands ?? roster.browsers === true,
     };
     this.personal?.heard(device.id, roster.personal);
     device.rosterRead();

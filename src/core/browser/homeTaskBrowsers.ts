@@ -96,7 +96,8 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
     computerDisabled: (device) => options.computerDisabled?.(device),
     browserPolicyReported: options.browserPolicyReported,
     legacyGrant: options.legacyGrant,
-    cancelSavedHandoffs: (task) => cardStack()?.cardActions.cancelBrowserHandoffs(task),
+    cancelSavedHandoffs: (task, stillHeld) =>
+      cardStack()?.cardActions.cancelBrowserHandoffs(task, stillHeld),
     browserCapability: (device) => options.browserCapability?.(device),
     deviceOf: (taskId) => tasks.get(taskId)?.deviceId,
     activeTasks: () => tasks.listActive().map((task) => task.id),

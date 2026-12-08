@@ -431,6 +431,8 @@ export async function world(
      * otherwise it keeps none, and its roster says so.
      */
     taskChannel?: string;
+    /** Expose the command channel’s browser orders for legacy policy transition checks. */
+    taskBrowserOrders?: true;
     /**
      * The computer's own folder for a Secrets use's private copies, as
      * `startConversations` gives it, so its Secrets command takes uses and
@@ -685,6 +687,7 @@ export async function world(
         };
         return {
           host: held,
+          ...(options.taskBrowserOrders && channel ? { browsers: channel } : {}),
           close: async () => {
             await held.close();
             await Promise.allSettled(answering);

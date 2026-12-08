@@ -12,6 +12,7 @@ import type { SessionBackend, SessionShape, SessionSpec } from "../session/sessi
 import { sameNames } from "../session/workRecovery";
 import {
   FRESH_OPEN,
+  NotOpenThere,
   OPEN_NOT_OPENED,
   type PlacedBrowserSink,
   REATTACH_ONLY_OPEN,
@@ -147,6 +148,13 @@ export function withToolsNow(spec: PlacedSpec, names: readonly string[] | undefi
   return names && !sameNames(names, spec.tools) ? { ...spec, tools: [...names] } : spec;
 }
 
+export function withReplacementBrowser(
+  spec: PlacedSpec | undefined,
+  refresh?: { browser: boolean },
+): PlacedSpec | undefined {
+  return spec && refresh ? { ...spec, browser: refresh.browser ? true : undefined } : spec;
+}
+
 /**
  * The spec of the conversation a computer confirmed it opened: the one asked,
  * bound to the account that computer says it bound, which may not be the one
@@ -222,7 +230,11 @@ export async function openWithBrowserPolicy(
     opened = "state" in result;
     return result;
   } finally {
-    await browser?.afterOpen?.(device, task, browserless && opened);
+    await browser?.afterOpen?.(
+      device,
+      task,
+      opened && (browserless || (spec.fresh && !spec.reattach && !spec.browser)),
+    );
   }
 }
 
@@ -247,6 +259,27 @@ export function placedGrantRefresh(
   if (revocation || (allowed && placed && !placed.browser))
     return { browser: allowed, ...(revocation ? { revocation } : {}) };
   return undefined;
+}
+
+export async function readyPlacedPrompt(options: {
+  browser: PlacedBrowserSink | undefined;
+  device: string;
+  task: string;
+  placed: () => PlacedSpec | undefined;
+  eligible: boolean;
+  accepted?: string;
+  replace: (
+    refresh: NonNullable<ReturnType<typeof placedGrantRefresh>>,
+  ) => Promise<boolean | undefined>;
+}): Promise<void> {
+  const { browser, device, task, placed, eligible, accepted, replace } = options;
+  await browser?.beforeWork?.(device, task);
+  if (accepted) browser?.legacyRefreshed?.(device, task, accepted);
+  const refresh = placedGrantRefresh(browser, device, task, placed(), eligible);
+  if (!refresh) return;
+  if ((await replace(refresh)) === false) throw new NotOpenThere(task);
+  await browser?.beforeWork?.(device, task);
+  if (browser?.legacyRefreshRequired?.(device, task)) throw new NotOpenThere(task);
 }
 
 export function routedSpec(

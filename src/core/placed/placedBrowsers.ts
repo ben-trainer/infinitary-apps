@@ -96,9 +96,14 @@ export type PlacedBrowsersOptions = {
   computerDisabled?: (deviceId: string) => boolean | undefined;
   browserPolicyReported?: ((deviceId: string) => boolean) | undefined;
   legacyGrant?:
-    | ((task: string) => Pick<PlacedLedger, "browserRevocation" | "keepBrowserRevocation">)
+    | ((
+        task: string,
+      ) => Pick<
+        PlacedLedger,
+        "browserRevocation" | "keepBrowserRevocation" | "browserlessGrant" | "keepBrowserlessGrant"
+      >)
     | undefined;
-  cancelSavedHandoffs?: (task: string) => void;
+  cancelSavedHandoffs?: (task: string, stillHeld?: TaskBrowserHandle) => void;
   browserCapability?: (deviceId: string) => boolean | undefined;
   /** The computer a task runs on, by its record; null or absent for this Mac. */
   deviceOf: (taskId: string) => string | null | undefined;
@@ -171,6 +176,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   policyChanged(deviceId?: string): void {
     for (const device of deviceId === undefined ? (this.options.computers?.() ?? []) : [deviceId]) {
       if (!this.connected.has(device)) continue;
+      this.lendCurrentSites(device);
       if (this.supportsPolicy(device)) {
         if (deviceId === undefined) void this.syncPolicy(device).catch(() => undefined);
       } else {
@@ -229,13 +235,16 @@ export class PlacedBrowsers implements PlacedBrowserSink {
       }
     }
     const safe = () =>
-      freshWithoutBrowser ||
-      (!browserOpen && taskId && this.safeLegacyTasks.get(taskId) === deviceId);
+      freshWithoutBrowser || (!browserOpen && taskId && this.browserlessOn(taskId) === deviceId);
     while (!this.disabledOn(deviceId)) {
       const pending = this.policyOrders.get(deviceId);
       // A legacy close already sent can delete the key even after the restriction lifts.
       if (pending) await pending.catch(() => undefined);
-      else if (safe() || !this.workerPolicyUnknown(deviceId)) break;
+      else if (taskId && this.unconfirmedRevocation(deviceId, taskId)) {
+        if (!this.connected.has(deviceId)) throw new DeviceOutOfReachError();
+        if (this.policyRetries.has(deviceId)) await this.awaitPolicy(deviceId);
+        else await this.syncPolicy(deviceId, taskId).catch(() => undefined);
+      } else if (safe() || !this.workerPolicyUnknown(deviceId)) break;
       else {
         if (!this.connected.has(deviceId)) throw new DeviceOutOfReachError();
         await this.awaitPolicy(deviceId);
@@ -248,7 +257,19 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   }
 
   openingBrowser(taskId: string): void {
-    this.safeLegacyTasks.delete(taskId);
+    this.keepBrowserless(taskId);
+  }
+
+  private browserlessOn(taskId: string): string | undefined {
+    return (
+      this.options.legacyGrant?.(taskId).browserlessGrant() ?? this.safeLegacyTasks.get(taskId)
+    );
+  }
+
+  private keepBrowserless(taskId: string, deviceId?: string): void {
+    this.options.legacyGrant?.(taskId).keepBrowserlessGrant(deviceId);
+    if (deviceId) this.safeLegacyTasks.set(taskId, deviceId);
+    else this.safeLegacyTasks.delete(taskId);
   }
 
   private homeRestriction(): boolean {
@@ -275,9 +296,18 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   }
 
   legacyRefreshed(deviceId: string, taskId: string, token: string): void {
-    if (this.legacyRefreshRequired(deviceId, taskId) !== token) return;
+    if (
+      this.legacyRefreshRequired(deviceId, taskId) !== token ||
+      this.unconfirmedRevocation(deviceId, taskId)
+    )
+      return;
     this.options.legacyGrant?.(taskId).keepBrowserRevocation(undefined);
     this.revoked.delete(taskId);
+  }
+
+  private unconfirmedRevocation(deviceId: string, taskId: string): BrowserRevocation | undefined {
+    const revoked = this.revokedOn(taskId);
+    return revoked?.device === deviceId && revoked.pageUnknown ? revoked : undefined;
   }
 
   private revokedOn(task: string): BrowserRevocation | undefined {
@@ -325,6 +355,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
       .finally(() => {
         if (this.policyOrders.get(deviceId) === sent) this.policyOrders.delete(deviceId);
       });
+    this.acknowledged.delete(deviceId);
     this.policyOrders.set(deviceId, sent);
     return sent;
   }
@@ -345,13 +376,12 @@ export class PlacedBrowsers implements PlacedBrowserSink {
 
   /** An open already in flight can issue a legacy key after the policy changed. */
   async afterOpen(deviceId: string, task: string, freshWithoutBrowser?: boolean): Promise<void> {
-    if (freshWithoutBrowser) this.safeLegacyTasks.set(task, deviceId);
-    else if (!this.disabledOn(deviceId)) this.safeLegacyTasks.delete(task);
+    if (freshWithoutBrowser && !this.supportsPolicy(deviceId)) this.keepBrowserless(task, deviceId);
     if (
       this.disabledOn(deviceId) &&
       !this.supportsPolicy(deviceId) &&
       this.options.browserCapability?.(deviceId) !== false &&
-      (this.safeLegacyTasks.get(task) !== deviceId || this.facts.get(task)?.fact.state === "open")
+      (this.browserlessOn(task) !== deviceId || this.facts.get(task)?.fact.state === "open")
     )
       await this.syncPolicy(deviceId, task).catch(() => undefined);
   }
@@ -370,19 +400,13 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     }
     // Legacy keys grant the whole channel. Browser close revokes the key without
     // closing the conversation or running the task's stops.
-    const revoked = { device: deviceId, token: randomUUID() };
-    this.options.legacyGrant?.(task).keepBrowserRevocation(revoked);
-    this.revoked.set(task, revoked);
-
+    const revoked = { device: deviceId, token: randomUUID(), pageUnknown: true as const };
+    this.keepRevocation(task, revoked);
+    this.keepBrowserless(task);
     browserOrders["inf:task-browser:close"].response.parse(
       await this.options.devices.ask(deviceId, "inf:task-browser:close", [{ task }]),
     );
-    const handoff = this.legacyHandoffs.get(task);
-    if (handoff?.deviceId === deviceId) {
-      this.legacyHandoffs.delete(task);
-      this.options.onReturned(task, handoff.returned);
-    }
-    this.options.cancelSavedHandoffs?.(task);
+    this.reconciledLegacyPage(task, revoked);
     // A page the captain opened can outlive a normal task close.
     browserOrders["inf:task-browser:stop"].response.parse(
       await this.options.devices.ask(deviceId, "inf:task-browser:stop", [{ task }]),
@@ -392,24 +416,74 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     this.pendingLegacyTasks.delete(task);
   }
 
+  private keepRevocation(task: string, revocation: BrowserRevocation): void {
+    this.options.legacyGrant?.(task).keepBrowserRevocation(revocation);
+    this.revoked.set(task, revocation);
+  }
+
+  private reconciledLegacyPage(
+    task: string,
+    revocation: BrowserRevocation,
+    fact?: TaskBrowserFact,
+  ): void {
+    if (this.revokedOn(task)?.token !== revocation.token) return;
+    const stillHeld =
+      fact?.state === "open" && fact.control && fact.session && fact.generation
+        ? { session: fact.session, generation: fact.generation }
+        : undefined;
+    const handoff = this.legacyHandoffs.get(task);
+    if (handoff?.deviceId === revocation.device) {
+      this.legacyHandoffs.delete(task);
+      const ended = handoff.returned.cancelled;
+      if (ended?.session !== stillHeld?.session || ended?.generation !== stillHeld?.generation)
+        this.options.onReturned(task, handoff.returned);
+    }
+    this.options.cancelSavedHandoffs?.(task, stillHeld);
+    this.keepRevocation(task, { device: revocation.device, token: revocation.token });
+  }
+
+  private async readBrowserFacts(device: string) {
+    return browserOrders["inf:task-browser:facts"].response.parse(
+      await this.options.devices.ask(device, "inf:task-browser:facts", []),
+    ).facts;
+  }
+
+  private async reconcileLegacyPages(deviceId: string, tasks: Set<string>): Promise<void> {
+    const pages = [...tasks].flatMap((task) => {
+      const revoked = this.unconfirmedRevocation(deviceId, task);
+      return this.options.deviceOf(task) === deviceId && revoked ? [{ task, revoked }] : [];
+    });
+    if (!pages.length) return;
+    const contact = this.connected.get(deviceId);
+    const facts = new Map(
+      (await this.readBrowserFacts(deviceId)).map(({ task, fact }) => [task, fact]),
+    );
+    if (this.connected.get(deviceId) !== contact) throw new DeviceOutOfReachError();
+    for (const { task, revoked } of pages) {
+      if (this.options.deviceOf(task) !== deviceId) continue;
+      this.reconciledLegacyPage(task, revoked, facts.get(task));
+      this.pendingLegacyTasks.delete(task);
+    }
+  }
+
   private async sendPolicy(deviceId: string, disabled: boolean, lateTask?: string): Promise<void> {
-    if (this.supportsPolicy(deviceId)) {
+    const modern = this.supportsPolicy(deviceId);
+    if (modern) {
       browserOrders["inf:task-browser:policy"].response.parse(
         await this.options.devices.ask(deviceId, "inf:task-browser:policy", [{ disabled }]),
       );
-      return;
     }
-    if (!this.disabledOn(deviceId) || this.options.browserCapability?.(deviceId) === false) return;
+    if (this.options.browserCapability?.(deviceId) === false) return;
     if (lateTask) this.pendingLegacyTasks.set(lateTask, deviceId);
     const tasks = new Set([...(this.options.activeTasks?.() ?? []), ...this.facts.keys()]);
     for (const [task, device] of this.pendingLegacyTasks) if (device === deviceId) tasks.add(task);
+    if (modern || !this.disabledOn(deviceId)) return this.reconcileLegacyPages(deviceId, tasks);
     const results = await Promise.allSettled(
       [...tasks]
         .filter(
           (task) =>
             this.options.deviceOf(task) === deviceId &&
-            (this.safeLegacyTasks.get(task) !== deviceId ||
-              this.facts.get(task)?.fact.state === "open"),
+            (this.browserlessOn(task) !== deviceId || this.facts.get(task)?.fact.state === "open"),
         )
         .map((task) => this.revokeLegacyTask(deviceId, task)),
     );
@@ -564,10 +638,16 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   }
 
   takeControl(taskId: string, handle?: TaskBrowserHandle): Promise<TaskBrowserCommandResult> {
-    return this.command(taskId, "inf:task-browser:take", {
-      ...(handle ? { handle } : {}),
-      here: this.captainThere(taskId),
-    });
+    const fact = this.lifecycleFact(taskId);
+    return this.command(
+      taskId,
+      "inf:task-browser:take",
+      {
+        ...(handle ? { handle } : {}),
+        here: this.captainThere(taskId),
+      },
+      fact?.state !== "open" || (!!fact.request?.signIn && !fact.kept),
+    );
   }
 
   /** The captain's input there; its answer carries what the page copied there back (`browser-copy-carried`). */
@@ -591,10 +671,15 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     ) {
       return { ok: false, text: m.cardBrowserHttpUpdate() };
     }
-    const answer = (await this.order(taskId, "inf:task-browser:input", {
-      input,
-      here: this.captainThere(taskId),
-    })) as TaskBrowserInputResult;
+    const answer = (await this.order(
+      taskId,
+      "inf:task-browser:input",
+      {
+        input,
+        here: this.captainThere(taskId),
+      },
+      input.kind === "open" || input.kind === "http" || input.kind === "go",
+    )) as TaskBrowserInputResult;
     if (!answer.ok) return { ok: false, text: answer.text };
     return {
       ok: true,
@@ -655,8 +740,14 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   ): Promise<TaskBrowserCommandResult> {
     const shown = this.fact(taskId);
     const site = options.site ?? (shown?.state === "open" ? signInSite(shown.site) : undefined);
+    const device = this.options.deviceOf(taskId);
     const rule =
-      shown?.state === "open" && shown.kept && site && this.keeps(taskId)
+      device &&
+      !this.workerPolicyUnknown(device) &&
+      shown?.state === "open" &&
+      shown.kept &&
+      site &&
+      this.keeps(taskId)
         ? { rule: { site, automatic: options.automatic === true } }
         : {};
     const answer = await this.order(taskId, "inf:task-browser:return", { handle, ...rule });
@@ -806,6 +897,21 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     for (const deviceId of devices) this.lendSites(deviceId, sites);
   }
 
+  private lendCurrentSites(deviceId: string): void {
+    if (
+      !this.options.privateSites ||
+      this.disabledOn(deviceId) ||
+      this.workerPolicyUnknown(deviceId)
+    )
+      return;
+    if (
+      [...this.facts.values()].some(
+        ({ deviceId: on, fact }) => on === deviceId && fact.state === "open",
+      )
+    )
+      this.lendSites(deviceId, this.options.privateSites.list());
+  }
+
   private lendSites(deviceId: string, sites: readonly string[]): void {
     void this.options.devices
       .ask(deviceId, "inf:task-browser:private-sites", [{ sites: [...sites] }])
@@ -821,7 +927,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
    * closes its conversation, and the captain reads it stopped now.
    */
   closeTask(taskId: string): void {
-    this.safeLegacyTasks.delete(taskId);
+    this.keepBrowserless(taskId);
     this.options.legacyGrant?.(taskId).keepBrowserRevocation(undefined);
     this.revoked.delete(taskId);
     this.legacyHandoffs.delete(taskId);
@@ -907,11 +1013,9 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     if (modern)
       await (this.policyOrders.get(deviceId) ?? this.syncPolicy(deviceId)).catch(() => undefined);
     if (this.connected.get(deviceId) !== contact) return;
-    let answer: BrowserOrderResponse<"inf:task-browser:facts">;
+    let facts: Awaited<ReturnType<PlacedBrowsers["readBrowserFacts"]>>;
     try {
-      answer = browserOrders["inf:task-browser:facts"].response.parse(
-        await this.options.devices.ask(deviceId, "inf:task-browser:facts", []),
-      );
+      facts = await this.readBrowserFacts(deviceId);
     } catch {
       if (this.connected.get(deviceId) !== contact) return;
       this.readingLegacy.delete(deviceId);
@@ -920,7 +1024,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
       return;
     }
     if (this.connected.get(deviceId) !== contact) return;
-    const said = new Map(answer.facts.map((entry) => [entry.task, entry]));
+    const said = new Map(facts.map((entry) => [entry.task, entry]));
     for (const [task, heard] of [...this.facts])
       if (heard.deviceId === deviceId && !said.has(task)) this.heard(deviceId, task, null);
     for (const [task, { fact, unstarted }] of said)
@@ -931,16 +1035,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     if (listsChange(this.options.devices.version(deviceId)?.changes, PAGE_START))
       for (const task of said.keys())
         this.tell(task, "inf:task-browser:turn", { running: this.turning.has(task) });
-    // A change made while it was out of reach reaches its open browsers now.
-    if (
-      this.options.privateSites &&
-      !this.disabledOn(deviceId) &&
-      !this.workerPolicyUnknown(deviceId) &&
-      answer.facts.some(
-        (entry) => entry.fact?.state === "open" && !this.options.taskDisabled?.(entry.task),
-      )
-    )
-      this.lendSites(deviceId, this.options.privateSites.list());
+    this.lendCurrentSites(deviceId);
     for (const task of this.watchers.keys()) {
       if (this.options.deviceOf(task) !== deviceId) continue;
       this.tell(task, "inf:task-browser:watch", { watching: true });
@@ -953,11 +1048,22 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     taskId: string,
     channel: C,
     fields: Omit<BrowserOrderRequest<C>[0], "task">,
+    opensPage = channel === "inf:task-browser:reopen" || channel === "inf:task-browser:use-sign-in",
   ): Promise<BrowserOrderResponse<C> | { ok: false; text: string }> {
     const deviceId = this.options.deviceOf(taskId);
-    if (this.options.taskDisabled?.(taskId)) return browserPolicyResult();
+    const disabled = () => channel !== "inf:task-browser:stop" && this.disabledFor(taskId);
+    if (disabled()) return browserPolicyResult();
     if (!deviceId) return { ok: false, text: "This task's browser is not running." };
     try {
+      if (opensPage) {
+        if (this.supportsPolicy(deviceId)) await this.beforeWork(deviceId);
+        else
+          while (this.workerPolicyUnknown(deviceId) && !disabled()) {
+            if (!this.connected.has(deviceId)) throw new DeviceOutOfReachError();
+            await this.awaitPolicy(deviceId);
+          }
+        if (disabled() || this.options.deviceOf(taskId) !== deviceId) return browserPolicyResult();
+      }
       const answer = await this.options.devices.ask(deviceId, channel, [
         { task: taskId, ...fields },
       ]);
@@ -977,8 +1083,14 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     taskId: string,
     channel: C,
     fields: Omit<BrowserOrderRequest<C>[0], "task">,
+    opensPage?: boolean,
   ): Promise<TaskBrowserCommandResult> {
-    const answer = (await this.order(taskId, channel, fields)) as TaskBrowserCommandResult;
+    const answer = (await this.order(
+      taskId,
+      channel,
+      fields,
+      opensPage,
+    )) as TaskBrowserCommandResult;
     return answer.ok ? { ok: true } : { ok: false, text: answer.text };
   }
 
