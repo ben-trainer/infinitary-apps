@@ -4026,6 +4026,19 @@
     <string name="recordGoCaptain">your Start gave it the go</string>
     <string name="recordGoFirstmate">your first mate gave it the go</string>
     <string name="recordGoQueued">you queued it, which gives it the go once its waits end</string>
+    <plurals name="recordHandoffCard">
+        <item quantity="one">Review round %3$s at %2$s found %1$s question for you; the app sent it to the reviewer to ask on a card.</item>
+        <item quantity="other">Review round %3$s at %2$s found %1$s questions for you; the app sent them to the reviewer to ask on a card.</item>
+    </plurals>
+    <string name="recordHandoffDecided">The app sent the choice on the reviewer\'s card to the crewmate after the review closed.</string>
+    <string name="recordHandoffDecision">The app sent the choice on the reviewer\'s card to the crewmate.</string>
+    <plurals name="recordHandoffFix">
+        <item quantity="one">Review round %3$s at %2$s found %1$s thing to fix; the app sent it to the crewmate.</item>
+        <item quantity="other">Review round %3$s at %2$s found %1$s things to fix; the app sent them to the crewmate.</item>
+    </plurals>
+    <string name="recordHandoffProof">Review round %2$s at %1$s passed the code; the app asked the crewmate for live validation.</string>
+    <string name="recordHandoffReread">The app returned version %2$s of %1$s to the reviewer for review round %3$s.</string>
+    <string name="recordHandoffShip">Review round %2$s at %1$s passed; the app told the crewmate to deliver the change.</string>
     <string name="recordHelperAskFirstMate">Ask your first mate to change these for this task.</string>
     <string name="recordHelperClosed">This task is closed. Its policies are kept as history.</string>
     <string name="recordHelperLocalCare">Local merge uses Default rigor; Careful remains requested for pull requests.</string>

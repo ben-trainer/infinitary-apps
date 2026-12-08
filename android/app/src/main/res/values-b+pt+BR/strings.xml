@@ -4169,6 +4169,21 @@
     <string name="recordGoCaptain">seu Iniciar deu sinal verde</string>
     <string name="recordGoFirstmate">seu imediato deu sinal verde</string>
     <string name="recordGoQueued">você a colocou na fila, o que dá sinal verde quando as esperas terminarem</string>
+    <plurals name="recordHandoffCard">
+        <item quantity="one">A rodada de revisão %3$s em %2$s encontrou %1$s pergunta para você; o app a enviou ao revisor para perguntar em um cartão.</item>
+        <item quantity="many">A rodada de revisão %3$s em %2$s encontrou %1$s perguntas para você; o app as enviou ao revisor para perguntar em um cartão.</item>
+        <item quantity="other">A rodada de revisão %3$s em %2$s encontrou %1$s perguntas para você; o app as enviou ao revisor para perguntar em um cartão.</item>
+    </plurals>
+    <string name="recordHandoffDecided">O app enviou ao tripulante a escolha feita no cartão do revisor, depois que a revisão terminou.</string>
+    <string name="recordHandoffDecision">O app enviou ao tripulante a escolha feita no cartão do revisor.</string>
+    <plurals name="recordHandoffFix">
+        <item quantity="one">A rodada de revisão %3$s em %2$s encontrou %1$s ponto a corrigir; o app o enviou ao tripulante.</item>
+        <item quantity="many">A rodada de revisão %3$s em %2$s encontrou %1$s pontos a corrigir; o app os enviou ao tripulante.</item>
+        <item quantity="other">A rodada de revisão %3$s em %2$s encontrou %1$s pontos a corrigir; o app os enviou ao tripulante.</item>
+    </plurals>
+    <string name="recordHandoffProof">A rodada de revisão %2$s em %1$s aprovou o código; o app pediu ao tripulante a validação ao vivo.</string>
+    <string name="recordHandoffReread">O app devolveu a versão %2$s de %1$s ao revisor para a rodada de revisão %3$s.</string>
+    <string name="recordHandoffShip">A rodada de revisão %2$s em %1$s foi aprovada; o app disse ao tripulante para entregar a mudança.</string>
     <string name="recordHelperAskFirstMate">Peça ao seu imediato para mudar isso nesta tarefa.</string>
     <string name="recordHelperClosed">Esta tarefa está fechada. Suas políticas ficam guardadas como histórico.</string>
     <string name="recordHelperLocalCare">A mesclagem local usa o cuidado Padrão; para solicitações de pull, o pedido continua sendo Cuidadoso.</string>

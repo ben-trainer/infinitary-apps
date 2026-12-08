@@ -3452,6 +3452,11 @@
 "recordGoCaptain" = "tu Iniciar le dio luz verde";
 "recordGoFirstmate" = "tu primer oficial le dio luz verde";
 "recordGoQueued" = "lo pusiste en cola, lo que le da luz verde cuando terminen sus esperas";
+"recordHandoffDecided" = "La app le envió al tripulante la elección hecha en la tarjeta del revisor, después de que terminó la revisión.";
+"recordHandoffDecision" = "La app le envió al tripulante la elección hecha en la tarjeta del revisor.";
+"recordHandoffProof" = "La ronda de revisión %2$@ en %1$@ aprobó el código; la app le pidió al tripulante la validación en vivo.";
+"recordHandoffReread" = "La app devolvió la versión %2$@ de %1$@ al revisor para la ronda de revisión %3$@.";
+"recordHandoffShip" = "La ronda de revisión %2$@ en %1$@ se superó; la app le dijo al tripulante que entregue el cambio.";
 "recordHelperAskFirstMate" = "Pídele a tu primer oficial que cambie esto para esta tarea.";
 "recordHelperClosed" = "Esta tarea está cerrada. Sus políticas se conservan como historial.";
 "recordHelperLocalCare" = "La fusión local usa el cuidado Predeterminado; para las solicitudes de incorporación de cambios se sigue pidiendo Cuidadoso.";

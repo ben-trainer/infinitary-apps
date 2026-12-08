@@ -3452,6 +3452,11 @@
 "recordGoCaptain" = "lệnh Bắt đầu của bạn đã cho phép chạy";
 "recordGoFirstmate" = "thuyền phó của bạn đã cho phép chạy";
 "recordGoQueued" = "bạn đã đưa vào hàng chờ, nên tác vụ sẽ chạy ngay khi hết các mục đang chờ";
+"recordHandoffDecided" = "Ứng dụng đã gửi lựa chọn trên thẻ của người rà soát cho thủy thủ sau khi rà soát kết thúc.";
+"recordHandoffDecision" = "Ứng dụng đã gửi lựa chọn trên thẻ của người rà soát cho thủy thủ.";
+"recordHandoffProof" = "Vòng rà soát %2$@ ở %1$@ đã chấp nhận mã; ứng dụng đã nhờ thủy thủ kiểm chứng trực tiếp.";
+"recordHandoffReread" = "Ứng dụng đã trả phiên bản %2$@ của %1$@ về cho người rà soát để làm vòng rà soát %3$@.";
+"recordHandoffShip" = "Vòng rà soát %2$@ ở %1$@ đã qua; ứng dụng đã bảo thủy thủ giao thay đổi.";
 "recordHelperAskFirstMate" = "Nhờ thuyền phó của bạn thay đổi các mục này cho tác vụ này.";
 "recordHelperClosed" = "Tác vụ này đã đóng. Các thiết lập của nó được giữ lại làm lịch sử.";
 "recordHelperLocalCare" = "Gộp cục bộ dùng độ kỹ lưỡng Mặc định; mức Cẩn thận vẫn được yêu cầu cho pull request.";

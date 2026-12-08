@@ -3452,6 +3452,11 @@
 "recordGoCaptain" = "seu Iniciar deu sinal verde";
 "recordGoFirstmate" = "seu imediato deu sinal verde";
 "recordGoQueued" = "você a colocou na fila, o que dá sinal verde quando as esperas terminarem";
+"recordHandoffDecided" = "O app enviou ao tripulante a escolha feita no cartão do revisor, depois que a revisão terminou.";
+"recordHandoffDecision" = "O app enviou ao tripulante a escolha feita no cartão do revisor.";
+"recordHandoffProof" = "A rodada de revisão %2$@ em %1$@ aprovou o código; o app pediu ao tripulante a validação ao vivo.";
+"recordHandoffReread" = "O app devolveu a versão %2$@ de %1$@ ao revisor para a rodada de revisão %3$@.";
+"recordHandoffShip" = "A rodada de revisão %2$@ em %1$@ foi aprovada; o app disse ao tripulante para entregar a mudança.";
 "recordHelperAskFirstMate" = "Peça ao seu imediato para mudar isso nesta tarefa.";
 "recordHelperClosed" = "Esta tarefa está fechada. Suas políticas ficam guardadas como histórico.";
 "recordHelperLocalCare" = "A mesclagem local usa o cuidado Padrão; para solicitações de pull, o pedido continua sendo Cuidadoso.";

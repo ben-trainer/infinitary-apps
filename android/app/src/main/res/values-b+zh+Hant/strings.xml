@@ -3883,6 +3883,17 @@
     <string name="recordGoCaptain">你按下開始，准許它開始</string>
     <string name="recordGoFirstmate">你的大副准許它開始</string>
     <string name="recordGoQueued">你把它放入佇列，等待結束後即准許開始</string>
+    <plurals name="recordHandoffCard">
+        <item quantity="other">第 %3$s 輪審查（%2$s）發現 %1$s 個要問你的問題，應用程式已把它們傳給審查者，由它在卡片上詢問。</item>
+    </plurals>
+    <string name="recordHandoffDecided">審查結束後，應用程式已把審查者卡片上的選擇傳給船員。</string>
+    <string name="recordHandoffDecision">應用程式已把審查者卡片上的選擇傳給船員。</string>
+    <plurals name="recordHandoffFix">
+        <item quantity="other">第 %3$s 輪審查（%2$s）發現 %1$s 處需要修正，應用程式已把它們傳給船員。</item>
+    </plurals>
+    <string name="recordHandoffProof">第 %2$s 輪審查（%1$s）通過了程式碼，應用程式已請船員進行實測驗證。</string>
+    <string name="recordHandoffReread">應用程式已把 %1$s 的版本 %2$s 退回給審查者，進行第 %3$s 輪審查。</string>
+    <string name="recordHandoffShip">第 %2$s 輪審查（%1$s）已通過，應用程式已告訴船員交付這項變更。</string>
     <string name="recordHelperAskFirstMate">想為這項任務更改這些設定，請告訴你的大副。</string>
     <string name="recordHelperClosed">這項任務已關閉。它的規則會保留為歷史紀錄。</string>
     <string name="recordHelperLocalCare">本機合併使用預設謹慎度；pull request 仍要求謹慎。</string>

@@ -86451,6 +86451,392 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you queued it, which gives it the go once its waits end`;
   }
+  function recordHandoffCard(input2) {
+    const count = formatNumber(input2.count);
+    const head2 = input2.head;
+    const round = input2.round;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `وجدت جولة المراجعة ${round} على النسخة ${head2}: ${count} سؤال لك؛ أرسلها التطبيق إلى المراجِع ليطرحها عليك في بطاقة.`;
+          case "one":
+            return `وجدت جولة المراجعة ${round} على النسخة ${head2}: ${count} سؤال لك؛ أرسله التطبيق إلى المراجِع ليطرحه عليك في بطاقة.`;
+          case "two":
+            return `وجدت جولة المراجعة ${round} على النسخة ${head2}: ${count} سؤالين لك؛ أرسلهما التطبيق إلى المراجِع ليطرحهما عليك في بطاقة.`;
+          case "few":
+            return `وجدت جولة المراجعة ${round} على النسخة ${head2}: ${count} أسئلة لك؛ أرسلها التطبيق إلى المراجِع ليطرحها عليك في بطاقة.`;
+          case "many":
+            return `وجدت جولة المراجعة ${round} على النسخة ${head2}: ${count} سؤالًا لك؛ أرسلها التطبيق إلى المراجِع ليطرحها عليك في بطاقة.`;
+          default:
+            return `وجدت جولة المراجعة ${round} على النسخة ${head2}: ${count} سؤال لك؛ أرسلها التطبيق إلى المراجِع ليطرحها عليك في بطاقة.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Review-Runde ${round} bei ${head2} fand ${count} Frage an dich; die App hat sie an den Reviewer geschickt, der sie dir auf einer Karte stellt.`;
+          default:
+            return `Review-Runde ${round} bei ${head2} fand ${count} Fragen an dich; die App hat sie an den Reviewer geschickt, der sie dir auf einer Karte stellt.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `La ronda de revisión ${round} en ${head2} encontró ${count} pregunta para ti; la app se la envió al revisor para que te la haga en una tarjeta.`;
+          case "many":
+            return `La ronda de revisión ${round} en ${head2} encontró ${count} preguntas para ti; la app se las envió al revisor para que te las haga en una tarjeta.`;
+          default:
+            return `La ronda de revisión ${round} en ${head2} encontró ${count} preguntas para ti; la app se las envió al revisor para que te las haga en una tarjeta.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Le tour de revue ${round} sur ${head2} a trouvé ${count} question pour vous ; l’app l’a envoyée au relecteur, qui vous la pose sur une carte.`;
+          case "many":
+            return `Le tour de revue ${round} sur ${head2} a trouvé ${count} questions pour vous ; l’app les a envoyées au relecteur, qui vous les pose sur une carte.`;
+          default:
+            return `Le tour de revue ${round} sur ${head2} a trouvé ${count} questions pour vous ; l’app les a envoyées au relecteur, qui vous les pose sur une carte.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `レビューの第${round}ラウンド（${head2}）であなたへの質問が${count}件見つかり、アプリがレビュー担当に送ってカードで尋ねるようにしました。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${head2}에서 검토 ${round}회차가 여쭤볼 질문 ${count}개를 찾았고, 앱이 검토 담당에게 보내 카드로 묻게 했어요.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `A rodada de revisão ${round} em ${head2} encontrou ${count} pergunta para você; o app a enviou ao revisor para perguntar em um cartão.`;
+          case "many":
+            return `A rodada de revisão ${round} em ${head2} encontrou ${count} perguntas para você; o app as enviou ao revisor para perguntar em um cartão.`;
+          default:
+            return `A rodada de revisão ${round} em ${head2} encontrou ${count} perguntas para você; o app as enviou ao revisor para perguntar em um cartão.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Раунд ревью ${round} на версии ${head2} нашёл ${count} вопрос к вам; приложение отправило его ревьюеру, чтобы тот задал его на карточке.`;
+          case "few":
+            return `Раунд ревью ${round} на версии ${head2} нашёл ${count} вопроса к вам; приложение отправило их ревьюеру, чтобы тот задал их на карточке.`;
+          case "many":
+            return `Раунд ревью ${round} на версии ${head2} нашёл ${count} вопросов к вам; приложение отправило их ревьюеру, чтобы тот задал их на карточке.`;
+          default:
+            return `Раунд ревью ${round} на версии ${head2} нашёл ${count} вопроса к вам; приложение отправило их ревьюеру, чтобы тот задал их на карточке.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Vòng rà soát ${round} ở ${head2} tìm thấy ${count} câu hỏi cho bạn; ứng dụng đã gửi chúng cho người rà soát để hỏi bạn trên một thẻ.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `第 ${round} 轮审查（${head2}）发现 ${count} 个要问你的问题，应用已把它们发给审查者，由它在卡片上询问。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `第 ${round} 輪審查（${head2}）發現 ${count} 個要問你的問題，應用程式已把它們傳給審查者，由它在卡片上詢問。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ŕéṽîéŵ ŕöûñð ${round} áţ ${head2} ƒöûñð ${count} ǫûéšţîöñ ƒöŕ ýöû; ţĥé áþþ šéñţ îţ ţö ţĥé ŕéṽîéŵéŕ ţö ášķ öñ á çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ŕéṽîéŵ ŕöûñð ${round} áţ ${head2} ƒöûñð ${count} ǫûéšţîöñš ƒöŕ ýöû; ţĥé áþþ šéñţ ţĥéɱ ţö ţĥé ŕéṽîéŵéŕ ţö ášķ öñ á çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Review round ‬${round}‮ at ‬${head2}‮ found ‬${count}‮ question for you; the app sent it to the reviewer to ask on a card.‬`;
+          default:
+            return `‮Review round ‬${round}‮ at ‬${head2}‮ found ‬${count}‮ questions for you; the app sent them to the reviewer to ask on a card.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Review round ${round} at ${head2} found ${count} question for you; the app sent it to the reviewer to ask on a card.`;
+      default:
+        return `Review round ${round} at ${head2} found ${count} questions for you; the app sent them to the reviewer to ask on a card.`;
+    }
+  }
+  function recordHandoffDecided() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسل التطبيق إلى فرد الطاقم الاختيار الذي تم على بطاقة المراجِع بعد انتهاء المراجعة.`;
+      case "de":
+        return `Die App hat die Wahl auf der Karte des Reviewers an das Crewmitglied geschickt, nachdem das Review abgeschlossen war.`;
+      case "es":
+        return `La app le envió al tripulante la elección hecha en la tarjeta del revisor, después de que terminó la revisión.`;
+      case "fr":
+        return `L’app a envoyé à l’équipier le choix fait sur la carte du relecteur, après la clôture de la revue.`;
+      case "ja":
+        return `レビューが終わった後、アプリがレビュー担当のカードでの選択を乗組員に送りました。`;
+      case "ko":
+        return `검토가 끝난 뒤 앱이 검토 담당의 카드에서 고른 선택을 선원에게 보냈어요.`;
+      case "pt-BR":
+        return `O app enviou ao tripulante a escolha feita no cartão do revisor, depois que a revisão terminou.`;
+      case "ru":
+        return `Приложение отправило выбор с карточки ревьюера члену экипажа после того, как ревью закрылось.`;
+      case "vi":
+        return `Ứng dụng đã gửi lựa chọn trên thẻ của người rà soát cho thủy thủ sau khi rà soát kết thúc.`;
+      case "zh-Hans":
+        return `审查结束后，应用已把审查者卡片上的选择发给船员。`;
+      case "zh-Hant":
+        return `審查結束後，應用程式已把審查者卡片上的選擇傳給船員。`;
+      case "en-XA":
+        return `[Ţĥé áþþ šéñţ ţĥé çĥöîçé öñ ţĥé ŕéṽîéŵéŕ'š çáŕð ţö ţĥé çŕéŵɱáţé áƒţéŕ ţĥé ŕéṽîéŵ çļöšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app sent the choice on the reviewer's card to the crewmate after the review closed.‬`;
+    }
+    return `The app sent the choice on the reviewer's card to the crewmate after the review closed.`;
+  }
+  function recordHandoffDecision() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسل التطبيق إلى فرد الطاقم الاختيار الذي تم على بطاقة المراجِع.`;
+      case "de":
+        return `Die App hat die Wahl auf der Karte des Reviewers an das Crewmitglied geschickt.`;
+      case "es":
+        return `La app le envió al tripulante la elección hecha en la tarjeta del revisor.`;
+      case "fr":
+        return `L’app a envoyé à l’équipier le choix fait sur la carte du relecteur.`;
+      case "ja":
+        return `アプリがレビュー担当のカードでの選択を乗組員に送りました。`;
+      case "ko":
+        return `앱이 검토 담당의 카드에서 고른 선택을 선원에게 보냈어요.`;
+      case "pt-BR":
+        return `O app enviou ao tripulante a escolha feita no cartão do revisor.`;
+      case "ru":
+        return `Приложение отправило выбор с карточки ревьюера члену экипажа.`;
+      case "vi":
+        return `Ứng dụng đã gửi lựa chọn trên thẻ của người rà soát cho thủy thủ.`;
+      case "zh-Hans":
+        return `应用已把审查者卡片上的选择发给船员。`;
+      case "zh-Hant":
+        return `應用程式已把審查者卡片上的選擇傳給船員。`;
+      case "en-XA":
+        return `[Ţĥé áþþ šéñţ ţĥé çĥöîçé öñ ţĥé ŕéṽîéŵéŕ'š çáŕð ţö ţĥé çŕéŵɱáţé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app sent the choice on the reviewer's card to the crewmate.‬`;
+    }
+    return `The app sent the choice on the reviewer's card to the crewmate.`;
+  }
+  function recordHandoffFix(input2) {
+    const count = formatNumber(input2.count);
+    const head2 = input2.head;
+    const round = input2.round;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `وجدت جولة المراجعة ${round} على النسخة ${head2}: ${count} نقطة للتصحيح؛ أرسلها التطبيق إلى فرد الطاقم.`;
+          case "one":
+            return `وجدت جولة المراجعة ${round} على النسخة ${head2}: ${count} نقطة للتصحيح؛ أرسلها التطبيق إلى فرد الطاقم.`;
+          case "two":
+            return `وجدت جولة المراجعة ${round} على النسخة ${head2}: ${count} نقطتين للتصحيح؛ أرسلهما التطبيق إلى فرد الطاقم.`;
+          case "few":
+            return `وجدت جولة المراجعة ${round} على النسخة ${head2}: ${count} نقاط للتصحيح؛ أرسلها التطبيق إلى فرد الطاقم.`;
+          case "many":
+            return `وجدت جولة المراجعة ${round} على النسخة ${head2}: ${count} نقطة للتصحيح؛ أرسلها التطبيق إلى فرد الطاقم.`;
+          default:
+            return `وجدت جولة المراجعة ${round} على النسخة ${head2}: ${count} نقطة للتصحيح؛ أرسلها التطبيق إلى فرد الطاقم.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Review-Runde ${round} bei ${head2} fand ${count} Punkt zum Beheben; die App hat ihn an das Crewmitglied geschickt.`;
+          default:
+            return `Review-Runde ${round} bei ${head2} fand ${count} Punkte zum Beheben; die App hat sie an das Crewmitglied geschickt.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `La ronda de revisión ${round} en ${head2} encontró ${count} cosa que corregir; la app se la envió al tripulante.`;
+          case "many":
+            return `La ronda de revisión ${round} en ${head2} encontró ${count} cosas que corregir; la app se las envió al tripulante.`;
+          default:
+            return `La ronda de revisión ${round} en ${head2} encontró ${count} cosas que corregir; la app se las envió al tripulante.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Le tour de revue ${round} sur ${head2} a trouvé ${count} point à corriger ; l’app l’a envoyé à l’équipier.`;
+          case "many":
+            return `Le tour de revue ${round} sur ${head2} a trouvé ${count} points à corriger ; l’app les a envoyés à l’équipier.`;
+          default:
+            return `Le tour de revue ${round} sur ${head2} a trouvé ${count} points à corriger ; l’app les a envoyés à l’équipier.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `レビューの第${round}ラウンド（${head2}）で直す点が${count}件見つかり、アプリが乗組員に送りました。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${head2}에서 검토 ${round}회차가 고칠 점 ${count}개를 찾았고, 앱이 선원에게 보냈어요.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `A rodada de revisão ${round} em ${head2} encontrou ${count} ponto a corrigir; o app o enviou ao tripulante.`;
+          case "many":
+            return `A rodada de revisão ${round} em ${head2} encontrou ${count} pontos a corrigir; o app os enviou ao tripulante.`;
+          default:
+            return `A rodada de revisão ${round} em ${head2} encontrou ${count} pontos a corrigir; o app os enviou ao tripulante.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Раунд ревью ${round} на версии ${head2} нашёл ${count} пункт для исправления; приложение отправило его члену экипажа.`;
+          case "few":
+            return `Раунд ревью ${round} на версии ${head2} нашёл ${count} пункта для исправления; приложение отправило их члену экипажа.`;
+          case "many":
+            return `Раунд ревью ${round} на версии ${head2} нашёл ${count} пунктов для исправления; приложение отправило их члену экипажа.`;
+          default:
+            return `Раунд ревью ${round} на версии ${head2} нашёл ${count} пункта для исправления; приложение отправило их члену экипажа.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Vòng rà soát ${round} ở ${head2} tìm thấy ${count} điểm cần sửa; ứng dụng đã gửi chúng cho thủy thủ.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `第 ${round} 轮审查（${head2}）发现 ${count} 处需要修正，应用已把它们发给船员。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `第 ${round} 輪審查（${head2}）發現 ${count} 處需要修正，應用程式已把它們傳給船員。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ŕéṽîéŵ ŕöûñð ${round} áţ ${head2} ƒöûñð ${count} ţĥîñĝ ţö ƒîẋ; ţĥé áþþ šéñţ îţ ţö ţĥé çŕéŵɱáţé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ŕéṽîéŵ ŕöûñð ${round} áţ ${head2} ƒöûñð ${count} ţĥîñĝš ţö ƒîẋ; ţĥé áþþ šéñţ ţĥéɱ ţö ţĥé çŕéŵɱáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Review round ‬${round}‮ at ‬${head2}‮ found ‬${count}‮ thing to fix; the app sent it to the crewmate.‬`;
+          default:
+            return `‮Review round ‬${round}‮ at ‬${head2}‮ found ‬${count}‮ things to fix; the app sent them to the crewmate.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Review round ${round} at ${head2} found ${count} thing to fix; the app sent it to the crewmate.`;
+      default:
+        return `Review round ${round} at ${head2} found ${count} things to fix; the app sent them to the crewmate.`;
+    }
+  }
+  function recordHandoffProof(input2) {
+    const head2 = input2.head;
+    const round = input2.round;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اجتازت الشيفرة جولة المراجعة ${round} على النسخة ${head2}؛ طلب التطبيق من فرد الطاقم التحقق المباشر.`;
+      case "de":
+        return `Review-Runde ${round} bei ${head2} hat den Code bestanden; die App hat das Crewmitglied um die Live-Prüfung gebeten.`;
+      case "es":
+        return `La ronda de revisión ${round} en ${head2} aprobó el código; la app le pidió al tripulante la validación en vivo.`;
+      case "fr":
+        return `Le tour de revue ${round} sur ${head2} a validé le code ; l’app a demandé à l’équipier la validation en direct.`;
+      case "ja":
+        return `レビューの第${round}ラウンド（${head2}）でコードが通り、アプリが乗組員に実地検証を頼みました。`;
+      case "ko":
+        return `${head2}에서 검토 ${round}회차가 코드를 통과시켰고, 앱이 선원에게 실제 검증을 요청했어요.`;
+      case "pt-BR":
+        return `A rodada de revisão ${round} em ${head2} aprovou o código; o app pediu ao tripulante a validação ao vivo.`;
+      case "ru":
+        return `Раунд ревью ${round} на версии ${head2} принял код; приложение попросило члена экипажа о проверке вживую.`;
+      case "vi":
+        return `Vòng rà soát ${round} ở ${head2} đã chấp nhận mã; ứng dụng đã nhờ thủy thủ kiểm chứng trực tiếp.`;
+      case "zh-Hans":
+        return `第 ${round} 轮审查（${head2}）通过了代码，应用已请船员做实测验证。`;
+      case "zh-Hant":
+        return `第 ${round} 輪審查（${head2}）通過了程式碼，應用程式已請船員進行實測驗證。`;
+      case "en-XA":
+        return `[Ŕéṽîéŵ ŕöûñð ${round} áţ ${head2} þáššéð ţĥé çöðé; ţĥé áþþ ášķéð ţĥé çŕéŵɱáţé ƒöŕ ļîṽé ṽáļîðáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Review round ‬${round}‮ at ‬${head2}‮ passed the code; the app asked the crewmate for live validation.‬`;
+    }
+    return `Review round ${round} at ${head2} passed the code; the app asked the crewmate for live validation.`;
+  }
+  function recordHandoffReread(input2) {
+    const change = input2.change;
+    const head2 = input2.head;
+    const round = input2.round;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعاد التطبيق النسخة ${head2} من ${change} إلى المراجِع لجولة المراجعة ${round}.`;
+      case "de":
+        return `Die App hat Version ${head2} von ${change} für Review-Runde ${round} an den Reviewer zurückgegeben.`;
+      case "es":
+        return `La app devolvió la versión ${head2} de ${change} al revisor para la ronda de revisión ${round}.`;
+      case "fr":
+        return `L’app a renvoyé la version ${head2} de ${change} au relecteur pour le tour de revue ${round}.`;
+      case "ja":
+        return `アプリが ${change} のバージョン ${head2} を、レビューの第${round}ラウンドのためにレビュー担当へ戻しました。`;
+      case "ko":
+        return `앱이 ${change}의 버전 ${head2}을(를) 검토 ${round}회차를 위해 검토 담당에게 돌려보냈어요.`;
+      case "pt-BR":
+        return `O app devolveu a versão ${head2} de ${change} ao revisor para a rodada de revisão ${round}.`;
+      case "ru":
+        return `Приложение вернуло версию ${head2} изменения ${change} ревьюеру для раунда ревью ${round}.`;
+      case "vi":
+        return `Ứng dụng đã trả phiên bản ${head2} của ${change} về cho người rà soát để làm vòng rà soát ${round}.`;
+      case "zh-Hans":
+        return `应用已把 ${change} 的版本 ${head2} 退回给审查者，进行第 ${round} 轮审查。`;
+      case "zh-Hant":
+        return `應用程式已把 ${change} 的版本 ${head2} 退回給審查者，進行第 ${round} 輪審查。`;
+      case "en-XA":
+        return `[Ţĥé áþþ ŕéţûŕñéð ṽéŕšîöñ ${head2} öƒ ${change} ţö ţĥé ŕéṽîéŵéŕ ƒöŕ ŕéṽîéŵ ŕöûñð ${round}. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app returned version ‬${head2}‮ of ‬${change}‮ to the reviewer for review round ‬${round}‮.‬`;
+    }
+    return `The app returned version ${head2} of ${change} to the reviewer for review round ${round}.`;
+  }
+  function recordHandoffShip(input2) {
+    const head2 = input2.head;
+    const round = input2.round;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اجتاز التغيير جولة المراجعة ${round} على النسخة ${head2}؛ طلب التطبيق من فرد الطاقم تسليم التغيير.`;
+      case "de":
+        return `Review-Runde ${round} bei ${head2} ist bestanden; die App hat dem Crewmitglied gesagt, die Änderung auszuliefern.`;
+      case "es":
+        return `La ronda de revisión ${round} en ${head2} se superó; la app le dijo al tripulante que entregue el cambio.`;
+      case "fr":
+        return `Le tour de revue ${round} sur ${head2} est réussi ; l’app a dit à l’équipier de livrer la modification.`;
+      case "ja":
+        return `レビューの第${round}ラウンド（${head2}）が通り、アプリが乗組員に変更を届けるよう伝えました。`;
+      case "ko":
+        return `${head2}에서 검토 ${round}회차를 통과했고, 앱이 선원에게 변경을 전달하라고 했어요.`;
+      case "pt-BR":
+        return `A rodada de revisão ${round} em ${head2} foi aprovada; o app disse ao tripulante para entregar a mudança.`;
+      case "ru":
+        return `Раунд ревью ${round} на версии ${head2} пройден; приложение сказало члену экипажа доставить изменение.`;
+      case "vi":
+        return `Vòng rà soát ${round} ở ${head2} đã qua; ứng dụng đã bảo thủy thủ giao thay đổi.`;
+      case "zh-Hans":
+        return `第 ${round} 轮审查（${head2}）已通过，应用已告诉船员交付这项更改。`;
+      case "zh-Hant":
+        return `第 ${round} 輪審查（${head2}）已通過，應用程式已告訴船員交付這項變更。`;
+      case "en-XA":
+        return `[Ŕéṽîéŵ ŕöûñð ${round} áţ ${head2} þáššéð; ţĥé áþþ ţöļð ţĥé çŕéŵɱáţé ţö ðéļîṽéŕ ţĥé çĥáñĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Review round ‬${round}‮ at ‬${head2}‮ passed; the app told the crewmate to deliver the change.‬`;
+    }
+    return `Review round ${round} at ${head2} passed; the app told the crewmate to deliver the change.`;
+  }
   function recordHelperAskFirstMate() {
     switch (currentLanguage()) {
       case "ar":
@@ -188728,6 +189114,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordGoCaptain,
     recordGoFirstmate,
     recordGoQueued,
+    recordHandoffCard,
+    recordHandoffDecided,
+    recordHandoffDecision,
+    recordHandoffFix,
+    recordHandoffProof,
+    recordHandoffReread,
+    recordHandoffShip,
     recordHelperAskFirstMate,
     recordHelperClosed,
     recordHelperLocalCare,
@@ -194054,6 +194447,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordGoCaptain": [],
     "recordGoFirstmate": [],
     "recordGoQueued": [],
+    "recordHandoffCard": ["count", "head", "round"],
+    "recordHandoffDecided": [],
+    "recordHandoffDecision": [],
+    "recordHandoffFix": ["count", "head", "round"],
+    "recordHandoffProof": ["head", "round"],
+    "recordHandoffReread": ["change", "head", "round"],
+    "recordHandoffShip": ["head", "round"],
     "recordHelperAskFirstMate": [],
     "recordHelperClosed": [],
     "recordHelperLocalCare": [],

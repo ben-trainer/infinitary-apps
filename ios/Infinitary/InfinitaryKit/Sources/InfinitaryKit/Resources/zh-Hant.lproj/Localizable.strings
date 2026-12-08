@@ -3452,6 +3452,11 @@
 "recordGoCaptain" = "你按下開始，准許它開始";
 "recordGoFirstmate" = "你的大副准許它開始";
 "recordGoQueued" = "你把它放入佇列，等待結束後即准許開始";
+"recordHandoffDecided" = "審查結束後，應用程式已把審查者卡片上的選擇傳給船員。";
+"recordHandoffDecision" = "應用程式已把審查者卡片上的選擇傳給船員。";
+"recordHandoffProof" = "第 %2$@ 輪審查（%1$@）通過了程式碼，應用程式已請船員進行實測驗證。";
+"recordHandoffReread" = "應用程式已把 %1$@ 的版本 %2$@ 退回給審查者，進行第 %3$@ 輪審查。";
+"recordHandoffShip" = "第 %2$@ 輪審查（%1$@）已通過，應用程式已告訴船員交付這項變更。";
 "recordHelperAskFirstMate" = "想為這項任務更改這些設定，請告訴你的大副。";
 "recordHelperClosed" = "這項任務已關閉。它的規則會保留為歷史紀錄。";
 "recordHelperLocalCare" = "本機合併使用預設謹慎度；pull request 仍要求謹慎。";

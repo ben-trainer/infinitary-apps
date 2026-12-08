@@ -3883,6 +3883,17 @@
     <string name="recordGoCaptain">lệnh Bắt đầu của bạn đã cho phép chạy</string>
     <string name="recordGoFirstmate">thuyền phó của bạn đã cho phép chạy</string>
     <string name="recordGoQueued">bạn đã đưa vào hàng chờ, nên tác vụ sẽ chạy ngay khi hết các mục đang chờ</string>
+    <plurals name="recordHandoffCard">
+        <item quantity="other">Vòng rà soát %3$s ở %2$s tìm thấy %1$s câu hỏi cho bạn; ứng dụng đã gửi chúng cho người rà soát để hỏi bạn trên một thẻ.</item>
+    </plurals>
+    <string name="recordHandoffDecided">Ứng dụng đã gửi lựa chọn trên thẻ của người rà soát cho thủy thủ sau khi rà soát kết thúc.</string>
+    <string name="recordHandoffDecision">Ứng dụng đã gửi lựa chọn trên thẻ của người rà soát cho thủy thủ.</string>
+    <plurals name="recordHandoffFix">
+        <item quantity="other">Vòng rà soát %3$s ở %2$s tìm thấy %1$s điểm cần sửa; ứng dụng đã gửi chúng cho thủy thủ.</item>
+    </plurals>
+    <string name="recordHandoffProof">Vòng rà soát %2$s ở %1$s đã chấp nhận mã; ứng dụng đã nhờ thủy thủ kiểm chứng trực tiếp.</string>
+    <string name="recordHandoffReread">Ứng dụng đã trả phiên bản %2$s của %1$s về cho người rà soát để làm vòng rà soát %3$s.</string>
+    <string name="recordHandoffShip">Vòng rà soát %2$s ở %1$s đã qua; ứng dụng đã bảo thủy thủ giao thay đổi.</string>
     <string name="recordHelperAskFirstMate">Nhờ thuyền phó của bạn thay đổi các mục này cho tác vụ này.</string>
     <string name="recordHelperClosed">Tác vụ này đã đóng. Các thiết lập của nó được giữ lại làm lịch sử.</string>
     <string name="recordHelperLocalCare">Gộp cục bộ dùng độ kỹ lưỡng Mặc định; mức Cẩn thận vẫn được yêu cầu cho pull request.</string>

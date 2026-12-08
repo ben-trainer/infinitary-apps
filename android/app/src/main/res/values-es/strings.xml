@@ -4169,6 +4169,21 @@
     <string name="recordGoCaptain">tu Iniciar le dio luz verde</string>
     <string name="recordGoFirstmate">tu primer oficial le dio luz verde</string>
     <string name="recordGoQueued">lo pusiste en cola, lo que le da luz verde cuando terminen sus esperas</string>
+    <plurals name="recordHandoffCard">
+        <item quantity="one">La ronda de revisión %3$s en %2$s encontró %1$s pregunta para ti; la app se la envió al revisor para que te la haga en una tarjeta.</item>
+        <item quantity="many">La ronda de revisión %3$s en %2$s encontró %1$s preguntas para ti; la app se las envió al revisor para que te las haga en una tarjeta.</item>
+        <item quantity="other">La ronda de revisión %3$s en %2$s encontró %1$s preguntas para ti; la app se las envió al revisor para que te las haga en una tarjeta.</item>
+    </plurals>
+    <string name="recordHandoffDecided">La app le envió al tripulante la elección hecha en la tarjeta del revisor, después de que terminó la revisión.</string>
+    <string name="recordHandoffDecision">La app le envió al tripulante la elección hecha en la tarjeta del revisor.</string>
+    <plurals name="recordHandoffFix">
+        <item quantity="one">La ronda de revisión %3$s en %2$s encontró %1$s cosa que corregir; la app se la envió al tripulante.</item>
+        <item quantity="many">La ronda de revisión %3$s en %2$s encontró %1$s cosas que corregir; la app se las envió al tripulante.</item>
+        <item quantity="other">La ronda de revisión %3$s en %2$s encontró %1$s cosas que corregir; la app se las envió al tripulante.</item>
+    </plurals>
+    <string name="recordHandoffProof">La ronda de revisión %2$s en %1$s aprobó el código; la app le pidió al tripulante la validación en vivo.</string>
+    <string name="recordHandoffReread">La app devolvió la versión %2$s de %1$s al revisor para la ronda de revisión %3$s.</string>
+    <string name="recordHandoffShip">La ronda de revisión %2$s en %1$s se superó; la app le dijo al tripulante que entregue el cambio.</string>
     <string name="recordHelperAskFirstMate">Pídele a tu primer oficial que cambie esto para esta tarea.</string>
     <string name="recordHelperClosed">Esta tarea está cerrada. Sus políticas se conservan como historial.</string>
     <string name="recordHelperLocalCare">La fusión local usa el cuidado Predeterminado; para las solicitudes de incorporación de cambios se sigue pidiendo Cuidadoso.</string>

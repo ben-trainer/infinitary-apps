@@ -4169,6 +4169,21 @@
     <string name="recordGoCaptain">votre Démarrer lui a donné le feu vert</string>
     <string name="recordGoFirstmate">votre second lui a donné le feu vert</string>
     <string name="recordGoQueued">vous l\'avez mise en attente, ce qui lui donne le feu vert quand ses attentes prennent fin</string>
+    <plurals name="recordHandoffCard">
+        <item quantity="one">Le tour de revue %3$s sur %2$s a trouvé %1$s question pour vous ; l’app l’a envoyée au relecteur, qui vous la pose sur une carte.</item>
+        <item quantity="many">Le tour de revue %3$s sur %2$s a trouvé %1$s questions pour vous ; l’app les a envoyées au relecteur, qui vous les pose sur une carte.</item>
+        <item quantity="other">Le tour de revue %3$s sur %2$s a trouvé %1$s questions pour vous ; l’app les a envoyées au relecteur, qui vous les pose sur une carte.</item>
+    </plurals>
+    <string name="recordHandoffDecided">L’app a envoyé à l’équipier le choix fait sur la carte du relecteur, après la clôture de la revue.</string>
+    <string name="recordHandoffDecision">L’app a envoyé à l’équipier le choix fait sur la carte du relecteur.</string>
+    <plurals name="recordHandoffFix">
+        <item quantity="one">Le tour de revue %3$s sur %2$s a trouvé %1$s point à corriger ; l’app l’a envoyé à l’équipier.</item>
+        <item quantity="many">Le tour de revue %3$s sur %2$s a trouvé %1$s points à corriger ; l’app les a envoyés à l’équipier.</item>
+        <item quantity="other">Le tour de revue %3$s sur %2$s a trouvé %1$s points à corriger ; l’app les a envoyés à l’équipier.</item>
+    </plurals>
+    <string name="recordHandoffProof">Le tour de revue %2$s sur %1$s a validé le code ; l’app a demandé à l’équipier la validation en direct.</string>
+    <string name="recordHandoffReread">L’app a renvoyé la version %2$s de %1$s au relecteur pour le tour de revue %3$s.</string>
+    <string name="recordHandoffShip">Le tour de revue %2$s sur %1$s est réussi ; l’app a dit à l’équipier de livrer la modification.</string>
     <string name="recordHelperAskFirstMate">Demandez à votre second de les modifier pour cette tâche.</string>
     <string name="recordHelperClosed">Cette tâche est fermée. Ses règles sont conservées comme historique.</string>
     <string name="recordHelperLocalCare">La fusion locale utilise le soin Par défaut ; Minutieux reste demandé pour les demandes de tirage.</string>

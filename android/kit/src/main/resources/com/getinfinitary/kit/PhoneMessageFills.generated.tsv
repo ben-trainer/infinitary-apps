@@ -3594,6 +3594,13 @@ recordFromTask	key
 recordGoCaptain		
 recordGoFirstmate		
 recordGoQueued		
+recordHandoffCard	count,head,round	count
+recordHandoffDecided		
+recordHandoffDecision		
+recordHandoffFix	count,head,round	count
+recordHandoffProof	head,round	
+recordHandoffReread	change,head,round	
+recordHandoffShip	head,round	
 recordHelperAskFirstMate		
 recordHelperClosed		
 recordHelperLocalCare		

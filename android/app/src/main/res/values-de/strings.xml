@@ -4026,6 +4026,19 @@
     <string name="recordGoCaptain">dein Starten hat es freigegeben</string>
     <string name="recordGoFirstmate">dein erster Offizier hat es freigegeben</string>
     <string name="recordGoQueued">du hast es eingereiht, das gibt es frei, sobald seine Wartezeiten enden</string>
+    <plurals name="recordHandoffCard">
+        <item quantity="one">Review-Runde %3$s bei %2$s fand %1$s Frage an dich; die App hat sie an den Reviewer geschickt, der sie dir auf einer Karte stellt.</item>
+        <item quantity="other">Review-Runde %3$s bei %2$s fand %1$s Fragen an dich; die App hat sie an den Reviewer geschickt, der sie dir auf einer Karte stellt.</item>
+    </plurals>
+    <string name="recordHandoffDecided">Die App hat die Wahl auf der Karte des Reviewers an das Crewmitglied geschickt, nachdem das Review abgeschlossen war.</string>
+    <string name="recordHandoffDecision">Die App hat die Wahl auf der Karte des Reviewers an das Crewmitglied geschickt.</string>
+    <plurals name="recordHandoffFix">
+        <item quantity="one">Review-Runde %3$s bei %2$s fand %1$s Punkt zum Beheben; die App hat ihn an das Crewmitglied geschickt.</item>
+        <item quantity="other">Review-Runde %3$s bei %2$s fand %1$s Punkte zum Beheben; die App hat sie an das Crewmitglied geschickt.</item>
+    </plurals>
+    <string name="recordHandoffProof">Review-Runde %2$s bei %1$s hat den Code bestanden; die App hat das Crewmitglied um die Live-Prüfung gebeten.</string>
+    <string name="recordHandoffReread">Die App hat Version %2$s von %1$s für Review-Runde %3$s an den Reviewer zurückgegeben.</string>
+    <string name="recordHandoffShip">Review-Runde %2$s bei %1$s ist bestanden; die App hat dem Crewmitglied gesagt, die Änderung auszuliefern.</string>
     <string name="recordHelperAskFirstMate">Bitte deinen ersten Offizier, sie für diese Aufgabe zu ändern.</string>
     <string name="recordHelperClosed">Diese Aufgabe ist geschlossen. Ihre Regeln bleiben zur Nachverfolgung erhalten.</string>
     <string name="recordHelperLocalCare">Lokales Zusammenführen nutzt die Sorgfalt „Standard“; für Pull Requests bleibt „Sorgfältig“ angefordert.</string>

@@ -3883,6 +3883,17 @@
     <string name="recordGoCaptain">あなたの開始で開始が許可されました</string>
     <string name="recordGoFirstmate">一等航海士が開始を許可しました</string>
     <string name="recordGoQueued">あなたが待機に入れたため、待っているものが終わると開始が許可されます</string>
+    <plurals name="recordHandoffCard">
+        <item quantity="other">レビューの第%3$sラウンド（%2$s）であなたへの質問が%1$s件見つかり、アプリがレビュー担当に送ってカードで尋ねるようにしました。</item>
+    </plurals>
+    <string name="recordHandoffDecided">レビューが終わった後、アプリがレビュー担当のカードでの選択を乗組員に送りました。</string>
+    <string name="recordHandoffDecision">アプリがレビュー担当のカードでの選択を乗組員に送りました。</string>
+    <plurals name="recordHandoffFix">
+        <item quantity="other">レビューの第%3$sラウンド（%2$s）で直す点が%1$s件見つかり、アプリが乗組員に送りました。</item>
+    </plurals>
+    <string name="recordHandoffProof">レビューの第%2$sラウンド（%1$s）でコードが通り、アプリが乗組員に実地検証を頼みました。</string>
+    <string name="recordHandoffReread">アプリが %1$s のバージョン %2$s を、レビューの第%3$sラウンドのためにレビュー担当へ戻しました。</string>
+    <string name="recordHandoffShip">レビューの第%2$sラウンド（%1$s）が通り、アプリが乗組員に変更を届けるよう伝えました。</string>
     <string name="recordHelperAskFirstMate">このタスクのこれらの設定を変えるには、一等航海士に頼んでください。</string>
     <string name="recordHelperClosed">このタスクは終了しています。方針は履歴として残ります。</string>
     <string name="recordHelperLocalCare">ローカルマージでは慎重さが「標準」になります。プルリクエストには引き続き「慎重」を求めます。</string>
