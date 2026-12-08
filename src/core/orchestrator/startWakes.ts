@@ -454,7 +454,7 @@ export const START_WORDS: KindWords<StartFacts> = {
           ? `[fm-op] task ${facts.task.id} "${facts.task.title}", which you started, could not start: ${facts.error.replace(/[.\s]+$/, "")}. It is still open with nothing running, so spawn no replacement: update_task start_now tries it again, or update_task drop removes it.`
           : `[fm-op] task ${facts.task.id} "${facts.task.title}", which you started, could not start: ${facts.error}`
         : `[fm-op] queued task ${facts.task.id} "${facts.task.title}" could not start: ${facts.error}`,
-  "spent-start": (facts, _wake, { timeZone } = {}) => {
+  "spent-start": (facts, _wake, options) => {
     const tasks = facts.tasks.map((task) => `${task.key} "${task.title}"`).join(", ");
     // i18n-exempt: a wake served to the first mate's model
     const allowance = `${facts.who}'s ${facts.providers} allowance for ${facts.level} tasks`;
@@ -464,7 +464,7 @@ export const START_WORDS: KindWords<StartFacts> = {
     // i18n-exempt: a wake served to the first mate's model
     const resets =
       facts.resetsAt !== undefined
-        ? ` until ${formatServedLocalTime(facts.resetsAt, timeZone)}`
+        ? ` until ${formatServedLocalTime(facts.resetsAt, options?.timeZone)}`
         : "";
     // i18n-exempt: a wake served to the first mate's model
     if (facts.left)
