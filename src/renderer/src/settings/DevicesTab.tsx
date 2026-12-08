@@ -61,6 +61,7 @@ import { StandbyQuestion, useStandbyViews } from "./Standby";
 import { KeepHomeQuestion } from "./TakeOverSection";
 import { TakeoverAddresses } from "./TakeoverAddresses";
 import "./devices.css";
+import { AddedAddresses } from "./AddedAddresses";
 import {
   type Busy,
   type CarryAsk,
@@ -1484,6 +1485,7 @@ export function DevicesTabView(
               {firewall && !panelForAnotherComputer(props.panel) && (
                 <FirewallLine firewall={firewall} under="address" />
               )}
+              <AddedAddresses addresses={addresses} />
               {localUsers.length > 0 && (
                 <div className="fm-devices-local-users">{m.settingsDevicesLocalUsers()}</div>
               )}

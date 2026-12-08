@@ -19497,6 +19497,22 @@ ${events}` : prompt;
     strictObject({ ok: literal(true) }),
     strictObject({ ok: literal(false), refused: abilityRefusalSchema })
   ]);
+  const hostLabel = "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?";
+  const HOST_NAME = new RegExp(`^(?=.{1,253}$)${hostLabel}(?:\\.${hostLabel})*$`, "i");
+  const IPV6 = /^[0-9a-f:.]{2,45}$/i;
+  const dialAddressSchema = string().refine((text) => splitDialAddress(text) !== null, {
+    // i18n-exempt: this is a schema diagnostic, not the localized recovery message.
+    message: "Expected host:port"
+  });
+  function splitDialAddress(text) {
+    const match = /^(?:\[([^\]]+)\]|([^:[\]]+)):(\d{1,5})$/.exec(text);
+    if (!match) return null;
+    const [, v6, name, portText] = match;
+    const port = Number(portText);
+    if (!Number.isInteger(port) || port < 1 || port > 65535) return null;
+    if (v6 !== void 0) return IPV6.test(v6) && v6.includes(":") ? { host: v6, port } : null;
+    return name !== void 0 && HOST_NAME.test(name) ? { host: name, port } : null;
+  }
   const updateChannelSchema = _enum(["stable", "alpha"]);
   const updateWorkSchema = object({
     state: _enum(["saving", "resuming"]),
@@ -19618,23 +19634,9 @@ ${events}` : prompt;
   const KEY_TEXT_PATTERN = /^[A-Za-z0-9_-]{43}$/;
   const keyTextSchema = string().regex(KEY_TEXT_PATTERN);
   const deviceNameSchema = string().trim().min(1).max(64).regex(/^[^\p{Cc}\p{Cf}\p{Zl}\p{Zp}]+$/u);
-  const hostLabel = "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?";
-  const HOST_NAME = new RegExp(`^(?=.{1,253}$)${hostLabel}(?:\\.${hostLabel})*$`, "i");
-  const IPV6 = /^[0-9a-f:.]{2,45}$/i;
-  const dialAddressSchema = string().refine((text) => splitDialAddress(text) !== null, {
-    message: "Expected host:port"
-  });
-  function splitDialAddress(text) {
-    const match = /^(?:\[([^\]]+)\]|([^:[\]]+)):(\d{1,5})$/.exec(text);
-    if (!match) return null;
-    const [, v6, name, portText] = match;
-    const port = Number(portText);
-    if (!Number.isInteger(port) || port < 1 || port > 65535) return null;
-    if (v6 !== void 0) return IPV6.test(v6) && v6.includes(":") ? { host: v6, port } : null;
-    return name !== void 0 && HOST_NAME.test(name) ? { host: name, port } : null;
-  }
   const homeViaSchema = literal("ssh");
   const PAIRING_LINK_ALSO_MAX = 8;
+  const ADDED_ADDRESSES_MAX = 2;
   strictObject({
     /** The kind the home made the link for. */
     kind: deviceKindSchema,
@@ -20008,7 +20010,26 @@ ${events}` : prompt;
      * PC): + A computer offers the link and the command instead of the address
      * form. Absent where it can.
      */
-    addsByAddress: literal(false).optional()
+    addsByAddress: literal(false).optional(),
+    /**
+     * Addresses a window gave this home after it reached the home there with
+     * the home's own key (docs/devices.md, "An address a window gave"),
+     * newest first: who gave each, by id and the name Devices shows, and
+     * when. Links and welcomes offer them after this computer's own; the
+     * connection never listens on them. Absent while there are none.
+     */
+    added: array(
+      strictObject({
+        address: dialAddressSchema,
+        by: string().min(1).max(64),
+        byName: string().min(1).max(128).optional(),
+        at: number().int().nonnegative()
+      })
+    ).max(ADDED_ADDRESSES_MAX).optional()
+  });
+  strictObject({
+    outcome: _enum(["reached", "other-key", "no-answer", "not-an-address", "no-route"]),
+    at: dialAddressSchema.optional()
   });
   strictObject({
     /** The address that answered last, dialed first. */
@@ -20237,6 +20258,14 @@ ${events}` : prompt;
        * waits for an update there (docs/view.md, "A first mate on an older version").
        */
       devicesNeedUpdateThere: literal(true).optional(),
+      /**
+       * This computer dials the first mate at addresses it keeps, rather than
+       * only through that computer's own SSH, so while it is out of reach
+       * Settings -> Devices offers Reach it at another address (docs/view.md,
+       * "Out of reach: another address"). Absent when Can control your first
+       * mate is off: the home refuses this window's hello at every address.
+       */
+      reachesAnother: literal(true).optional(),
       /**
        * The first mate there does not answer Settings -> Secrets from a view
        * (the `secrets-from-a-view` contract change), so Secrets says to update

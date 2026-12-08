@@ -160,7 +160,7 @@ const appInfoSchema = z.object({
 });
 export type AppInfo = z.infer<typeof appInfoSchema>;
 
-export const invokeContract = {
+const healthcheckChannels = {
   "inf:app:healthcheck": {
     effect: "read",
     surface: "core",
@@ -168,6 +168,28 @@ export const invokeContract = {
     request: z.tuple([]),
     response: appInfoSchema,
   },
+} as const satisfies Record<string, ChannelDeclaration>;
+
+// Name the groups in the public type so declaration emit need not flatten every schema.
+type InvokeContract = typeof healthcheckChannels &
+  typeof talkChannels &
+  typeof deviceChannels &
+  typeof cardChannels &
+  typeof signInChannels &
+  typeof modelChannels &
+  typeof upkeepChannels &
+  typeof knowledgeChannels &
+  typeof taskChannels &
+  typeof settingsChannels &
+  typeof secretsChannels &
+  typeof shellChannels &
+  typeof activityChannels &
+  typeof panelChannels &
+  typeof ownWindowChannels &
+  typeof workChannels;
+
+export const invokeContract: InvokeContract = {
+  ...healthcheckChannels,
   ...talkChannels,
   ...deviceChannels,
   ...cardChannels,

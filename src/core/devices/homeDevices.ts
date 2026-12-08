@@ -924,12 +924,20 @@ export async function startHomeDevices(options: {
       // captain's choice, or this Mac's network while pairing follows it - so
       // Settings -> Devices says where this Mac is now with the tab open.
       let addressesSaid = JSON.stringify(devices.addresses());
+      let addedSaid = JSON.stringify(devices.addresses().added ?? []);
       devices.subscribe(() => {
         const addresses = devices.addresses();
         const said = JSON.stringify(addresses);
         if (said === addressesSaid) return;
         addressesSaid = said;
         emit("inf:devices:addresses", addresses);
+        // An address a window gave, or its Remove: every connected device
+        // keeps what a welcome would offer now (docs/devices.md, "An address
+        // a window gave").
+        const added = JSON.stringify(addresses.added ?? []);
+        if (added === addedSaid) return;
+        addedSaid = added;
+        void workDevices.tellRoutes();
       });
       return { computers: list, setup };
     },
