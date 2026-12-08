@@ -214,11 +214,14 @@ export async function openWithBrowserPolicy(
   device: string,
   task: string,
   spec: PlacedSpec,
-  browserless: boolean,
   browser: PlacedBrowserSink | undefined,
   dispatch: () => Promise<unknown>,
 ) {
+  const browserless = spec.fresh === true && !spec.reattach && !spec.browser;
   const issuesBrowser = spec.browser === true && !spec.reattach;
+  const requestsShell = Boolean(
+    spec.integrations || spec.load || spec.files || spec.secrets || spec.stops,
+  );
   await browser?.beforeWork?.(device, task, browserless, issuesBrowser);
   if (issuesBrowser) browser?.openingBrowser?.(task);
   let opened = false;
@@ -230,11 +233,7 @@ export async function openWithBrowserPolicy(
     opened = "state" in result;
     return result;
   } finally {
-    await browser?.afterOpen?.(
-      device,
-      task,
-      opened && (browserless || (spec.fresh && !spec.reattach && !spec.browser)),
-    );
+    await browser?.afterOpen?.(device, task, opened && browserless && requestsShell);
   }
 }
 

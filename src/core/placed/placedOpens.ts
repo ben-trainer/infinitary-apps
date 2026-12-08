@@ -52,6 +52,7 @@ import { type Device, heldSession, type Placed, trackPlacedReopen } from "./plac
  * computer restarts").
  */
 
+const BROWSER_POLICY = contractChange("task-browser-policy");
 const JOINED_CREW_PROMPT = contractChange("joined-crew-prompt");
 /** The idle form of the detach order (`idle-let-go.md`). */
 const IDLE_LET_GO = contractChange("idle-let-go");
@@ -203,7 +204,11 @@ export class PlacedOpens {
               },
             });
             acceptedReplacement = undefined;
-          } else if (words) await this.options.browsers?.()?.beforeWork?.(deviceId, task);
+          } else if (words) {
+            const browser = this.options.browsers?.();
+            await browser?.beforeWork?.(deviceId, task);
+            if (browser?.legacyRefreshRequired?.(deviceId, task)) throw new NotOpenThere(task);
+          }
           return this.options.devices.ask(deviceId, channel, args) as Promise<WorkOrderResponse<C>>;
         },
         // The home's summary rule as it is now, so a changed Settings
@@ -347,18 +352,23 @@ export class PlacedOpens {
     placed.asking += 1;
     try {
       while (placed.cleaning) await placed.cleaning;
-      return await openWithBrowserPolicy(
-        deviceId,
-        task,
-        spec,
+      const browser = this.options.browsers?.();
+      // A roster can guide the request, but only a fresh open cannot return an earlier shell.
+      const roster = this.reach.device(deviceId).roster;
+      const freshBrowserless =
+        browser &&
+        !spec.reattach &&
+        !spec.browser &&
         !placed.spec &&
-          !spec.browser &&
-          this.reach.device(deviceId).roster?.tasks.has(task) === false,
-        this.options.browsers?.(),
-        () =>
-          this.options.devices.ask(deviceId, "inf:session:open", [
-            { orderId: `open:${task}:${this.options.now()}`, task, spec },
-          ]),
+        roster?.browsers === true &&
+        !this.reach.listsChange(deviceId, BROWSER_POLICY) &&
+        !roster.tasks.has(task) &&
+        this.reach.listsChange(deviceId, FRESH_OPEN);
+      const asked = freshBrowserless ? { ...spec, fresh: true as const } : spec;
+      return await openWithBrowserPolicy(deviceId, task, asked, browser, () =>
+        this.options.devices.ask(deviceId, "inf:session:open", [
+          { orderId: `open:${task}:${this.options.now()}`, task, spec: asked },
+        ]),
       );
     } finally {
       placed.asking -= 1;

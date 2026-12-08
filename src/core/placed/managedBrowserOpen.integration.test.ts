@@ -16,6 +16,7 @@ import {
 } from "../../../tests/helpers/placedWorld";
 import type { WorkDeviceContact } from "../connection/connection";
 import { changesWithout } from "../connection/contractChanges";
+import { NotOpenThere } from "./crewMachines";
 import { PlacedBrowsers } from "./placedBrowsers";
 
 placedWorldHooks({ now: Date.now, reset: () => {} });
@@ -245,6 +246,8 @@ it("routes a cold resume to a new shell before delivering its first prompt", asy
   await at.inReach(task);
   const { session } = await at.home().supervisor.sessions.resumeTask(task);
   if (!session) throw new Error("The home did not accept the replacement conversation.");
+  expect(grants().browserRevocation()?.token).toBe("legacy-revocation");
+  await expect(session.steer("Also check the heading.")).rejects.toBeInstanceOf(NotOpenThere);
   expect(grants().browserRevocation()?.token).toBe("legacy-revocation");
   model([
     {

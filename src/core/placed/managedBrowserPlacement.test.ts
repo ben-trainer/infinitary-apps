@@ -10,11 +10,12 @@ import { FakePage } from "../../../tests/helpers/taskBrowserStandIn";
 import { AXI_KEY_ENV } from "../axi/channel";
 import { DeviceOutOfReachError, type WorkDeviceContact } from "../connection/connection";
 import { ComputerBrowsers } from "../helper/browsers";
+import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import { SaidPolicies } from "../policy/computerPolicies";
 import { NotOpenThere } from "./crewMachines";
 import { PlacedBrowsers } from "./placedBrowsers";
 import { PlacedLedger } from "./placedLedger";
-import { readyPlacedPrompt } from "./placedSpecs";
+import { openWithBrowserPolicy, readyPlacedPrompt } from "./placedSpecs";
 
 it("the enterprise controls plan revokes a legacy shell even when its task has not reported a page", async () => {
   const dir = scratchDir("infinitary-legacy-browser-policy-");
@@ -309,7 +310,11 @@ it("waits to reopen a placed page and refreshes private sites when a permissive 
   const orders: Array<{ channel: string; args: unknown }> = [];
   const browsers = new PlacedBrowsers({
     devices: {
-      version: () => ({ contract: PROTOCOL_VERSION, takesWork: true, changes: ["managed-policy"] }),
+      version: () => ({
+        contract: PROTOCOL_VERSION,
+        takesWork: true,
+        changes: ["managed-policy", "kept-sign-ins"],
+      }),
       ask: async (_id, channel, args) => {
         orders.push({ channel, args });
         if (channel === "inf:task-browser:facts")
@@ -324,7 +329,6 @@ it("waits to reopen a placed page and refreshes private sites when a permissive 
                   site: "files.example.com",
                   url: "https://files.example.com/",
                   title: "Shared files",
-
                   since: 10,
                 },
               },
@@ -350,6 +354,14 @@ it("waits to reopen a placed page and refreshes private sites when a permissive 
     const reopen = browsers.reopen(task);
     await expect.poll(() => browsers.fact(task)?.state).toBe("open");
     expect(orders.map(({ channel }) => channel)).toEqual(["inf:task-browser:facts"]);
+    const handle = { session: "worker-run", generation: 1 };
+    const take = browsers.takeControl(task, handle);
+    const back = browsers.returnControl(task, handle, { site: "example.com", automatic: true });
+    await expect(browsers.stopByCaptain(task)).resolves.toEqual({ ok: true });
+    expect(orders.map(({ channel }) => channel)).toEqual([
+      "inf:task-browser:facts",
+      "inf:task-browser:stop",
+    ]);
     sites = [];
     report = true;
     browsers.policyChanged(device);
@@ -358,7 +370,12 @@ it("waits to reopen a placed page and refreshes private sites when a permissive 
       channel: "inf:task-browser:private-sites",
       args: [{ sites: [] }],
     });
-    expect(orders.at(-1)?.channel).toBe("inf:task-browser:reopen");
+    await expect(take).resolves.toEqual({ ok: true });
+    await expect(back).resolves.toEqual({ ok: true });
+    expect(orders).toContainEqual({
+      channel: "inf:task-browser:return",
+      args: [{ task, handle, rule: { site: "example.com", automatic: true } }],
+    });
   } finally {
     browsers.dispose();
   }
@@ -440,4 +457,109 @@ it("parks a prompt if a second legacy revocation arrives during the final policy
   wait.resolve();
   await expect(prepared).rejects.toBeInstanceOf(NotOpenThere);
   expect(sending).not.toHaveBeenCalled();
+});
+
+it("settles an old handoff on a confirmed engine-less worker without forgiving the revoked key", async () => {
+  const device = "work-computer";
+  const task = "website-review";
+  const ledger = new PlacedLedger(scratchDir("infinitary-engine-loss-"));
+  ledger.keepBrowserRevocation({ device, token: "close-order", pageUnknown: true });
+  const cancel = vi.fn();
+  const ask = vi.fn();
+  const browsers = new PlacedBrowsers({
+    devices: { version: () => undefined, ask, onWorkDevice: () => () => {} },
+    browserCapability: () => false,
+    homeDisabled: () => true,
+    legacyGrant: () => ledger,
+    cancelSavedHandoffs: cancel,
+    deviceOf: () => device,
+    nameOf: () => "Work computer",
+    note: () => {},
+    onChange: () => {},
+    onReturned: () => {},
+  });
+  try {
+    await browsers.beforeWork(device, task);
+    expect(ask).not.toHaveBeenCalled();
+    expect(cancel).toHaveBeenCalledExactlyOnceWith(task, undefined);
+    expect(browsers.legacyRefreshRequired(device, task)).toBe("close-order");
+    browsers.legacyRefreshed(device, task, "close-order");
+    expect(ledger.browserRevocation()).toBeUndefined();
+  } finally {
+    browsers.dispose();
+  }
+});
+
+it("returns unsent work to its lane if its placement changes during a policy wait", async () => {
+  const device = "work-computer";
+  const task = "footer-review";
+  let placed = device;
+  let contact: ((event: WorkDeviceContact) => void) | undefined;
+  const acknowledgement = deferred<void>();
+  const issued = deferred<void>();
+  const browsers = new PlacedBrowsers({
+    devices: {
+      version: () => ({
+        contract: PROTOCOL_VERSION,
+        takesWork: true,
+        changes: ["task-browser-policy"],
+      }),
+      ask: async (_id, channel) => {
+        if (channel === "inf:task-browser:facts") return { facts: [] };
+        issued.resolve();
+        await acknowledgement.promise;
+        return { ok: true };
+      },
+      onWorkDevice: (listen) => {
+        contact = listen;
+        return () => {};
+      },
+    },
+    deviceOf: () => placed,
+    nameOf: () => "Work computer",
+    note: () => {},
+    onChange: () => {},
+    onReturned: () => {},
+  });
+  try {
+    contact?.({ deviceId: device, contact: "in-reach" });
+    await issued.promise;
+    const pending = browsers.beforeWork(device, task);
+    placed = "replacement-computer";
+    acknowledgement.resolve();
+    await expect(pending).rejects.toBeInstanceOf(NotOpenThere);
+  } finally {
+    browsers.dispose();
+  }
+});
+
+it("does not treat an ordinary open's held state as a newly issued browserless shell", async () => {
+  const device = "work-computer";
+  const task = "footer-review";
+  const afterOpen = vi.fn();
+  const browser = { heardFact: () => {}, heardFrame: () => {}, heardEvent: () => {}, afterOpen };
+  const spec = {
+    binding: { backend: "pi" as const },
+    thinking: { level: "off" as const },
+    instructions: "Review the footer.",
+    tools: ["report"],
+    stops: true,
+  };
+  const held = {
+    sessionId: "footer-conversation",
+    backend: "pi",
+    controlProfile: PI_CONTROL_PROFILE,
+    streaming: true,
+  };
+  await expect(
+    openWithBrowserPolicy(device, task, spec, browser, async () => ({ state: held })),
+  ).resolves.toEqual({ state: held });
+  expect(afterOpen).toHaveBeenCalledExactlyOnceWith(device, task, false);
+  const issued = { ...held, sessionId: "replacement-conversation", streaming: false };
+  await expect(
+    openWithBrowserPolicy(device, task, { ...spec, fresh: true }, browser, async () => ({
+      state: issued,
+    })),
+  ).resolves.toEqual({ state: issued });
+  expect(afterOpen).toHaveBeenLastCalledWith(device, task, true);
 });
