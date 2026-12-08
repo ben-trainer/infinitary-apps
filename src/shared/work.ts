@@ -252,7 +252,7 @@ export const placedSpecSchema = z.object({
    * The bridged app tools among `tools` reach the crewmate as task commands
    * in its shell there, and the model is served only the rest
    * (docs/axi-commands.md, "The switch"). The home sends it only to a
-   * computer that lists `app-tool-commands` and keeps task browsers.
+   * computer that lists `app-tool-commands` and supports a task channel.
    */
   appCommands: z.boolean().optional(),
   /** The conversation to reopen, as the computer named it in an earlier state. */
@@ -273,16 +273,16 @@ export const placedSpecSchema = z.object({
    * `infinitary-integrations-axi` in its shell there, each list, show and
    * call asked of the home (`inf:work:integrations`,
    * `inf:work:use-integration`; docs/integrations.md, "On a computer that
-   * runs work"). The home sends it only to a computer that keeps task
-   * browsers, whose task channel the command rides.
+   * runs work"). The home sends it only to a computer on the current work
+   * major with a task channel.
    */
   integrations: z.boolean().optional(),
   /**
    * The task's crewmate reads files on the captain's other computers through
    * `infinitary-files-axi` in its shell there, each list and copy asked of
    * the home (`inf:work:files`, `inf:work:copy-file`; docs/files.md). The
-   * home sends it only to a computer on the current work major that keeps
-   * task browsers.
+   * home sends it only to a computer on the current work major with a task
+   * channel.
    */
   files: z.boolean().optional(),
   /** The home grants this computer's load command (docs/heavy-runs.md). */
@@ -302,7 +302,7 @@ export const placedSpecSchema = z.object({
    * `infinitary-secrets-axi` in its shell there, each list asked of the home
    * (`inf:work:secrets`; docs/secrets.md, "Current command seam"): metadata
    * only, with no use, receipt or value. The home sends it only to a
-   * computer that keeps task browsers, whose task channel the command rides.
+   * computer on the current work major with a task channel.
    */
   secrets: z.boolean().optional(),
   /** With `secrets`, uses decided on the home and run there (`secret-uses-elsewhere.md`). */
@@ -889,6 +889,7 @@ export const workOrders = {
        * keeps none, or speaks a contract older than `TASK_BROWSERS_THERE_SINCE`.
        */
       browsers: z.boolean().optional(),
+      /** Shell task channel support. Only when absent does the home fall back to `browsers`. */
       taskCommands: z.boolean().optional(),
       /** The home's personal set kept here (`inf:session:personal`); absent before one arrives. */
       personal: personalVersionSchema.optional(),

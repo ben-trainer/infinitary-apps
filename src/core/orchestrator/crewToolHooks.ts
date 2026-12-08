@@ -292,12 +292,11 @@ export class CrewToolHooks {
    * browser, through `infinitary-browser-axi` (docs/axi-commands.md). They
    * run on the computer the task runs on, beside that shell: on this Mac
    * through this Mac's task channel, and on a computer that runs work
-   * through that computer's own, where its roster says it keeps browsers
-   * (docs/task-browser.md, "On another computer"). The browser there is that
-   * computer's own; the integrations stay this Mac's, and that computer asks
-   * this Mac each call where it lists the change for it ("On a computer that
-   * runs work"). With no channel, or a computer that keeps none, there is no
-   * way to reach either.
+   * through its roster's `taskCommands` capability (`browsers` only for a
+   * legacy roster that omits it). The browser also needs the worker's own
+   * browser capability and the task's policy to allow it. Integrations stay
+   * this Mac's; a worker on the current work major asks this Mac for each
+   * call (docs/integrations.md, "On a computer that runs work").
    */
   private taskCommandHooks(
     task: TaskRuntime,
