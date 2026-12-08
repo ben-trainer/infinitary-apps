@@ -1047,8 +1047,12 @@ Taking control and returning a kept profile wait for that report too, without ch
 A permissive report refreshes the private-site list for pages already open.
 An enforcing worker acknowledges the home’s latest policy on the current connection before work is sent.
 The home revokes legacy task command keys and closes browsers without closing the tasks or running their stops.
-The home remembers browserless legacy grants across restart and reattachment only when a fresh open confirms issuance.
-It records any legacy key it asks the worker to revoke, even if it does not receive an answer.
+A prepared working copy with no conversation can start with a fresh browserless open on a worker that supports it.
+The home remembers browserless legacy grants across restart and reattachment only when a fresh open confirms issuance after the last close.
+An open reply that crosses a close cannot establish a working key.
+A fresh browserless open is tried again after that close, before sending words.
+When a task changes computers, its waiting work leaves the former computer’s policy gate without releasing other tasks.
+The home records any legacy key it asks the worker to revoke, even if it does not receive an answer.
 If the policy lifts before the close is confirmed, the home reads the worker’s browser state before cancelling any ended handoff.
 When the restriction lifts, affected sessions reopen through normal routing and confirm the replacement grant before the next prompt.
 Mid-turn guidance waits without restarting a conversation that is still running.

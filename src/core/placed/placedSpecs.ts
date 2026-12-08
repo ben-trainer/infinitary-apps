@@ -1,7 +1,7 @@
 /** What the home asks a computer that runs work to open, how a conversation there opens again, and what it confirmed it opened against what the home asked. */
 import { offeringKey } from "@shared/modelSlots";
 import { backendForProvider } from "@shared/providers";
-import { type PlacedSpec, placedSpecSchema, workOrders } from "@shared/work";
+import { type PlacedSpec, type PlacedState, placedSpecSchema, workOrders } from "@shared/work";
 import {
   ComputerBehindError,
   type ContractChangeName,
@@ -222,18 +222,24 @@ export async function openWithBrowserPolicy(
   const requestsShell = Boolean(
     spec.integrations || spec.load || spec.files || spec.secrets || spec.stops,
   );
-  await browser?.beforeWork?.(device, task, browserless, issuesBrowser);
-  if (issuesBrowser) browser?.openingBrowser?.(task);
-  let opened = false;
-  try {
-    const result = openOutcome(
-      workOrders["inf:session:open"].response.parse(await dispatch()),
-      spec,
+  for (;;) {
+    await browser?.beforeWork?.(device, task, browserless, issuesBrowser);
+    if (issuesBrowser) browser?.openingBrowser?.(task);
+    const token = browser?.revocationToken?.(device, task);
+    let result: OpenOutcome<PlacedState>;
+    try {
+      result = openOutcome(workOrders["inf:session:open"].response.parse(await dispatch()), spec);
+    } catch (error) {
+      await browser?.afterOpen?.(device, task);
+      throw error;
+    }
+    const accepted = await browser?.afterOpen?.(
+      device,
+      task,
+      "state" in result && browserless && requestsShell,
+      token,
     );
-    opened = "state" in result;
-    return result;
-  } finally {
-    await browser?.afterOpen?.(device, task, opened && browserless && requestsShell);
+    if (accepted !== false) return result;
   }
 }
 

@@ -272,3 +272,122 @@ it("routes a cold resume to a new shell before delivering its first prompt", asy
   expect(keys()).not.toEqual(old);
   expect(grants().browserRevocation()).toBeUndefined();
 }, 20_000);
+
+it("starts a prepared copy on a restricted legacy worker and replaces a key closed before the open reply", async () => {
+  const task = "footer-review";
+  let browsers: PlacedBrowsers | undefined;
+  const at = await world(undefined, {
+    taskChannel: axiEntry,
+    taskBrowserOrders: true,
+    leftovers: true,
+    jobs: true,
+    changes: changesWithout("task-browser-policy") ?? [],
+    browsers: () => browsers,
+  });
+  const home = at.home();
+  const devices = home.devices;
+  const ask = devices.ask.bind(devices);
+  const grants = home.placed.legacyBrowserGrant(task);
+  const keys = () =>
+    readdirSync(join(at.dataDir, "task-channel")).filter((name) => name.endsWith(".key"));
+  const trace: string[] = [];
+  let firstKey: string[] = [];
+  let reconnecting = false;
+  let contact: ((event: WorkDeviceContact) => void) | undefined;
+  let opens = 0;
+  const copyRoster = deferred<void>();
+  const revoked = deferred<void>();
+  browsers = new PlacedBrowsers({
+    devices: {
+      version: (id) => devices.version(id),
+      ask: (id, channel, args) => devices.ask(id, channel, args),
+      onWorkDevice: (listen) => {
+        contact = listen;
+        return () => {};
+      },
+    },
+    homeDisabled: () => true,
+    browserPolicyReported: () => true,
+    legacyGrant: () => grants,
+    deviceOf: (id) => home.tasks.get(id)?.deviceId,
+    activeTasks: () => [task],
+    nameOf: () => "Work computer",
+    note: () => {},
+    onChange: () => {},
+    onReturned: () => {},
+  });
+  const orders = vi.spyOn(devices, "ask").mockImplementation(async (id, channel, args, signal) => {
+    const result = await ask(id, channel, args, signal);
+    if (channel === "inf:working-copy:prepare" && !reconnecting) {
+      reconnecting = true;
+      await at.restartComputer();
+      await copyRoster.promise;
+      await at.inReach(task);
+      return result;
+    }
+    if (channel === "inf:session:roster" && reconnecting) {
+      expect(result).toMatchObject({
+        tasks: expect.arrayContaining([
+          { task, open: false, closed: false, seq: 0, workingCopy: true },
+        ]),
+      });
+      trace.push("copy-only roster");
+      copyRoster.resolve();
+    }
+    if (channel === "inf:session:open") {
+      expect(args).toMatchObject([{ task, spec: { fresh: true, stops: true } }]);
+      expect(args).not.toMatchObject([{ spec: { browser: true } }]);
+      if (++opens === 1) {
+        firstKey = keys();
+        expect(firstKey).toHaveLength(1);
+        trace.push("first key issued");
+        contact?.({ deviceId: at.deviceId, contact: "in-reach" });
+        await revoked.promise;
+        trace.push("first open reply");
+      } else {
+        expect(keys()).toHaveLength(1);
+        expect(keys()).not.toEqual(firstKey);
+        trace.push("replacement reply");
+      }
+    }
+    if (channel === "inf:task-browser:close") {
+      expect(keys()).toEqual([]);
+      trace.push("first key revoked");
+      revoked.resolve();
+    }
+    if (channel === "inf:session:prompt") trace.push("prompt answered");
+    return result;
+  });
+  try {
+    const requests = api.requests.length;
+    model([
+      {
+        tools: [
+          {
+            name: "bash",
+            args: {
+              command: "infinitary-stops-axi add --label 'Close footer preview' true",
+              description: "Register the preview stop",
+            },
+          },
+        ],
+      },
+      { text: "The footer is ready." },
+    ]);
+    await at.start(task);
+    await expect.poll(() => api.requests.length).toBe(requests + 2);
+    expect(said(api.requests.at(-1))).toContain("exit 0");
+    expect(trace).toEqual([
+      "copy-only roster",
+      "first key issued",
+      "first key revoked",
+      "first open reply",
+      "replacement reply",
+      "prompt answered",
+    ]);
+    expect(grants.browserlessGrant()).toBe(at.deviceId);
+  } finally {
+    orders.mockRestore();
+    browsers.dispose();
+  }
+}, 20_000);

@@ -27,7 +27,7 @@ import { WebSignIns } from "./webSignIns";
 type HomeBrowserOptions = {
   host: Pick<HostCapabilities, "app" | "browser">;
   paths: AppPaths;
-  tasks: Pick<TaskService, "get" | "note" | "listActive">;
+  tasks: Pick<TaskService, "get" | "note" | "listActive" | "onChange">;
   /** The computers that run work, which hold the browsers of their tasks. */
   workDevices: PlacedBrowsersOptions["devices"];
   devices: Pick<DevicePairing, "list">;
@@ -100,6 +100,11 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
       cardStack()?.cardActions.cancelBrowserHandoffs(task, stillHeld),
     browserCapability: (device) => options.browserCapability?.(device),
     deviceOf: (taskId) => tasks.get(taskId)?.deviceId,
+    onTaskPlacementChange: (check) =>
+      tasks.onChange(({ taskIds, removed, reset }) => {
+        if (reset) check();
+        else for (const task of [...taskIds, ...removed]) check(task);
+      }),
     activeTasks: () => tasks.listActive().map((task) => task.id),
     nameOf: (deviceId) =>
       options.devices.list().find((device) => device.id === deviceId)?.name ?? "That computer",

@@ -570,7 +570,13 @@ export type PlacedBrowserSink = {
     browserOpen?: boolean,
   ) => Promise<void>;
   openingBrowser?: (taskId: string) => void;
-  afterOpen?: (deviceId: string, taskId: string, freshWithoutBrowser?: boolean) => Promise<void>;
+  revocationToken?: (deviceId: string, taskId: string) => string | undefined;
+  afterOpen?: (
+    deviceId: string,
+    taskId: string,
+    freshWithoutBrowser?: boolean,
+    beforeOpen?: string,
+  ) => Promise<false | undefined>;
   disabledFor?: (task: string) => boolean;
   legacyRefreshRequired?: (deviceId: string, taskId: string) => string | undefined;
   legacyRefreshed?: (deviceId: string, taskId: string, token: string) => void;

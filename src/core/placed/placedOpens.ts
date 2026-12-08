@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { awayWord } from "@shared/devices";
 import { catalogEntry } from "@shared/providers";
@@ -355,6 +356,7 @@ export class PlacedOpens {
       const browser = this.options.browsers?.();
       // A roster can guide the request, but only a fresh open cannot return an earlier shell.
       const roster = this.reach.device(deviceId).roster;
+      const held = roster?.tasks.get(task);
       const freshBrowserless =
         browser &&
         !spec.reattach &&
@@ -362,12 +364,12 @@ export class PlacedOpens {
         !placed.spec &&
         roster?.browsers === true &&
         !this.reach.listsChange(deviceId, BROWSER_POLICY) &&
-        !roster.tasks.has(task) &&
+        (!held || (held.workingCopy && !held.open && !held.closed && !held.running)) &&
         this.reach.listsChange(deviceId, FRESH_OPEN);
       const asked = freshBrowserless ? { ...spec, fresh: true as const } : spec;
       return await openWithBrowserPolicy(deviceId, task, asked, browser, () =>
         this.options.devices.ask(deviceId, "inf:session:open", [
-          { orderId: `open:${task}:${this.options.now()}`, task, spec: asked },
+          { orderId: `open:${task}:${randomUUID()}`, task, spec: asked },
         ]),
       );
     } finally {

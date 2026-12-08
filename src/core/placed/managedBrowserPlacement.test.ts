@@ -490,48 +490,80 @@ it("settles an old handoff on a confirmed engine-less worker without forgiving t
   }
 });
 
-it("returns unsent work to its lane if its placement changes during a policy wait", async () => {
-  const device = "work-computer";
-  const task = "footer-review";
-  let placed = device;
-  let contact: ((event: WorkDeviceContact) => void) | undefined;
-  const acknowledgement = deferred<void>();
-  const issued = deferred<void>();
-  const browsers = new PlacedBrowsers({
-    devices: {
-      version: () => ({
-        contract: PROTOCOL_VERSION,
-        takesWork: true,
-        changes: ["task-browser-policy"],
-      }),
-      ask: async (_id, channel) => {
-        if (channel === "inf:task-browser:facts") return { facts: [] };
+it.each([false, true])(
+  "releases only moved work during a policy wait (enforcing: %s)",
+  async (modern) => {
+    const device = "work-computer";
+    const task = "footer-review";
+    const other = "header-review";
+    let placed = device;
+    let reported = false;
+    let contact: ((event: WorkDeviceContact) => void) | undefined;
+    let checkPlacement: ((taskId?: string) => void) | undefined;
+    const acknowledgement = deferred<void>();
+    const issued = deferred<void>();
+    const ask = vi.fn(async (_id, channel) => {
+      if (channel === "inf:task-browser:facts") return { facts: [] };
+      if (channel === "inf:task-browser:policy") {
         issued.resolve();
         await acknowledgement.promise;
-        return { ok: true };
+      }
+      return { ok: true };
+    });
+    const browsers = new PlacedBrowsers({
+      devices: {
+        version: () => ({
+          contract: PROTOCOL_VERSION,
+          takesWork: true,
+          changes: modern ? ["task-browser-policy"] : ["managed-policy"],
+        }),
+        ask,
+        onWorkDevice: (listen) => {
+          contact = listen;
+          return () => {};
+        },
       },
-      onWorkDevice: (listen) => {
-        contact = listen;
+      browserPolicyReported: () => reported,
+      onTaskPlacementChange: (check) => {
+        checkPlacement = check;
         return () => {};
       },
-    },
-    deviceOf: () => placed,
-    nameOf: () => "Work computer",
-    note: () => {},
-    onChange: () => {},
-    onReturned: () => {},
-  });
-  try {
-    contact?.({ deviceId: device, contact: "in-reach" });
-    await issued.promise;
-    const pending = browsers.beforeWork(device, task);
-    placed = "replacement-computer";
-    acknowledgement.resolve();
-    await expect(pending).rejects.toBeInstanceOf(NotOpenThere);
-  } finally {
-    browsers.dispose();
-  }
-});
+      deviceOf: (id) => (id === task ? placed : device),
+      nameOf: () => "Work computer",
+      note: () => {},
+      onChange: () => {},
+      onReturned: () => {},
+    });
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      contact?.({ deviceId: device, contact: "in-reach" });
+      if (modern) await issued.promise;
+      else await vi.advanceTimersByTimeAsync(0);
+      const staying = vi.fn();
+      const otherOrder = browsers.beforeWork(device, other).then(staying, () => undefined);
+      const failed = vi.fn();
+      const returned = vi.fn();
+      void browsers.beforeWork(device, task).catch(failed);
+      void browsers.reopen(task).then(returned);
+      placed = "replacement-computer";
+      checkPlacement?.(task);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(failed).toHaveBeenCalledExactlyOnceWith(expect.any(NotOpenThere));
+      expect(returned).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ ok: false }));
+      expect(ask.mock.calls.map(([, channel]) => channel)).not.toContain("inf:task-browser:reopen");
+      expect(staying).not.toHaveBeenCalled();
+      reported = true;
+      browsers.policyChanged(device);
+      acknowledgement.resolve();
+      await otherOrder;
+      expect(staying).toHaveBeenCalledOnce();
+    } finally {
+      acknowledgement.resolve();
+      browsers.dispose();
+      vi.useRealTimers();
+    }
+  },
+);
 
 it("does not treat an ordinary open's held state as a newly issued browserless shell", async () => {
   const device = "work-computer";
@@ -554,12 +586,12 @@ it("does not treat an ordinary open's held state as a newly issued browserless s
   await expect(
     openWithBrowserPolicy(device, task, spec, browser, async () => ({ state: held })),
   ).resolves.toEqual({ state: held });
-  expect(afterOpen).toHaveBeenCalledExactlyOnceWith(device, task, false);
+  expect(afterOpen).toHaveBeenCalledExactlyOnceWith(device, task, false, undefined);
   const issued = { ...held, sessionId: "replacement-conversation", streaming: false };
   await expect(
     openWithBrowserPolicy(device, task, { ...spec, fresh: true }, browser, async () => ({
       state: issued,
     })),
   ).resolves.toEqual({ state: issued });
-  expect(afterOpen).toHaveBeenLastCalledWith(device, task, true);
+  expect(afterOpen).toHaveBeenLastCalledWith(device, task, true, undefined);
 });
