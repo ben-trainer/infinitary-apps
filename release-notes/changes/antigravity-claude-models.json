@@ -4,7 +4,7 @@
       "id": "antigravity-claude-models",
       "kind": "feature",
       "title": "Run your first mate and crewmates on Antigravity's Claude models",
-      "body": "An Antigravity account on a plan that offers Claude models now lists Claude Opus 5.5 and Claude Sonnet 5.5 beside the Gemini ones, so you can place one in a crew slot or choose it for your first mate. Each runs at the thinking level you pick, Extra high included, and draws on the plan's separate Claude allowance instead of the Gemini one.",
+      "body": "An Antigravity account on a plan that offers Claude models now lists Claude Opus 5.5 and Claude Sonnet 5.5 beside the Gemini ones, so you can place one in a crew slot or choose it for your first mate. Each runs at the thinking level you pick, Extra high where that model offers it, and draws on the plan's separate Claude allowance instead of the Gemini one.",
       "area": "subscriptions",
       "picture": {
         "dark": "antigravity-claude-models-dark.webp",
