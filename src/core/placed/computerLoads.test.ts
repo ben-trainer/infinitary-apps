@@ -425,6 +425,14 @@ describe("a computer's line ranked by the home's priorities", () => {
       order,
       restart,
       answer: (args: unknown) => work.answer(args),
+      // The run's wrapper and program end: its rows leave the table the line reads.
+      end: (pid: number) => {
+        for (let at = rows.length - 1; at >= 0; at--) {
+          const row = rows[at];
+          if (row && (row.group === pid || row.pid === pid - 1)) rows.splice(at, 1);
+        }
+        work.line.observe(busy, rows);
+      },
     };
   }
 
@@ -535,6 +543,27 @@ describe("a computer's line ranked by the home's priorities", () => {
     expect(f.reconsider).toHaveBeenCalledTimes(1);
     f.home.prioritiesChanged(["here"]);
     expect(f.reconsider).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the window of a run that became first only after a restart when the home's first order arrives", async () => {
+    const f = computer();
+    // A takes 6 of 7.6 processors; N1 and N2, both normal, wait for 6 each.
+    expect((await f.claim("A", 4302, 6)).state).toBe("running");
+    await f.claim("N1", 4403, 6);
+    await f.claim("N2", 4503, 6);
+
+    // The computer restarts. A ends before the home's order arrives, so N1, first before
+    // the restart, starts, and N2 becomes first in line with a window of its own.
+    f.restart();
+    f.end(4302);
+    expect(f.order()).toEqual([
+      ["N1", "running", 0, undefined],
+      ["N2", "waiting", 0, undefined],
+    ]);
+    // An older home's order, with no priorities, leaves N2's window open:
+    // P's 1.5 fits beside N1 and passes N2 inside it.
+    await f.home.refresh("mini");
+    expect((await f.claim("P", 4603, 1.5)).state).toBe("running");
   });
 
   it("reads from the task record the priorities of the open tasks placed on a computer that are not normal", () => {

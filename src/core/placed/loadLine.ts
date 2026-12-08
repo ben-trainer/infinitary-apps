@@ -243,8 +243,11 @@ export class LoadLine {
    * Infinity is a window already over, as a restart leaves one.
    */
   private readonly used = new Map<string, number>();
-  /** The waiting runs this line restored from its saved holds, until its priorities are known. */
-  private restored: Set<string> | undefined;
+  /**
+   * The waiting runs this line restored from its saved holds, in saved order,
+   * until its priorities are known: the runs that could have been first in line.
+   */
+  private restored: readonly { id: string; taskId: string }[] | undefined;
   /** What the line had to give when it last compared the run first in line and it did not fit. */
   private room: { id: string; free: LoadDemand } | undefined;
   private failure: unknown;
@@ -316,9 +319,9 @@ export class LoadLine {
         this.held = dated;
       }
     }
-    this.restored = new Set(
-      this.held.filter((held) => held.state === "waiting").map((held) => held.id),
-    );
+    this.restored = this.held
+      .filter((held) => held.state === "waiting")
+      .map((held) => ({ id: held.id, taskId: held.taskId }));
     this.spendRestoredWindows();
     this.watch();
   }
@@ -337,15 +340,18 @@ export class LoadLine {
   /**
    * Any run that could have been first in line before the restart, the first
    * restored waiting run of each priority, may already have used its window;
-   * none gets a new one.
+   * none gets a new one. Each is picked among every restored run, including
+   * those that started or left since, so a run that only became first after
+   * the restart keeps the window it has.
    */
   private spendRestoredWindows(): void {
     const levels = new Set<number>();
-    for (const held of this.held) {
-      if (held.state !== "waiting" || !this.restored?.has(held.id)) continue;
-      const level = this.priorityOf(held.taskId);
+    for (const { id, taskId } of this.restored ?? []) {
+      const level = this.priorityOf(taskId);
       if (levels.has(level)) continue;
       levels.add(level);
+      const held = this.held.find((other) => other.id === id);
+      if (held?.state !== "waiting") continue;
       // markFront keeps the front's window as now less its start, so the front's start moves instead.
       if (this.front?.id === held.id) this.front = { id: held.id, since: -Infinity };
       else this.used.set(held.id, Infinity);

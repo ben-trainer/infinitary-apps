@@ -115,7 +115,7 @@ After the window nothing passes until the first in line starts, so it waits at m
 A passing run never starts through the no-admitted-run exception, which belongs to the first in line.
 A first in line that a more urgent run puts back, by joining or by its task's priority rising, keeps the window time it used, and its window goes on from there once it is first again.
 The window lives in memory: after a restart every run that could have been first in line, the first waiting run of each priority, counts as past its window, so a restart never lengthens its wait.
-A computer that runs work reads priorities only from its home's order, so until the first order after it starts every run there ranks as normal; that first order applies the same restart rule again with the priorities it names.
+A computer that runs work reads priorities only from its home's order, so until the first order after it starts every run there ranks as normal; that first order applies the same restart rule again with the priorities it names, picking the first saved run of each priority even if it has started or left since, so a run that only became first after the restart keeps its window.
 A macOS warning or critical pressure reading suspends new admissions, passing ones included; normal pressure and fresh capacity allow the same line to advance.
 The resource-pressure Activity and first-mate wake carry the [file change service footprint](fseventsd.md) separately from resident memory when the Mac reports it.
 Each memory warning is one thing with an ID: memory, the computer, and when the warning began on the home's clock (`memory-warning:<computer or home>:<began, ms>`).
