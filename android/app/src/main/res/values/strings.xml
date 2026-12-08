@@ -4286,7 +4286,9 @@
     <string name="secretsApprovalSecrets">Secrets</string>
     <string name="secretsApprovalSends">Sends to</string>
     <string name="secretsApprovalTaskMany">%1$s with these secrets, running any script</string>
+    <string name="secretsApprovalTaskManyOn">%2$s on %1$s with these secrets, running any script</string>
     <string name="secretsApprovalTaskOne">%1$s with this secret, running any script</string>
+    <string name="secretsApprovalTaskOneOn">%2$s on %1$s with this secret, running any script</string>
     <string name="secretsApprovalTitleApp">Give %1$s to Infinitary?</string>
     <string name="secretsApprovalTitleProgram">Give %2$s to %1$s?</string>
     <string name="secretsApprovalTitleProgramOne">Give the %1$s to %2$s?</string>
@@ -5820,7 +5822,9 @@
     <string name="settingsSecretsAdd">Add secret</string>
     <string name="settingsSecretsAddedWithProgram">Added with the program</string>
     <string name="settingsSecretsAllowedForItsTask">Allowed for its task</string>
+    <string name="settingsSecretsAllowedForItsTaskOn">Allowed for its task on %1$s</string>
     <string name="settingsSecretsAllowedForTaskRow">%1$s may use it for “%2$s”</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%2$s on %1$s may use it for “%3$s”</string>
     <string name="settingsSecretsBackupNote">Save an encrypted copy and a separate recovery key. Keep them apart: anyone with both can read the saved values. There is no key reset.</string>
     <string name="settingsSecretsBroughtFrom">Brought from %1$s</string>
     <string name="settingsSecretsCancel">Cancel</string>

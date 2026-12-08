@@ -3806,7 +3806,9 @@ secretsApprovalSecret
 secretsApprovalSecrets		
 secretsApprovalSends		
 secretsApprovalTaskMany	program	
+secretsApprovalTaskManyOn	computer,program	
 secretsApprovalTaskOne	program	
+secretsApprovalTaskOneOn	computer,program	
 secretsApprovalTitleApp	secrets	
 secretsApprovalTitleProgram	program,secrets	
 secretsApprovalTitleProgramOne	name,program	
@@ -5232,7 +5234,9 @@ settingsScreenSections
 settingsSecretsAdd		
 settingsSecretsAddedWithProgram		
 settingsSecretsAllowedForItsTask		
+settingsSecretsAllowedForItsTaskOn	computer	
 settingsSecretsAllowedForTaskRow	program,task	
+settingsSecretsAllowedForTaskRowOn	computer,program,task	
 settingsSecretsBackupNote		
 settingsSecretsBroughtFrom	tool	
 settingsSecretsCancel		

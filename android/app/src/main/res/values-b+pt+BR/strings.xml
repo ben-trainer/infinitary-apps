@@ -4445,7 +4445,9 @@
     <string name="secretsApprovalSecrets">Segredos</string>
     <string name="secretsApprovalSends">Envia para</string>
     <string name="secretsApprovalTaskMany">%1$s com estes segredos, rodando qualquer script</string>
+    <string name="secretsApprovalTaskManyOn">%2$s em %1$s com estes segredos, rodando qualquer script</string>
     <string name="secretsApprovalTaskOne">%1$s com este segredo, rodando qualquer script</string>
+    <string name="secretsApprovalTaskOneOn">%2$s em %1$s com este segredo, rodando qualquer script</string>
     <string name="secretsApprovalTitleApp">Dar %1$s ao Infinitary?</string>
     <string name="secretsApprovalTitleProgram">Dar %2$s a %1$s?</string>
     <string name="secretsApprovalTitleProgramOne">Dar %1$s a %2$s?</string>
@@ -6015,7 +6017,9 @@
     <string name="settingsSecretsAdd">Adicionar segredo</string>
     <string name="settingsSecretsAddedWithProgram">Adicionado com o programa</string>
     <string name="settingsSecretsAllowedForItsTask">Permitido para a tarefa</string>
+    <string name="settingsSecretsAllowedForItsTaskOn">Permitido para a tarefa em %1$s</string>
     <string name="settingsSecretsAllowedForTaskRow">%1$s pode usá-lo em “%2$s”</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%2$s em %1$s pode usá-lo em “%3$s”</string>
     <string name="settingsSecretsBackupNote">Salve uma cópia criptografada e uma chave de recuperação separada. Guarde as duas em lugares diferentes: quem tiver ambas pode ler os valores salvos. Não há como redefinir a chave.</string>
     <string name="settingsSecretsBroughtFrom">Trazido de %1$s</string>
     <string name="settingsSecretsCancel">Cancelar</string>

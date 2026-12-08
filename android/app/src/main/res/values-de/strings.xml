@@ -4286,7 +4286,9 @@
     <string name="secretsApprovalSecrets">Geheimnisse</string>
     <string name="secretsApprovalSends">Sendet an</string>
     <string name="secretsApprovalTaskMany">%1$s mit diesen Geheimnissen, mit jedem Skript</string>
+    <string name="secretsApprovalTaskManyOn">%2$s auf %1$s mit diesen Geheimnissen, mit jedem Skript</string>
     <string name="secretsApprovalTaskOne">%1$s mit diesem Geheimnis, mit jedem Skript</string>
+    <string name="secretsApprovalTaskOneOn">%2$s auf %1$s mit diesem Geheimnis, mit jedem Skript</string>
     <string name="secretsApprovalTitleApp">%1$s an Infinitary geben?</string>
     <string name="secretsApprovalTitleProgram">%2$s an %1$s geben?</string>
     <string name="secretsApprovalTitleProgramOne">%1$s an %2$s geben?</string>
@@ -5820,7 +5822,9 @@
     <string name="settingsSecretsAdd">Geheimnis hinzufügen</string>
     <string name="settingsSecretsAddedWithProgram">Mit dem Programm hinzugefügt</string>
     <string name="settingsSecretsAllowedForItsTask">Für ihre Aufgabe erlaubt</string>
+    <string name="settingsSecretsAllowedForItsTaskOn">Für ihre Aufgabe auf %1$s erlaubt</string>
     <string name="settingsSecretsAllowedForTaskRow">%1$s darf es für „%2$s“ nutzen</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%2$s auf %1$s darf es für „%3$s“ nutzen</string>
     <string name="settingsSecretsBackupNote">Sichere eine verschlüsselte Kopie und einen separaten Wiederherstellungsschlüssel. Bewahre sie getrennt auf: Wer beides hat, kann die gespeicherten Werte lesen. Der Schlüssel lässt sich nicht zurücksetzen.</string>
     <string name="settingsSecretsBroughtFrom">Übernommen aus %1$s</string>
     <string name="settingsSecretsCancel">Abbrechen</string>

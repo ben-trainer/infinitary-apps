@@ -4127,7 +4127,9 @@
     <string name="secretsApprovalSecrets">機密</string>
     <string name="secretsApprovalSends">傳送到</string>
     <string name="secretsApprovalTaskMany">使用這些機密的 %1$s，可執行任何指令碼</string>
+    <string name="secretsApprovalTaskManyOn">%1$s 上使用這些機密的 %2$s，可執行任何指令碼</string>
     <string name="secretsApprovalTaskOne">使用此機密的 %1$s，可執行任何指令碼</string>
+    <string name="secretsApprovalTaskOneOn">%1$s 上使用此機密的 %2$s，可執行任何指令碼</string>
     <string name="secretsApprovalTitleApp">把 %1$s 交給 Infinitary？</string>
     <string name="secretsApprovalTitleProgram">將 %2$s 交給 %1$s？</string>
     <string name="secretsApprovalTitleProgramOne">將 %1$s 交給 %2$s？</string>
@@ -5625,7 +5627,9 @@
     <string name="settingsSecretsAdd">新增機密</string>
     <string name="settingsSecretsAddedWithProgram">隨程式一起新增</string>
     <string name="settingsSecretsAllowedForItsTask">已為其任務允許</string>
+    <string name="settingsSecretsAllowedForItsTaskOn">已在 %1$s 上為其任務允許</string>
     <string name="settingsSecretsAllowedForTaskRow">%1$s 可在「%2$s」中使用</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%1$s 上的 %2$s 可在「%3$s」中使用</string>
     <string name="settingsSecretsBackupNote">儲存一份加密副本和另外存放的復原金鑰。請把兩者分開保管：同時擁有兩者的人就能讀取儲存的值。金鑰無法重設。</string>
     <string name="settingsSecretsBroughtFrom">從 %1$s 匯入</string>
     <string name="settingsSecretsCancel">取消</string>

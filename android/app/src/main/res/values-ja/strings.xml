@@ -4127,7 +4127,9 @@
     <string name="secretsApprovalSecrets">シークレット</string>
     <string name="secretsApprovalSends">送信先</string>
     <string name="secretsApprovalTaskMany">これらのシークレットを使う %1$s。どのスクリプトでも</string>
+    <string name="secretsApprovalTaskManyOn">%1$s でこれらのシークレットを使う %2$s。どのスクリプトでも</string>
     <string name="secretsApprovalTaskOne">このシークレットを使う %1$s。どのスクリプトでも</string>
+    <string name="secretsApprovalTaskOneOn">%1$s でこのシークレットを使う %2$s。どのスクリプトでも</string>
     <string name="secretsApprovalTitleApp">%1$s を Infinitary に渡しますか？</string>
     <string name="secretsApprovalTitleProgram">%2$s を %1$s に渡しますか？</string>
     <string name="secretsApprovalTitleProgramOne">%1$s を %2$s に渡しますか？</string>
@@ -5625,7 +5627,9 @@
     <string name="settingsSecretsAdd">シークレットを追加</string>
     <string name="settingsSecretsAddedWithProgram">プログラムと一緒に追加</string>
     <string name="settingsSecretsAllowedForItsTask">そのタスクで許可済み</string>
+    <string name="settingsSecretsAllowedForItsTaskOn">%1$s でそのタスクに許可済み</string>
     <string name="settingsSecretsAllowedForTaskRow">%1$s は「%2$s」で使えます</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%1$s の %2$s は「%3$s」で使えます</string>
     <string name="settingsSecretsBackupNote">暗号化したコピーと、それとは別の復元キーを保存します。2つは別々に保管してください：両方を持つ人は誰でも保存された値を読めます。キーのリセットはできません。</string>
     <string name="settingsSecretsBroughtFrom">%1$s から取り込み</string>
     <string name="settingsSecretsCancel">キャンセル</string>

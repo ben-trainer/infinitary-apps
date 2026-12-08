@@ -4604,7 +4604,9 @@
     <string name="secretsApprovalSecrets">Секреты</string>
     <string name="secretsApprovalSends">Куда отправляет</string>
     <string name="secretsApprovalTaskMany">Программа %1$s с этими секретами, выполняющая любой скрипт</string>
+    <string name="secretsApprovalTaskManyOn">Программа %2$s на компьютере %1$s с этими секретами, выполняющая любой скрипт</string>
     <string name="secretsApprovalTaskOne">Программа %1$s с этим секретом, выполняющая любой скрипт</string>
+    <string name="secretsApprovalTaskOneOn">Программа %2$s на компьютере %1$s с этим секретом, выполняющая любой скрипт</string>
     <string name="secretsApprovalTitleApp">Передать %1$s приложению Infinitary?</string>
     <string name="secretsApprovalTitleProgram">Передать %2$s программе %1$s?</string>
     <string name="secretsApprovalTitleProgramOne">Передать %1$s программе %2$s?</string>
@@ -6210,7 +6212,9 @@
     <string name="settingsSecretsAdd">Добавить секрет</string>
     <string name="settingsSecretsAddedWithProgram">Добавлен вместе с программой</string>
     <string name="settingsSecretsAllowedForItsTask">Разрешено для своей задачи</string>
+    <string name="settingsSecretsAllowedForItsTaskOn">Разрешено для своей задачи на компьютере %1$s</string>
     <string name="settingsSecretsAllowedForTaskRow">%1$s может использовать его для задачи «%2$s»</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%2$s на компьютере %1$s может использовать его для задачи «%3$s»</string>
     <string name="settingsSecretsBackupNote">Сохраните зашифрованную копию и отдельный ключ восстановления. Храните их порознь: любой, у кого есть и то и другое, может прочитать сохранённые значения. Сбросить ключ нельзя.</string>
     <string name="settingsSecretsBroughtFrom">Источник: %1$s</string>
     <string name="settingsSecretsCancel">Отменить</string>

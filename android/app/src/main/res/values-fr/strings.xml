@@ -4445,7 +4445,9 @@
     <string name="secretsApprovalSecrets">Secrets</string>
     <string name="secretsApprovalSends">Envoie à</string>
     <string name="secretsApprovalTaskMany">%1$s avec ces secrets, quel que soit le script</string>
+    <string name="secretsApprovalTaskManyOn">%2$s sur %1$s avec ces secrets, quel que soit le script</string>
     <string name="secretsApprovalTaskOne">%1$s avec ce secret, quel que soit le script</string>
+    <string name="secretsApprovalTaskOneOn">%2$s sur %1$s avec ce secret, quel que soit le script</string>
     <string name="secretsApprovalTitleApp">Donner %1$s à Infinitary ?</string>
     <string name="secretsApprovalTitleProgram">Donner %2$s à %1$s ?</string>
     <string name="secretsApprovalTitleProgramOne">Donner %1$s à %2$s ?</string>
@@ -6015,7 +6017,9 @@
     <string name="settingsSecretsAdd">Ajouter un secret</string>
     <string name="settingsSecretsAddedWithProgram">Ajouté avec le programme</string>
     <string name="settingsSecretsAllowedForItsTask">Autorisé pour sa tâche</string>
+    <string name="settingsSecretsAllowedForItsTaskOn">Autorisé pour sa tâche sur %1$s</string>
     <string name="settingsSecretsAllowedForTaskRow">%1$s peut l’utiliser pour « %2$s »</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%2$s sur %1$s peut l’utiliser pour « %3$s »</string>
     <string name="settingsSecretsBackupNote">Enregistrez une copie chiffrée et une clé de récupération séparée. Conservez-les à l’écart l’une de l’autre : quiconque possède les deux peut lire les valeurs enregistrées. Cette clé ne peut pas être réinitialisée.</string>
     <string name="settingsSecretsBroughtFrom">Importé depuis %1$s</string>
     <string name="settingsSecretsCancel">Annuler</string>

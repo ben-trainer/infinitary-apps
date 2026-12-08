@@ -4127,7 +4127,9 @@
     <string name="secretsApprovalSecrets">Các bí mật</string>
     <string name="secretsApprovalSends">Gửi tới</string>
     <string name="secretsApprovalTaskMany">%1$s cùng các bí mật này, chạy bất kỳ tập lệnh nào</string>
+    <string name="secretsApprovalTaskManyOn">%2$s trên %1$s cùng các bí mật này, chạy bất kỳ tập lệnh nào</string>
     <string name="secretsApprovalTaskOne">%1$s cùng bí mật này, chạy bất kỳ tập lệnh nào</string>
+    <string name="secretsApprovalTaskOneOn">%2$s trên %1$s cùng bí mật này, chạy bất kỳ tập lệnh nào</string>
     <string name="secretsApprovalTitleApp">Cấp %1$s cho Infinitary?</string>
     <string name="secretsApprovalTitleProgram">Cấp %2$s cho %1$s?</string>
     <string name="secretsApprovalTitleProgramOne">Cấp %1$s cho %2$s?</string>
@@ -5625,7 +5627,9 @@
     <string name="settingsSecretsAdd">Thêm bí mật</string>
     <string name="settingsSecretsAddedWithProgram">Được thêm cùng chương trình</string>
     <string name="settingsSecretsAllowedForItsTask">Được cho phép cho tác vụ của nó</string>
+    <string name="settingsSecretsAllowedForItsTaskOn">Được cho phép cho tác vụ của nó trên %1$s</string>
     <string name="settingsSecretsAllowedForTaskRow">%1$s có thể dùng mục này cho “%2$s”</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%2$s trên %1$s có thể dùng mục này cho “%3$s”</string>
     <string name="settingsSecretsBackupNote">Lưu một bản sao đã mã hóa và một khóa khôi phục riêng biệt. Hãy cất giữ tách riêng: bất kỳ ai có cả hai đều có thể đọc các giá trị đã lưu. Không thể đặt lại khóa.</string>
     <string name="settingsSecretsBroughtFrom">Chuyển từ %1$s</string>
     <string name="settingsSecretsCancel">Hủy</string>

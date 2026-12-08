@@ -4127,7 +4127,9 @@
     <string name="secretsApprovalSecrets">비밀 정보</string>
     <string name="secretsApprovalSends">보낼 곳</string>
     <string name="secretsApprovalTaskMany">이 비밀 정보들을 쓰는 %1$s, 어떤 스크립트든</string>
+    <string name="secretsApprovalTaskManyOn">%1$s에서 이 비밀 정보들을 쓰는 %2$s, 어떤 스크립트든</string>
     <string name="secretsApprovalTaskOne">이 비밀 정보를 쓰는 %1$s, 어떤 스크립트든</string>
+    <string name="secretsApprovalTaskOneOn">%1$s에서 이 비밀 정보를 쓰는 %2$s, 어떤 스크립트든</string>
     <string name="secretsApprovalTitleApp">%1$s을(를) Infinitary에 줄까요?</string>
     <string name="secretsApprovalTitleProgram">%2$s을(를) %1$s에 줄까요?</string>
     <string name="secretsApprovalTitleProgramOne">%1$s을(를) %2$s에 줄까요?</string>
@@ -5625,7 +5627,9 @@
     <string name="settingsSecretsAdd">비밀 정보 추가</string>
     <string name="settingsSecretsAddedWithProgram">프로그램과 함께 추가함</string>
     <string name="settingsSecretsAllowedForItsTask">해당 작업에 허용됨</string>
+    <string name="settingsSecretsAllowedForItsTaskOn">%1$s에서 해당 작업에 허용됨</string>
     <string name="settingsSecretsAllowedForTaskRow">%1$s이(가) “%2$s”에 사용할 수 있어요</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%1$s의 %2$s이(가) “%3$s”에 사용할 수 있어요</string>
     <string name="settingsSecretsBackupNote">암호화된 사본과 별도의 복구 키를 저장하세요. 둘은 따로 보관하세요: 둘 다 가진 사람은 저장된 값을 읽을 수 있어요. 키를 재설정하는 방법은 없어요.</string>
     <string name="settingsSecretsBroughtFrom">%1$s에서 가져옴</string>
     <string name="settingsSecretsCancel">취소</string>
