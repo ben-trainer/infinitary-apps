@@ -563,8 +563,16 @@ export type CrewMachines = {
 /** What a task's browser on a computer tells this Mac, by the computer that asked. */
 export type PlacedBrowserSink = {
   /** A managed home waits for the worker to apply its policy before opening or prompting a conversation. */
-  beforeWork?: (deviceId: string, taskId?: string, freshWithoutBrowser?: boolean) => Promise<void>;
+  beforeWork?: (
+    deviceId: string,
+    taskId?: string,
+    freshWithoutBrowser?: boolean,
+    browserOpen?: boolean,
+  ) => Promise<void>;
   afterOpen?: (deviceId: string, taskId: string, freshWithoutBrowser?: boolean) => Promise<void>;
+  disabledFor?: (task: string) => boolean;
+  legacyRefreshRequired?: (deviceId: string, taskId: string) => boolean;
+  legacyRefreshed?: (deviceId: string, taskId: string) => void;
   /** The captain's private sites list, lent to a task's browser there as it opens a page. */
   privateSiteList?: (taskId: string) => string[];
   automaticSignIn?: (

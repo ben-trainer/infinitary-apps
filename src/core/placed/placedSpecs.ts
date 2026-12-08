@@ -1,15 +1,28 @@
 /** What the home asks a computer that runs work to open, how a conversation there opens again, and what it confirmed it opened against what the home asked. */
 import { offeringKey } from "@shared/modelSlots";
 import { backendForProvider } from "@shared/providers";
-import { type PlacedSpec, placedSpecSchema } from "@shared/work";
-import { type ContractChangeName, contractChange } from "../connection/contractChanges";
+import { type PlacedSpec, placedSpecSchema, workOrders } from "@shared/work";
+import { DeviceOutOfReachError } from "../connection/connection";
+import {
+  ComputerBehindError,
+  type ContractChangeName,
+  contractChange,
+} from "../connection/contractChanges";
 import { compactionNow } from "../session/compaction";
 import type { SessionBackend, SessionShape, SessionSpec } from "../session/session";
 import { sameNames } from "../session/workRecovery";
-import { FRESH_OPEN, OPEN_NOT_OPENED, REATTACH_ONLY_OPEN } from "./crewMachines";
+import {
+  FRESH_OPEN,
+  NotOpenThere,
+  OPEN_NOT_OPENED,
+  type PlacedBrowserSink,
+  REATTACH_ONLY_OPEN,
+} from "./crewMachines";
 
 /** A computer that opens a session at the Max reasoning level (`reasoning-max.md`). */
 const REASONING_ABOVE_XHIGH = contractChange("reasoning-max");
+
+const BROWSER_POLICY = contractChange("task-browser-policy");
 
 /** A session spec for a rolling session, the only shape a conversation held on another computer serves. */
 export type HeldSpec = SessionSpec & { shape: Extract<SessionShape, { turns: "rolling" }> };
@@ -89,7 +102,11 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
       ? { keeps: takes.takesKeeps(deviceId) }
       : {}),
     // Its own browser, there beside its shell (docs/task-browser.md, "On another computer").
-    ...(spec.callbacks?.browser && roster.browsers ? { browser: true } : {}),
+    ...(roster.browsers &&
+    (spec.callbacks?.browser ||
+      (spec.browserEligible && takes.listsChange(deviceId, BROWSER_POLICY)))
+      ? { browser: true }
+      : {}),
     // Its integrations, asked of this Mac (docs/integrations.md, "On a computer that runs work").
     ...(spec.callbacks?.integrations && takes.takesIntegrations(deviceId)
       ? { integrations: true }
@@ -185,6 +202,63 @@ export function openOutcome<S>(
   }
   // i18n-exempt: an internal failure the home catches; no person reads it.
   throw new Error("The computer's answer to an open said nothing sure about what opened there.");
+}
+
+export async function openWithBrowserPolicy(
+  device: string,
+  task: string,
+  spec: PlacedSpec,
+  browserless: boolean,
+  browser: PlacedBrowserSink | undefined,
+  dispatch: () => Promise<unknown>,
+) {
+  await browser?.beforeWork?.(device, task, browserless, spec.browser === true);
+  let opened = false;
+  try {
+    const result = openOutcome(
+      workOrders["inf:session:open"].response.parse(await dispatch()),
+      spec,
+    );
+    opened = "state" in result;
+    if (opened && spec.fresh) browser?.legacyRefreshed?.(device, task);
+    return result;
+  } finally {
+    await browser?.afterOpen?.(device, task, browserless && opened);
+  }
+}
+
+export async function refreshPlacedBrowserGrant(options: {
+  device: string;
+  task: string;
+  browser?: PlacedBrowserSink | undefined;
+  spec: PlacedSpec | undefined;
+  browserNow: boolean;
+  resume: string | undefined;
+  supportsFresh: boolean;
+  open: (spec: PlacedSpec) => ReturnType<typeof openWithBrowserPolicy>;
+}) {
+  const { device, task, browser, spec, browserNow, resume, supportsFresh, open } = options;
+  const revoked = browser?.legacyRefreshRequired?.(device, task);
+  if (!spec || (!revoked && (!browserNow || spec.browser))) return undefined;
+  if (!supportsFresh)
+    throw new ComputerBehindError(
+      "Update Infinitary to refresh this task’s commands.",
+      device,
+      FRESH_OPEN,
+    );
+  const { browser: _browser, ...rest } = spec;
+  const asked: PlacedSpec = {
+    ...rest,
+    ...(browserNow ? { browser: true } : {}),
+    ...(resume ? { resume } : {}),
+    fresh: true,
+  };
+  const result = await open(asked).catch((error: unknown) => {
+    if (error instanceof ComputerBehindError || error instanceof DeviceOutOfReachError) throw error;
+    throw new NotOpenThere(task);
+  });
+  if (!("state" in result)) throw new NotOpenThere(task);
+  return { state: result.state, spec: confirmedSpec({ ...asked, fresh: undefined }, result.state) };
 }
 
 export function routedSpec(

@@ -73,6 +73,7 @@ import type { WorkDevices } from "./workDevices";
 
 /** A computer that keeps its own signed-in sites (`kept-sign-ins.md`). */
 const BROWSER_POLICY = contractChange("task-browser-policy");
+const POLICY_READER = contractChange("managed-policy");
 const KEPT_SIGN_INS = contractChange("kept-sign-ins");
 
 /** A computer that puts a page's asks to the captain (`browser-asks.md`). */
@@ -90,7 +91,7 @@ export type PlacedBrowsersOptions = {
   devices: Pick<WorkDevices, "ask" | "onWorkDevice" | "version">;
   homeDisabled?: () => boolean;
   taskDisabled?: (taskId: string) => boolean;
-  computerDisabled?: (deviceId: string) => boolean;
+  computerDisabled?: (deviceId: string) => boolean | undefined;
   browserCapability?: (deviceId: string) => boolean | undefined;
   /** The computer a task runs on, by its record; null or absent for this Mac. */
   deviceOf: (taskId: string) => string | null | undefined;
@@ -125,6 +126,9 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   /** Tasks whose crewmate's turn that computer was last told runs. */
   private readonly turning = new Set<string>();
   private readonly connected = new Set<string>();
+  private readonly readingLegacy = new Set<string>();
+  private readonly policyWaiters = new Map<string, Set<(error?: Error) => void>>();
+  private readonly revoked = new Map<string, string>();
   private readonly policyRetries = new Map<string, ReturnType<typeof setTimeout>>();
   private readonly stopContact: () => void;
   private readonly safeLegacyTasks = new Map<string, string>();
@@ -142,42 +146,68 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     this.stopContact = options.devices.onWorkDevice(({ deviceId, contact }) => {
       if (contact === "in-reach") {
         this.connected.add(deviceId);
+        if (!this.supportsPolicy(deviceId)) this.readingLegacy.add(deviceId);
         void this.reached(deviceId);
       } else {
         this.connected.delete(deviceId);
+        this.readingLegacy.delete(deviceId);
         this.cancelPolicyRetry(deviceId);
+        this.settlePolicyWaiters(deviceId, new DeviceOutOfReachError());
       }
     });
   }
 
   policyChanged(deviceId?: string): void {
     for (const device of deviceId === undefined ? (this.options.computers?.() ?? []) : [deviceId])
-      void this.syncPolicy(device).catch(() => undefined);
+      if (!this.readingLegacy.has(device)) void this.syncPolicy(device).catch(() => undefined);
     for (const [task, heard] of this.facts) {
       if (deviceId !== undefined && heard.deviceId !== deviceId) continue;
       this.options.onChange(task);
     }
   }
 
+  workerPolicyUnknown(deviceId: string): boolean {
+    return (
+      !this.supportsPolicy(deviceId) &&
+      listsChange(this.options.devices.version(deviceId)?.changes, POLICY_READER) &&
+      this.options.computerDisabled?.(deviceId) === undefined
+    );
+  }
+
   private disabledOn(deviceId: string): boolean {
     return (
-      this.options.homeDisabled?.() === true || this.options.computerDisabled?.(deviceId) === true
+      this.options.homeDisabled?.() === true ||
+      this.options.computerDisabled?.(deviceId) === true ||
+      this.workerPolicyUnknown(deviceId)
     );
+  }
+
+  disabledFor(task: string): boolean {
+    const deviceId = this.options.deviceOf(task);
+    return deviceId ? this.disabledOn(deviceId) : this.options.taskDisabled?.(task) === true;
   }
 
   async beforeWork(
     deviceId: string,
     taskId?: string,
     freshWithoutBrowser?: boolean,
+    browserOpen?: boolean,
   ): Promise<void> {
+    if (taskId && browserOpen) this.safeLegacyTasks.delete(taskId);
     if (this.options.browserCapability?.(deviceId) === false) return;
     if (this.supportsPolicy(deviceId)) {
       if (
         this.disabledOn(deviceId) ||
         this.policyOrders.has(deviceId) ||
         this.policyRetries.has(deviceId)
-      )
-        await this.syncPolicy(deviceId);
+      ) {
+        try {
+          await this.syncPolicy(deviceId);
+        } catch {
+          if (!this.connected.has(deviceId)) throw new DeviceOutOfReachError();
+          await this.awaitPolicy(deviceId);
+        }
+      }
       return;
     }
     if (
@@ -189,6 +219,28 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     throw new ComputerBehindError(browserPolicyRefusal().text, deviceId, BROWSER_POLICY, () =>
       this.disabledOn(deviceId),
     );
+  }
+
+  private awaitPolicy(deviceId: string): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const waiters = this.policyWaiters.get(deviceId) ?? new Set();
+      waiters.add((error?: Error) => (error ? reject(error) : resolve()));
+      this.policyWaiters.set(deviceId, waiters);
+    });
+  }
+
+  private settlePolicyWaiters(deviceId: string, error?: Error): void {
+    const waiters = this.policyWaiters.get(deviceId);
+    this.policyWaiters.delete(deviceId);
+    for (const settle of waiters ?? []) settle(error);
+  }
+
+  legacyRefreshRequired(deviceId: string, taskId: string): boolean {
+    return !this.disabledOn(deviceId) && this.revoked.get(taskId) === deviceId;
+  }
+
+  legacyRefreshed(deviceId: string, taskId: string): void {
+    if (this.revoked.get(taskId) === deviceId) this.revoked.delete(taskId);
   }
 
   private cancelPolicyRetry(deviceId: string): void {
@@ -216,6 +268,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
         try {
           await this.sendPolicy(deviceId, lateTask);
           this.cancelPolicyRetry(deviceId);
+          this.settlePolicyWaiters(deviceId);
         } catch (error) {
           this.policySendFailed(deviceId, error);
           throw error;
@@ -231,6 +284,8 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   dispose(): void {
     this.stopContact();
     this.connected.clear();
+    for (const deviceId of this.policyWaiters.keys())
+      this.settlePolicyWaiters(deviceId, new DeviceOutOfReachError());
     for (const deviceId of this.policyRetries.keys()) this.cancelPolicyRetry(deviceId);
   }
 
@@ -268,6 +323,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     browserOrders["inf:task-browser:close"].response.parse(
       await this.options.devices.ask(deviceId, "inf:task-browser:close", [{ task }]),
     );
+    this.revoked.set(task, deviceId);
     const handoff = this.legacyHandoffs.get(task);
     if (handoff?.deviceId === deviceId) {
       this.legacyHandoffs.delete(task);
@@ -320,7 +376,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   }
 
   privateSiteList(taskId: string): string[] {
-    return this.options.taskDisabled?.(taskId) ? [] : (this.options.privateSites?.list() ?? []);
+    return this.disabledFor(taskId) ? [] : (this.options.privateSites?.list() ?? []);
   }
 
   heardFact(deviceId: string, task: string, fact: TaskBrowserFact | null, unstarted?: true): void {
@@ -705,6 +761,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
    */
   closeTask(taskId: string): void {
     this.safeLegacyTasks.delete(taskId);
+    this.revoked.delete(taskId);
     this.legacyHandoffs.delete(taskId);
     this.pendingLegacyTasks.delete(taskId);
     this.turning.delete(taskId);
@@ -757,6 +814,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     task: string,
     fact: TaskBrowserFact | null,
     unstarted?: true,
+    revokeLate = true,
   ): void {
     // A computer speaks only for the tasks it holds.
     if (this.options.deviceOf(task) !== deviceId) return;
@@ -767,6 +825,8 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     // A legacy command that had already passed its key check can finish opening after close.
     // Its newly reported page is stopped even though the key is now gone.
     if (
+      revokeLate &&
+      !this.readingLegacy.has(deviceId) &&
       fact?.state === "open" &&
       (previous?.state !== "open" ||
         previous.session !== fact.session ||
@@ -780,20 +840,26 @@ export class PlacedBrowsers implements PlacedBrowserSink {
    * last heard of its tasks, and what the views here watch, asked again.
    */
   private async reached(deviceId: string): Promise<void> {
-    await this.syncPolicy(deviceId).catch(() => undefined);
+    const modern = this.supportsPolicy(deviceId);
+    if (modern) await this.syncPolicy(deviceId).catch(() => undefined);
     let answer: BrowserOrderResponse<"inf:task-browser:facts">;
     try {
       answer = browserOrders["inf:task-browser:facts"].response.parse(
         await this.options.devices.ask(deviceId, "inf:task-browser:facts", []),
       );
     } catch {
+      this.readingLegacy.delete(deviceId);
+      if (!modern) await this.syncPolicy(deviceId).catch(() => undefined);
       // A computer that keeps no browsers, or speaks an older contract, has none to say.
       return;
     }
     const said = new Map(answer.facts.map((entry) => [entry.task, entry]));
     for (const [task, heard] of [...this.facts])
       if (heard.deviceId === deviceId && !said.has(task)) this.heard(deviceId, task, null);
-    for (const [task, { fact, unstarted }] of said) this.heard(deviceId, task, fact, unstarted);
+    for (const [task, { fact, unstarted }] of said)
+      this.heard(deviceId, task, fact, unstarted, modern);
+    this.readingLegacy.delete(deviceId);
+    if (!modern) await this.syncPolicy(deviceId).catch(() => undefined);
     // A turn's begin or end said while it was out of reach, or before this Mac restarted, again.
     if (listsChange(this.options.devices.version(deviceId)?.changes, PAGE_START))
       for (const task of said.keys())

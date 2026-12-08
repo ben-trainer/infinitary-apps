@@ -8,11 +8,12 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
+import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
 import { expectRecordBody, recordCard } from "./rails";
-import { shownCard } from "./stack";
+import { clickInBody, shownCard } from "./stack";
 
 import { taskTabs } from "./taskBrowser";
 
@@ -79,7 +80,9 @@ test("the enterprise controls plan hides the Browser tab and a previously saved 
         captured.push(url);
       };
     });
-    await note.getByRole("link", { name: "Reference site" }).click();
+    await clickInBody(
+      cardBody(page, "Website review").getByRole("link", { name: "Reference site" }),
+    );
     await expect
       .poll(() =>
         app.evaluate(

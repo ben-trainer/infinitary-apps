@@ -21,7 +21,8 @@ describe("the enterprise controls plan: neither task computer can loosen disable
     for (const engine of engines) {
       for (const home of [false, true]) {
         for (const worker of [false, true]) {
-          const open = vi.fn(async (input: HostBrowserOpen) => new FakePage(input));
+          const installed = vi.fn(async (input: HostBrowserOpen) => new FakePage(input));
+          const builtIn = vi.fn(async (input: HostBrowserOpen) => new FakePage(input));
           const dir = scratchDir("infinitary-policy-browser-");
           const policyFile = join(dir, "managed-policy.json");
           const policy = await createManagedPolicy({ standIns: { policyDir: dir } });
@@ -29,8 +30,8 @@ describe("the enterprise controls plan: neither task computer can loosen disable
             host: {
               open: (input) =>
                 openInEngine(input, {
-                  installed: engine === "built-in" ? [] : [{ kind: engine, open }],
-                  builtIn: open,
+                  installed: engine === "built-in" ? [] : [{ kind: engine, open: installed }],
+                  builtIn,
                   declined: () => undefined,
                   log: () => undefined,
                 }),
@@ -61,13 +62,17 @@ describe("the enterprise controls plan: neither task computer can loosen disable
             const result = await command?.navigate({ url: site });
             if (home || worker) {
               expect(result).toEqual({ text: disabledWords, refused: "refused" });
-              expect(open).not.toHaveBeenCalled();
+              expect(installed).not.toHaveBeenCalled();
+              expect(builtIn).not.toHaveBeenCalled();
               writeFileSync(policyFile, '{"disableBrowser":false}');
               await policy.refresh();
               await computer.answer("inf:task-browser:policy", [{ disabled: false }]);
               await command?.navigate({ url: site });
             }
-            expect(open).toHaveBeenCalledOnce();
+            const [expected, other] =
+              engine === "built-in" ? [builtIn, installed] : [installed, builtIn];
+            expect(expected).toHaveBeenCalledOnce();
+            expect(other).not.toHaveBeenCalled();
             expect(await computer.answer("inf:task-browser:facts", [])).toMatchObject({
               facts: [{ task: "task", fact: { state: "open", url: site } }],
             });
@@ -171,6 +176,40 @@ it("the enterprise controls plan closes a project server that finishes after pol
       text: "Off. The crew opens no web page in a browser of its own.",
     });
     expect(close).toHaveBeenCalledOnce();
+  } finally {
+    browsers.closeAll();
+  }
+});
+
+it("the enterprise controls plan cannot publish a reopen after its task closes", async () => {
+  const requested = deferred<HostBrowserOpen>();
+  const opened = deferred<FakePage>();
+  let reopening = false;
+  const browsers = new TaskBrowsers({
+    host: {
+      open: async (input) => {
+        if (!reopening) return new FakePage(input);
+        requested.resolve(input);
+        return opened.promise;
+      },
+    },
+    evidenceDir: () => scratchDir("infinitary-policy-reopen-"),
+  });
+  try {
+    await browsers.forTask("website-review").navigate({ url: site });
+    expect(browsers.stopByCaptain("website-review")).toEqual({ ok: true });
+    reopening = true;
+    const reopen = browsers.reopen("website-review");
+    const page = new FakePage(await requested.promise);
+    browsers.closeTask("website-review");
+    opened.resolve(page);
+    expect(await reopen).toEqual({ ok: false, text: "This task has no browser to open again." });
+    expect(page.closed).toBe(true);
+    expect(page.effects).not.toContain(`load ${site}`);
+    expect(browsers.fact("website-review")).toMatchObject({
+      state: "stopped",
+      stopped: "task-closed",
+    });
   } finally {
     browsers.closeAll();
   }

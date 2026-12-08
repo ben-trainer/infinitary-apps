@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "e3dbd9d04b967d55"
+    "97a4321c6dc93ec5"
   "#a-tasks-own-browser":
     "61545bfb88717a0f"
   "#how-it-finds-pages":
@@ -34,6 +34,8 @@ Du kannst ihm bei der Arbeit zusehen, die Steuerung übernehmen, wenn eine Seite
 Ein Kauf, eine Buchung oder alles andere, das dich bindet, bleibt immer deine Sache.
 
 Wenn Ihre Organisation Aufgabenbrowser auf dem Hauptcomputer oder auf dem Computer deaktiviert, auf dem die Aufgabe läuft, hat die Aufgabe keinen Browser-Tab. Ein geöffneter Aufgabenbrowser wird geschlossen. Links und Anmeldungen, die Sie öffnen, nutzen weiterhin Ihren Standardbrowser. Gespeicherte Website-Anmeldungen und private Websites können Sie weiterhin in den Einstellungen entfernen.
+
+Ist der Arbeitscomputer nicht verbunden, wenn der Heimcomputer die Aufgabenbrowser ausschaltet, gilt dort bis zur nächsten Verbindung die zuletzt empfangene Richtlinie.
 
 <img class="picture-dark" src="/pictures/browser-dark.webp" alt="Die Karte einer Aufgabe auf ihrem Tab „Browser“, während du die Steuerung hast: „Steuerung zurückgeben“ steht am Anfang der Adressleiste über einer ausgedachten Vereinsseite, die Zeile darunter sagt, dass das Crewmitglied die Seite nicht sieht. Daneben bittet die Entscheidungskarte des Crewmitglieds dich, dich auf der Seite des Vereins anzumelden." width="1272" height="636" />
 <img class="picture-light" src="/pictures/browser-light.webp" alt="Die Karte einer Aufgabe auf ihrem Tab „Browser“, während du die Steuerung hast: „Steuerung zurückgeben“ steht am Anfang der Adressleiste über einer ausgedachten Vereinsseite, die Zeile darunter sagt, dass das Crewmitglied die Seite nicht sieht. Daneben bittet die Entscheidungskarte des Crewmitglieds dich, dich auf der Seite des Vereins anzumelden." width="1272" height="636" />

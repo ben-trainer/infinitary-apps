@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { deferred } from "../../../tests/helpers/deferred";
 import { model, placedWorldHooks, world } from "../../../tests/helpers/placedWorld";
 import { PlacedBrowsers } from "./placedBrowsers";
@@ -11,21 +11,23 @@ it("the enterprise controls plan acknowledges browser policy before the placed s
   const devices = at.home().devices;
   const received = deferred<void>();
   const applied = deferred<void>();
-  let acknowledged = false;
+  const trace: string[] = [];
+  const ask = devices.ask.bind(devices);
+  const orders = vi.spyOn(devices, "ask").mockImplementation(async (id, channel, args, signal) => {
+    if (channel === "inf:session:open") trace.push("open dispatched");
+    if (channel !== "inf:task-browser:policy") return ask(id, channel, args, signal);
+    trace.push("policy dispatched");
+    expect(args).toEqual([{ disabled: true }]);
+    received.resolve();
+    await applied.promise;
+    const result = await ask(id, channel, args, signal);
+    trace.push("policy acknowledged");
+    return result;
+  });
   browsers = new PlacedBrowsers({
     devices: {
       version: (id) => devices.version(id),
-      ask: async (id, channel, args) => {
-        if (channel === "inf:task-browser:policy") {
-          expect(args).toEqual([{ disabled: true }]);
-          received.resolve();
-          await applied.promise;
-          const reply = await devices.ask(id, channel, args);
-          acknowledged = true;
-          return reply;
-        }
-        return devices.ask(id, channel, args);
-      },
+      ask: (id, channel, args) => devices.ask(id, channel, args),
       onWorkDevice: () => () => {},
     },
     homeDisabled: () => true,
@@ -39,12 +41,16 @@ it("the enterprise controls plan acknowledges browser policy before the placed s
   const start = at.start("footer-review");
   try {
     await Promise.race([received.promise, start]);
-    expect(at.ordered).not.toContain("inf:session:open");
+    expect(trace).toEqual(["policy dispatched"]);
   } finally {
     applied.resolve();
     await start;
     browsers.dispose();
+    orders.mockRestore();
   }
-  expect(acknowledged).toBe(true);
-  expect(at.ordered).toContain("inf:session:open");
+  expect(trace.slice(0, 3)).toEqual([
+    "policy dispatched",
+    "policy acknowledged",
+    "open dispatched",
+  ]);
 }, 10_000);

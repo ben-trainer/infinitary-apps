@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "e3dbd9d04b967d55"
+    "97a4321c6dc93ec5"
   "#a-tasks-own-browser":
     "61545bfb88717a0f"
   "#how-it-finds-pages":
@@ -34,6 +34,8 @@ Você pode acompanhar o trabalho, assumir o controle quando uma página precisar
 Uma compra, uma reserva ou qualquer outra coisa que comprometa você é sempre decisão sua.
 
 Se sua organização desativar os navegadores de tarefas no computador principal ou no computador que executa a tarefa, ela não terá uma aba de navegador. Se o navegador da tarefa estiver aberto, ele será fechado. Os links e logins que você abrir continuarão usando seu navegador padrão. Você ainda pode remover os logins de sites e os sites privados salvos nas configurações.
+
+Se o computador de trabalho estiver desconectado quando o computador principal desativar os navegadores de tarefas, ele continua aplicando a última política recebida até se reconectar.
 
 <img class="picture-dark" src="/pictures/browser-dark.webp" alt="O cartão de uma tarefa na aba Navegador enquanto você tem o controle: Devolver o controle fica no início da barra de endereço acima da página de um clube inventado, a linha abaixo diz que o tripulante não vê a página, e o cartão de decisão do tripulante ao lado pede que você faça login na página do clube." width="1272" height="636" />
 <img class="picture-light" src="/pictures/browser-light.webp" alt="O cartão de uma tarefa na aba Navegador enquanto você tem o controle: Devolver o controle fica no início da barra de endereço acima da página de um clube inventado, a linha abaixo diz que o tripulante não vê a página, e o cartão de decisão do tripulante ao lado pede que você faça login na página do clube." width="1272" height="636" />

@@ -40,7 +40,8 @@ it("the enterprise controls plan revokes a legacy shell even when its task has n
     let hear: ((contact: WorkDeviceContact) => void) | undefined;
     const couldNotRevoke = deferred<void>();
     const retrying = deferred<void>();
-    const onReturned = vi.fn();
+    const cancelled = deferred<void>();
+    const onReturned = vi.fn(() => cancelled.resolve());
     const home = new PlacedBrowsers({
       devices: {
         version: () => ({ contract: PROTOCOL_VERSION, takesWork: true, changes: [] }),
@@ -99,8 +100,9 @@ it("the enterprise controls plan revokes a legacy shell even when its task has n
       const held = facts.find((entry) => entry.task === task)?.fact;
       expect(held).toMatchObject({ state: "open", control: "captain" });
       if (held?.state !== "open") throw new Error("The worker did not hold its task browser.");
-      home.heardFact("work-computer", task, held);
-      await home.afterOpen("work-computer", task);
+      hear?.({ deviceId: "work-computer", contact: "gone" });
+      hear?.({ deviceId: "work-computer", contact: "in-reach" });
+      await cancelled.promise;
       expect(existsSync(late.shell.env[AXI_KEY_ENV] ?? "")).toBe(false);
       expect(onReturned).toHaveBeenCalledExactlyOnceWith(
         task,
@@ -109,11 +111,53 @@ it("the enterprise controls plan revokes a legacy shell even when its task has n
           cancelled: { session: held.session, generation: held.generation },
         }),
       );
+      expect(home.legacyRefreshRequired("work-computer", task)).toBe(false);
+      disabled = false;
+      await expect(home.beforeWork("work-computer", task)).resolves.toBeUndefined();
+      expect(home.legacyRefreshRequired("work-computer", task)).toBe(true);
     } finally {
       home.dispose();
       vi.useRealTimers();
     }
   } finally {
     worker.closeAll();
+  }
+});
+
+it("the enterprise controls plan does not carry a browserless exemption into a browser grant", async () => {
+  let workerPolicy: boolean | undefined;
+  const orders: string[] = [];
+  const home = new PlacedBrowsers({
+    devices: {
+      version: () => ({ contract: PROTOCOL_VERSION, takesWork: true, changes: ["managed-policy"] }),
+      ask: async (_device, channel) => {
+        orders.push(channel);
+        return { ok: true };
+      },
+      onWorkDevice: () => () => {},
+    },
+    computerDisabled: () => workerPolicy,
+    deviceOf: () => "work-computer",
+    nameOf: () => "Work computer",
+    note: () => {},
+    onChange: () => {},
+    onReturned: () => {},
+  });
+  try {
+    const task = "website-review";
+    await expect(home.beforeWork("work-computer", task)).rejects.toThrow("disableBrowser");
+    await home.beforeWork("work-computer", task, true);
+    await home.afterOpen("work-computer", task, true);
+    await expect(home.beforeWork("work-computer", task)).resolves.toBeUndefined();
+    expect(orders).toEqual([]);
+
+    workerPolicy = false;
+    await home.beforeWork("work-computer", task, false, true);
+    workerPolicy = true;
+    await home.afterOpen("work-computer", task);
+    await expect(home.beforeWork("work-computer", task)).rejects.toThrow("disableBrowser");
+    expect(orders).toEqual(["inf:task-browser:close", "inf:task-browser:stop"]);
+  } finally {
+    home.dispose();
   }
 });

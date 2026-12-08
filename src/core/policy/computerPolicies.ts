@@ -23,6 +23,10 @@ export class SaidPolicies {
     return this.said.get(deviceId) ?? null;
   }
 
+  forget(deviceId: string): void {
+    this.said.delete(deviceId);
+  }
+
   subscribe(listener: (deviceId: string) => void): () => void {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);

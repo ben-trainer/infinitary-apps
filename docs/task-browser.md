@@ -1033,11 +1033,15 @@ Its lost-answer journey has the captain pay on a page whose confirmation never c
 ## When an administrator turns task browsers off
 
 If either the home or the computer running a task sets `disableBrowser`, the task cannot use Infinitary's built-in browser, Chrome or Edge.
-The browser view, shortcuts, card controls and page starts are unavailable, and an already open browser closes and returns control to the crewmate.
+The browser view, shortcuts, card controls and page starts are unavailable.
+A browser on the computer enforcing the restriction closes, and any pending handoff is cancelled.
 A previously granted browser command refuses with the policy's name; integrations, files, stops and Secrets keep working where granted.
 Saved site sign-ins and private sites remain unused and can still be removed in Settings.
 Links a person clicks and account sign-ins still open in the default browser.
 The policy controls only Infinitary’s task browser, not browser tools a model provider supplies independently.
-A worker that does not support the policy must update before receiving more work from a managed home.
-Until then, the home revokes its task command keys and closes its browsers without closing the tasks or running their stops.
-A disconnected worker receives the revocation when it reconnects.
+An older worker with an existing browser grant must update to keep receiving work while the restriction applies.
+A new task without a browser grant can still start.
+The home revokes legacy task command keys and closes browsers without closing the tasks or running their stops.
+When the restriction lifts, affected sessions refresh their command grants before resuming.
+If the worker is disconnected when the home turns browsing off, the worker keeps the last policy it received.
+The home applies its new restriction when the worker reconnects.

@@ -231,9 +231,7 @@ export class ComputerBrowsers {
     },
   ): { browser?: CrewmateBrowser; shell: TaskShell } {
     const browser =
-      this.keepsBrowserEngine() && (tools.browser || this.disabled())
-        ? this.browsers.forTask(task)
-        : undefined;
+      this.keepsBrowserEngine() && tools.browser ? this.browsers.forTask(task) : undefined;
     const shell = this.channel.grant(task, {
       ...(tools.load && this.options.load ? { load: this.options.load.forTask(task) } : {}),
       ...(browser ? { browser } : {}),

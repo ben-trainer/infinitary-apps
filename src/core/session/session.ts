@@ -284,6 +284,8 @@ export type SessionSpec = {
    * Pi's own shell, the Claude client and whatever it runs - gets it.
    */
   shell?: TaskShell;
+  /** Eligible for a placed browser route even while policy refuses its commands. */
+  browserEligible?: true;
   /** The role has declared heavy runs on its execution computer. */
   load?: boolean;
   /** The role's shell keeps its task's stops on its execution computer (docs/leftover-programs.md). */

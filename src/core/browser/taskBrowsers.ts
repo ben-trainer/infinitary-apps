@@ -952,7 +952,12 @@ export class TaskBrowsers {
     taskId: string,
     url: string,
     opened: string,
-    options: { captains?: boolean; kept?: boolean; cancelled?: () => boolean } = {},
+    options: {
+      captains?: boolean;
+      kept?: boolean;
+      cancelled?: () => boolean;
+      stillOpening?: () => boolean;
+    } = {},
   ): Promise<Browser | undefined> {
     // The check and the claim run with no await between them, so two opens
     // racing for the last room under the limit never both take it.
@@ -981,7 +986,7 @@ export class TaskBrowsers {
     taskId: string,
     url: string,
     opened: string,
-    options: { captains?: boolean; kept?: boolean },
+    options: { captains?: boolean; kept?: boolean; stillOpening?: () => boolean },
     claim: { held: boolean },
     cancelled: () => boolean,
   ): Promise<Browser | undefined> {
@@ -1027,8 +1032,11 @@ export class TaskBrowsers {
     } catch {
       return undefined;
     }
-    const page = await this.openPageIn(taskId, browser, first, options.kept === true, cancelled);
-    if (!page || "refused" in page || cancelled()) {
+    const current = () => !cancelled() && options.stillOpening?.() !== false;
+    const page = current()
+      ? await this.openPageIn(taskId, browser, first, options.kept === true, cancelled)
+      : undefined;
+    if (!page || "refused" in page || !current()) {
       if (page && !("refused" in page)) page.close();
       browser.guard.close();
       return undefined;
@@ -1426,11 +1434,20 @@ export class TaskBrowsers {
       check.url.href,
       `you opened its browser again at ${check.url.origin}`,
       // A browser his own click started opens again as his.
-      { captains: Boolean(server && served?.captains), cancelled },
+      {
+        captains: Boolean(server && served?.captains),
+        cancelled,
+        stillOpening: () => this.endedOf(taskId) === ended,
+      },
     );
     if (!browser) {
       server?.close();
+      if (this.endedOf(taskId) !== ended) return reopenGone();
       return { ok: false, text: `${HERE.This} could not open a browser for this task right now.` };
+    }
+    if (cancelled() || this.browsers.get(taskId) !== browser) {
+      server?.close();
+      return cancelled() ? browserPolicyResult() : reopenGone();
     }
     this.stopped.delete(taskId);
     if (server) browser.server = server;

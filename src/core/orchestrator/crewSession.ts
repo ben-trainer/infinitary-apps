@@ -110,6 +110,7 @@ export type CrewmateSpec = CrewmateToolDelegate & {
    * told it has none.
    */
   noAppSearch?: true;
+  browserEligible?: true;
   /** What its shell carries: its task's commands (docs/axi-commands.md). */
   shell?: TaskShell;
   /**
@@ -406,6 +407,7 @@ function servedCrewmateSpec(
     tools,
     ...(split ? { appCommands: split.commands } : {}),
     ...(spec.shell ? { shell: spec.shell } : {}),
+    ...(spec.browserEligible ? { browserEligible: true as const } : {}),
     ...(spec.load ? { load: true } : {}),
     ...(spec.stops ? { stops: true } : {}),
     callbacks: spec,

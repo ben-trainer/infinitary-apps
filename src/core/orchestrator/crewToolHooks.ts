@@ -305,6 +305,7 @@ export class CrewToolHooks {
   ): Pick<
     CrewmateSpec,
     | "browser"
+    | "browserEligible"
     | "shell"
     | "integrations"
     | "load"
@@ -328,6 +329,7 @@ export class CrewToolHooks {
     const browsers = this.core.options.browserDisabled?.(task.id) ? undefined : availableBrowsers;
     const hasLoad = load?.available(machine) === true;
     if (machine !== LOCAL_MACHINE_ID) {
+      const browserEligible = availableBrowsers && machines?.keepsBrowsers?.(machine);
       const command =
         secrets && machines?.takesSecrets?.(machine) ? secrets.forTask(task.id) : undefined;
       // Its shell there is granted the commands; this Mac reads its browser
@@ -336,9 +338,8 @@ export class CrewToolHooks {
         ...(hasLoad ? { load: true } : {}),
         // Its stops are kept and run there, beside its shell (docs/leftover-programs.md).
         ...(machines?.takesStops?.(machine) ? { stops: true } : {}),
-        ...(browsers && machines?.keepsBrowsers?.(machine)
-          ? { browser: browsers.forTask(task.id) }
-          : {}),
+        ...(browserEligible ? { browserEligible: true as const } : {}),
+        ...(browserEligible && browsers ? { browser: browsers.forTask(task.id) } : {}),
         ...(integrations && machines?.takesIntegrations?.(machine)
           ? { integrations: integrations.forTask(task.id) }
           : {}),

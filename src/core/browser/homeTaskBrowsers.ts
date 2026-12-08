@@ -36,7 +36,7 @@ type HomeBrowserOptions = {
   broadcastEvent: (event: FmEvent) => void;
   disabled?: () => boolean;
   taskDisabled?: (task: string) => boolean;
-  computerDisabled?: (device: string) => boolean;
+  computerDisabled?: (device: string) => boolean | undefined;
   browserCapability?: (device: string) => boolean | undefined;
   stores?: HomeBrowsers;
 };
@@ -91,7 +91,7 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
     devices: options.workDevices,
     homeDisabled: () => options.disabled?.() === true,
     taskDisabled: (task) => options.taskDisabled?.(task) === true,
-    computerDisabled: (device) => options.computerDisabled?.(device) === true,
+    computerDisabled: (device) => options.computerDisabled?.(device),
     browserCapability: (device) => options.browserCapability?.(device),
     deviceOf: (taskId) => tasks.get(taskId)?.deviceId,
     activeTasks: () => tasks.listActive().map((task) => task.id),
