@@ -249,7 +249,7 @@ export type KindWords<F extends { kind: string }> = {
   [K in F["kind"]]: (
     facts: Extract<F, { kind: K }>,
     wake: Pick<WakeEnvelope, "ways" | "text">,
-    options: WakeRenderOptions,
+    options?: WakeRenderOptions,
   ) => string;
 };
 
@@ -325,7 +325,7 @@ export function replyWordsSpan(wake: WakeBody): { from: number; to: number } | u
  * when the row holds prose. Deterministic for a given time zone, so the
  * ledger and the served copy use the same words.
  */
-export function renderWake(wake: RenderableWake, options: WakeRenderOptions): string;
+export function renderWake(wake: RenderableWake, options?: WakeRenderOptions): string;
 export function renderWake(wake: RenderableWake): string;
 export function renderWake(wake: RenderableWake, options: WakeRenderOptions = {}): string {
   if (typeof wake === "string") return wake;
