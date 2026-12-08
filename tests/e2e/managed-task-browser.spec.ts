@@ -12,7 +12,7 @@ import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
-import { expectRecordBody, recordCard } from "./rails";
+import { expectRecordBody, recordCard, taskFact } from "./rails";
 import { clickInBody, shownCard } from "./stack";
 
 import { taskTabs } from "./taskBrowser";
@@ -94,9 +94,8 @@ test("the enterprise controls plan hides the Browser tab and a previously saved 
     await expectRecordBody(page);
     await expect(taskTabs(page).strip).toBeVisible();
     await expect(taskTabs(page).strip.locator('[data-task-tab="browser"]')).toHaveCount(0);
-    await expect(recordCard(page).getByRole("button", { name: "Open", exact: true })).toHaveCount(
-      0,
-    );
+    const openBrowser = taskFact(recordCard(page), "browser").locator("[data-browser-open]");
+    await expect(openBrowser).toHaveCount(0);
     await regionShot(recordCard(page), test.info().outputPath("managed-task-browser.png"));
     await heroShot(app, page, {
       name: "managed-task-browser",
@@ -105,7 +104,7 @@ test("the enterprise controls plan hides the Browser tab and a previously saved 
     });
     writeFileSync(policyFile, '{"disableBrowser":false}');
     await expect(taskTabs(page).strip.locator('[data-task-tab="browser"]')).toBeVisible();
-    await expect(recordCard(page).getByRole("button", { name: "Open", exact: true })).toBeVisible();
+    await expect(openBrowser).toBeVisible();
     await regionShot(recordCard(page), test.info().outputPath("task-card-after-policy-lift.png"));
   } finally {
     await launched.close();
