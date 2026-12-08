@@ -205226,7 +205226,8 @@ ${FRAME_KEYBOARD_SCRIPT}
        * This computer dials the first mate at addresses it keeps, rather than
        * only through that computer's own SSH, so while it is out of reach
        * Settings -> Devices offers Reach it at another address (docs/view.md,
-       * "Out of reach: another address").
+       * "Out of reach: another address"). Absent when Can control your first
+       * mate is off: the home refuses this window's hello at every address.
        */
       reachesAnother: literal(true).optional(),
       /**

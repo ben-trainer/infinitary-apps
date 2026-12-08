@@ -626,6 +626,7 @@ Each computer keeps only which one it plays and wears, by id, in its own look.
 While the first mate is out of reach (`lost` or `closed`), Settings -> Devices offers "Reach MacBook Pro at another address" under the Controlling row, a small secondary button (`ReachAnotherAddress`, `src/renderer/src/settings/ReachAnotherAddress.tsx`; design skill `components/devices/RemoteControl`).
 It opens a field for a host, or a host and port, with `CONNECTION_PORT` when no port is typed, and Try it; Enter tries it and Escape closes the field, giving focus back to the button.
 A window reached through the home's SSH has only that route and is not offered it (`reachesAnother`).
+A window whose **Can control your first mate** is off is not offered it either, because the home refuses its hello at every address.
 Try it (`inf:devices:reach-at`, this window's own) dials the address once, pinned to the home's key (`reachShown`, `reachAnother`, `src/core/devices/reachAnother.ts`):
 
 - **Reached**: "MacBook Pro answered at 10.0.0.5:47623 with its own key.

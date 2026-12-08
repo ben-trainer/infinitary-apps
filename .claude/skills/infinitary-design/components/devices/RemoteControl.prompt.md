@@ -56,6 +56,7 @@ Leaving returns this app to its own first launch (`JoinAnotherMac.prompt.md`), a
 
 **Reach at another address.**
 While MacBook Pro is out of reach, a small secondary "Reach MacBook Pro at another address" sits 12 px under the `CONTROLLING` row; a window that reaches it only through its SSH has no such button.
+A window whose **Can control your first mate** is off has no such button either, because MacBook Pro refuses its hello at every address.
 It opens a box in the row's shape below the row: the label "Address of MacBook Pro" at `--text-sm`, the line "A host alone is dialed at port 47623.
 This computer keeps the address only if MacBook Pro answers there with its own key." at `--text-sm --fg-2`, then one row of a mono `Input` (placeholder "host or host:port", focused), a primary small "Try it" (pending "Trying...") and a ghost small "Cancel".
 Enter tries it; Escape and Cancel close the box and give the button its focus back.
