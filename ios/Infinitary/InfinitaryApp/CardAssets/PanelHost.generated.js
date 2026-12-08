@@ -174305,6 +174305,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `· ${count} skipped`;
     }
   }
+  function uiTaskFactsPriority() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأولوية`;
+      case "de":
+        return `Priorität`;
+      case "es":
+        return `Prioridad`;
+      case "fr":
+        return `Priorité`;
+      case "ja":
+        return `優先度`;
+      case "ko":
+        return `우선순위`;
+      case "pt-BR":
+        return `Prioridade`;
+      case "ru":
+        return `Приоритет`;
+      case "vi":
+        return `Mức ưu tiên`;
+      case "zh-Hans":
+        return `优先级`;
+      case "zh-Hant":
+        return `優先順序`;
+      case "en-XA":
+        return `[Þŕîöŕîţý ~~~]`;
+      case "ar-XB":
+        return `‮Priority‬`;
+    }
+    return `Priority`;
+  }
   function uiTaskFactsProgress() {
     switch (currentLanguage()) {
       case "ar":
@@ -174682,6 +174713,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Task`;
   }
+  function uiTaskPriorityHigh() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عالية`;
+      case "de":
+        return `Hoch`;
+      case "es":
+        return `Alta`;
+      case "fr":
+        return `Haute`;
+      case "ja":
+        return `高`;
+      case "ko":
+        return `높음`;
+      case "pt-BR":
+        return `Alta`;
+      case "ru":
+        return `Высокий`;
+      case "vi":
+        return `Cao`;
+      case "zh-Hans":
+        return `高`;
+      case "zh-Hant":
+        return `高`;
+      case "en-XA":
+        return `[Ĥîĝĥ ~~]`;
+      case "ar-XB":
+        return `‮High‬`;
+    }
+    return `High`;
+  }
+  function uiTaskPriorityLow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `منخفضة`;
+      case "de":
+        return `Niedrig`;
+      case "es":
+        return `Baja`;
+      case "fr":
+        return `Basse`;
+      case "ja":
+        return `低`;
+      case "ko":
+        return `낮음`;
+      case "pt-BR":
+        return `Baixa`;
+      case "ru":
+        return `Низкий`;
+      case "vi":
+        return `Thấp`;
+      case "zh-Hans":
+        return `低`;
+      case "zh-Hant":
+        return `低`;
+      case "en-XA":
+        return `[Ļöŵ ~]`;
+      case "ar-XB":
+        return `‮Low‬`;
+    }
+    return `Low`;
+  }
+  function uiTaskPriorityUrgent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عاجلة`;
+      case "de":
+        return `Dringend`;
+      case "es":
+        return `Urgente`;
+      case "fr":
+        return `Urgente`;
+      case "ja":
+        return `緊急`;
+      case "ko":
+        return `긴급`;
+      case "pt-BR":
+        return `Urgente`;
+      case "ru":
+        return `Срочно`;
+      case "vi":
+        return `Khẩn cấp`;
+      case "zh-Hans":
+        return `紧急`;
+      case "zh-Hant":
+        return `緊急`;
+      case "en-XA":
+        return `[Ûŕĝéñţ ~~]`;
+      case "ar-XB":
+        return `‮Urgent‬`;
+    }
+    return `Urgent`;
+  }
   function uiTaskResourceRun() {
     switch (currentLanguage()) {
       case "ar":
@@ -174824,6 +174948,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `first in line · ${processors} processors and ${memory} GB free`;
     }
   }
+  function uiTaskResourceRunHigh() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أولوية عالية`;
+      case "de":
+        return `hohe Priorität`;
+      case "es":
+        return `prioridad alta`;
+      case "fr":
+        return `priorité haute`;
+      case "ja":
+        return `優先度高`;
+      case "ko":
+        return `우선순위 높음`;
+      case "pt-BR":
+        return `prioridade alta`;
+      case "ru":
+        return `высокий приоритет`;
+      case "vi":
+        return `ưu tiên cao`;
+      case "zh-Hans":
+        return `高优先级`;
+      case "zh-Hant":
+        return `高優先順序`;
+      case "en-XA":
+        return `[ĥîĝĥ þŕîöŕîţý ~~~~~]`;
+      case "ar-XB":
+        return `‮high priority‬`;
+    }
+    return `high priority`;
+  }
+  function uiTaskResourceRunLow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أولوية منخفضة`;
+      case "de":
+        return `niedrige Priorität`;
+      case "es":
+        return `prioridad baja`;
+      case "fr":
+        return `priorité basse`;
+      case "ja":
+        return `優先度低`;
+      case "ko":
+        return `우선순위 낮음`;
+      case "pt-BR":
+        return `prioridade baixa`;
+      case "ru":
+        return `низкий приоритет`;
+      case "vi":
+        return `ưu tiên thấp`;
+      case "zh-Hans":
+        return `低优先级`;
+      case "zh-Hant":
+        return `低優先順序`;
+      case "en-XA":
+        return `[ļöŵ þŕîöŕîţý ~~~~]`;
+      case "ar-XB":
+        return `‮low priority‬`;
+    }
+    return `low priority`;
+  }
   function uiTaskResourceRunUnavailable(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -174855,6 +175041,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Run status unavailable on ‬${computer}`;
     }
     return `Run status unavailable on ${computer}`;
+  }
+  function uiTaskResourceRunUrgent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عاجلة`;
+      case "de":
+        return `dringend`;
+      case "es":
+        return `urgente`;
+      case "fr":
+        return `urgente`;
+      case "ja":
+        return `緊急`;
+      case "ko":
+        return `긴급`;
+      case "pt-BR":
+        return `urgente`;
+      case "ru":
+        return `срочно`;
+      case "vi":
+        return `khẩn cấp`;
+      case "zh-Hans":
+        return `紧急`;
+      case "zh-Hant":
+        return `緊急`;
+      case "en-XA":
+        return `[ûŕĝéñţ ~~]`;
+      case "ar-XB":
+        return `‮urgent‬`;
+    }
+    return `urgent`;
   }
   function uiTaskResourceRunWaited(input2) {
     const minutes = formatNumber(input2.minutes);
@@ -185517,6 +185734,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiTaskFactsPlanCount,
     uiTaskFactsPlanDotsName,
     uiTaskFactsPlanSkipped,
+    uiTaskFactsPriority,
     uiTaskFactsProgress,
     uiTaskFactsProject,
     uiTaskFactsReadDaysBefore,
@@ -185529,9 +185747,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiTaskFactsShowEarlier,
     uiTaskFactsSkipped,
     uiTaskFactsTask,
+    uiTaskPriorityHigh,
+    uiTaskPriorityLow,
+    uiTaskPriorityUrgent,
     uiTaskResourceRun,
     uiTaskResourceRunFree,
+    uiTaskResourceRunHigh,
+    uiTaskResourceRunLow,
     uiTaskResourceRunUnavailable,
+    uiTaskResourceRunUrgent,
     uiTaskResourceRunWaited,
     uiTaskResourceRunWaitedUnderMinute,
     uiTaskResourceUse,
@@ -190659,6 +190883,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiTaskFactsPlanCount": ["done", "total"],
     "uiTaskFactsPlanDotsName": ["done", "total"],
     "uiTaskFactsPlanSkipped": ["count"],
+    "uiTaskFactsPriority": [],
     "uiTaskFactsProgress": [],
     "uiTaskFactsProject": [],
     "uiTaskFactsReadDaysBefore": ["days"],
@@ -190671,9 +190896,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiTaskFactsShowEarlier": ["count"],
     "uiTaskFactsSkipped": [],
     "uiTaskFactsTask": [],
+    "uiTaskPriorityHigh": [],
+    "uiTaskPriorityLow": [],
+    "uiTaskPriorityUrgent": [],
     "uiTaskResourceRun": [],
     "uiTaskResourceRunFree": ["memory", "processors"],
+    "uiTaskResourceRunHigh": [],
+    "uiTaskResourceRunLow": [],
     "uiTaskResourceRunUnavailable": ["computer"],
+    "uiTaskResourceRunUrgent": [],
     "uiTaskResourceRunWaited": ["minutes"],
     "uiTaskResourceRunWaitedUnderMinute": [],
     "uiTaskResourceUse": [],
@@ -201787,12 +202018,15 @@ ${FRAME_KEYBOARD_SCRIPT}
     cpu: number().finite().positive(),
     memoryBytes: number().int().positive().max(Number.MAX_SAFE_INTEGER)
   });
+  const loadPrioritySchema = number().int().min(0).max(3);
   const loadRunSchema = object({
     id: string().uuid(),
     taskId: string().min(1),
     demand: loadDemandSchema,
     state: _enum(["waiting", "running"]),
     ahead: number().int().nonnegative(),
+    /** Its task's priority when it is not normal (2); absent from an older computer. */
+    priority: loadPrioritySchema.optional(),
     reason: _enum(["line", "capacity", "pressure", "unavailable"]).optional(),
     /** First in line and waiting for room: what the line had to give when it last compared. */
     free: object({
@@ -201817,7 +202051,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       request: tuple([
         object({
           overrides: array(string().min(1)),
-          moving: array(string().min(1)).optional()
+          moving: array(string().min(1)).optional(),
+          priorities: record(string().min(1), loadPrioritySchema).optional()
         })
       ])
     }

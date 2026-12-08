@@ -5983,6 +5983,7 @@
 "uiTaskFactsOpen" = "Open";
 "uiTaskFactsPlanCount" = "%1$@ of %2$@";
 "uiTaskFactsPlanDotsName" = "Progress: %1$@ of %2$@ done";
+"uiTaskFactsPriority" = "Priority";
 "uiTaskFactsProgress" = "Progress";
 "uiTaskFactsProject" = "Project";
 "uiTaskFactsReadDaysBefore" = "read %1$@d before";
@@ -5995,8 +5996,14 @@
 "uiTaskFactsShowEarlier" = "Show earlier · %1$@";
 "uiTaskFactsSkipped" = "skipped";
 "uiTaskFactsTask" = "Task";
+"uiTaskPriorityHigh" = "High";
+"uiTaskPriorityLow" = "Low";
+"uiTaskPriorityUrgent" = "Urgent";
 "uiTaskResourceRun" = "Run";
+"uiTaskResourceRunHigh" = "high priority";
+"uiTaskResourceRunLow" = "low priority";
 "uiTaskResourceRunUnavailable" = "Run status unavailable on %1$@";
+"uiTaskResourceRunUrgent" = "urgent";
 "uiTaskResourceRunWaitedUnderMinute" = "waited under a minute";
 "uiTaskResourceUse" = "Use";
 "uiVoiceAbandon" = "Abandon";

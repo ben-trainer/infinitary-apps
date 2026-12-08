@@ -131,6 +131,7 @@
     "many": "· {count} omitidos",
     "other": "· {count} omitidos"
   },
+  "uiTaskFactsPriority": "Prioridad",
   "uiTaskFactsProgress": "Progreso",
   "uiTaskFactsProject": "Proyecto",
   "uiTaskFactsReadDaysBefore": "leído {days} d antes",
@@ -143,6 +144,9 @@
   "uiTaskFactsShowEarlier": "Mostrar anteriores · {count}",
   "uiTaskFactsSkipped": "omitido",
   "uiTaskFactsTask": "Tarea",
+  "uiTaskPriorityHigh": "Alta",
+  "uiTaskPriorityLow": "Baja",
+  "uiTaskPriorityUrgent": "Urgente",
   "uiTaskResourceRun": "Ejecución",
   "uiTaskResourceRunFree": {
     "plural": "processors",
@@ -150,7 +154,10 @@
     "many": "primero en la fila · {processors} procesadores y {memory} GB libres",
     "other": "primero en la fila · {processors} procesadores y {memory} GB libres"
   },
+  "uiTaskResourceRunHigh": "prioridad alta",
+  "uiTaskResourceRunLow": "prioridad baja",
   "uiTaskResourceRunUnavailable": "Estado de ejecución no disponible en {computer}",
+  "uiTaskResourceRunUrgent": "urgente",
   "uiTaskResourceRunWaited": {
     "plural": "minutes",
     "one": "lleva {minutes} minuto esperando",

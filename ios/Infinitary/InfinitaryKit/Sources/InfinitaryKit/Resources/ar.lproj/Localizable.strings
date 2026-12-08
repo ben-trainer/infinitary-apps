@@ -5983,6 +5983,7 @@
 "uiTaskFactsOpen" = "فتح";
 "uiTaskFactsPlanCount" = "%1$@ من %2$@";
 "uiTaskFactsPlanDotsName" = "التقدّم: أُنجز %1$@ من %2$@";
+"uiTaskFactsPriority" = "الأولوية";
 "uiTaskFactsProgress" = "التقدّم";
 "uiTaskFactsProject" = "المشروع";
 "uiTaskFactsReadDaysBefore" = "قُرئ قبل %1$@ ي";
@@ -5995,8 +5996,14 @@
 "uiTaskFactsShowEarlier" = "عرض الأقدم · %1$@";
 "uiTaskFactsSkipped" = "متخطّى";
 "uiTaskFactsTask" = "المهمة";
+"uiTaskPriorityHigh" = "عالية";
+"uiTaskPriorityLow" = "منخفضة";
+"uiTaskPriorityUrgent" = "عاجلة";
 "uiTaskResourceRun" = "التشغيل";
+"uiTaskResourceRunHigh" = "أولوية عالية";
+"uiTaskResourceRunLow" = "أولوية منخفضة";
 "uiTaskResourceRunUnavailable" = "حالة التشغيل غير متاحة على %1$@";
+"uiTaskResourceRunUrgent" = "عاجلة";
 "uiTaskResourceRunWaitedUnderMinute" = "ينتظر منذ أقل من دقيقة";
 "uiTaskResourceUse" = "الاستهلاك";
 "uiVoiceAbandon" = "التخلي";

@@ -5983,6 +5983,7 @@
 "uiTaskFactsOpen" = "開啟";
 "uiTaskFactsPlanCount" = "%1$@/%2$@";
 "uiTaskFactsPlanDotsName" = "進度：已完成 %1$@/%2$@";
+"uiTaskFactsPriority" = "優先順序";
 "uiTaskFactsProgress" = "進度";
 "uiTaskFactsProject" = "專案";
 "uiTaskFactsReadDaysBefore" = "選擇前 %1$@ 天讀取";
@@ -5995,8 +5996,14 @@
 "uiTaskFactsShowEarlier" = "顯示較早的項目 · %1$@";
 "uiTaskFactsSkipped" = "已略過";
 "uiTaskFactsTask" = "任務";
+"uiTaskPriorityHigh" = "高";
+"uiTaskPriorityLow" = "低";
+"uiTaskPriorityUrgent" = "緊急";
 "uiTaskResourceRun" = "執行";
+"uiTaskResourceRunHigh" = "高優先順序";
+"uiTaskResourceRunLow" = "低優先順序";
 "uiTaskResourceRunUnavailable" = "無法取得 %1$@ 上的執行狀態";
+"uiTaskResourceRunUrgent" = "緊急";
 "uiTaskResourceRunWaitedUnderMinute" = "已等待不到 1 分鐘";
 "uiTaskResourceUse" = "使用量";
 "uiVoiceAbandon" = "放棄";

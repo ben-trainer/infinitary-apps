@@ -119,6 +119,7 @@
     "plural": "count",
     "other": "· {count}件スキップ"
   },
+  "uiTaskFactsPriority": "優先度",
   "uiTaskFactsProgress": "進捗",
   "uiTaskFactsProject": "プロジェクト",
   "uiTaskFactsReadDaysBefore": "{days}日前に取得",
@@ -131,12 +132,18 @@
   "uiTaskFactsShowEarlier": "以前の項目を表示 · {count}",
   "uiTaskFactsSkipped": "スキップ",
   "uiTaskFactsTask": "タスク",
+  "uiTaskPriorityHigh": "高",
+  "uiTaskPriorityLow": "低",
+  "uiTaskPriorityUrgent": "緊急",
   "uiTaskResourceRun": "実行",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "other": "次に実行 · 空き {processors} プロセッサ・{memory} GB"
   },
+  "uiTaskResourceRunHigh": "優先度高",
+  "uiTaskResourceRunLow": "優先度低",
   "uiTaskResourceRunUnavailable": "{computer} の実行状況を取得できません",
+  "uiTaskResourceRunUrgent": "緊急",
   "uiTaskResourceRunWaited": {
     "plural": "minutes",
     "other": "{minutes} 分待機中"

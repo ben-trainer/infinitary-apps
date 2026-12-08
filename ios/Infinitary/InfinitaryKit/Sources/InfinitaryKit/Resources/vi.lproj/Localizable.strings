@@ -5983,6 +5983,7 @@
 "uiTaskFactsOpen" = "Mở";
 "uiTaskFactsPlanCount" = "%1$@ / %2$@";
 "uiTaskFactsPlanDotsName" = "Tiến độ: xong %1$@ / %2$@";
+"uiTaskFactsPriority" = "Mức ưu tiên";
 "uiTaskFactsProgress" = "Tiến độ";
 "uiTaskFactsProject" = "Dự án";
 "uiTaskFactsReadDaysBefore" = "đọc trước đó %1$@ ng";
@@ -5995,8 +5996,14 @@
 "uiTaskFactsShowEarlier" = "Hiện các mục trước · %1$@";
 "uiTaskFactsSkipped" = "đã bỏ qua";
 "uiTaskFactsTask" = "Tác vụ";
+"uiTaskPriorityHigh" = "Cao";
+"uiTaskPriorityLow" = "Thấp";
+"uiTaskPriorityUrgent" = "Khẩn cấp";
 "uiTaskResourceRun" = "Lượt chạy";
+"uiTaskResourceRunHigh" = "ưu tiên cao";
+"uiTaskResourceRunLow" = "ưu tiên thấp";
 "uiTaskResourceRunUnavailable" = "Không có trạng thái lượt chạy trên %1$@";
+"uiTaskResourceRunUrgent" = "khẩn cấp";
 "uiTaskResourceRunWaitedUnderMinute" = "đã chờ dưới một phút";
 "uiTaskResourceUse" = "Mức dùng";
 "uiVoiceAbandon" = "Hủy bỏ";

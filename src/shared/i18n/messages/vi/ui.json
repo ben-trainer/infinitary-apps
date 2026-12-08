@@ -119,6 +119,7 @@
     "plural": "count",
     "other": "· bỏ qua {count}"
   },
+  "uiTaskFactsPriority": "Mức ưu tiên",
   "uiTaskFactsProgress": "Tiến độ",
   "uiTaskFactsProject": "Dự án",
   "uiTaskFactsReadDaysBefore": "đọc trước đó {days} ng",
@@ -131,12 +132,18 @@
   "uiTaskFactsShowEarlier": "Hiện các mục trước · {count}",
   "uiTaskFactsSkipped": "đã bỏ qua",
   "uiTaskFactsTask": "Tác vụ",
+  "uiTaskPriorityHigh": "Cao",
+  "uiTaskPriorityLow": "Thấp",
+  "uiTaskPriorityUrgent": "Khẩn cấp",
   "uiTaskResourceRun": "Lượt chạy",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "other": "đứng đầu hàng chờ · còn trống {processors} bộ xử lý và {memory} GB"
   },
+  "uiTaskResourceRunHigh": "ưu tiên cao",
+  "uiTaskResourceRunLow": "ưu tiên thấp",
   "uiTaskResourceRunUnavailable": "Không có trạng thái lượt chạy trên {computer}",
+  "uiTaskResourceRunUrgent": "khẩn cấp",
   "uiTaskResourceRunWaited": {
     "plural": "minutes",
     "other": "đã chờ {minutes} phút"

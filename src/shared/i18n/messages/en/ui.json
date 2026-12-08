@@ -125,6 +125,7 @@
     "one": "· {count} skipped",
     "other": "· {count} skipped"
   },
+  "uiTaskFactsPriority": "Priority",
   "uiTaskFactsProgress": "Progress",
   "uiTaskFactsProject": "Project",
   "uiTaskFactsReadDaysBefore": "read {days}d before",
@@ -137,13 +138,19 @@
   "uiTaskFactsShowEarlier": "Show earlier · {count}",
   "uiTaskFactsSkipped": "skipped",
   "uiTaskFactsTask": "Task",
+  "uiTaskPriorityHigh": "High",
+  "uiTaskPriorityLow": "Low",
+  "uiTaskPriorityUrgent": "Urgent",
   "uiTaskResourceRun": "Run",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "one": "first in line · {processors} processor and {memory} GB free",
     "other": "first in line · {processors} processors and {memory} GB free"
   },
+  "uiTaskResourceRunHigh": "high priority",
+  "uiTaskResourceRunLow": "low priority",
   "uiTaskResourceRunUnavailable": "Run status unavailable on {computer}",
+  "uiTaskResourceRunUrgent": "urgent",
   "uiTaskResourceRunWaited": {
     "plural": "minutes",
     "one": "waited {minutes} minute",

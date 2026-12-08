@@ -5983,6 +5983,7 @@
 "uiTaskFactsOpen" = "Ouvrir";
 "uiTaskFactsPlanCount" = "%1$@ sur %2$@";
 "uiTaskFactsPlanDotsName" = "Avancement : %1$@ sur %2$@ terminées";
+"uiTaskFactsPriority" = "Priorité";
 "uiTaskFactsProgress" = "Avancement";
 "uiTaskFactsProject" = "Projet";
 "uiTaskFactsReadDaysBefore" = "lu %1$@ j avant";
@@ -5995,8 +5996,14 @@
 "uiTaskFactsShowEarlier" = "Afficher les précédentes · %1$@";
 "uiTaskFactsSkipped" = "ignorée";
 "uiTaskFactsTask" = "Tâche";
+"uiTaskPriorityHigh" = "Haute";
+"uiTaskPriorityLow" = "Basse";
+"uiTaskPriorityUrgent" = "Urgente";
 "uiTaskResourceRun" = "Exécution";
+"uiTaskResourceRunHigh" = "priorité haute";
+"uiTaskResourceRunLow" = "priorité basse";
 "uiTaskResourceRunUnavailable" = "État d’exécution indisponible sur %1$@";
+"uiTaskResourceRunUrgent" = "urgente";
 "uiTaskResourceRunWaitedUnderMinute" = "attend depuis moins d’une minute";
 "uiTaskResourceUse" = "Consommation";
 "uiVoiceAbandon" = "Abandonner";

@@ -5983,6 +5983,7 @@
 "uiTaskFactsOpen" = "打开";
 "uiTaskFactsPlanCount" = "%1$@ / %2$@";
 "uiTaskFactsPlanDotsName" = "进度：已完成 %1$@ / %2$@";
+"uiTaskFactsPriority" = "优先级";
 "uiTaskFactsProgress" = "进度";
 "uiTaskFactsProject" = "项目";
 "uiTaskFactsReadDaysBefore" = "提前 %1$@ 天读取";
@@ -5995,8 +5996,14 @@
 "uiTaskFactsShowEarlier" = "显示更早的 · %1$@";
 "uiTaskFactsSkipped" = "已跳过";
 "uiTaskFactsTask" = "任务";
+"uiTaskPriorityHigh" = "高";
+"uiTaskPriorityLow" = "低";
+"uiTaskPriorityUrgent" = "紧急";
 "uiTaskResourceRun" = "运行";
+"uiTaskResourceRunHigh" = "高优先级";
+"uiTaskResourceRunLow" = "低优先级";
 "uiTaskResourceRunUnavailable" = "无法获取 %1$@ 上的运行状态";
+"uiTaskResourceRunUrgent" = "紧急";
 "uiTaskResourceRunWaitedUnderMinute" = "已等待不到 1 分钟";
 "uiTaskResourceUse" = "占用";
 "uiVoiceAbandon" = "放弃";

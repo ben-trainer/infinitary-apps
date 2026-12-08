@@ -5983,6 +5983,7 @@
 "uiTaskFactsOpen" = "Открыть";
 "uiTaskFactsPlanCount" = "%1$@ из %2$@";
 "uiTaskFactsPlanDotsName" = "Прогресс: выполнено %1$@ из %2$@";
+"uiTaskFactsPriority" = "Приоритет";
 "uiTaskFactsProgress" = "Прогресс";
 "uiTaskFactsProject" = "Проект";
 "uiTaskFactsReadDaysBefore" = "данные за %1$@ д до выбора";
@@ -5995,8 +5996,14 @@
 "uiTaskFactsShowEarlier" = "Показать более ранние · %1$@";
 "uiTaskFactsSkipped" = "пропущено";
 "uiTaskFactsTask" = "Задача";
+"uiTaskPriorityHigh" = "Высокий";
+"uiTaskPriorityLow" = "Низкий";
+"uiTaskPriorityUrgent" = "Срочно";
 "uiTaskResourceRun" = "Запуск";
+"uiTaskResourceRunHigh" = "высокий приоритет";
+"uiTaskResourceRunLow" = "низкий приоритет";
 "uiTaskResourceRunUnavailable" = "Состояние запуска недоступно на компьютере %1$@";
+"uiTaskResourceRunUrgent" = "срочно";
 "uiTaskResourceRunWaitedUnderMinute" = "ожидание: меньше минуты";
 "uiTaskResourceUse" = "Потребление";
 "uiVoiceAbandon" = "Отменить";

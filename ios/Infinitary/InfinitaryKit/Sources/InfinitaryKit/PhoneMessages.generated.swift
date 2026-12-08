@@ -6206,6 +6206,7 @@ public enum PhoneMessages {
     public static func `uiTaskFactsPlanCount`(`done`: String, `total`: String) -> String { PhoneWords.format("uiTaskFactsPlanCount", [`done`, `total`]) }
     public static func `uiTaskFactsPlanDotsName`(`done`: String, `total`: String) -> String { PhoneWords.format("uiTaskFactsPlanDotsName", [`done`, `total`]) }
     public static func `uiTaskFactsPlanSkipped`(`count`: Int) -> String { PhoneWords.format("uiTaskFactsPlanSkipped", [`count`]) }
+    public static func `uiTaskFactsPriority`() -> String { PhoneWords.format("uiTaskFactsPriority", []) }
     public static func `uiTaskFactsProgress`() -> String { PhoneWords.format("uiTaskFactsProgress", []) }
     public static func `uiTaskFactsProject`() -> String { PhoneWords.format("uiTaskFactsProject", []) }
     public static func `uiTaskFactsReadDaysBefore`(`days`: String) -> String { PhoneWords.format("uiTaskFactsReadDaysBefore", [`days`]) }
@@ -6218,9 +6219,15 @@ public enum PhoneMessages {
     public static func `uiTaskFactsShowEarlier`(`count`: String) -> String { PhoneWords.format("uiTaskFactsShowEarlier", [`count`]) }
     public static func `uiTaskFactsSkipped`() -> String { PhoneWords.format("uiTaskFactsSkipped", []) }
     public static func `uiTaskFactsTask`() -> String { PhoneWords.format("uiTaskFactsTask", []) }
+    public static func `uiTaskPriorityHigh`() -> String { PhoneWords.format("uiTaskPriorityHigh", []) }
+    public static func `uiTaskPriorityLow`() -> String { PhoneWords.format("uiTaskPriorityLow", []) }
+    public static func `uiTaskPriorityUrgent`() -> String { PhoneWords.format("uiTaskPriorityUrgent", []) }
     public static func `uiTaskResourceRun`() -> String { PhoneWords.format("uiTaskResourceRun", []) }
     public static func `uiTaskResourceRunFree`(`memory`: String, `processors`: Int) -> String { PhoneWords.format("uiTaskResourceRunFree", [`memory`, `processors`]) }
+    public static func `uiTaskResourceRunHigh`() -> String { PhoneWords.format("uiTaskResourceRunHigh", []) }
+    public static func `uiTaskResourceRunLow`() -> String { PhoneWords.format("uiTaskResourceRunLow", []) }
     public static func `uiTaskResourceRunUnavailable`(`computer`: String) -> String { PhoneWords.format("uiTaskResourceRunUnavailable", [`computer`]) }
+    public static func `uiTaskResourceRunUrgent`() -> String { PhoneWords.format("uiTaskResourceRunUrgent", []) }
     public static func `uiTaskResourceRunWaited`(`minutes`: Int) -> String { PhoneWords.format("uiTaskResourceRunWaited", [`minutes`]) }
     public static func `uiTaskResourceRunWaitedUnderMinute`() -> String { PhoneWords.format("uiTaskResourceRunWaitedUnderMinute", []) }
     public static func `uiTaskResourceUse`() -> String { PhoneWords.format("uiTaskResourceUse", []) }
@@ -12599,6 +12606,7 @@ extension PhoneWords {
         "uiTaskFactsPlanCount": ["done", "total"],
         "uiTaskFactsPlanDotsName": ["done", "total"],
         "uiTaskFactsPlanSkipped": ["count"],
+        "uiTaskFactsPriority": [],
         "uiTaskFactsProgress": [],
         "uiTaskFactsProject": [],
         "uiTaskFactsReadDaysBefore": ["days"],
@@ -12611,9 +12619,15 @@ extension PhoneWords {
         "uiTaskFactsShowEarlier": ["count"],
         "uiTaskFactsSkipped": [],
         "uiTaskFactsTask": [],
+        "uiTaskPriorityHigh": [],
+        "uiTaskPriorityLow": [],
+        "uiTaskPriorityUrgent": [],
         "uiTaskResourceRun": [],
         "uiTaskResourceRunFree": ["memory", "processors"],
+        "uiTaskResourceRunHigh": [],
+        "uiTaskResourceRunLow": [],
         "uiTaskResourceRunUnavailable": ["computer"],
+        "uiTaskResourceRunUrgent": [],
         "uiTaskResourceRunWaited": ["minutes"],
         "uiTaskResourceRunWaitedUnderMinute": [],
         "uiTaskResourceUse": [],

@@ -5983,6 +5983,7 @@
 "uiTaskFactsOpen" = "開く";
 "uiTaskFactsPlanCount" = "%1$@/%2$@";
 "uiTaskFactsPlanDotsName" = "進捗：%2$@件中%1$@件完了";
+"uiTaskFactsPriority" = "優先度";
 "uiTaskFactsProgress" = "進捗";
 "uiTaskFactsProject" = "プロジェクト";
 "uiTaskFactsReadDaysBefore" = "%1$@日前に取得";
@@ -5995,8 +5996,14 @@
 "uiTaskFactsShowEarlier" = "以前の項目を表示 · %1$@";
 "uiTaskFactsSkipped" = "スキップ";
 "uiTaskFactsTask" = "タスク";
+"uiTaskPriorityHigh" = "高";
+"uiTaskPriorityLow" = "低";
+"uiTaskPriorityUrgent" = "緊急";
 "uiTaskResourceRun" = "実行";
+"uiTaskResourceRunHigh" = "優先度高";
+"uiTaskResourceRunLow" = "優先度低";
 "uiTaskResourceRunUnavailable" = "%1$@ の実行状況を取得できません";
+"uiTaskResourceRunUrgent" = "緊急";
 "uiTaskResourceRunWaitedUnderMinute" = "待機 1 分未満";
 "uiTaskResourceUse" = "使用";
 "uiVoiceAbandon" = "破棄";
