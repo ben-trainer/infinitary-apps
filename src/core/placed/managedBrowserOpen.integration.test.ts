@@ -174,11 +174,10 @@ it.each([
       ]);
       expect(revoked).toBe(false);
     } else {
+      const parked = () => home.inbox.allFor(task).find((row) => row.text === message);
+      await expect.poll(parked).toBeDefined();
+      expect(parked()).toMatchObject({ deliveredAt: null, attempts: 0 });
       await expect.poll(() => home.tasks.get(task)?.activity).toBe("idle");
-      expect(home.inbox.allFor(task).find((row) => row.text === message)).toMatchObject({
-        deliveredAt: null,
-        attempts: 0,
-      });
       expect(home.placed.refusedHeld(task)).toBe(true);
       expect(trace).not.toContain("prompt dispatched");
       expect(api.requests).toHaveLength(requests);
