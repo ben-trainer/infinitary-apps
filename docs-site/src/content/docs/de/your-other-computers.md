@@ -31,7 +31,7 @@ source:
   "#how-computers-find-each-other":
     "cfb7966043b960cb"
   "#built-in-tailscale":
-    "ef3ac1b2f938abd2"
+    "63ac9f52dd4d636a"
 title: Deine anderen Computer
 description: Füge deine anderen Computer hinzu, damit du deinen ersten Offizier von jedem aus steuern kannst, sie die Arbeit deiner Projekte ausführen lassen kannst und eine Kopie behältst, die übernehmen kann.
 ---
@@ -261,7 +261,7 @@ Um deinen ersten Offizier von anderswo zu steuern, bring beide Computer in dasse
 Du kannst einen Computer mit Infinitary auch direkt mit deinem Tailscale-Netzwerk verbinden, ohne die separate Tailscale-App darauf zu installieren. Öffne **Einstellungen → Geräte**, schalte **Tailscale** ein und melde dich auf der Tailscale-Seite an. Von dem Computer, auf dem dein erster Offizier lebt, oder einem steuernden Computer aus kannst du integriertes Tailscale für jeden verbundenen Computer auch direkt in seiner Zeile unter **Einstellungen → Geräte** einschalten, anmelden und abmelden.
 Auf einem Computer, der deinen ersten Offizier steuert, liegt der Schalter dieses Computers in seiner eigenen Zeile unter **Deine Geräte**, mit dem Titel **Tailscale auf diesem Computer**. Er bleibt dort, solange der Computer deines ersten Offiziers nicht erreichbar ist, dann in der Zeile dieses Computers allein.
 
-**Deine Geräte** zeigt, welche deiner Geräte mit Tailscale verbunden sind. Jede Linie zwischen zwei Geräten zeigt **Kein Tailscale** in Orange, wenn eines der beiden Enden nicht mit Tailscale verbunden ist, und die Leiste zählt, wie viele deiner Geräte es sind. Ein Computer ohne Tailscale sagt in seiner Zeile, dass er aus einem anderen Netzwerk den Computer deines ersten Offiziers nicht erreicht. Ein Computer mit der separaten Tailscale-App zählt als verbunden, und die Linie eines Telefons warnt nur, solange der Computer deines ersten Offiziers nicht mit Tailscale verbunden ist.
+**Deine Geräte** zeigt, welche deiner Geräte mit Tailscale verbunden sind. Jede Linie zwischen zwei Geräten zeigt **Kein Tailscale** in Orange, wenn eines der beiden Enden nicht mit Tailscale verbunden ist, und die Leiste zählt, wie viele deiner Geräte es sind. Ein Computer ohne Tailscale sagt in seiner Zeile, dass er aus einem anderen Netzwerk den Computer deines ersten Offiziers nicht erreicht. Ein Computer mit der separaten Tailscale-App zählt als verbunden. Ein iPhone oder iPad sagt, ob es mit Tailscale verbunden ist, in Infinitary oder über die Tailscale-App, und eines ohne Tailscale sagt in seiner Zeile, dass du es dort in Infinitary einschaltest, unter **Einstellungen → Geräte**. Ein Telefon mit einer älteren Infinitary-Version warnt nie von sich aus.
 
 Solange das integrierte Tailscale aktiv ist, erscheint dieser Computer in deinem Tailnet als `infinitary-<computer>`, neue Kopplungslinks enthalten seine Tailscale-Adresse und ein steuernder oder Arbeitscomputer mit aktiviertem integriertem Tailscale wählt ihn direkt über sein eigenes Gerät an, wenn lokale Adressen nicht antworten. Der Zugriff erfordert weiterhin die Infinitary-Kopplung und gepinnte Geräteschlüssel; der Tailscale-Anrufername dient nur als Hinweis.
 

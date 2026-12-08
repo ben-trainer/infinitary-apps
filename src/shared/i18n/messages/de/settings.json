@@ -648,6 +648,8 @@
   "settingsDevicesTailscaleOffPlace": "Aus. Verbinde {place} direkt aus Infinitary mit deinem Tailscale-Netzwerk.",
   "settingsDevicesTailscaleOnPlace": "Tailscale auf {place}",
   "settingsDevicesTailscaleOtherTailnet": "In einem anderen Tailscale-Netzwerk, {tailnet}. In einem anderen Netzwerk erreicht {device} {home} nicht.",
+  "settingsDevicesTailscalePhoneInApp": "Mit Tailscale verbunden in Infinitary.",
+  "settingsDevicesTailscalePhoneTurnOn": "Schalte es in Infinitary auf {device} ein, unter Einstellungen, Geräte.",
   "settingsDevicesTailscaleSignIn": "Bei Tailscale anmelden",
   "settingsDevicesTailscaleSignOut": "Abmelden",
   "settingsDevicesTailscaleStarting": "Tailscale wird gestartet…",

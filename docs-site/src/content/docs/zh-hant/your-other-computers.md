@@ -31,7 +31,7 @@ source:
   "#how-computers-find-each-other":
     "cfb7966043b960cb"
   "#built-in-tailscale":
-    "ef3ac1b2f938abd2"
+    "63ac9f52dd4d636a"
 title: 你的其他電腦
 description: 加入你的其他電腦，從任何一台控制大副、讓它們執行專案的工作，並保留一份能接手的副本。
 ---
@@ -261,7 +261,7 @@ Infinitary 不得不用密碼放入自己金鑰的電腦不在其中。
 你也可以直接將執行 Infinitary 的電腦加入 Tailscale 網路，無需在這台電腦上安裝獨立的 Tailscale 應用程式。開啟**設定 → 裝置**並開啟 **Tailscale**，然後在 Tailscale 頁面登入。在大副所在的那台電腦或任意控制電腦上，你也可以在**設定 → 裝置**中每台已連線電腦的對應列上開啟、登入或登出它的內建 Tailscale。
 在控制大副的電腦上，這台電腦自己的開關位於**你的裝置**中它自己的那一列，標題為**這台電腦上的 Tailscale**。大副的電腦無法連線時，這台電腦的那一列會單獨顯示，開關仍在那裡。
 
-**你的裝置**會顯示哪些裝置在 Tailscale 上。兩台裝置之間的連線在任一端不在 Tailscale 上時以橘色顯示**無 Tailscale**，頂部的列會統計有多少台裝置在 Tailscale 上。不在 Tailscale 上的電腦會在它那一列說明：在其他網路中，它無法連線到大副所在的電腦。使用獨立 Tailscale App 的電腦也算在 Tailscale 上，手機的連線只在大副所在的電腦不在 Tailscale 上時顯示警告。
+**你的裝置**會顯示哪些裝置在 Tailscale 上。兩台裝置之間的連線在任一端不在 Tailscale 上時以橘色顯示**無 Tailscale**，頂部的列會統計有多少台裝置在 Tailscale 上。不在 Tailscale 上的電腦會在它那一列說明：在其他網路中，它無法連線到大副所在的電腦。使用獨立 Tailscale App 的電腦也算在 Tailscale 上。iPhone 或 iPad 會說明它是否在 Tailscale 上，是在 Infinitary 中還是透過 Tailscale App；不在的裝置會在它那一列提示在那台裝置上的 Infinitary 中開啟，位於**設定 → 裝置**。使用舊版 Infinitary 的手機不會自己顯示警告。
 
 內建 Tailscale 開啟期間，這台電腦會在你的 tailnet 中顯示為 `infinitary-<computer>`，新的配對連結會包含它的 Tailscale 位址，已開啟內建 Tailscale 的控制或工作電腦在本地位址不通時會透過自身內建裝置直接連線。存取權限仍僅由 Infinitary 的配對與固定裝置金鑰決定，Tailscale 來訪名稱僅供顯示。
 

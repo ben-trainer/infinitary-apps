@@ -176,6 +176,7 @@
   "devicesPackageOnlyUpdate": "Ubuntu 24.04 または 26.04 で Infinitary の Ubuntu パッケージを使っている場合は、一等航海士がいるコンピューターの「デバイス」から「リモートログイン」経由でアップデートしてください。「リモートログイン」では、そのコンピューターのアカウントのパスワードを求められることがあります。それ以外の場合は、そのコンピューターで Infinitary をアップデートしてください。",
   "devicesPackageOrderCard": "Infinitary の Ubuntu パッケージを使っています。「アップデート」は、この「デバイス」でそのコンピューターのアカウントのパスワードを求め、この接続で新しいパッケージをインストールします。「リモートログイン」は使いません。",
   "devicesPackageOrderMatch": "Infinitary の Ubuntu パッケージを使っています。「合わせる」はそのコンピューターのアカウントのパスワードを求め、この接続で新しいパッケージをインストールします。「リモートログイン」は使いません。",
+  "devicesPhoneTailscaleOnlyPhone": "電話のTailscaleの状態は、ペアリングされたその電話だけが伝えます。",
   "devicesReachAskAgain": "その後、もう一度頼んでください。",
   "devicesReachCheck": "アドレスと、電源が入っていることを確認してください。両方のコンピューターが同じネットワーク、または Tailscale などの同じプライベートネットワークにある必要があります。",
   "devicesReachCheckNoKey": "ポート {port} が別のサービスではなく、その SSH サーバーであることを確認してください。",

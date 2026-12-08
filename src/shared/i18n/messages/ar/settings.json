@@ -692,6 +692,8 @@
   "settingsDevicesTailscaleOffPlace": "متوقف. اربط {place} مباشرةً بشبكة Tailscale من داخل Infinitary.",
   "settingsDevicesTailscaleOnPlace": "Tailscale على {place}",
   "settingsDevicesTailscaleOtherTailnet": "على شبكة Tailscale أخرى، {tailnet}. من شبكة أخرى، لا يصل {device} إلى {home}.",
+  "settingsDevicesTailscalePhoneInApp": "على Tailscale داخل Infinitary.",
+  "settingsDevicesTailscalePhoneTurnOn": "شغّله في Infinitary على {device}، ضمن الإعدادات، الأجهزة.",
   "settingsDevicesTailscaleSignIn": "تسجيل الدخول إلى Tailscale",
   "settingsDevicesTailscaleSignOut": "تسجيل الخروج",
   "settingsDevicesTailscaleStarting": "جارٍ تشغيل Tailscale…",

@@ -182,6 +182,7 @@
   "devicesPackageOnlyUpdate": "S’il utilise le paquet Ubuntu d’Infinitary sous Ubuntu 24.04 ou 26.04, mettez-le à jour par Session à distance dans Appareils, sur l’ordinateur où vit votre second. Session à distance peut demander le mot de passe de son compte là-bas. Sinon, mettez à jour Infinitary sur cet ordinateur.",
   "devicesPackageOrderCard": "Il utilise le paquet Ubuntu d’Infinitary. Mettre à jour demande le mot de passe de son compte là-bas, ici dans Appareils, puis installe le nouveau paquet par cette connexion, sans Session à distance.",
   "devicesPackageOrderMatch": "Il utilise le paquet Ubuntu d’Infinitary. Aligner demande le mot de passe de son compte là-bas, puis installe le nouveau paquet par cette connexion, sans Session à distance.",
+  "devicesPhoneTailscaleOnlyPhone": "Seul ce téléphone associé indique s’il est sur Tailscale.",
   "devicesReachAskAgain": "Puis redemandez.",
   "devicesReachCheck": "Vérifiez son adresse et qu’il est allumé. Les deux ordinateurs doivent partager un réseau ou un réseau privé, comme Tailscale.",
   "devicesReachCheckNoKey": "Vérifiez que le port {port} est bien son serveur SSH et pas un autre service.",

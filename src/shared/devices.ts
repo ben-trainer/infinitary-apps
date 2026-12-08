@@ -6,6 +6,7 @@ import { COMPUTER, HERE, isPhoneSystem } from "./deviceNames";
 import { inLanguage } from "./i18n/current.ts";
 import { SOURCE_LANGUAGE } from "./i18n/languages.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { phoneTailscaleSchema } from "./tailscale";
 import { updateLetGoSchema, updateWorkSchema } from "./update";
 import { deviceWorkSetupSchema } from "./workSetup";
 
@@ -799,6 +800,14 @@ export const deviceViewSchema = z.strictObject({
    * computer's built-in Tailscale device. Display-only; never decides admission.
    */
   tailscaleCaller: z.string().min(1).max(255).optional(),
+  /**
+   * A phone's own Tailscale, as it last said it while connected since this
+   * computer started (`phone-tailscale`; docs/devices.md, "Who is on
+   * Tailscale"); absent from a phone that has not said it, such as one on an
+   * older app, and from every other device. A view that does not list
+   * `phone-tailscale` is sent the list without it.
+   */
+  phoneTailscale: phoneTailscaleSchema.optional(),
   /** How many tasks run there now. */
   tasks: z.number().int().nonnegative().optional(),
   /** The projects whose Runs on names it. */

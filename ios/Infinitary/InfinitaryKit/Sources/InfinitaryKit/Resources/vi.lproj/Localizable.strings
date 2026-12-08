@@ -1452,6 +1452,7 @@
 "devicesPackageOnlyUpdate" = "Nếu máy chạy gói Ubuntu của Infinitary trên Ubuntu 24.04 hoặc 26.04, hãy cập nhật qua Đăng nhập từ xa trong Thiết bị trên máy tính nơi thuyền phó của bạn chạy. Đăng nhập từ xa có thể yêu cầu mật khẩu của tài khoản ở đó. Nếu không, hãy cập nhật Infinitary trên chính máy tính đó.";
 "devicesPackageOrderCard" = "Máy đang chạy gói Ubuntu của Infinitary. Chọn Cập nhật sẽ hỏi mật khẩu của tài khoản ở đó ngay trong Thiết bị, rồi cài đặt gói mới qua kết nối này mà không cần Đăng nhập từ xa.";
 "devicesPackageOrderMatch" = "Máy đang chạy gói Ubuntu của Infinitary. Chọn Khớp sẽ hỏi mật khẩu của tài khoản ở đó, rồi cài đặt gói mới qua kết nối này mà không cần Đăng nhập từ xa.";
+"devicesPhoneTailscaleOnlyPhone" = "Chỉ chính điện thoại đã ghép nối đó mới cho biết nó có dùng Tailscale không.";
 "devicesReachAskAgain" = "Sau đó hỏi lại.";
 "devicesReachCheck" = "Kiểm tra địa chỉ của máy và đảm bảo máy đang bật. Cả hai máy tính cần ở cùng một mạng hoặc mạng riêng như Tailscale.";
 "devicesReachCheckNoKey" = "Kiểm tra xem cổng %1$@ có đúng là máy chủ SSH của máy chứ không phải dịch vụ khác hay không.";
@@ -4325,6 +4326,8 @@
 "settingsDevicesTailscaleOffPlace" = "Đang tắt. Tham gia %1$@ trực tiếp vào mạng Tailscale của bạn từ Infinitary.";
 "settingsDevicesTailscaleOnPlace" = "Tailscale trên %1$@";
 "settingsDevicesTailscaleOtherTailnet" = "Đang ở mạng Tailscale khác, %3$@. Ở mạng khác, %1$@ không thể kết nối tới %2$@.";
+"settingsDevicesTailscalePhoneInApp" = "Đang dùng Tailscale trong Infinitary.";
+"settingsDevicesTailscalePhoneTurnOn" = "Hãy bật trong Infinitary trên %1$@, ở Cài đặt, Thiết bị.";
 "settingsDevicesTailscaleSignIn" = "Đăng nhập Tailscale";
 "settingsDevicesTailscaleSignOut" = "Đăng xuất";
 "settingsDevicesTailscaleStarting" = "Đang khởi động Tailscale…";

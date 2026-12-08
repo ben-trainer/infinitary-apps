@@ -21,6 +21,7 @@ import {
   OWN_COLOR_THEMES,
   PACKAGE_INSTALL_ORDER,
   PACKAGE_KEPT_COPY,
+  PHONE_TAILSCALE,
   SETTINGS_CURRENT,
   SIGN_IN_ATTEMPTS,
   SYSTEM_PACKAGE_HELLO,
@@ -126,6 +127,8 @@ export function unreadLook(hello: ViewHello): string[] {
     // A device's own name under the one the person chose, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, DEVICE_SAVED_NAMES) ? [] : ["ownName"]),
     ...(listsChange(hello.changes, COMPUTER_TAILNET) ? [] : ["tailscaleCaller"]),
+    // A phone's own Tailscale, which an older view's strict device list cannot read.
+    ...(listsChange(hello.changes, PHONE_TAILSCALE) ? [] : ["phoneTailscale"]),
     ...(listsChange(hello.changes, PACKAGE_KEPT_COPY) ? [] : ["keepsOwnCopy"]),
     // A computer on its system package, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, SYSTEM_PACKAGE_HELLO) ? [] : ["systemPackage"]),

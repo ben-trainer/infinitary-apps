@@ -637,6 +637,8 @@
   "settingsDevicesTailscaleOffPlace": "Đang tắt. Tham gia {place} trực tiếp vào mạng Tailscale của bạn từ Infinitary.",
   "settingsDevicesTailscaleOnPlace": "Tailscale trên {place}",
   "settingsDevicesTailscaleOtherTailnet": "Đang ở mạng Tailscale khác, {tailnet}. Ở mạng khác, {device} không thể kết nối tới {home}.",
+  "settingsDevicesTailscalePhoneInApp": "Đang dùng Tailscale trong Infinitary.",
+  "settingsDevicesTailscalePhoneTurnOn": "Hãy bật trong Infinitary trên {device}, ở Cài đặt, Thiết bị.",
   "settingsDevicesTailscaleSignIn": "Đăng nhập Tailscale",
   "settingsDevicesTailscaleSignOut": "Đăng xuất",
   "settingsDevicesTailscaleStarting": "Đang khởi động Tailscale…",

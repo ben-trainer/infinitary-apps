@@ -1518,6 +1518,7 @@ public enum PhoneMessages {
     public static func `devicesPackageOnlyUpdate`() -> String { PhoneWords.format("devicesPackageOnlyUpdate", []) }
     public static func `devicesPackageOrderCard`() -> String { PhoneWords.format("devicesPackageOrderCard", []) }
     public static func `devicesPackageOrderMatch`() -> String { PhoneWords.format("devicesPackageOrderMatch", []) }
+    public static func `devicesPhoneTailscaleOnlyPhone`() -> String { PhoneWords.format("devicesPhoneTailscaleOnlyPhone", []) }
     public static func `devicesReachAskAgain`() -> String { PhoneWords.format("devicesReachAskAgain", []) }
     public static func `devicesReachCheck`() -> String { PhoneWords.format("devicesReachCheck", []) }
     public static func `devicesReachCheckNoKey`(`port`: String) -> String { PhoneWords.format("devicesReachCheckNoKey", [`port`]) }
@@ -4502,6 +4503,8 @@ public enum PhoneMessages {
     public static func `settingsDevicesTailscaleOffPlace`(`place`: String) -> String { PhoneWords.format("settingsDevicesTailscaleOffPlace", [`place`]) }
     public static func `settingsDevicesTailscaleOnPlace`(`place`: String) -> String { PhoneWords.format("settingsDevicesTailscaleOnPlace", [`place`]) }
     public static func `settingsDevicesTailscaleOtherTailnet`(`device`: String, `home`: String, `tailnet`: String) -> String { PhoneWords.format("settingsDevicesTailscaleOtherTailnet", [`device`, `home`, `tailnet`]) }
+    public static func `settingsDevicesTailscalePhoneInApp`() -> String { PhoneWords.format("settingsDevicesTailscalePhoneInApp", []) }
+    public static func `settingsDevicesTailscalePhoneTurnOn`(`device`: String) -> String { PhoneWords.format("settingsDevicesTailscalePhoneTurnOn", [`device`]) }
     public static func `settingsDevicesTailscaleSignIn`() -> String { PhoneWords.format("settingsDevicesTailscaleSignIn", []) }
     public static func `settingsDevicesTailscaleSignOut`() -> String { PhoneWords.format("settingsDevicesTailscaleSignOut", []) }
     public static func `settingsDevicesTailscaleStarting`() -> String { PhoneWords.format("settingsDevicesTailscaleStarting", []) }
@@ -7981,6 +7984,7 @@ extension PhoneWords {
         "devicesPackageOnlyUpdate": [],
         "devicesPackageOrderCard": [],
         "devicesPackageOrderMatch": [],
+        "devicesPhoneTailscaleOnlyPhone": [],
         "devicesReachAskAgain": [],
         "devicesReachCheck": [],
         "devicesReachCheckNoKey": ["port"],
@@ -10965,6 +10969,8 @@ extension PhoneWords {
         "settingsDevicesTailscaleOffPlace": ["place"],
         "settingsDevicesTailscaleOnPlace": ["place"],
         "settingsDevicesTailscaleOtherTailnet": ["device", "home", "tailnet"],
+        "settingsDevicesTailscalePhoneInApp": [],
+        "settingsDevicesTailscalePhoneTurnOn": ["device"],
         "settingsDevicesTailscaleSignIn": [],
         "settingsDevicesTailscaleSignOut": [],
         "settingsDevicesTailscaleStarting": [],

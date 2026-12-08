@@ -637,6 +637,8 @@
   "settingsDevicesTailscaleOffPlace": "オフ。Infinitaryから{place}をTailscaleネットワークへ直接参加させます。",
   "settingsDevicesTailscaleOnPlace": "{place}のTailscale",
   "settingsDevicesTailscaleOtherTailnet": "別のTailscaleネットワーク（{tailnet}）に参加しています。別のネットワークからは、{device}は{home}に接続できません。",
+  "settingsDevicesTailscalePhoneInApp": "InfinitaryでTailscaleに参加しています。",
+  "settingsDevicesTailscalePhoneTurnOn": "{device}のInfinitaryで、設定のデバイスからオンにしてください。",
   "settingsDevicesTailscaleSignIn": "Tailscale にサインイン",
   "settingsDevicesTailscaleSignOut": "サインアウト",
   "settingsDevicesTailscaleStarting": "Tailscale を起動中…",

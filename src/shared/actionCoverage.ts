@@ -170,6 +170,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "other-computer",
     "A paired phone handing where its cards are pushed; not an app setting, and only that phone hands it",
   ],
+  "inf:devices:phone-tailscale": [
+    "other-computer",
+    "A paired phone saying whether it is on Tailscale; not an app setting, and only that phone says it",
+  ],
   "inf:devices:fold": [
     "other-computer",
     "A Mac's own window folds its second row into the one its work keeps, proved by that row's key; never a first mate operation",

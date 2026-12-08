@@ -659,6 +659,8 @@
   "settingsDevicesTailscaleOffPlace": "Desativado. Conecte {place} diretamente à sua rede Tailscale pelo Infinitary.",
   "settingsDevicesTailscaleOnPlace": "Tailscale em {place}",
   "settingsDevicesTailscaleOtherTailnet": "Em outra rede Tailscale, {tailnet}. Em outra rede, {device} não consegue alcançar {home}.",
+  "settingsDevicesTailscalePhoneInApp": "No Tailscale dentro do Infinitary.",
+  "settingsDevicesTailscalePhoneTurnOn": "Ative no Infinitary em {device}, em Ajustes, Dispositivos.",
   "settingsDevicesTailscaleSignIn": "Entrar no Tailscale",
   "settingsDevicesTailscaleSignOut": "Sair",
   "settingsDevicesTailscaleStarting": "Iniciando Tailscale…",

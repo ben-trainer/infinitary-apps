@@ -637,6 +637,8 @@
   "settingsDevicesTailscaleOffPlace": "已关闭。直接通过 Infinitary 将 {place} 加入你的 Tailscale 网络。",
   "settingsDevicesTailscaleOnPlace": "{place} 上的 Tailscale",
   "settingsDevicesTailscaleOtherTailnet": "在另一个 Tailscale 网络 {tailnet} 上。在其他网络中，{device} 无法连接 {home}。",
+  "settingsDevicesTailscalePhoneInApp": "在 Infinitary 中使用 Tailscale。",
+  "settingsDevicesTailscalePhoneTurnOn": "请在 {device} 上的 Infinitary 中打开它：设置，设备。",
   "settingsDevicesTailscaleSignIn": "登录 Tailscale",
   "settingsDevicesTailscaleSignOut": "退出登录",
   "settingsDevicesTailscaleStarting": "正在启动 Tailscale…",

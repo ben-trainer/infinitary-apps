@@ -1452,6 +1452,7 @@
 "devicesPackageOnlyUpdate" = "Wenn er das Ubuntu-Paket von Infinitary unter Ubuntu 24.04 oder 26.04 nutzt, aktualisiere ihn über „Entfernte Anmeldung“ unter Geräte auf dem Computer, auf dem dein erster Offizier lebt. Dabei kann nach dem Passwort seines Kontos dort gefragt werden. Sonst aktualisiere Infinitary auf diesem Computer.";
 "devicesPackageOrderCard" = "Er nutzt das Ubuntu-Paket von Infinitary. Aktualisieren fragt hier in Geräte nach dem Passwort seines Kontos dort und installiert dann das neue Paket über diese Verbindung, ohne „Entfernte Anmeldung“.";
 "devicesPackageOrderMatch" = "Er nutzt das Ubuntu-Paket von Infinitary. Angleichen fragt nach dem Passwort seines Kontos dort und installiert dann das neue Paket über diese Verbindung, ohne „Entfernte Anmeldung“.";
+"devicesPhoneTailscaleOnlyPhone" = "Ob ein Telefon mit Tailscale verbunden ist, sagt nur dieses gekoppelte Telefon selbst.";
 "devicesReachAskAgain" = "Frag dann erneut.";
 "devicesReachCheck" = "Prüfe seine Adresse und ob er eingeschaltet ist. Beide Computer brauchen dasselbe Netzwerk oder private Netzwerk, etwa Tailscale.";
 "devicesReachCheckNoKey" = "Prüfe, ob an Port %1$@ sein SSH-Server läuft und kein anderer Dienst.";
@@ -4325,6 +4326,8 @@
 "settingsDevicesTailscaleOffPlace" = "Aus. Verbinde %1$@ direkt aus Infinitary mit deinem Tailscale-Netzwerk.";
 "settingsDevicesTailscaleOnPlace" = "Tailscale auf %1$@";
 "settingsDevicesTailscaleOtherTailnet" = "In einem anderen Tailscale-Netzwerk, %3$@. In einem anderen Netzwerk erreicht %1$@ %2$@ nicht.";
+"settingsDevicesTailscalePhoneInApp" = "Mit Tailscale verbunden in Infinitary.";
+"settingsDevicesTailscalePhoneTurnOn" = "Schalte es in Infinitary auf %1$@ ein, unter Einstellungen, Geräte.";
 "settingsDevicesTailscaleSignIn" = "Bei Tailscale anmelden";
 "settingsDevicesTailscaleSignOut" = "Abmelden";
 "settingsDevicesTailscaleStarting" = "Tailscale wird gestartet…";

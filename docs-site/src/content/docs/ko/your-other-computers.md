@@ -31,7 +31,7 @@ source:
   "#how-computers-find-each-other":
     "cfb7966043b960cb"
   "#built-in-tailscale":
-    "ef3ac1b2f938abd2"
+    "63ac9f52dd4d636a"
 title: 다른 컴퓨터
 description: 다른 컴퓨터를 추가해 어느 컴퓨터에서든 일등항해사를 제어하고, 프로젝트의 일을 실행하게 하고, 이어받을 수 있는 사본을 두세요.
 ---
@@ -265,7 +265,7 @@ macOS가 Infinitary의 로컬 네트워크 사용을 허용하지 않은 Mac에�
 Infinitary가 실행 중인 컴퓨터에 별도의 Tailscale 앱을 설치하지 않고도 Tailscale 네트워크에 직접 참여할 수 있습니다. **설정 → 기기**에서 **Tailscale**을 켜고 Tailscale 페이지에서 로그인하세요. 일등항해사가 있는 컴퓨터나 제어 컴퓨터의 **설정 → 기기**에 있는 연결된 각 컴퓨터 행에서도 내장 Tailscale을 켜고 로그인하거나 로그아웃할 수 있습니다.
 일등항해사를 제어하는 컴퓨터에서는 이 컴퓨터 자체의 스위치가 **내 기기**에 있는 이 컴퓨터의 행에 **이 컴퓨터의 Tailscale**이라는 제목으로 있습니다. 일등항해사의 컴퓨터에 연결할 수 없는 동안에도 이 컴퓨터의 행만 따로 표시되어 스위치가 그대로 있습니다.
 
-**내 기기**에는 어떤 기기가 Tailscale에 있는지 표시됩니다. 두 기기를 잇는 선은 어느 한쪽이 Tailscale에 없을 때 주황색으로 **Tailscale 없음**이라고 표시하고, 위쪽 막대는 Tailscale에 있는 기기 수를 셉니다. Tailscale에 없는 컴퓨터는 자기 행에 다른 네트워크에서는 일등항해사가 있는 컴퓨터에 연결할 수 없다고 표시합니다. 별도의 Tailscale 앱을 쓰는 컴퓨터는 Tailscale에 있는 것으로 세며, 휴대폰의 선은 일등항해사가 있는 컴퓨터가 Tailscale에 없을 때만 경고를 표시합니다.
+**내 기기**에는 어떤 기기가 Tailscale에 있는지 표시됩니다. 두 기기를 잇는 선은 어느 한쪽이 Tailscale에 없을 때 주황색으로 **Tailscale 없음**이라고 표시하고, 위쪽 막대는 Tailscale에 있는 기기 수를 셉니다. Tailscale에 없는 컴퓨터는 자기 행에 다른 네트워크에서는 일등항해사가 있는 컴퓨터에 연결할 수 없다고 표시합니다. 별도의 Tailscale 앱을 쓰는 컴퓨터는 Tailscale에 있는 것으로 셉니다. iPhone이나 iPad는 Infinitary에서 또는 Tailscale 앱으로 Tailscale에 있는지 알려 주고, Tailscale에 없는 기기는 자기 행에 그 기기의 Infinitary에서 **설정 → 기기**에서 켜라고 표시합니다. 이전 버전 Infinitary의 휴대폰은 스스로 경고를 표시하지 않습니다.
 
 내장 Tailscale이 켜져 있는 동안 이 컴퓨터는 테일넷에 `infinitary-<computer>`로 표시되며, 새 페어링 링크에 Tailscale 주소가 포함되고 내장 Tailscale을 켠 제어 또는 작업 컴퓨터는 로컬 주소로 연결되지 않을 때 자체 내장 기기를 통해 직접 연결합니다. 접근 허용은 여전히 Infinitary 페어링과 고정 기기 키로만 결정되며, Tailscale 호출자 이름은 참고용으로만 표시됩니다.
 

@@ -182,6 +182,7 @@
   "devicesPackageOnlyUpdate": "Si usa el paquete de Ubuntu de Infinitary en Ubuntu 24.04 o 26.04, actualízala por Sesión remota en Dispositivos, en la computadora donde vive tu primer oficial. Sesión remota puede pedir la contraseña de su cuenta allí. Si no, actualiza Infinitary en esa computadora.",
   "devicesPackageOrderCard": "Usa el paquete de Ubuntu de Infinitary. Actualizar pide la contraseña de su cuenta allí, aquí en Dispositivos, y luego instala el paquete nuevo por esta conexión, sin Sesión remota.",
   "devicesPackageOrderMatch": "Usa el paquete de Ubuntu de Infinitary. Igualar pide la contraseña de su cuenta allí y luego instala el paquete nuevo por esta conexión, sin Sesión remota.",
+  "devicesPhoneTailscaleOnlyPhone": "Solo ese teléfono vinculado dice si está en Tailscale.",
   "devicesReachAskAgain": "Luego vuelve a pedirlo.",
   "devicesReachCheck": "Revisa su dirección y que esté encendida. Ambas computadoras necesitan la misma red o red privada, como Tailscale.",
   "devicesReachCheckNoKey": "Revisa que el puerto {port} sea su servidor SSH y no otro servicio.",

@@ -51,6 +51,7 @@ import {
 import { tailnetStanding } from "./deviceTailnet";
 import { LocalTailscaleRow } from "./LocalTailscaleRow";
 import { PhoneApprovals } from "./PhoneApprovals";
+import { PhoneTailscaleRow } from "./PhoneTailscaleRow";
 import { StandbyLine } from "./Standby";
 
 /** One thing on a row that needs the captain: its sentence, and the one button that answers it. */
@@ -412,6 +413,9 @@ export function DeviceRow({
             />
           </div>
         )}
+      {isPhone(device) && tailnets && (
+        <PhoneTailscaleRow tailnet={tailnets.of(device)} home={home} phone={label} />
+      )}
       {!isPhone(device) && device.id === selfDeviceId && (
         <LocalTailscaleRow
           standing={

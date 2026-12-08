@@ -670,6 +670,8 @@
   "settingsDevicesTailscaleOffPlace": "Выключено. Подключите компьютер {place} к вашей сети Tailscale прямо из Infinitary.",
   "settingsDevicesTailscaleOnPlace": "Tailscale на компьютере {place}",
   "settingsDevicesTailscaleOtherTailnet": "В другой сети Tailscale: {tailnet}. Из другой сети {device} не сможет подключиться: {home} будет недоступен.",
+  "settingsDevicesTailscalePhoneInApp": "В Tailscale в Infinitary.",
+  "settingsDevicesTailscalePhoneTurnOn": "Включите его в Infinitary на устройстве {device}: Настройки, Устройства.",
   "settingsDevicesTailscaleSignIn": "Войти в Tailscale",
   "settingsDevicesTailscaleSignOut": "Выйти",
   "settingsDevicesTailscaleStarting": "Запуск Tailscale…",

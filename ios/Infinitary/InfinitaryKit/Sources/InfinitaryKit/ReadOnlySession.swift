@@ -270,6 +270,9 @@ import Observation
     public private(set) var homeTakesPushes = false
     /// The computer's welcome lists `phone-push-withdraw` (docs/phone-push.md, "Withdrawals").
     public private(set) var homeTakesWithdrawals = false
+    /// The computer takes this phone's own Tailscale (`phone-tailscale`), said in its welcome (docs/ios.md, "Tailscale
+    /// in this app").
+    public private(set) var homeTakesPhoneTailscale = false
     /// Each time a connection's welcome turns In reach, where the phone hands its computer what it holds.
     @ObservationIgnored public var onReached: (() -> Void)?
     /// A card a notification's tap opened before this connection read the computer's cards, shown once it is in reach.
@@ -1414,6 +1417,7 @@ import Observation
             homeWorksOutOwnThemes = homeChanges.contains(PhoneContract.ownThemesWorked)
             homeTakesPushes = homeChanges.contains(PhoneContract.phonePush)
             homeTakesWithdrawals = homeChanges.contains(PhoneContract.phonePushWithdraw)
+            homeTakesPhoneTailscale = homeChanges.contains(PhoneContract.phoneTailscale)
             servesPanels = folded || homeChanges.contains(PhonePanelRequest.change)
             servesAppPanels = servesPanels && homeChanges.contains(PhonePanelRequest.appPanelsChange)
             if catchUp == "reload" { resyncOnReach = true }

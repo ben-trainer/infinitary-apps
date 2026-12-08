@@ -1452,6 +1452,7 @@
 "devicesPackageOnlyUpdate" = "如果它在 Ubuntu 24.04 或 26.04 上執行 Infinitary 的 Ubuntu 套件，請在你的大副所在電腦的「裝置」中透過「遠端登入」更新它。「遠端登入」可能會要求輸入它那邊帳號的密碼。否則，請在那台電腦上更新 Infinitary。";
 "devicesPackageOrderCard" = "它執行 Infinitary 的 Ubuntu 套件。「更新」會在「裝置」這裡要求輸入它那邊帳號的密碼，然後透過這個連線安裝新的套件，無需「遠端登入」。";
 "devicesPackageOrderMatch" = "它執行 Infinitary 的 Ubuntu 套件。「對齊」會要求輸入它那邊帳號的密碼，然後透過這個連線安裝新的套件，無需「遠端登入」。";
+"devicesPhoneTailscaleOnlyPhone" = "只有那支已配對的手機自己能說明它是否在 Tailscale 上。";
 "devicesReachAskAgain" = "然後再要求一次。";
 "devicesReachCheck" = "請檢查它的位址，並確認它已開機。兩台電腦需要在同一個網路或同一個私人網路上，例如 Tailscale。";
 "devicesReachCheckNoKey" = "請確認連接埠 %1$@ 是它的 SSH 伺服器，而不是其他服務。";
@@ -4325,6 +4326,8 @@
 "settingsDevicesTailscaleOffPlace" = "已關閉。直接透過 Infinitary 將 %1$@ 加入你的 Tailscale 網路。";
 "settingsDevicesTailscaleOnPlace" = "%1$@ 上的 Tailscale";
 "settingsDevicesTailscaleOtherTailnet" = "在另一個 Tailscale 網路 %3$@ 上。在其他網路中，%1$@ 無法連線到 %2$@。";
+"settingsDevicesTailscalePhoneInApp" = "在 Infinitary 中使用 Tailscale。";
+"settingsDevicesTailscalePhoneTurnOn" = "請在 %1$@ 上的 Infinitary 中開啟它：設定，裝置。";
 "settingsDevicesTailscaleSignIn" = "登入 Tailscale";
 "settingsDevicesTailscaleSignOut" = "登出";
 "settingsDevicesTailscaleStarting" = "正在啟動 Tailscale…";

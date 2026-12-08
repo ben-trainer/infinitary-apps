@@ -58,6 +58,21 @@ export type ComputerNetwork = z.infer<typeof computerNetworkSchema>;
 /** Contract change name for a computer's own private-network report. */
 export const COMPUTER_PRIVATE_NETWORK_CHANGE = "computer-private-network";
 
+/**
+ * What a paired phone says of its own Tailscale (`phone-tailscale`): whether
+ * Tailscale in its app runs, and whether it holds a private-network address
+ * of its own, as the Tailscale app gives it, so Settings -> Devices can say
+ * whether it reaches the first mate's computer from another network.
+ */
+export const phoneTailscaleSchema = z.strictObject({
+  inApp: z.boolean(),
+  privateNetwork: z.boolean(),
+});
+export type PhoneTailscale = z.infer<typeof phoneTailscaleSchema>;
+
+/** Contract change name for a phone's own Tailscale report. */
+export const PHONE_TAILSCALE_CHANGE = "phone-tailscale";
+
 /** Built-in Tailscale status reported for one connected desktop computer. */
 export const deviceTailscaleSchema = z.strictObject({
   deviceId: z.string().min(1).max(64),

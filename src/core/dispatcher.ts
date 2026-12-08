@@ -579,6 +579,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:devices:restart": (deviceId) => services.computers.restart(deviceId),
     "inf:devices:carry-on": (from, to) => services.computers.carryOn(from, to),
     "inf:devices:push": phoneOnly("inf:devices:push"),
+    "inf:devices:phone-tailscale": phoneOnly("inf:devices:phone-tailscale"),
     // This Mac's own SSH connection to a computer it added by its address
     // (docs/devices.md, "Through the home's SSH"): the captain's Try again,
     // and his Change address.

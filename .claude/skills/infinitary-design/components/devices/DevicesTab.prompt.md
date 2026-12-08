@@ -98,7 +98,9 @@ On a computer that controls the first mate, that computer's own row draws "Tails
 It shows wherever this computer's row shows, and so waits with the rest of the list while the first mate's computer is too old to answer it.
 Under its switch, a Tailscale row says where its device stands in one `--text-sm` line, with no status line of its own while it is off: "Not on Tailscale.
 On another network, Linux Box cannot reach this computer." in `--warn` with a `warn` dot (the first mate's computer's own row: "your other devices cannot reach this computer"), "On another Tailscale network, work.example.org. …" in `--warn` when it runs on another tailnet, and "On Tailscale through the Tailscale app.
-Built-in Tailscale is not needed there." in `--fg-2` with an `ok` dot when it holds the Tailscale app's address; a phone and a computer too old to say read nothing.
+Built-in Tailscale is not needed there." in `--fg-2` with an `ok` dot when it holds the Tailscale app's address; a phone or computer too old to say reads nothing.
+A phone's row adds the same row titled "Tailscale on iPhone" with no switch, since only the phone turns it on: "On Tailscale in Infinitary." or the Tailscale app's line with an `ok` dot, or, with a `warn` dot, "Not on Tailscale.
+On another network, iPhone cannot reach this computer." then "Turn it on in Infinitary on iPhone, under Settings, Devices.", each in `--warn`.
 While the first mate's computer cannot answer the list at all, such as while it is out of reach, this computer's row stands alone under the first mate's ways, named "This computer" with the mono line "Your other devices show once MacBook Pro answers.", and "Tailscale on this computer" under it, since built-in Tailscale is how this computer reaches the first mate from another network (the captain's pick on INF-10169's review).
 
 **Approving secret uses** (INF-1690 piece 4, captain's pick: "In Devices, as a switch on the paired iPhone"; INF-4207 decision 8 adds a Mac "set up once on the home, like a phone").

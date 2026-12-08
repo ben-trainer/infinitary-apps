@@ -67,7 +67,12 @@ import {
   standbyReadySchema,
   standbyViewsSchema,
 } from "../standby";
-import { computerNetworkSchema, deviceTailscaleSchema, tailscaleStatusSchema } from "../tailscale";
+import {
+  computerNetworkSchema,
+  deviceTailscaleSchema,
+  phoneTailscaleSchema,
+  tailscaleStatusSchema,
+} from "../tailscale";
 import { windowAnswerSchema, windowAskSchema } from "../windowAsks";
 import { workSetupReportSchema } from "../workSetup";
 import { type ChannelDeclaration, okSchema } from "./common";
@@ -355,6 +360,16 @@ export const deviceChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([tailscaleStatusSchema, computerNetworkSchema.optional()]),
+    response: z.strictObject({ ok: z.literal(true) }),
+  },
+  // A paired phone says its own Tailscale (`phone-tailscale.md`): at each
+  // welcome and whenever it reads differently. Answered only for the phone
+  // that asks; kept beside its device entry until this computer restarts.
+  "inf:devices:phone-tailscale": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([phoneTailscaleSchema]),
     response: z.strictObject({ ok: z.literal(true) }),
   },
   // A computer that runs work out of reach is removed when it is back, or

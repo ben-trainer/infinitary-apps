@@ -176,6 +176,7 @@
   "devicesPackageOnlyUpdate": "如果它在 Ubuntu 24.04 或 26.04 上运行 Infinitary 的 Ubuntu 软件包，请在你的大副所在电脑的“设备”中通过“远程登录”更新它。“远程登录”可能会要求输入它那边账户的密码。否则，请在那台电脑上更新 Infinitary。",
   "devicesPackageOrderCard": "它运行 Infinitary 的 Ubuntu 软件包。“更新”会在“设备”这里要求输入它那边账户的密码，然后通过这个连接安装新的软件包，无需“远程登录”。",
   "devicesPackageOrderMatch": "它运行 Infinitary 的 Ubuntu 软件包。“对齐”会要求输入它那边账户的密码，然后通过这个连接安装新的软件包，无需“远程登录”。",
+  "devicesPhoneTailscaleOnlyPhone": "只有那台已配对的手机自己能说明它是否在 Tailscale 上。",
   "devicesReachAskAgain": "然后再请求一次。",
   "devicesReachCheck": "请检查它的地址，并确认它已开机。两台电脑需要在同一网络或同一私有网络上，例如 Tailscale。",
   "devicesReachCheckNoKey": "请确认端口 {port} 是它的 SSH 服务器，而不是其他服务。",

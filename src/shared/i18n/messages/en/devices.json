@@ -179,6 +179,7 @@
   "devicesPackageOnlyUpdate": "If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, update it over Remote Login in Devices on the computer where your first mate lives. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.",
   "devicesPackageOrderCard": "It runs Infinitary's Ubuntu package. Update it asks for the password of its account there, here in Devices, then installs the new package over this connection, with no Remote Login.",
   "devicesPackageOrderMatch": "It runs Infinitary's Ubuntu package. Match asks for the password of its account there, then installs the new package over this connection, with no Remote Login.",
+  "devicesPhoneTailscaleOnlyPhone": "A phone's own Tailscale is said only by that paired phone.",
   "devicesReachAskAgain": "Then ask again.",
   "devicesReachCheck": "Check its address and that it is on. Both computers need the same network or private network, such as Tailscale.",
   "devicesReachCheckNoKey": "Check that port {port} is its SSH server and not another service.",

@@ -182,6 +182,7 @@
   "devicesPackageOnlyUpdate": "Se ele usa o pacote do Ubuntu do Infinitary no Ubuntu 24.04 ou 26.04, atualize-o por Login Remoto em Dispositivos, no computador onde seu imediato mora. O Login Remoto pode pedir a senha da conta dele lá. Se não, atualize o Infinitary nesse computador.",
   "devicesPackageOrderCard": "Ele usa o pacote do Ubuntu do Infinitary. Atualizar pede a senha da conta dele lá, aqui em Dispositivos, e depois instala o pacote novo por esta conexão, sem Login Remoto.",
   "devicesPackageOrderMatch": "Ele usa o pacote do Ubuntu do Infinitary. Igualar pede a senha da conta dele lá e depois instala o pacote novo por esta conexão, sem Login Remoto.",
+  "devicesPhoneTailscaleOnlyPhone": "Só o próprio telefone pareado diz se está no Tailscale.",
   "devicesReachAskAgain": "Depois peça de novo.",
   "devicesReachCheck": "Verifique o endereço dele e se ele está ligado. Os dois computadores precisam da mesma rede ou rede privada, como a Tailscale.",
   "devicesReachCheckNoKey": "Verifique se a porta {port} é o servidor SSH dele e não outro serviço.",
