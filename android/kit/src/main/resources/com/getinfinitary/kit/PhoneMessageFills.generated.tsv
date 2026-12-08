@@ -3387,6 +3387,7 @@ placeOnOther
 placeOther		
 placePremiumModelWait	model	
 placeRunningAs	user	
+placeSourceHomeWait	computer,task	
 placeTaskWait	title,wait	
 placeThisComputer		
 placeUseOnNoneHere		
