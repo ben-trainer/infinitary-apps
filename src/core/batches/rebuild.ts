@@ -383,6 +383,7 @@ export class BatchRebuilds {
             mergedBase: () => before.mergedBase,
             unmergedBase: () => before.unmergedBase,
             mergedWith: (taskId) => mergedWith(record, taskId),
+            ...(record.regenerated !== undefined ? { regenerates: true } : {}),
           }).catch(() => undefined)
         : undefined;
     const heads = await readBatchBranches({

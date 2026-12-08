@@ -200,6 +200,32 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(home.record().practiced).toBeUndefined();
   });
 
+  // Intent: INF-10669's approved plan, from the captain's pick "a clash only in files a project
+  // marks generated no longer leaves a change out": the practice combine reads a clash as the
+  // batch's combine does, so two waiting changes that clash only in a file the project marks
+  // generated tell nobody to rebuild once the project's batches regenerate.
+  it.each([
+    [true, []],
+    [false, ["task-second"]],
+  ] as const)(
+    "with the batches regenerating %s, tells %j to rebuild over a clash only in a generated file",
+    async (regenerating, toldTasks) => {
+      const at = host();
+      write(at.work, ".gitattributes", `${SHARED} linguist-generated\n`);
+      run(at.work, "add", "-A");
+      run(at.work, "commit", "-qm", "chore: mark the report generated");
+      run(at.work, "push", "--quiet", "origin", "HEAD:refs/heads/main");
+      const first = report(at, "task-first", "'date', 'total', 'tax'", 1_000);
+      const second = report(at, "task-second", "'date', 'total', 'fee'", 2_000);
+      const home = practiceAt(at, {
+        line: [first, second],
+        ...(regenerating ? { regenerated: AT } : {}),
+      });
+      await home.run();
+      expect(home.told.map(({ taskId }) => taskId)).toEqual(toldTasks);
+    },
+  );
+
   // Intent: INF-10199's fix 1, which the captain picked: a change the practice version carried
   // that moved no longer wakes the rebuilt version while its own difference still combines.
   it("tells a version rebuilt on a practice version nothing when a change it carries moved and its own difference still combines", async () => {

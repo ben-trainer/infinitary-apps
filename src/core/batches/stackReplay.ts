@@ -49,8 +49,8 @@ export type Settled = { tree: string; kept: string[] };
  * `linguist-generated` by both `ours`'s and `theirs`'s `.gitattributes` and is
  * a file on both sides, those paths keep `ours`'s whole copy and every other
  * path is git's merge, since the batch's generated commit writes them again.
- * A deletion, a path marked on one side alone or any other clashing path stays
- * a clash, null, as does every clash where the project's batches never
+ * A deletion, a rename, a path marked on one side alone or any other clashing
+ * path stays a clash, null, as does every clash where the project's batches never
  * regenerated: a file kept stale there would merge stale.
  */
 export async function settledTree(
@@ -65,20 +65,19 @@ export async function settledTree(
   }
   let output: string;
   try {
-    output = await git(
+    const clean = await git(
       repoDir,
-      ["merge-tree", "--write-tree", "-z", "--name-only", "--no-messages", ours, theirs],
+      ["merge-tree", "--write-tree", "-z", "--name-only", ours, theirs],
       { trim: false },
     );
+    return { tree: clean.split("\0")[0] as string, kept: [] };
   } catch (caught) {
     if ((caught as { code?: unknown }).code !== CONFLICT) throw caught;
     output = String((caught as { stdout?: unknown }).stdout ?? "");
   }
-  // The merged tree, then on a clash each clashing path, every field ending in NUL.
-  const [merged, ...listed] = output.split("\0");
-  if (!merged) return null;
-  const paths = [...new Set(listed.filter(Boolean))].sort();
-  if (paths.length === 0) return { tree: merged, kept: [] };
+  const clash = clashOf(output);
+  if (!clash) return null;
+  const { merged, paths } = clash;
   const [marked, theirsMarked] = await Promise.all([
     generatedPaths(repoDir, ours, paths),
     generatedPaths(repoDir, theirs, paths),
@@ -113,6 +112,37 @@ export async function settledTree(
   } finally {
     await rm(index, { force: true });
   }
+}
+
+/**
+ * The kinds of git's merge messages a settled clash may carry: a file merged, or its lines or
+ * bytes clashing. Any other kind, such as a deletion, a rename or a file moved by a directory
+ * rename, stays a clash, as does a conflict that lists no file, which git's manual says is not
+ * a clean merge.
+ */
+const SETTLEABLE = new Set(["Auto-merging", "CONFLICT (contents)", "CONFLICT (binary)"]);
+
+/**
+ * The merged tree and the clashing paths of a conflicted `merge-tree -z --name-only` answer,
+ * read as git documents it: the tree, each clashing path, an empty field, then each message as
+ * its path count, its paths, its kind and its words. Undefined when the clash is no settleable
+ * one (`SETTLEABLE`).
+ */
+function clashOf(output: string): { merged: string; paths: string[] } | undefined {
+  const fields = output.split("\0");
+  const merged = fields[0];
+  const end = fields.indexOf("", 1);
+  if (!merged || end < 0) return undefined;
+  const paths = [...new Set(fields.slice(1, end))].sort();
+  if (paths.length === 0) return undefined;
+  for (let place = end + 1; place < fields.length - 1; ) {
+    const count = Number(fields[place]);
+    if (!Number.isInteger(count) || count < 1) return undefined;
+    const kind = fields[place + count + 1];
+    if (kind === undefined || !SETTLEABLE.has(kind)) return undefined;
+    place += count + 3;
+  }
+  return { merged, paths };
 }
 
 /**
