@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "67dd8a20324632ef"
+    "b3ed9962de823f19"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -128,7 +128,7 @@ Quando um computador tem duas ou mais, **Inteligência** nos Ajustes as mostra c
 Para trocar, toque no ponto de outra conta ou escolha **Tornar ativa** no menu dela e confirme, ou clique no cartão de troca quando a conta ativa acabar.
 Contas do Antigravity já conectadas continuam usando o login do seu terminal até você entrar mais uma vez no cartão que o Infinitary mostra.
 O Infinitary pergunta ao Antigravity quais modelos seu plano ativo oferece ao iniciar, a cada poucas horas e quando você abre **Inteligência** nos Ajustes, sem enviar nenhuma mensagem, então um modelo que o Google adiciona ao seu plano ativo aparece sozinho; as outras linhas do Antigravity só verificam quando você escolhe **Verificar novos modelos** no menu delas.
-Os modelos Orchestrator do Antigravity ficam de fora porque funcionam só dentro do Antigravity.
+Os modelos Orchestrator do Antigravity ficam de fora porque funcionam só dentro do Antigravity, e o mesmo vale para qualquer outro modelo que seu plano nomeie e que não seja Gemini ou Claude, como o GPT-OSS.
 Quando seu plano oferece modelos Claude, eles são listados ao lado dos do Gemini, então um tripulante ou seu imediato pode trabalhar neles.
 Para usar outra conta do Google em uma linha existente, escolha **Fazer login com outra conta do Google** no menu da conta; isso entra na pasta própria dessa linha e deixa o Antigravity do seu terminal intacto.
 A franquia da conta ativa é lida a cada cinco minutos enquanto sua tripulação ou seu imediato trabalham nela; as outras contas do Antigravity são lidas apenas quando você abre **Inteligência** ou pressiona **Atualizar**, e uma vez quando a conta ativa acaba para que o cartão de troca possa indicar uma com folga.

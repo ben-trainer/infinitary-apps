@@ -24,6 +24,7 @@
     <string name="accountsAntigravityNoOneShot">Antigravity 运行船员和大副，不运行应用的单次提问。</string>
     <string name="accountsAntigravityNoReader">Antigravity 无法运行读取外部数据的船员，因为它的工具无法限制为只读。</string>
     <string name="accountsAntigravityNoTools">%1$s 上的 Antigravity 无法访问 Infinitary 的工具。请更新 Antigravity，然后重新开始任务。</string>
+    <string name="accountsAntigravityNotGeminiOrClaude">Infinitary 只用 Gemini 和 Claude 模型运行 Antigravity，而 %1$s 不属于这两类。</string>
     <string name="accountsAntigravityNotNow">暂不</string>
     <string name="accountsAntigravityOrchestrator">%1$s 只能在 Antigravity 内使用，因此 Infinitary 无法运行它。</string>
     <string name="accountsAntigravitySeatNotIsolated">%1$s 上的 Antigravity 向你的大副提供了 Infinitary 没有给它的工具，所以 Infinitary 停止了这一轮。请更新 Antigravity，然后重试。</string>
@@ -39,7 +40,7 @@
     <string name="accountsAntigravityTurnLimitUnknown">未给出原因</string>
     <string name="accountsAntigravityWarningAllowed">Google 的条款允许其他应用原样运行 Antigravity，例如作为子代理，Infinitary 就是这样使用它的。</string>
     <string name="accountsAntigravityWarningFaq">Google 的常见问题与其条款说法一致。</string>
-    <string name="accountsAntigravityWarningRuns">船员通过 %1$s 上的 Antigravity 和你自己的 Google 登录，使用你套餐中的模型。</string>
+    <string name="accountsAntigravityWarningRuns">船员通过 %1$s 上的 Antigravity 和你自己的 Google 登录，使用你套餐中的 Gemini 和 Claude 模型。</string>
     <string name="accountsAntigravityWarningSignIn">由 Google 自己的程序为你登录，Infinitary 永远看不到你的密码或令牌。</string>
     <string name="accountsAntigravityWarningSuspend">如果 Google 认定某种使用违反其条款，可能会暂停你的 Antigravity 访问权限，你可以申诉。你的 Google 账号不受影响。</string>
     <string name="accountsAntigravityWarningTitle">使用你的 Google AI 套餐</string>

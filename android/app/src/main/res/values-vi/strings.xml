@@ -24,6 +24,7 @@
     <string name="accountsAntigravityNoOneShot">Antigravity chạy các thủy thủ và thuyền phó, không chạy các câu hỏi đơn lẻ của ứng dụng.</string>
     <string name="accountsAntigravityNoReader">Antigravity không thể chạy thủy thủ đọc dữ liệu bên ngoài, vì không thể giới hạn công cụ của nó ở chế độ chỉ đọc.</string>
     <string name="accountsAntigravityNoTools">Antigravity trên %1$s không thể truy cập các công cụ của Infinitary. Hãy cập nhật Antigravity, rồi khởi chạy lại tác vụ.</string>
+    <string name="accountsAntigravityNotGeminiOrClaude">Infinitary chạy Antigravity trên các mô hình Gemini và Claude, và %1$s không thuộc nhóm này.</string>
     <string name="accountsAntigravityNotNow">Để sau</string>
     <string name="accountsAntigravityOrchestrator">%1$s chỉ hoạt động bên trong Antigravity, nên Infinitary không thể chạy mô hình này.</string>
     <string name="accountsAntigravitySeatNotIsolated">Antigravity trên %1$s đã cấp cho thuyền phó của bạn những công cụ mà Infinitary không cấp, nên Infinitary đã dừng lượt chạy. Hãy cập nhật Antigravity, rồi thử lại.</string>
@@ -39,7 +40,7 @@
     <string name="accountsAntigravityTurnLimitUnknown">không có lý do cụ thể</string>
     <string name="accountsAntigravityWarningAllowed">Điều khoản của Google cho phép các ứng dụng khác chạy nguyên bản Antigravity, ví dụ như làm tác nhân phụ, đó là cách Infinitary sử dụng nó.</string>
     <string name="accountsAntigravityWarningFaq">Câu hỏi thường gặp của Google cũng nêu giống như điều khoản.</string>
-    <string name="accountsAntigravityWarningRuns">Các thủy thủ làm việc trên các mô hình trong gói của bạn, qua Antigravity trên %1$s và đăng nhập Google của chính bạn.</string>
+    <string name="accountsAntigravityWarningRuns">Các thủy thủ làm việc trên các mô hình Gemini và Claude trong gói của bạn, qua Antigravity trên %1$s và đăng nhập Google của chính bạn.</string>
     <string name="accountsAntigravityWarningSignIn">Chương trình của chính Google thực hiện việc đăng nhập, và Infinitary không bao giờ thấy mật khẩu hay mã thông báo của bạn.</string>
     <string name="accountsAntigravityWarningSuspend">Nếu Google cho rằng một cách sử dụng vi phạm điều khoản, họ có thể tạm ngưng quyền truy cập Antigravity của bạn và bạn có thể khiếu nại. Tài khoản Google của bạn không bị ảnh hưởng.</string>
     <string name="accountsAntigravityWarningTitle">Dùng gói Google AI của bạn</string>

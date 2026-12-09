@@ -22,6 +22,7 @@
 "accountsAntigravityNoOneShot" = "يشغّل Antigravity أفراد الطاقم ونائب القبطان، لا أسئلة التطبيق المنفردة.";
 "accountsAntigravityNoReader" = "لا يستطيع Antigravity تشغيل فرد طاقم يقرأ بيانات من الخارج، لأن أدواته لا يمكن قصرها على القراءة.";
 "accountsAntigravityNoTools" = "لا يستطيع Antigravity على %1$@ الوصول إلى أدوات Infinitary. حدّث Antigravity، ثم ابدأ المهمة من جديد.";
+"accountsAntigravityNotGeminiOrClaude" = "يشغّل Infinitary ‏Antigravity على نماذج Gemini وClaude، و%1$@ ليس منها.";
 "accountsAntigravityNotNow" = "ليس الآن";
 "accountsAntigravityOrchestrator" = "يعمل %1$@ داخل Antigravity فقط، لذا لا يستطيع Infinitary تشغيله.";
 "accountsAntigravitySeatNotIsolated" = "قدّم Antigravity على %1$@ لنائب القبطان أدوات لم يعطه إياها Infinitary، لذلك أوقف Infinitary الدور. حدّث Antigravity ثم حاول مرة أخرى.";
@@ -37,7 +38,7 @@
 "accountsAntigravityTurnLimitUnknown" = "بلا سبب مذكور";
 "accountsAntigravityWarningAllowed" = "تسمح شروط Google للتطبيقات الأخرى بتشغيل Antigravity دون تعديل، مثلًا كوكيل فرعي، وهكذا يستخدمه Infinitary.";
 "accountsAntigravityWarningFaq" = "تقول الأسئلة الشائعة من Google الشيء نفسه الذي تقوله شروطها.";
-"accountsAntigravityWarningRuns" = "يعمل أفراد طاقمك على النماذج في باقتك، عبر Antigravity على %1$@ وتسجيل دخولك إلى Google.";
+"accountsAntigravityWarningRuns" = "يعمل أفراد طاقمك على نماذج Gemini وClaude في باقتك، عبر Antigravity على %1$@ وتسجيل دخولك إلى Google.";
 "accountsAntigravityWarningSignIn" = "يسجّل برنامج Google نفسه دخولك، ولا يرى Infinitary كلمة مرورك أو رموزك أبدًا.";
 "accountsAntigravityWarningSuspend" = "إذا رأت Google أن استخدامًا ما يخالف شروطها، فيمكنها تعليق وصولك إلى Antigravity، ويمكنك الاعتراض. لا يتأثر حسابك على Google.";
 "accountsAntigravityWarningTitle" = "استخدم خطة Google AI الخاصة بك";

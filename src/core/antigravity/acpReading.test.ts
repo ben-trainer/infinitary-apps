@@ -17,9 +17,11 @@ import { AntigravityOffers, antigravityReasoningCapabilities } from "./antigravi
  * Intent: INF-3776's approved plan, its model policy as the captain changed
  * it - an Antigravity crewmate's Activity names the app's own tools as the
  * app names them, however the program prefixes an MCP tool, and the
- * crewmate runs on every model the program offers that Infinitary can run,
- * at the thinking level its care asks for. The Orchestrator pairings stay
- * out because they work only inside Antigravity (INF-9508).
+ * crewmate runs on the Gemini and Claude models the program offers among
+ * the ones Infinitary can run, at the thinking level its care asks for. The
+ * Orchestrator pairings stay out because they work only inside Antigravity
+ * (INF-9508), and any other model a plan names (GPT-OSS) stays out because
+ * no pool of its own bounds it.
  */
 
 const OWN = new Set(["report", "emit_card", "card", "note_progress"]);
@@ -97,7 +99,7 @@ describe("the model a session runs on", () => {
     { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5" },
   ];
 
-  it("keeps every model Infinitary can run from the recorded eight-model offer, Claude included", () => {
+  it("keeps the Gemini and Claude models of the recorded eight-model offer", () => {
     expect(recordedOffer.filter(isRunnableAntigravityModel)).toEqual([
       { id: "gemini-4-neon", name: "Gemini 4 Neon" },
       { id: "gemini-4-carbon", name: "Gemini 4 Carbon" },
@@ -143,6 +145,18 @@ describe("the model a session runs on", () => {
     ).toBe(`${orch.id} works only inside Antigravity, so Infinitary cannot run it.`);
     expect(chooseAntigravityModel({ current: orch.id, offered: [orch] }, undefined)).toBe(
       "Orchestrator (Neon) works only inside Antigravity, so Infinitary cannot run it.",
+    );
+  });
+
+  it("leaves out a model that is neither Gemini nor Claude, and refuses it with words that fit", () => {
+    const gpt = { id: "gpt-oss-120b", name: "GPT-OSS 120B" };
+
+    expect(isRunnableAntigravityModel(gpt)).toBe(false);
+    expect(chooseAntigravityModel({ current: gemini.id, offered: [gemini, gpt] }, undefined)).toBe(
+      gemini,
+    );
+    expect(chooseAntigravityModel({ current: gemini.id, offered: [gemini, gpt] }, gpt.id)).toBe(
+      "Infinitary runs Antigravity on its Gemini and Claude models, and GPT-OSS 120B is not one.",
     );
   });
 

@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "67dd8a20324632ef"
+    "b3ed9962de823f19"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -128,7 +128,7 @@ Antigravity의 자체 Google 로그인이 각 계정을 터미널의 Antigravity
 바꾸려면 다른 계정의 점을 누르거나 그 메뉴에서 **활성화**를 고른 뒤 확인하고, 활성 계정의 사용 한도가 다 찼을 때 뜨는 전환 카드를 클릭해도 돼요.
 기존 Antigravity 계정은 Infinitary가 띄우는 카드에서 한 번 더 로그인할 때까지 터미널의 로그인을 계속 써요.
 Infinitary는 시작할 때, 몇 시간마다, 그리고 설정에서 **지능**을 열 때 메시지를 보내지 않고 활성 요금제에서 쓸 수 있는 모델을 Antigravity에 물어보므로, Google이 활성 요금제에 추가한 모델이 저절로 나타나요. 다른 Antigravity 행은 메뉴에서 **새 모델 확인**을 고를 때 확인해요.
-Antigravity의 Orchestrator 모델은 Antigravity 안에서만 작동해서 제외돼요.
+Antigravity의 Orchestrator 모델은 Antigravity 안에서만 작동해서 제외돼요. 요금제에 있는 모델 중 Gemini나 Claude가 아닌 모델(예: GPT-OSS)도 마찬가지로 제외돼요.
 요금제에서 Claude 모델을 제공하면 Gemini 모델과 함께 목록에 표시되므로 선원이나 일등항해사가 그 모델로 일할 수 있어요.
 기존 행에서 다른 Google 계정을 쓰려면 계정 메뉴에서 **다른 Google 계정으로 로그인**을 고르세요. 이 행의 자체 폴더로 로그인하며 터미널의 Antigravity는 그대로 남아요.
 활성 계정의 사용 한도는 선원이나 일등항해사가 그것으로 일하는 동안 5분마다 읽어요. 다른 Antigravity 계정은 **지능**을 열거나 **새로고침**을 누를 때, 그리고 활성 계정이 소진되었을 때 전환 카드에 여유 있는 계정을 표시할 수 있도록 한 번만 읽어요.

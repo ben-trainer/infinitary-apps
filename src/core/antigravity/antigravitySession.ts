@@ -68,8 +68,9 @@ import { agyCut, agyFieldGuide, agyNotEnabled } from "./toolBudget";
  * Client Protocol over its stdin and stdout), on the person's own Google
  * sign-in, which only the program holds (INF-3776, the captain's approved
  * plan). Infinitary never reads that sign-in, never calls Google itself,
- * names itself as itself and runs every model the program offers that
- * Infinitary can run, its Orchestrator pairings aside.
+ * names itself as itself and runs the Gemini and Claude models the program
+ * offers, a model it cannot run (an Orchestrator pairing, or another model a
+ * plan names) left out.
  *
  * The program runs its own coding tools; the app's tools reach it as a
  * loopback MCP server with a key of its own (`AcpToolServer`). Every
@@ -1433,10 +1434,13 @@ export class AntigravitySession implements ModelSession {
         return;
       case "refusal":
         // The one typed failure the program sends: a spent plan (INF-3776).
+        // The model it refused names the pool the hold takes its reset from
+        // (`spentAllowanceOf`), so Antigravity's two weeks never stand in for
+        // each other.
         this.finish(turn, {
           usage,
           error: ANTIGRAVITY_WORDS.spent,
-          cutOff: { class: "no_headroom" },
+          cutOff: { class: "no_headroom", ...(this.model ? { model: this.model.id } : {}) },
         });
         return;
       default:

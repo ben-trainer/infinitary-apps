@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "67dd8a20324632ef"
+    "b3ed9962de823f19"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -128,7 +128,7 @@ Antigravity 自己的 Google 登入會將每個帳號登入到 Infinitary 內各
 要切換，請按另一個帳號的圓點，或在它的選單中選擇 **設為目前** 並確認；也可以在目前帳號額度用盡時點擊切換卡片。
 既有的 Antigravity 帳號會繼續使用終端機的登入，直到你在 Infinitary 顯示的卡片上再登入一次。
 Infinitary 會在啟動時、每隔幾小時以及你在設定中開啟 **智慧等級** 時詢問 Antigravity 你的使用中方案提供哪些模型，不傳送任何訊息，所以 Google 為使用中方案新增的模型會自動出現；其他 Antigravity 列只會在你從其選單選擇 **檢查新模型** 時檢查。
-Antigravity 的 Orchestrator 模型只能在 Antigravity 內使用，因此不包含在內。
+Antigravity 的 Orchestrator 模型只能在 Antigravity 內使用，因此不包含在內；你方案中列出的其他模型，只要不是 Gemini 或 Claude（例如 GPT-OSS），也同樣不包含在內。
 如果你的方案提供 Claude 模型，它們會與 Gemini 模型一併列出，所以船員或你的大副可以在上面工作。
 要在既有列上使用其他 Google 帳號，請在帳號選單中選擇 **使用其他 Google 帳號登入**；它會登入到該列自己的資料夾，不影響終端機中的 Antigravity。
 船員或大副使用中帳號工作時，它的額度每五分鐘讀取一次；其他 Antigravity 帳號只在你開啟 **智慧等級** 或按下 **重新整理** 時讀取，以及在使用中帳號用盡時讀取一次，以便切換卡片列出仍有餘量的帳號。

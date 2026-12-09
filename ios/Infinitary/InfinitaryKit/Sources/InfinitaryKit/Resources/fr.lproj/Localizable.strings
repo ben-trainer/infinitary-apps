@@ -22,6 +22,7 @@
 "accountsAntigravityNoOneShot" = "Antigravity fait tourner les équipiers et le second, pas les questions ponctuelles de l’app.";
 "accountsAntigravityNoReader" = "Antigravity ne peut pas exécuter un équipier qui lit des données extérieures, car ses outils ne peuvent pas être limités à la lecture.";
 "accountsAntigravityNoTools" = "L’Antigravity de %1$@ ne peut pas atteindre les outils d’Infinitary. Mettez à jour Antigravity, puis relancez la tâche.";
+"accountsAntigravityNotGeminiOrClaude" = "Infinitary n’utilise Antigravity qu’avec des modèles Gemini et Claude, et %1$@ n’en est pas un.";
 "accountsAntigravityNotNow" = "Pas maintenant";
 "accountsAntigravityOrchestrator" = "%1$@ ne fonctionne que dans Antigravity, Infinitary ne peut donc pas l’exécuter.";
 "accountsAntigravitySeatNotIsolated" = "L’Antigravity de %1$@ a proposé à votre second des outils qu’Infinitary ne lui a pas donnés, alors Infinitary a arrêté le tour. Mettez à jour Antigravity, puis réessayez.";
@@ -37,7 +38,7 @@
 "accountsAntigravityTurnLimitUnknown" = "aucune raison donnée";
 "accountsAntigravityWarningAllowed" = "Les conditions de Google autorisent d’autres apps à exécuter Antigravity sans le modifier, par exemple comme sous-agent, et c’est ainsi qu’Infinitary l’utilise.";
 "accountsAntigravityWarningFaq" = "La FAQ de Google dit la même chose que ses conditions.";
-"accountsAntigravityWarningRuns" = "Les équipiers utilisent les modèles de votre forfait, via Antigravity sur %1$@ et votre propre connexion Google.";
+"accountsAntigravityWarningRuns" = "Les équipiers utilisent les modèles Gemini et Claude de votre forfait, via Antigravity sur %1$@ et votre propre connexion Google.";
 "accountsAntigravityWarningSignIn" = "C’est le programme de Google qui vous connecte, et Infinitary ne voit jamais votre mot de passe ni vos jetons.";
 "accountsAntigravityWarningSuspend" = "Si Google estime qu’un usage enfreint ses conditions, il peut suspendre votre accès à Antigravity, et vous pouvez faire appel. Votre compte Google n’est pas concerné.";
 "accountsAntigravityWarningTitle" = "Utiliser votre forfait Google AI";

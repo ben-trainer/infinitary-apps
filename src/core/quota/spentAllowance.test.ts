@@ -41,6 +41,25 @@ function snapshot(windows: QuotaSnapshotView["providers"][number]["windows"]): Q
 
 const credits = { id: "credits", label: "Credits", percentRemaining: 19, resetsAtMs: RESET };
 
+// Antigravity's two pools on one account (docs/antigravity-client.md, "The
+// allowance"): the Gemini week has room while the Claude and GPT week is spent.
+const GEMINI_RESET = NOW + 3_600_000;
+const CLAUDE_RESET = NOW + 7 * 24 * 3_600_000;
+const antigravityReading = (): QuotaSnapshotView => {
+  const base = snapshot([
+    { id: "seven_day", label: "weekly", percentRemaining: 40, resetsAtMs: GEMINI_RESET },
+    { id: "model:claude", label: "weekly (Claude)", percentRemaining: 0, resetsAtMs: CLAUDE_RESET },
+  ]);
+  return {
+    ...base,
+    providers: base.providers.map((entry) => ({
+      ...entry,
+      provider: ANTIGRAVITY_PROVIDER_ID,
+      label: "Antigravity",
+    })),
+  };
+};
+
 describe("spentAllowanceOf", () => {
   it("holds against the window with the least left, with its reset and reading", () => {
     const reading = snapshot([
@@ -74,6 +93,25 @@ describe("spentAllowanceOf", () => {
     expect(spentAllowanceOf(unavailable, "acct_grok", NOW)).toBeUndefined();
     expect(spentAllowanceOf(undefined, "acct_grok", NOW)).toBeUndefined();
   });
+
+  it("holds a refusal that names its model against that model's own pool", () => {
+    const reading = antigravityReading();
+
+    expect(spentAllowanceOf(reading, "acct_grok", NOW, "claude-opus-5-5")).toMatchObject({
+      resetsAt: CLAUDE_RESET,
+      leftPercent: 0,
+      window: { id: "model:claude" },
+    });
+    expect(spentAllowanceOf(reading, "acct_grok", NOW, "gemini-4-neon")).toMatchObject({
+      resetsAt: GEMINI_RESET,
+      leftPercent: 40,
+      window: { id: "seven_day" },
+    });
+    // A refusal that names no model keeps the account's least window.
+    expect(spentAllowanceOf(reading, "acct_grok", NOW)).toMatchObject({
+      window: { id: "model:claude" },
+    });
+  });
 });
 
 describe("heldAgainst", () => {
@@ -100,6 +138,31 @@ describe("heldAgainst", () => {
       ),
     ).toBeUndefined();
     expect(heldAgainst({ class: "refused" }, "xai", reading, "acct_grok", NOW)).toBeUndefined();
+  });
+
+  it("reads the refused model's own pool on Antigravity", () => {
+    const reading = antigravityReading();
+
+    // The least window of the reading is Claude's, so a Gemini refusal can only
+    // take the Gemini week by reading the model's own scope.
+    expect(
+      heldAgainst(
+        { class: "no_headroom", model: "gemini-4-neon" },
+        ANTIGRAVITY_PROVIDER_ID,
+        reading,
+        "acct_grok",
+        NOW,
+      ),
+    ).toMatchObject({ resetsAt: GEMINI_RESET, window: { id: "seven_day" } });
+    expect(
+      heldAgainst(
+        { class: "no_headroom", model: "claude-opus-5-5" },
+        ANTIGRAVITY_PROVIDER_ID,
+        reading,
+        "acct_grok",
+        NOW,
+      ),
+    ).toMatchObject({ resetsAt: CLAUDE_RESET, window: { id: "model:claude" } });
   });
 });
 

@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "67dd8a20324632ef"
+    "b3ed9962de823f19"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -128,7 +128,7 @@ Cuando una computadora tiene dos o más, **Inteligencia** en Configuración las 
 Para cambiar, pulsa el punto de otra cuenta o elige **Hacer activa** en su menú y confirma, o haz clic en la tarjeta de cambio cuando se agote la cuenta activa.
 Las cuentas de Antigravity existentes siguen usando el inicio de sesión de tu terminal hasta que inicies sesión una vez más en la tarjeta que muestra Infinitary.
 Infinitary le pregunta a Antigravity qué modelos ofrece tu plan activo al iniciarse, cada pocas horas y cuando abres **Inteligencia** en Configuración, sin enviar ningún mensaje, así que un modelo que Google añade a tu plan activo aparece por sí solo; las demás filas de Antigravity se comprueban cuando eliges **Buscar nuevos modelos** en su menú.
-Los modelos Orchestrator de Antigravity se omiten porque solo funcionan dentro de Antigravity.
+Los modelos Orchestrator de Antigravity se omiten porque solo funcionan dentro de Antigravity, y también cualquier otro modelo que nombre tu plan y que no sea Gemini o Claude, como GPT-OSS.
 Cuando tu plan ofrece modelos Claude, aparecen junto a los de Gemini, así que un tripulante o tu primer oficial puede trabajar en ellos.
 Para usar otra cuenta de Google en una fila existente, elige **Iniciar sesión con otra cuenta de Google** en el menú de la cuenta; inicia sesión en la carpeta propia de esa fila y deja intacto el Antigravity de tu terminal.
 La asignación de la cuenta activa se lee cada cinco minutos mientras tu tripulación o tu primer oficial trabajan con ella; las demás cuentas de Antigravity solo se leen cuando abres **Inteligencia** o pulsas **Actualizar**, y una vez cuando se agota la cuenta activa para que la tarjeta de cambio pueda ofrecer una con margen.

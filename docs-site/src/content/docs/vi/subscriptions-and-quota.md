@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "67dd8a20324632ef"
+    "b3ed9962de823f19"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -128,7 +128,7 @@ Khi một máy tính có từ hai tài khoản trở lên, **Trí tuệ** trong 
 Để chuyển, nhấn vào chấm của một tài khoản khác hoặc chọn **Đặt làm đang dùng** trong menu của nó rồi xác nhận, hoặc nhấn vào thẻ chuyển tài khoản khi tài khoản đang dùng hết hạn mức.
 Các tài khoản Antigravity hiện có vẫn dùng đăng nhập của terminal cho đến khi bạn đăng nhập lại một lần trên thẻ Infinitary đưa ra.
 Infinitary hỏi Antigravity xem gói đang dùng của bạn có những mô hình nào khi khởi động, vài giờ một lần và khi bạn mở **Trí tuệ** trong Cài đặt, mà không gửi tin nhắn nào, nên một mô hình Google thêm vào gói đang dùng của bạn sẽ tự xuất hiện; các hàng Antigravity khác kiểm tra khi bạn chọn **Kiểm tra mô hình mới** trong menu của chúng.
-Các mô hình Orchestrator của Antigravity không được đưa vào vì chúng chỉ hoạt động bên trong Antigravity.
+Các mô hình Orchestrator của Antigravity không được đưa vào vì chúng chỉ hoạt động bên trong Antigravity, và cả những mô hình khác mà gói của bạn nêu tên nhưng không phải Gemini hay Claude, chẳng hạn GPT-OSS.
 Khi gói của bạn có các mô hình Claude, chúng được liệt kê bên cạnh các mô hình Gemini, nên thủy thủ hoặc thuyền phó của bạn có thể chạy trên đó.
 Để dùng một tài khoản Google khác trên một hàng hiện có, chọn **Đăng nhập bằng tài khoản Google khác** trong menu của tài khoản; tài khoản đó đăng nhập vào thư mục riêng của hàng đó và không động đến Antigravity trong terminal của bạn.
 Hạn mức của tài khoản đang dùng được đọc mỗi năm phút trong lúc thủy thủ đoàn hoặc thuyền phó làm việc trên đó; các tài khoản Antigravity khác chỉ được đọc khi bạn mở **Trí tuệ** hoặc nhấn **Làm mới**, và một lần khi tài khoản đang dùng hết hạn mức để thẻ chuyển tài khoản có thể nêu tên một tài khoản còn hạn mức.

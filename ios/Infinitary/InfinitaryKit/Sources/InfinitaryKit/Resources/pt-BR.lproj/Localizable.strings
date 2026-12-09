@@ -22,6 +22,7 @@
 "accountsAntigravityNoOneShot" = "O Antigravity executa os tripulantes e o imediato, não as perguntas avulsas do app.";
 "accountsAntigravityNoReader" = "O Antigravity não pode executar um tripulante que lê dados de fora, porque as ferramentas dele não podem ficar limitadas à leitura.";
 "accountsAntigravityNoTools" = "O Antigravity em %1$@ não consegue acessar as ferramentas do Infinitary. Atualize o Antigravity e inicie a tarefa de novo.";
+"accountsAntigravityNotGeminiOrClaude" = "O Infinitary usa o Antigravity com modelos Gemini e Claude, e %1$@ não é um deles.";
 "accountsAntigravityNotNow" = "Agora não";
 "accountsAntigravityOrchestrator" = "O %1$@ funciona só dentro do Antigravity, então o Infinitary não pode executá-lo.";
 "accountsAntigravitySeatNotIsolated" = "O Antigravity em %1$@ ofereceu ao seu imediato ferramentas que o Infinitary não deu a ele, então o Infinitary parou o turno. Atualize o Antigravity e tente de novo.";
@@ -37,7 +38,7 @@
 "accountsAntigravityTurnLimitUnknown" = "nenhum motivo informado";
 "accountsAntigravityWarningAllowed" = "Os termos do Google permitem que outros apps executem o Antigravity sem modificações, por exemplo como subagente, que é como o Infinitary o usa.";
 "accountsAntigravityWarningFaq" = "As perguntas frequentes do Google dizem o mesmo que os termos.";
-"accountsAntigravityWarningRuns" = "Os tripulantes usam os modelos do seu plano, pelo Antigravity em %1$@ e com o seu próprio login do Google.";
+"accountsAntigravityWarningRuns" = "Os tripulantes usam os modelos Gemini e Claude do seu plano, pelo Antigravity em %1$@ e com o seu próprio login do Google.";
 "accountsAntigravityWarningSignIn" = "O próprio programa do Google faz o seu login, e o Infinitary nunca vê sua senha nem seus tokens.";
 "accountsAntigravityWarningSuspend" = "Se o Google decidir que um uso viola os termos, pode suspender seu acesso ao Antigravity, e você pode recorrer. Sua conta do Google não é afetada.";
 "accountsAntigravityWarningTitle" = "Use seu plano do Google AI";

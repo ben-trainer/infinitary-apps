@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "67dd8a20324632ef"
+    "b3ed9962de823f19"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -128,7 +128,7 @@ Dès qu’un ordinateur en a deux ou plus, **Intelligence** dans les Réglages l
 Pour changer, appuyez sur le point d’un autre compte ou choisissez **Définir comme actif** dans son menu et confirmez, ou cliquez sur la carte de changement lorsque le compte actif est épuisé.
 Les comptes Antigravity existants continuent d'utiliser la connexion de votre terminal jusqu'à ce que vous vous reconnectiez une fois sur la carte affichée par Infinitary.
 Infinitary demande à Antigravity quels modèles votre forfait actif propose au démarrage, toutes les quelques heures et quand vous ouvrez **Intelligence** dans les Réglages, sans envoyer de message, donc un modèle que Google ajoute à votre forfait actif apparaît tout seul ; les autres lignes Antigravity ne sont vérifiées que lorsque vous choisissez **Rechercher de nouveaux modèles** dans leur menu.
-Les modèles Orchestrator d’Antigravity sont écartés car ils ne fonctionnent que dans Antigravity.
+Les modèles Orchestrator d’Antigravity sont écartés car ils ne fonctionnent que dans Antigravity, tout comme tout autre modèle que votre forfait nomme et qui n’est ni Gemini ni Claude, comme GPT-OSS.
 Si votre forfait propose des modèles Claude, ils sont listés à côté des modèles Gemini, donc un équipier ou votre second peut travailler dessus.
 Pour utiliser un autre compte Google sur une ligne existante, choisissez **Se connecter avec un autre compte Google** dans le menu du compte ; cela se connecte dans le dossier propre à cette ligne et laisse l'Antigravity de votre terminal inchangé.
 L’allocation du compte actif est lue toutes les cinq minutes pendant que votre équipage ou votre second y travaille ; les autres comptes Antigravity ne sont lus que lorsque vous ouvrez **Intelligence** ou appuyez sur **Actualiser**, et une fois lorsque le compte actif est épuisé afin que la carte de changement puisse en proposer un qui a de la marge.

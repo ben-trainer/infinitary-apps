@@ -24,6 +24,7 @@
     <string name="accountsAntigravityNoOneShot">Antigravity führt Crewmitglieder und den ersten Offizier aus, aber nicht die einzelnen Fragen der App.</string>
     <string name="accountsAntigravityNoReader">Antigravity kann kein Crewmitglied ausführen, das Daten von außen liest, weil sich seine Werkzeuge nicht aufs Lesen beschränken lassen.</string>
     <string name="accountsAntigravityNoTools">Antigravity auf %1$s erreicht die Werkzeuge von Infinitary nicht. Aktualisiere Antigravity und starte die Aufgabe dann neu.</string>
+    <string name="accountsAntigravityNotGeminiOrClaude">Infinitary nutzt Antigravity mit Gemini- und Claude-Modellen, und %1$s ist keins davon.</string>
     <string name="accountsAntigravityNotNow">Nicht jetzt</string>
     <string name="accountsAntigravityOrchestrator">%1$s funktioniert nur in Antigravity, daher kann Infinitary es nicht ausführen.</string>
     <string name="accountsAntigravitySeatNotIsolated">Antigravity auf %1$s hat deinem ersten Offizier Werkzeuge angeboten, die Infinitary ihm nicht gegeben hat, deshalb hat Infinitary den Durchgang beendet. Aktualisiere Antigravity und versuche es dann erneut.</string>
@@ -39,7 +40,7 @@
     <string name="accountsAntigravityTurnLimitUnknown">ohne Angabe eines Grundes</string>
     <string name="accountsAntigravityWarningAllowed">Googles Bedingungen erlauben anderen Apps, Antigravity unverändert auszuführen, etwa als Subagent – so nutzt Infinitary es.</string>
     <string name="accountsAntigravityWarningFaq">Googles FAQ sagt dasselbe wie seine Bedingungen.</string>
-    <string name="accountsAntigravityWarningRuns">Crewmitglieder arbeiten mit den Modellen deines Tarifs, über Antigravity auf %1$s und deine eigene Google-Anmeldung.</string>
+    <string name="accountsAntigravityWarningRuns">Crewmitglieder arbeiten mit den Gemini- und Claude-Modellen deines Tarifs, über Antigravity auf %1$s und deine eigene Google-Anmeldung.</string>
     <string name="accountsAntigravityWarningSignIn">Googles eigenes Programm meldet dich an, und Infinitary sieht nie dein Passwort oder deine Tokens.</string>
     <string name="accountsAntigravityWarningSuspend">Wenn Google eine Nutzung als Verstoß gegen seine Bedingungen einstuft, kann es deinen Antigravity-Zugang sperren, und du kannst Einspruch erheben. Dein Google-Konto ist nicht betroffen.</string>
     <string name="accountsAntigravityWarningTitle">Deinen Google-AI-Tarif nutzen</string>

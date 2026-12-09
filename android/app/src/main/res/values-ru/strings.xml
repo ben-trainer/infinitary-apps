@@ -24,6 +24,7 @@
     <string name="accountsAntigravityNoOneShot">Antigravity запускает членов экипажа и старпома, но не разовые вопросы приложения.</string>
     <string name="accountsAntigravityNoReader">Antigravity не может запустить члена экипажа, который читает внешние данные, потому что его инструменты нельзя ограничить только чтением.</string>
     <string name="accountsAntigravityNoTools">Antigravity на %1$s не может обратиться к инструментам Infinitary. Обновите Antigravity, затем снова запустите задачу.</string>
+    <string name="accountsAntigravityNotGeminiOrClaude">Infinitary запускает Antigravity на моделях Gemini и Claude, а модель %1$s к ним не относится.</string>
     <string name="accountsAntigravityNotNow">Не сейчас</string>
     <string name="accountsAntigravityOrchestrator">Модель %1$s работает только внутри Antigravity, поэтому Infinitary не может её запустить.</string>
     <string name="accountsAntigravitySeatNotIsolated">Antigravity на %1$s предложил вашему старпому инструменты, которых Infinitary ему не давал, поэтому Infinitary остановил ход. Обновите Antigravity и попробуйте снова.</string>
@@ -39,7 +40,7 @@
     <string name="accountsAntigravityTurnLimitUnknown">причина не указана</string>
     <string name="accountsAntigravityWarningAllowed">Условия Google разрешают другим приложениям запускать Antigravity без изменений, например как субагента, — именно так его использует Infinitary.</string>
     <string name="accountsAntigravityWarningFaq">В FAQ Google сказано то же, что и в его условиях.</string>
-    <string name="accountsAntigravityWarningRuns">Члены экипажа работают на моделях вашего тарифа через Antigravity на %1$s и ваш собственный вход в Google.</string>
+    <string name="accountsAntigravityWarningRuns">Члены экипажа работают на моделях Gemini и Claude через Antigravity на %1$s и ваш собственный вход в Google.</string>
     <string name="accountsAntigravityWarningSignIn">Вход выполняет собственная программа Google, и Infinitary никогда не видит ваш пароль или токены.</string>
     <string name="accountsAntigravityWarningSuspend">Если Google решит, что какое-то использование нарушает его условия, он может приостановить ваш доступ к Antigravity, а вы сможете это обжаловать. Ваш аккаунт Google при этом не затрагивается.</string>
     <string name="accountsAntigravityWarningTitle">Использование тарифа Google AI</string>

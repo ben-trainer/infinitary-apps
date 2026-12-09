@@ -136,15 +136,25 @@ export function isOrchestratorModel(model: OfferedModel): boolean {
  * program offers except its Orchestrator pairings, which work only inside
  * Antigravity (INF-9508). The captain lifted the Gemini-only rule (INF-3776,
  * kept by INF-7957) so the Claude models the program offers on a plan can
- * run here too.
+ * It runs the Gemini and Claude models the program offers, the two pools a
+ * plan's usage report meters, so the Claude models the program offers on a
+ * plan can run here too (INF-3776's rule, lifted by the captain).
  */
 export function isRunnableAntigravityModel(model: OfferedModel): boolean {
-  return !isOrchestratorModel(model);
+  if (isOrchestratorModel(model)) return false;
+  return /gemini|claude/i.test(`${model.id} ${model.name}`);
 }
 
-/** The refusal words when a session is asked for, or moved to, a model Infinitary cannot run. */
+/**
+ * The refusal words when a session is asked for, or moved to, a model
+ * Infinitary cannot run: an Orchestrator pairing works only inside
+ * Antigravity, and any other model (the group names GPT-OSS) has no week of
+ * its own for the allowance to bound it by.
+ */
 export function antigravityModelRefusal(model: OfferedModel): string {
-  return m.accountsAntigravityOrchestrator({ model: model.name });
+  return isOrchestratorModel(model)
+    ? m.accountsAntigravityOrchestrator({ model: model.name })
+    : m.accountsAntigravityNotGeminiOrClaude({ model: model.name });
 }
 
 /**
@@ -179,7 +189,7 @@ export function chooseAntigravityModel(
   const current = runnable.find((model) => model.id === choice.current);
   if (current) return current;
   if (runnable[0]) return runnable[0];
-  // Every model offered is an Orchestrator: name the first one that cannot run.
+  // Every model offered is one Infinitary cannot run: name the first of them.
   const first = offered[0];
   return first ? antigravityModelRefusal(first) : m.accountsAntigravityNoModel();
 }

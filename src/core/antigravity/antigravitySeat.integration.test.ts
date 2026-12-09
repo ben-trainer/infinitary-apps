@@ -324,7 +324,7 @@ describe("the first mate's seat on Antigravity", () => {
       type: "turn_failed",
       taskId: "firstmate",
       error: ANTIGRAVITY_WORDS.spent,
-      cutOff: { class: "no_headroom" },
+      cutOff: { class: "no_headroom", model: "gemini-3-pro" },
     });
     expect(session.takeUndeliveredSteers()).toEqual(["Stop and say STEERED."]);
   });
@@ -386,7 +386,7 @@ describe("the first mate's seat on Antigravity", () => {
       type: "turn_failed",
       taskId: "firstmate",
       error: ANTIGRAVITY_WORDS.spent,
-      cutOff: { class: "no_headroom" },
+      cutOff: { class: "no_headroom", model: "gemini-3-pro" },
     });
   });
 

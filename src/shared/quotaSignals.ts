@@ -275,9 +275,10 @@ export function boundsNothing(windowId: string): boolean {
  * How one provider's windows bound its scopes, following each vendor's
  * semantics: account-wide windows jointly bound
  * "all_models"; a model- or product-scoped window bounds only its own scope
- * (on top of the account-wide bounds) and never drags the account minimum
- * down; overage/extra-credit windows bound nothing. Every offered provider
- * has a known account-wide bound, so a combined minimum is reported.
+ * (on top of the account-wide bounds, except where `providerScopes`'s
+ * SEPARATE_POOLS skips them) and never drags the account minimum down;
+ * overage/extra-credit windows bound nothing. Every offered provider has a
+ * known account-wide bound, so a combined minimum is reported.
  */
 export function classifyProviderWindows(
   quotaId: string,

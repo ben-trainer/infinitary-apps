@@ -22,6 +22,7 @@
 "accountsAntigravityNoOneShot" = "Antigravity führt Crewmitglieder und den ersten Offizier aus, aber nicht die einzelnen Fragen der App.";
 "accountsAntigravityNoReader" = "Antigravity kann kein Crewmitglied ausführen, das Daten von außen liest, weil sich seine Werkzeuge nicht aufs Lesen beschränken lassen.";
 "accountsAntigravityNoTools" = "Antigravity auf %1$@ erreicht die Werkzeuge von Infinitary nicht. Aktualisiere Antigravity und starte die Aufgabe dann neu.";
+"accountsAntigravityNotGeminiOrClaude" = "Infinitary nutzt Antigravity mit Gemini- und Claude-Modellen, und %1$@ ist keins davon.";
 "accountsAntigravityNotNow" = "Nicht jetzt";
 "accountsAntigravityOrchestrator" = "%1$@ funktioniert nur in Antigravity, daher kann Infinitary es nicht ausführen.";
 "accountsAntigravitySeatNotIsolated" = "Antigravity auf %1$@ hat deinem ersten Offizier Werkzeuge angeboten, die Infinitary ihm nicht gegeben hat, deshalb hat Infinitary den Durchgang beendet. Aktualisiere Antigravity und versuche es dann erneut.";
@@ -37,7 +38,7 @@
 "accountsAntigravityTurnLimitUnknown" = "ohne Angabe eines Grundes";
 "accountsAntigravityWarningAllowed" = "Googles Bedingungen erlauben anderen Apps, Antigravity unverändert auszuführen, etwa als Subagent – so nutzt Infinitary es.";
 "accountsAntigravityWarningFaq" = "Googles FAQ sagt dasselbe wie seine Bedingungen.";
-"accountsAntigravityWarningRuns" = "Crewmitglieder arbeiten mit den Modellen deines Tarifs, über Antigravity auf %1$@ und deine eigene Google-Anmeldung.";
+"accountsAntigravityWarningRuns" = "Crewmitglieder arbeiten mit den Gemini- und Claude-Modellen deines Tarifs, über Antigravity auf %1$@ und deine eigene Google-Anmeldung.";
 "accountsAntigravityWarningSignIn" = "Googles eigenes Programm meldet dich an, und Infinitary sieht nie dein Passwort oder deine Tokens.";
 "accountsAntigravityWarningSuspend" = "Wenn Google eine Nutzung als Verstoß gegen seine Bedingungen einstuft, kann es deinen Antigravity-Zugang sperren, und du kannst Einspruch erheben. Dein Google-Konto ist nicht betroffen.";
 "accountsAntigravityWarningTitle" = "Deinen Google-AI-Tarif nutzen";

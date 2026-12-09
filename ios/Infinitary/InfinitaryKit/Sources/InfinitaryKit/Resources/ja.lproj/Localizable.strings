@@ -22,6 +22,7 @@
 "accountsAntigravityNoOneShot" = "Antigravity は乗組員と一等航海士を動かしますが、アプリの単発の質問は扱いません。";
 "accountsAntigravityNoReader" = "Antigravity では、外部のデータを読む乗組員は動かせません。そのツールを読み取りだけに制限できないためです。";
 "accountsAntigravityNoTools" = "%1$@ の Antigravity が Infinitary のツールにアクセスできません。Antigravity を更新してから、タスクをもう一度開始してください。";
+"accountsAntigravityNotGeminiOrClaude" = "Infinitary は Antigravity を Gemini と Claude のモデルで使います。%1$@ はそのどちらでもありません。";
 "accountsAntigravityNotNow" = "今はしない";
 "accountsAntigravityOrchestrator" = "%1$@ は Antigravity 内でのみ動作するため、Infinitary では実行できません。";
 "accountsAntigravitySeatNotIsolated" = "%1$@ の Antigravity が、Infinitary が渡していないツールを一等航海士に提供したため、Infinitary はこのターンを止めました。Antigravity を更新してから、もう一度お試しください。";
@@ -37,7 +38,7 @@
 "accountsAntigravityTurnLimitUnknown" = "理由なし";
 "accountsAntigravityWarningAllowed" = "Google の規約では、ほかのアプリが Antigravity を改変せずに動かすこと（たとえばサブエージェントとして）が認められています。Infinitary はその方法で使います。";
 "accountsAntigravityWarningFaq" = "Google の FAQ にも、規約と同じことが書かれています。";
-"accountsAntigravityWarningRuns" = "乗組員は、%1$@ の Antigravity とあなた自身の Google ログインを通じて、プランのモデルで作業します。";
+"accountsAntigravityWarningRuns" = "乗組員は、%1$@ の Antigravity とあなた自身の Google ログインを通じて、プランの Gemini と Claude のモデルで作業します。";
 "accountsAntigravityWarningSignIn" = "サインインは Google 自身のプログラムが行い、Infinitary がパスワードやトークンを見ることはありません。";
 "accountsAntigravityWarningSuspend" = "Google が規約違反と判断した場合、Antigravity へのアクセスが停止されることがあり、異議を申し立てられます。Google アカウントには影響しません。";
 "accountsAntigravityWarningTitle" = "Google AI のプランを使う";

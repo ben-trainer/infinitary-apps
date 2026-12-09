@@ -7454,6 +7454,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The Antigravity on ${here} cannot reach Infinitary's tools. Update Antigravity, then start the task again.`;
   }
+  function accountsAntigravityNotGeminiOrClaude(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يشغّل Infinitary ‏Antigravity على نماذج Gemini وClaude، و${model} ليس منها.`;
+      case "de":
+        return `Infinitary nutzt Antigravity mit Gemini- und Claude-Modellen, und ${model} ist keins davon.`;
+      case "es":
+        return `Infinitary usa Antigravity con modelos Gemini y Claude, y ${model} no es uno de ellos.`;
+      case "fr":
+        return `Infinitary n’utilise Antigravity qu’avec des modèles Gemini et Claude, et ${model} n’en est pas un.`;
+      case "ja":
+        return `Infinitary は Antigravity を Gemini と Claude のモデルで使います。${model} はそのどちらでもありません。`;
+      case "ko":
+        return `Infinitary는 Antigravity를 Gemini와 Claude 모델로 써요. ${model}은(는) 그중 하나가 아니에요.`;
+      case "pt-BR":
+        return `O Infinitary usa o Antigravity com modelos Gemini e Claude, e ${model} não é um deles.`;
+      case "ru":
+        return `Infinitary запускает Antigravity на моделях Gemini и Claude, а модель ${model} к ним не относится.`;
+      case "vi":
+        return `Infinitary chạy Antigravity trên các mô hình Gemini và Claude, và ${model} không thuộc nhóm này.`;
+      case "zh-Hans":
+        return `Infinitary 只用 Gemini 和 Claude 模型运行 Antigravity，而 ${model} 不属于这两类。`;
+      case "zh-Hant":
+        return `Infinitary 只用 Gemini 和 Claude 模型執行 Antigravity，而 ${model} 不屬於這兩類。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ŕûñš Åñţîĝŕáṽîţý öñ îţš Ĝéɱîñî áñð Çļáûðé ɱöðéļš, áñð ${model} îš ñöţ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary runs Antigravity on its Gemini and Claude models, and ‬${model}‮ is not one.‬`;
+    }
+    return `Infinitary runs Antigravity on its Gemini and Claude models, and ${model} is not one.`;
+  }
   function accountsAntigravityNotNow() {
     switch (currentLanguage()) {
       case "ar":
@@ -7933,33 +7965,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const here = input2.here;
     switch (currentLanguage()) {
       case "ar":
-        return `يعمل أفراد طاقمك على النماذج في باقتك، عبر Antigravity على ${here} وتسجيل دخولك إلى Google.`;
+        return `يعمل أفراد طاقمك على نماذج Gemini وClaude في باقتك، عبر Antigravity على ${here} وتسجيل دخولك إلى Google.`;
       case "de":
-        return `Crewmitglieder arbeiten mit den Modellen deines Tarifs, über Antigravity auf ${here} und deine eigene Google-Anmeldung.`;
+        return `Crewmitglieder arbeiten mit den Gemini- und Claude-Modellen deines Tarifs, über Antigravity auf ${here} und deine eigene Google-Anmeldung.`;
       case "es":
-        return `Los tripulantes usan los modelos de tu plan, a través de Antigravity en ${here} y tu propio inicio de sesión de Google.`;
+        return `Los tripulantes usan los modelos Gemini y Claude de tu plan, a través de Antigravity en ${here} y tu propio inicio de sesión de Google.`;
       case "fr":
-        return `Les équipiers utilisent les modèles de votre forfait, via Antigravity sur ${here} et votre propre connexion Google.`;
+        return `Les équipiers utilisent les modèles Gemini et Claude de votre forfait, via Antigravity sur ${here} et votre propre connexion Google.`;
       case "ja":
-        return `乗組員は、${here} の Antigravity とあなた自身の Google ログインを通じて、プランのモデルで作業します。`;
+        return `乗組員は、${here} の Antigravity とあなた自身の Google ログインを通じて、プランの Gemini と Claude のモデルで作業します。`;
       case "ko":
-        return `선원은 ${here}의 Antigravity와 본인의 Google 로그인을 통해 요금제의 모델로 일해요.`;
+        return `선원은 ${here}의 Antigravity와 본인의 Google 로그인을 통해 요금제의 Gemini와 Claude 모델로 일해요.`;
       case "pt-BR":
-        return `Os tripulantes usam os modelos do seu plano, pelo Antigravity em ${here} e com o seu próprio login do Google.`;
+        return `Os tripulantes usam os modelos Gemini e Claude do seu plano, pelo Antigravity em ${here} e com o seu próprio login do Google.`;
       case "ru":
-        return `Члены экипажа работают на моделях вашего тарифа через Antigravity на ${here} и ваш собственный вход в Google.`;
+        return `Члены экипажа работают на моделях Gemini и Claude через Antigravity на ${here} и ваш собственный вход в Google.`;
       case "vi":
-        return `Các thủy thủ làm việc trên các mô hình trong gói của bạn, qua Antigravity trên ${here} và đăng nhập Google của chính bạn.`;
+        return `Các thủy thủ làm việc trên các mô hình Gemini và Claude trong gói của bạn, qua Antigravity trên ${here} và đăng nhập Google của chính bạn.`;
       case "zh-Hans":
-        return `船员通过 ${here} 上的 Antigravity 和你自己的 Google 登录，使用你套餐中的模型。`;
+        return `船员通过 ${here} 上的 Antigravity 和你自己的 Google 登录，使用你套餐中的 Gemini 和 Claude 模型。`;
       case "zh-Hant":
-        return `船員透過 ${here} 上的 Antigravity 和你自己的 Google 登入，使用你方案中的模型。`;
+        return `船員透過 ${here} 上的 Antigravity 和你自己的 Google 登入，使用你方案中的 Gemini 和 Claude 模型。`;
       case "en-XA":
-        return `[Çŕéŵɱáţéš ŕûñ öñ ţĥé ɱöðéļš îñ ýöûŕ þļáñ, ţĥŕöûĝĥ Åñţîĝŕáṽîţý öñ ${here} áñð ýöûŕ öŵñ Ĝööĝļé šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çŕéŵɱáţéš ŕûñ öñ ţĥé Ĝéɱîñî áñð Çļáûðé ɱöðéļš îñ ýöûŕ þļáñ, ţĥŕöûĝĥ Åñţîĝŕáṽîţý öñ ${here} áñð ýöûŕ öŵñ Ĝööĝļé šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Crewmates run on the models in your plan, through Antigravity on ‬${here}‮ and your own Google sign-in.‬`;
+        return `‮Crewmates run on the Gemini and Claude models in your plan, through Antigravity on ‬${here}‮ and your own Google sign-in.‬`;
     }
-    return `Crewmates run on the models in your plan, through Antigravity on ${here} and your own Google sign-in.`;
+    return `Crewmates run on the Gemini and Claude models in your plan, through Antigravity on ${here} and your own Google sign-in.`;
   }
   function accountsAntigravityWarningSignIn() {
     switch (currentLanguage()) {
@@ -185840,6 +185872,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsAntigravityNoOneShot,
     accountsAntigravityNoReader,
     accountsAntigravityNoTools,
+    accountsAntigravityNotGeminiOrClaude,
     accountsAntigravityNotNow,
     accountsAntigravityOrchestrator,
     accountsAntigravitySeatNotIsolated,
@@ -191148,6 +191181,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsAntigravityNoOneShot": [],
     "accountsAntigravityNoReader": [],
     "accountsAntigravityNoTools": ["here"],
+    "accountsAntigravityNotGeminiOrClaude": ["model"],
     "accountsAntigravityNotNow": [],
     "accountsAntigravityOrchestrator": ["model"],
     "accountsAntigravitySeatNotIsolated": ["here"],

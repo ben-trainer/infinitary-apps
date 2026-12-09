@@ -83,7 +83,7 @@ Once a computer has two or more, **Intelligence** in Settings draws them as one 
 To switch, press another account's dot or choose **Make active** in its menu and confirm, or click the switch card when the active account runs out.
 Existing Antigravity accounts keep using your terminal's sign-in until you sign in once more on the card Infinitary raises.
 Infinitary asks Antigravity which models your active plan offers when it starts, every few hours and when you open **Intelligence** in Settings, without sending a message, so a model Google adds to your active plan shows up on its own; other Antigravity rows check when you choose **Check for new models** in their menu.
-Antigravity's Orchestrator models are left out because they work only inside Antigravity.
+Antigravity's Orchestrator models are left out because they work only inside Antigravity, and so is any other model your plan names that is not a Gemini or Claude model, such as GPT-OSS.
 When your plan offers Claude models, they are listed beside the Gemini ones, so a crewmate or your first mate can run on them.
 To use another Google account on an existing row, choose **Sign in with another Google account** in the account's menu; it signs into that row's own folder and leaves your terminal's Antigravity untouched.
 The active account's allowance is read every five minutes while your crew or first mate works on it; other Antigravity accounts are read only when you open **Intelligence** or press **Refresh**, and once when the active account runs out so the switch card can name one with room.

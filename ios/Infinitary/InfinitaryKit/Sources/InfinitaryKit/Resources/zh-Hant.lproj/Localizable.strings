@@ -22,6 +22,7 @@
 "accountsAntigravityNoOneShot" = "Antigravity 執行船員和大副，不執行 App 的單次提問。";
 "accountsAntigravityNoReader" = "Antigravity 無法執行讀取外部資料的船員，因為它的工具無法限制為唯讀。";
 "accountsAntigravityNoTools" = "%1$@ 上的 Antigravity 無法存取 Infinitary 的工具。請更新 Antigravity，然後重新開始任務。";
+"accountsAntigravityNotGeminiOrClaude" = "Infinitary 只用 Gemini 和 Claude 模型執行 Antigravity，而 %1$@ 不屬於這兩類。";
 "accountsAntigravityNotNow" = "暫不";
 "accountsAntigravityOrchestrator" = "%1$@ 只能在 Antigravity 內使用，因此 Infinitary 無法執行它。";
 "accountsAntigravitySeatNotIsolated" = "%1$@ 上的 Antigravity 向你的大副提供了 Infinitary 沒有給它的工具，所以 Infinitary 停止了這一輪。請更新 Antigravity，然後再試一次。";
@@ -37,7 +38,7 @@
 "accountsAntigravityTurnLimitUnknown" = "未提供原因";
 "accountsAntigravityWarningAllowed" = "Google 的條款允許其他 App 原樣執行 Antigravity，例如作為子代理，Infinitary 就是這樣使用它。";
 "accountsAntigravityWarningFaq" = "Google 的常見問題與其條款說法一致。";
-"accountsAntigravityWarningRuns" = "船員透過 %1$@ 上的 Antigravity 和你自己的 Google 登入，使用你方案中的模型。";
+"accountsAntigravityWarningRuns" = "船員透過 %1$@ 上的 Antigravity 和你自己的 Google 登入，使用你方案中的 Gemini 和 Claude 模型。";
 "accountsAntigravityWarningSignIn" = "由 Google 自己的程式為你登入，Infinitary 永遠看不到你的密碼或權杖。";
 "accountsAntigravityWarningSuspend" = "如果 Google 認定某種使用違反其條款，可能會暫停你的 Antigravity 存取權，你可以提出申訴。你的 Google 帳戶不受影響。";
 "accountsAntigravityWarningTitle" = "使用你的 Google AI 方案";

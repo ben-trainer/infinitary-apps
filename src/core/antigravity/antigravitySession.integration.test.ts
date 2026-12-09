@@ -595,7 +595,7 @@ describe("an Antigravity crewmate", () => {
       type: "turn_failed",
       taskId: "task-1",
       error: ANTIGRAVITY_WORDS.spent,
-      cutOff: { class: "no_headroom" },
+      cutOff: { class: "no_headroom", model: "gemini-3-pro" },
     });
     expect(run.events.at(-1)).toEqual({ type: "turn_closed" });
   });

@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "67dd8a20324632ef"
+    "b3ed9962de823f19"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -128,7 +128,7 @@ Antigravity 独自の Google サインインが各アカウントを Infinitary 
 切り替えるには、別のアカウントの点を押すか、そのメニューで **アクティブにする** を選んで確認します。アクティブなアカウントの利用枠が尽きたときに表示される切り替えカードをクリックしても切り替えられます。
 既存の Antigravity アカウントは、Infinitary が表示するカードでもう一度サインインするまで、引き続きターミナルのサインインを使います。
 Infinitary は起動時、数時間ごと、そして設定の **インテリジェンス** を開いたときに、アクティブなプランで使えるモデルをメッセージを送らずに Antigravity に尋ねます。そのため、Google がアクティブなプランに追加したモデルは自動で表示されます。ほかの Antigravity の行は、メニューから **新しいモデルを確認** を選んだときに確認します。
-Antigravity の Orchestrator モデルは Antigravity 内でのみ動作するため、対象外です。
+Antigravity の Orchestrator モデルは Antigravity 内でのみ動作するため対象外です。プランで提供されるモデルのうち、Gemini と Claude 以外のもの（GPT-OSS など）も同様に対象外です。
 プランで Claude モデルが提供される場合は、Gemini モデルと並んで一覧に表示され、乗組員や一等航海士がそれで作業できます。
 既存の行で別の Google アカウントを使うには、アカウントメニューで **別の Google アカウントでサインイン** を選びます。その行の専用フォルダにサインインし、ターミナルの Antigravity はそのまま残ります。
 アクティブなアカウントの利用枠は、乗組員や一等航海士がそれで作業しているあいだ 5 分ごとに確認されます。ほかの Antigravity アカウントは、**インテリジェンス** を開くか **更新** を押したとき、およびアクティブなアカウントの利用枠が尽きたときに一度だけ確認され、切り替えカードに余裕のあるアカウントを示せるようにします。

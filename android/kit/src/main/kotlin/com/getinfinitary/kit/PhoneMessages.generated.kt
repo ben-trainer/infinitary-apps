@@ -27,6 +27,7 @@ object PhoneMessages {
     fun `accountsAntigravityNoOneShot`(): String = PhoneWords.format("accountsAntigravityNoOneShot", listOf())
     fun `accountsAntigravityNoReader`(): String = PhoneWords.format("accountsAntigravityNoReader", listOf())
     fun `accountsAntigravityNoTools`(`here`: String): String = PhoneWords.format("accountsAntigravityNoTools", listOf(`here`))
+    fun `accountsAntigravityNotGeminiOrClaude`(`model`: String): String = PhoneWords.format("accountsAntigravityNotGeminiOrClaude", listOf(`model`))
     fun `accountsAntigravityNotNow`(): String = PhoneWords.format("accountsAntigravityNotNow", listOf())
     fun `accountsAntigravityOrchestrator`(`model`: String): String = PhoneWords.format("accountsAntigravityOrchestrator", listOf(`model`))
     fun `accountsAntigravitySeatNotIsolated`(`here`: String): String = PhoneWords.format("accountsAntigravitySeatNotIsolated", listOf(`here`))

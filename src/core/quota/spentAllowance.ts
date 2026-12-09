@@ -1,8 +1,9 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CutOff } from "@shared/authFailure";
-import type { QuotaSnapshotView, QuotaWindowView } from "@shared/quota";
-import { boundsNothing, classifyProviderWindows } from "@shared/quotaSignals";
+import type { QuotaProviderView, QuotaSnapshotView, QuotaWindowView } from "@shared/quota";
+import { boundsNothing, classifyProviderWindows, providerScopes } from "@shared/quotaSignals";
 import type { HoldSeen } from "../pi/accountVault";
+import { scopeAppliesToModel } from "./catalog";
 
 /**
  * What a provider's refusal of a spent allowance (xAI's 402, which names no
@@ -21,11 +22,17 @@ export function spentAllowanceOf(
   snapshot: QuotaSnapshotView | null | undefined,
   accountId: string,
   now: number,
+  model?: string,
 ): SpentAllowance | undefined {
   const view = snapshot?.providers.find((entry) => entry.accountId === accountId);
-  if (!view || view.status !== "ok") return undefined;
+  if (view?.status !== "ok") return undefined;
+  // A refusal that names its model is held against that model's own windows: on
+  // a provider whose groups are separate pools (Antigravity) the other pool's
+  // week must never set the hold's reset.
+  const own = model === undefined ? undefined : windowsForModel(view, model, now);
   let limiting: QuotaWindowView | undefined;
   for (const window of view.windows) {
+    if (own && !own.has(window.id)) continue;
     if (window.percentRemaining === undefined) continue;
     if (!limiting || window.percentRemaining < (limiting.percentRemaining ?? 100)) {
       limiting = window;
@@ -39,6 +46,25 @@ export function spentAllowanceOf(
     resetsAt: limiting.resetsAtMs,
     leftPercent: limiting.percentRemaining ?? 0,
   };
+}
+
+/**
+ * The windows that bound one model on an account, when a scope names it
+ * (Antigravity's Claude and GPT week): undefined when none does, so the
+ * account's whole reading decides as before.
+ */
+function windowsForModel(
+  view: QuotaProviderView,
+  model: string,
+  now: number,
+): ReadonlySet<string> | undefined {
+  const scopes = providerScopes(view, now);
+  const scope =
+    scopes.scopes.find(
+      (candidate) =>
+        candidate.scope.startsWith("model:") && scopeAppliesToModel(candidate.scope, model),
+    ) ?? scopes.allModels;
+  return scope ? new Set(scope.boundedBy) : undefined;
 }
 
 /**
@@ -96,7 +122,7 @@ export function heldAgainst(
 ): SpentAllowance | undefined {
   if (cutOff.class !== "no_headroom" || cutOff.resetsAt !== undefined) return undefined;
   if (providerId !== "xai" && providerId !== ANTIGRAVITY_PROVIDER_ID) return undefined;
-  return spentAllowanceOf(snapshot, accountId, now);
+  return spentAllowanceOf(snapshot, accountId, now, cutOff.model);
 }
 
 /**

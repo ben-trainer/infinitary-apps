@@ -24,6 +24,7 @@
     <string name="accountsAntigravityNoOneShot">Antigravity runs crewmates and the first mate, not the app\'s one-off questions.</string>
     <string name="accountsAntigravityNoReader">Antigravity cannot run a crewmate that reads outside data, because its tools cannot be limited to reading.</string>
     <string name="accountsAntigravityNoTools">The Antigravity on %1$s cannot reach Infinitary\'s tools. Update Antigravity, then start the task again.</string>
+    <string name="accountsAntigravityNotGeminiOrClaude">Infinitary runs Antigravity on its Gemini and Claude models, and %1$s is not one.</string>
     <string name="accountsAntigravityNotNow">Not now</string>
     <string name="accountsAntigravityOrchestrator">%1$s works only inside Antigravity, so Infinitary cannot run it.</string>
     <string name="accountsAntigravitySeatNotIsolated">The Antigravity on %1$s offered your first mate tools Infinitary did not give it, so Infinitary stopped the turn. Update Antigravity, then try again.</string>
@@ -39,7 +40,7 @@
     <string name="accountsAntigravityTurnLimitUnknown">no reason given</string>
     <string name="accountsAntigravityWarningAllowed">Google\'s terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Infinitary uses it.</string>
     <string name="accountsAntigravityWarningFaq">Google\'s FAQ says the same as its terms.</string>
-    <string name="accountsAntigravityWarningRuns">Crewmates run on the models in your plan, through Antigravity on %1$s and your own Google sign-in.</string>
+    <string name="accountsAntigravityWarningRuns">Crewmates run on the Gemini and Claude models in your plan, through Antigravity on %1$s and your own Google sign-in.</string>
     <string name="accountsAntigravityWarningSignIn">Google\'s own program signs you in, and Infinitary never sees your password or tokens.</string>
     <string name="accountsAntigravityWarningSuspend">If Google decides a use breaks its terms, it can suspend your Antigravity access, and you can appeal. Your Google account is not affected.</string>
     <string name="accountsAntigravityWarningTitle">Use your Google AI plan</string>
