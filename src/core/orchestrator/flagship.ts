@@ -402,7 +402,13 @@ export class Flagship {
     // allowance, and so does one the captain tried past its reading; only
     // the provider's own refusal (the cut-off above) stops either.
     if (vault.goesByAnswers?.(accountId)) return undefined;
-    const effective = effectiveFromProvider(this.snapshotRow(accountId), Date.now());
+    // The seat reads its own model's allowance: on a provider whose groups are
+    // separate pools (Antigravity) another pool's spent week does not pause it.
+    const effective = effectiveFromProvider(
+      this.snapshotRow(accountId),
+      Date.now(),
+      model && model.provider === account.providerId ? model.id : undefined,
+    );
     return allowanceSpent(effective) ? { class: "no_headroom" } : undefined;
   }
 

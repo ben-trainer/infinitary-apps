@@ -52,12 +52,20 @@ function vaultOf(accounts: FakeAccount[]): FlagshipVaultView & { runtimes: strin
   };
 }
 
-function settingsOf(initial: string | null = null) {
+function settingsOf(
+  initial: string | null = null,
+  firstmateModel: { provider: string; id: string } | null = null,
+) {
   let value = initial;
+  let model = firstmateModel;
   return {
     getFirstmateAccount: () => value,
     setFirstmateAccount: (accountId: string | null) => {
       value = accountId;
+    },
+    getFirstmateModel: () => model,
+    setFirstmateModel: (next: { provider: string; id: string } | null) => {
+      model = next;
     },
   };
 }
@@ -397,6 +405,51 @@ describe("a paused seat's class, words and ledger (W1 S9)", () => {
     });
     return { flagship, ledger };
   }
+
+  // The captain's answer on the Antigravity review: each pool gates its own
+  // models, so a spent Gemini week does not pause a seat on a Claude model.
+  it("reads the seat's own model's pool, so Antigravity's two weeks gate apart", () => {
+    const now = Date.now();
+    const pools = (): QuotaSnapshotView => ({
+      generatedAt: new Date(now).toISOString(),
+      fetchedAt: now,
+      providers: [
+        {
+          provider: "google-antigravity",
+          label: "Antigravity",
+          accountId: "acct",
+          status: "ok",
+          stale: false,
+          windows: [
+            { id: "seven_day", label: "weekly", percentRemaining: 0, resetsAtMs: now + 3_600_000 },
+            {
+              id: "model:claude",
+              label: "weekly (Claude)",
+              percentRemaining: 100,
+              resetsAtMs: now + 7 * 86_400_000,
+            },
+          ],
+        },
+      ],
+    });
+    const over = (model: { provider: string; id: string }) =>
+      new Flagship({
+        vault: {
+          ...vaultOf([account({ providerId: "google-antigravity", via: "antigravity-folder" })]),
+          pinnedAccount: () => "acct",
+        },
+        settings: settingsOf("acct", model),
+        quota: { latest: pools },
+        baseRuntime,
+      });
+
+    expect(
+      over({ provider: "google-antigravity", id: "claude-opus-5-5" }).pause("acct"),
+    ).toBeUndefined();
+    expect(over({ provider: "google-antigravity", id: "gemini-4-neon" }).pause("acct")).toEqual({
+      class: "no_headroom",
+    });
+  });
 
   it("reads each class from typed facts, never from words", () => {
     expect(over(account({}), 40).flagship.pause("acct")).toBeUndefined();
