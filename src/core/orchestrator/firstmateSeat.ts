@@ -1075,7 +1075,10 @@ export class FirstmateSeat {
   ): { providerId: string; providerName: string } | undefined {
     const flagship = this.options.flagship;
     if (!flagship) return undefined;
-    const current = this.options.settings.getFirstmateModel();
+    // A hold is weighed against the model the seat answers on, so a held
+    // fallback model offers another of the fallback's provider, not the
+    // main pick's; a local seat keeps the main pick it read before.
+    const current = this.seatModel() ?? this.options.settings.getFirstmateModel();
     if (pause.model && current) {
       const to = otherModelFor(this.options, current, (model) =>
         flagship.modelHeld(accountId, model.id),

@@ -187,6 +187,57 @@ describe("the first mate's saved fallback (docs/architecture.md §16.8)", () => 
     expect(t.settings.getFirstmateFallbackModel()).toEqual(FALLBACK);
   });
 
+  it("offers another model of the fallback's own provider when that model is held", async () => {
+    // INA-11's finding at df95d8bc: a hold is weighed against the model the
+    // seat answers on, so the pause card's move names the fallback's
+    // provider, never the main pick's.
+    const MAIN_ALT = { provider: "openai-codex", id: "gpt-5.5-mini" };
+    const FALLBACK_ALT = { provider: "xai", id: "grok-4-mini" };
+    const t = setupWithFlagship({
+      accounts: [
+        {
+          id: "acct_codex",
+          providerId: "openai-codex",
+          label: "Personal",
+          enabled: true,
+          connected: true,
+        },
+        { id: "acct_grok", providerId: "xai", label: "Grok", enabled: true, connected: true },
+      ],
+      availableModels: [MAIN, MAIN_ALT, FALLBACK, FALLBACK_ALT],
+    });
+    t.setHeadroom("acct_codex", 60);
+    t.setHeadroom("acct_grok", 80);
+    t.settings.setFirstmateModel(MAIN);
+    t.settings.setFirstmateFallbackModel(FALLBACK);
+    await attachOnMain(t);
+    t.setHeadroom("acct_codex", 0);
+    await queuedWake(t);
+    await tick();
+    expect(t.agent.boundAccount()).toBe("acct_grok");
+    const fallbackSeat = t.sessions[1] as FakeSession;
+    fallbackSeat.emitTurnEnd("Done.");
+    fallbackSeat.resolveNextPrompt();
+    await tick();
+
+    // The fallback's own model is now held alone on its account.
+    t.holdModel("acct_grok", FALLBACK.id);
+    expect(t.flagship.pause("acct_grok", FALLBACK)).toMatchObject({ class: "no_headroom" });
+    await t.agent.converse("are you there");
+    await tick();
+
+    expect(t.agent.boundAccount()).toBe("acct_grok");
+    const move = t
+      .cards()
+      .flatMap((card) => card.actions ?? [])
+      .find((action) => action.id === "move-flagship");
+    expect(move?.effect).toMatchObject({
+      kind: "host",
+      op: "move-flagship",
+      arg: `${FALLBACK_ALT.provider}/${FALLBACK_ALT.id}`,
+    });
+  });
+
   it("returns to the main model when the captain clears the saved fallback", async () => {
     const t = seatOnMain();
     await attachOnMain(t);
