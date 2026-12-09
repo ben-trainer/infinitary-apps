@@ -132,13 +132,13 @@ export function isOrchestratorModel(model: OfferedModel): boolean {
 }
 
 /**
- * The models Infinitary runs from an Antigravity sign-in: every model the
- * program offers except its Orchestrator pairings, which work only inside
- * Antigravity (INF-9508). The captain lifted the Gemini-only rule (INF-3776,
- * kept by INF-7957) so the Claude models the program offers on a plan can
- * It runs the Gemini and Claude models the program offers, the two pools a
- * plan's usage report meters, so the Claude models the program offers on a
- * plan can run here too (INF-3776's rule, lifted by the captain).
+ * The models Infinitary runs from an Antigravity sign-in: the Gemini and
+ * Claude models a plan offers, the two pools its usage report meters. An
+ * Orchestrator pairing works only inside Antigravity (INF-9508), and any
+ * other model a plan names (the group names GPT-OSS) has no week of its own
+ * for an allowance to bound it by. The captain lifted the Gemini-only rule
+ * (INF-3776, kept by INF-7957) so the Claude models a plan offers run here
+ * too.
  */
 export function isRunnableAntigravityModel(model: OfferedModel): boolean {
   if (isOrchestratorModel(model)) return false;

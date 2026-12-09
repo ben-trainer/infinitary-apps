@@ -1,7 +1,12 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CutOff } from "@shared/authFailure";
 import type { QuotaProviderView, QuotaSnapshotView, QuotaWindowView } from "@shared/quota";
-import { boundsNothing, classifyProviderWindows, providerScopes } from "@shared/quotaSignals";
+import {
+  boundsNothing,
+  classifyProviderWindows,
+  providerScopes,
+  SEPARATE_POOLS,
+} from "@shared/quotaSignals";
 import type { HoldSeen } from "../pi/accountVault";
 import { scopeAppliesToModel } from "./catalog";
 
@@ -140,8 +145,13 @@ export function spentAllowanceHold(
   spent: SpentAllowance | undefined,
   sensedLeft: number | undefined,
   sensedRoom?: SensedRoom,
+  providerId?: string,
 ): { cutOff: CutOff; seen?: HoldSeen } {
-  if (cutOff.model) {
+  // On a provider whose groups are separate pools, a model's own window is the
+  // pool that refused it, so the hold stays on that model (`docs/quota.md`, "a
+  // hold on one model, that model's"); elsewhere a model that names its credits
+  // holds that model only while the plan's account-wide allowance has room.
+  if (cutOff.model && !SEPARATE_POOLS.has(providerId ?? "")) {
     // A refusal that names one model's credits holds that model only while
     // the sensor reads room in the plan's account-wide allowance; otherwise
     // the plan is spent too, and the account is held as any spent allowance.
@@ -199,12 +209,14 @@ export function recordCutOff(
   cutOff: CutOff,
   now: number,
 ): void {
-  const spent = heldAgainst(cutOff, seams.providerOf(accountId), seams.latest(), accountId, now);
+  const providerId = seams.providerOf(accountId);
+  const spent = heldAgainst(cutOff, providerId, seams.latest(), accountId, now);
   const held = spentAllowanceHold(
     cutOff,
     spent,
     seams.sensedLeft(accountId),
     seams.sensedRoom?.(accountId),
+    providerId,
   );
   seams.hold(accountId, held.cutOff, held.seen);
   if (spent && seams.holding(accountId)) {

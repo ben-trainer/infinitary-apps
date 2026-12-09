@@ -346,7 +346,7 @@ export type ProviderScopeView = {
  * group and a Claude and GPT group, each with its own week
  * (`src/core/antigravity/usageReport.ts`).
  */
-const SEPARATE_POOLS: ReadonlySet<string> = new Set(["google-antigravity"]);
+export const SEPARATE_POOLS: ReadonlySet<string> = new Set(["google-antigravity"]);
 
 /**
  * All scope signals for one account row. A stale row deliberately reports

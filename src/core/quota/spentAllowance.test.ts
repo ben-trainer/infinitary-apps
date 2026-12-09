@@ -304,6 +304,33 @@ describe("recordCutOff", () => {
     expect(calls).toEqual([["hold", "acct_claude", refusal, { creditsLeft: 0 }]]);
   });
 
+  // The captain's separate-pools answer: Antigravity's two pools take their own
+  // resets, so a held refusal names the model whose pool refused it.
+  it("holds an Antigravity refusal on the refused model's own pool", () => {
+    const reading = antigravityReading();
+    const claude = seams(ANTIGRAVITY_PROVIDER_ID, reading);
+    recordCutOff(claude.seam, "acct_grok", { class: "no_headroom", model: "claude-opus-5-5" }, NOW);
+    expect(claude.calls).toEqual([
+      [
+        "hold",
+        "acct_grok",
+        { class: "no_headroom", model: "claude-opus-5-5", resetsAt: CLAUDE_RESET },
+        { leftPercent: 0 },
+      ],
+      ["refuse", "acct_grok", { windowId: "model:claude", resetsAt: CLAUDE_RESET, at: NOW }],
+      ["refresh"],
+    ]);
+
+    const gemini = seams(ANTIGRAVITY_PROVIDER_ID, reading);
+    recordCutOff(gemini.seam, "acct_grok", { class: "no_headroom", model: "gemini-4-neon" }, NOW);
+    expect(gemini.calls[0]).toEqual([
+      "hold",
+      "acct_grok",
+      { class: "no_headroom", model: "gemini-4-neon", resetsAt: GEMINI_RESET },
+      { leftPercent: 40 },
+    ]);
+  });
+
   it("passes another provider's cut-off through as it was", () => {
     const { seam, calls } = seams("anthropic-claude", snapshot([credits]));
     recordCutOff(seam, "acct_grok", { class: "no_headroom", resetsAt: RESET }, NOW);

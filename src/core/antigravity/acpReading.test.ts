@@ -160,7 +160,7 @@ describe("the model a session runs on", () => {
     );
   });
 
-  it("drops only Orchestrator models when narrowing a paired work computer's Antigravity list", () => {
+  it("drops the models it cannot run when narrowing a paired work computer's Antigravity list", () => {
     const signIns: ComputerSignIns = {
       providers: [],
       quota: null,
@@ -179,11 +179,14 @@ describe("the model a session runs on", () => {
       served: [
         {
           accountId: "acct-remote-agy",
-          models: recordedOffer.map((model) => ({
-            provider: ANTIGRAVITY_PROVIDER_ID,
-            id: model.id,
-            name: model.name,
-          })),
+          models: [
+            ...recordedOffer.map((model) => ({
+              provider: ANTIGRAVITY_PROVIDER_ID,
+              id: model.id,
+              name: model.name,
+            })),
+            { provider: ANTIGRAVITY_PROVIDER_ID, id: "gpt-oss-120b", name: "GPT-OSS 120B" },
+          ],
         },
       ],
     };
