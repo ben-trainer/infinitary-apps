@@ -36,6 +36,7 @@ import { CaptainOverrides } from "./captainOverrides";
 import { CardActions } from "./cardActions";
 import { FIRSTMATE_CARD_PREFIX, type OwnCardWrite } from "./cardEmit";
 import { CardService } from "./cardService";
+import { CardUndo } from "./cardUndo";
 import { CostLimits } from "./costLimits";
 import { CrewBrief } from "./crewBrief";
 import type { CrewCore } from "./crewCore";
@@ -169,6 +170,8 @@ export class CrewSupervisor {
   readonly watch: CrewWatch;
   /** The captain's card actions: a button's effect, a reply under a card and a read's close. */
   readonly cardActions: CardActions;
+  /** Taking back the card the captain just answered (Ctrl+Z; docs/card-threads.md). */
+  readonly undo: CardUndo;
   /** The host's own operations: a card's host operation, the record's and board's buttons and their doors. */
   readonly hostOps: HostOps;
   /** The crew's facts: crew status, the crew counts and the lane facts. */
@@ -448,6 +451,31 @@ export class CrewSupervisor {
         );
         queueMicrotask(() => this.hooks.pokeInbox?.());
       },
+    });
+    // Taking back a just-answered card: typed facts only, and one owner for
+    // every window (the captain's Ctrl+Z; docs/card-threads.md).
+    this.undo = new CardUndo({
+      now: this.now,
+      cards: this.cards,
+      cardStore: options.cardStore,
+      tasks: options.tasks,
+      drafts: {
+        seed: (cardId, lifecycle, draft) => options.seedCardDraft?.(cardId, lifecycle, draft),
+      },
+      inbox: options.inbox,
+      liveTurn: (taskId) => this.sessions.conversationBusy(taskId),
+      interrupt: (taskId) =>
+        this.sessions.interruptCrewmate(taskId, "interrupt", {
+          actor: "captain",
+          via: "shell",
+          decision: null,
+        }),
+      cancel: (taskId) =>
+        this.sessions.interruptCrewmate(taskId, "cancel", {
+          actor: "captain",
+          via: "shell",
+          decision: null,
+        }),
     });
     this.askEnding = askEndingOf(
       options.tasks,
@@ -1180,7 +1208,7 @@ export class CrewSupervisor {
     taskId: string,
     wake: TypedWake,
     origin: ServedWakeOrigin,
-  ): number | null | void {
+  ): number | null | undefined {
     return this.hooks.notifyOp(wake, origin, taskId);
   }
 

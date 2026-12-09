@@ -407,6 +407,11 @@ const REFUSALS: Readonly<
   "cards.decline": (s, facts) =>
     cardRefusal(s) ?? (facts.declineReady ? null : m.refuseThisCardHasNoWayToSay()),
   "cards.maximize": cardRefusal,
+  // Whether there is a card to take back is the core's to say, in its own
+  // words under the input (docs/card-threads.md, "Taking back a card"); a
+  // view whose home only reads it cannot ask at all.
+  "cards.undo": (s) =>
+    changesOff(s.thisMac) && isView(s.thisMac) ? changesOffWords(s.thisMac) : null,
   "cards.find": findRefusal,
   "cards.find-next": (s, facts) => findStepRefusal(s, facts),
   "cards.find-previous": (s, facts) => findStepRefusal(s, facts),

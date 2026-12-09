@@ -83,6 +83,8 @@
   "commandCardsThreadNewWords": "saltar, abajo, último, final, sin leer, respuestas",
   "commandCardsThreadWords": "contraer, expandir, chat, respuestas, mensajes",
   "commandCardsUnansweredQuestion": "Ir a la siguiente pregunta sin responder",
+  "commandCardsUndo": "Deshacer la última respuesta a una tarjeta",
+  "commandCardsUndoWords": "deshacer, revertir, reabrir, tarjeta, respuesta",
   "commandCardsView": "Cambiar entre la pila de tarjetas y la lista de tarjetas",
   "commandCardsViewWords": "lista, bandeja de entrada, pila, vista, filas",
   "commandCommandsSearch": "Buscar comandos",

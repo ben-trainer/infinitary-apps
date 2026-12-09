@@ -1038,6 +1038,25 @@ public enum PhoneMessages {
     public static func `cardThreadWrittenBy`(`label`: String) -> String { PhoneWords.format("cardThreadWrittenBy", [`label`]) }
     public static func `cardThreadWrittenByAfterClose`(`label`: String) -> String { PhoneWords.format("cardThreadWrittenByAfterClose", [`label`]) }
     public static func `cardTradeoffTable`() -> String { PhoneWords.format("cardTradeoffTable", []) }
+    public static func `cardUndo`() -> String { PhoneWords.format("cardUndo", []) }
+    public static func `cardUndoAlreadyOpen`() -> String { PhoneWords.format("cardUndoAlreadyOpen", []) }
+    public static func `cardUndoChildWork`(`task`: String) -> String { PhoneWords.format("cardUndoChildWork", [`task`]) }
+    public static func `cardUndoChildWorkItself`() -> String { PhoneWords.format("cardUndoChildWorkItself", []) }
+    public static func `cardUndoDismiss`() -> String { PhoneWords.format("cardUndoDismiss", []) }
+    public static func `cardUndoEffect`() -> String { PhoneWords.format("cardUndoEffect", []) }
+    public static func `cardUndoFailed`() -> String { PhoneWords.format("cardUndoFailed", []) }
+    public static func `cardUndoGranted`() -> String { PhoneWords.format("cardUndoGranted", []) }
+    public static func `cardUndoNone`() -> String { PhoneWords.format("cardUndoNone", []) }
+    public static func `cardUndoNotCaptain`() -> String { PhoneWords.format("cardUndoNotCaptain", []) }
+    public static func `cardUndoPastWindow`() -> String { PhoneWords.format("cardUndoPastWindow", []) }
+    public static func `cardUndoReopened`(`title`: String) -> String { PhoneWords.format("cardUndoReopened", [`title`]) }
+    public static func `cardUndoSettled`(`task`: String) -> String { PhoneWords.format("cardUndoSettled", [`task`]) }
+    public static func `cardUndoSettledItself`() -> String { PhoneWords.format("cardUndoSettledItself", []) }
+    public static func `cardUndoStoppedChildren`() -> String { PhoneWords.format("cardUndoStoppedChildren", []) }
+    public static func `cardUndoStoppedTurn`() -> String { PhoneWords.format("cardUndoStoppedTurn", []) }
+    public static func `cardUndoStoppedWake`() -> String { PhoneWords.format("cardUndoStoppedWake", []) }
+    public static func `cardUndoTaskReopened`() -> String { PhoneWords.format("cardUndoTaskReopened", []) }
+    public static func `cardUndoUnknown`() -> String { PhoneWords.format("cardUndoUnknown", []) }
     public static func `cardUseSavedReset`() -> String { PhoneWords.format("cardUseSavedReset", []) }
     public static func `cardUseSavedResets`() -> String { PhoneWords.format("cardUseSavedResets", []) }
     public static func `cardWhyOnlyYou`(`reason`: String) -> String { PhoneWords.format("cardWhyOnlyYou", [`reason`]) }
@@ -1130,6 +1149,8 @@ public enum PhoneMessages {
     public static func `commandCardsThreadNewWords`() -> String { PhoneWords.format("commandCardsThreadNewWords", []) }
     public static func `commandCardsThreadWords`() -> String { PhoneWords.format("commandCardsThreadWords", []) }
     public static func `commandCardsUnansweredQuestion`() -> String { PhoneWords.format("commandCardsUnansweredQuestion", []) }
+    public static func `commandCardsUndo`() -> String { PhoneWords.format("commandCardsUndo", []) }
+    public static func `commandCardsUndoWords`() -> String { PhoneWords.format("commandCardsUndoWords", []) }
     public static func `commandCardsView`() -> String { PhoneWords.format("commandCardsView", []) }
     public static func `commandCardsViewWords`() -> String { PhoneWords.format("commandCardsViewWords", []) }
     public static func `commandCommandsSearch`() -> String { PhoneWords.format("commandCommandsSearch", []) }
@@ -6629,6 +6650,8 @@ public enum PhoneMessages {
     public static func `taskTagsRemovedByFirstMate`(`tags`: String) -> String { PhoneWords.format("taskTagsRemovedByFirstMate", [`tags`]) }
     public static func `taskTagsRemovedByYou`(`tags`: String) -> String { PhoneWords.format("taskTagsRemovedByYou", [`tags`]) }
     public static func `taskTagsTagRemoved`(`tag`: String) -> String { PhoneWords.format("taskTagsTagRemoved", [`tag`]) }
+    public static func `taskUndoClosedChild`() -> String { PhoneWords.format("taskUndoClosedChild", []) }
+    public static func `taskUndoReopened`() -> String { PhoneWords.format("taskUndoReopened", []) }
     public static func `taskWaitBackgroundRunningSince`(`time`: String) -> String { PhoneWords.format("taskWaitBackgroundRunningSince", [`time`]) }
     public static func `taskWaitChainUntil`(`end`: String, `on`: String, `time`: String) -> String { PhoneWords.format("taskWaitChainUntil", [`end`, `on`, `time`]) }
     public static func `taskWaitChainUpdate`(`end`: String, `on`: String) -> String { PhoneWords.format("taskWaitChainUpdate", [`end`, `on`]) }
@@ -7979,6 +8002,25 @@ extension PhoneWords {
         "cardThreadWrittenBy": ["label"],
         "cardThreadWrittenByAfterClose": ["label"],
         "cardTradeoffTable": [],
+        "cardUndo": [],
+        "cardUndoAlreadyOpen": [],
+        "cardUndoChildWork": ["task"],
+        "cardUndoChildWorkItself": [],
+        "cardUndoDismiss": [],
+        "cardUndoEffect": [],
+        "cardUndoFailed": [],
+        "cardUndoGranted": [],
+        "cardUndoNone": [],
+        "cardUndoNotCaptain": [],
+        "cardUndoPastWindow": [],
+        "cardUndoReopened": ["title"],
+        "cardUndoSettled": ["task"],
+        "cardUndoSettledItself": [],
+        "cardUndoStoppedChildren": [],
+        "cardUndoStoppedTurn": [],
+        "cardUndoStoppedWake": [],
+        "cardUndoTaskReopened": [],
+        "cardUndoUnknown": [],
         "cardUseSavedReset": [],
         "cardUseSavedResets": [],
         "cardWhyOnlyYou": ["reason"],
@@ -8071,6 +8113,8 @@ extension PhoneWords {
         "commandCardsThreadNewWords": [],
         "commandCardsThreadWords": [],
         "commandCardsUnansweredQuestion": [],
+        "commandCardsUndo": [],
+        "commandCardsUndoWords": [],
         "commandCardsView": [],
         "commandCardsViewWords": [],
         "commandCommandsSearch": [],
@@ -13570,6 +13614,8 @@ extension PhoneWords {
         "taskTagsRemovedByFirstMate": ["tags"],
         "taskTagsRemovedByYou": ["tags"],
         "taskTagsTagRemoved": ["tag"],
+        "taskUndoClosedChild": [],
+        "taskUndoReopened": [],
         "taskWaitBackgroundRunningSince": ["time"],
         "taskWaitChainUntil": ["end", "on", "time"],
         "taskWaitChainUpdate": ["end", "on"],

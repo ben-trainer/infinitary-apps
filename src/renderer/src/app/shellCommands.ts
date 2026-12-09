@@ -492,6 +492,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.decline": (via) =>
     toShownPart(declineButton, (button) => pressForCommand(button, "cards.decline", via)),
   "cards.maximize": () => onShownCard((stage) => stage.toggleSize()),
+  // Taking back the card the captain just answered (docs/card-threads.md,
+  // "Taking back a card"): the newest card answer, or the one a past round's
+  // own control names. Whether it can be taken back is the core's to say.
+  "cards.undo": () => void useShellStore.getState().undoCard(),
   "cards.find": () => openCardFind(false),
   "cards.find-next": () => stepCardFind(1),
   "cards.find-previous": () => stepCardFind(-1),

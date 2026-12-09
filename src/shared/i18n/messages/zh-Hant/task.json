@@ -111,6 +111,8 @@
   "taskTagsRemovedByFirstMate": "你的大副從這項任務上拿掉了 {tags}。",
   "taskTagsRemovedByYou": "你從這項任務上拿掉了 {tags}。",
   "taskTagsTagRemoved": "標籤 {tag} 已從這個專案移除，所以這項任務不再帶有它。",
+  "taskUndoClosedChild": "你復原了建立此任務的回答。",
+  "taskUndoReopened": "你復原了回答，因此此任務重新開啟。",
   "taskWaitBackgroundRunningSince": "背景工作 · 自 {time} 起執行中",
   "taskWaitChainUntil": "正在等待 {on} · {end} 等到 {time}",
   "taskWaitChainUpdate": "正在等待 {on} · {end} 在等待應用程式更新",

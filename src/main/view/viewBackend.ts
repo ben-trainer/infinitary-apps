@@ -122,6 +122,8 @@ const COMPUTER_SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
+/** Taking back a just-answered card from a paired window (`card-undo.md`). */
+const CARD_UNDO = contractChange("card-undo");
 const SECRET_APPROVER_FROM_CONTROLLER = contractChange("secret-approver-from-controller");
 /** One list of own styles and themes, kept there (docs/view.md, "Your own styles and themes"). */
 const SHARED_OWN_LIST = contractChange("shared-own-list");
@@ -926,6 +928,10 @@ export class ViewBackend {
     }
     if (!isViewInvokeChannel(channel))
       throw new Error(`${channel} is answered only on ${HOME.the}.`);
+    // Taking back the card the captain just answered needs the home's own
+    // `inf:cards:undo` (docs/card-threads.md, "Taking back a card").
+    if (channel === "inf:cards:undo" && !listsChange(this.link.state().homeChanges, CARD_UNDO))
+      throw new Error(`Update Infinitary on ${HOME.the} before taking a card back.`);
     // An Allow on a Secrets use is this Mac's own signed answer, never a press there.
     if (
       channel === "inf:cards:act" &&

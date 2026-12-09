@@ -1,5 +1,6 @@
 import type { AttachmentRef } from "@shared/attachments";
 import type { CutOff } from "@shared/authFailure";
+import type { CardNote } from "@shared/cardNotes";
 import type { Card, CardAnswer, CardThread, TurnImage } from "@shared/cards";
 import type { CheckChangeInput } from "@shared/checkRepair";
 import type { ClaudeAccessSource } from "@shared/claudeAccess";
@@ -117,7 +118,7 @@ export type FirstmateHooks = {
    * operation) - the consuming turn is classified by it, never by the text -
    * and the optional ref names the task the wake is about.
    */
-  notifyOp: (wake: TypedWake, origin: ServedWakeOrigin, ref?: string) => number | null | void;
+  notifyOp: (wake: TypedWake, origin: ServedWakeOrigin, ref?: string) => number | null | undefined;
   /**
    * Why the Firstmate cannot answer a Start right now, from typed facts: its
    * seat is paused, or its lane is waiting out a provider outage. Absent, or
@@ -892,6 +893,16 @@ export type CrewSupervisorOptions = {
    * recommendation, and a question the captain picked keeps their pick.
    */
   prefillCard?: (cardId: string, lifecycle: string | undefined, answers: CardAnswer[]) => void;
+  /**
+   * Puts the captain's last answer back in a card the undo reopened
+   * (`CardDrafts.seed`): its picks, the write-in as the field's words, and
+   * the notes the choice carried (docs/card-threads.md, "Taking back a card").
+   */
+  seedCardDraft?: (
+    cardId: string,
+    lifecycle: string | undefined,
+    draft: { answers?: readonly CardAnswer[]; notes?: readonly CardNote[] },
+  ) => import("@shared/cardDrafts").CardDraft | undefined;
   presentationChanged?: () => void;
   crewSpeed?: (model: { provider: string; id: string }) => import("@shared/crewSpeed").CrewSpeed;
   /** A model by the name Settings → Models gives it (`ModelSlots.nameOf`); its id when absent. */

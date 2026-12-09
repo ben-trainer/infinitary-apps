@@ -80,6 +80,8 @@ export const conversationRoundSchema = z.discriminatedUnion("kind", [
     card: conversationCardSchema,
     /** The button's words. */
     label: z.string(),
+    /** The captain took this answer back (docs/card-threads.md, "Taking back a card"). */
+    undone: z.literal(true).optional(),
     /** The pictures the card's field sent with the choice. */
     sent: sentPicturesSchema.optional(),
     /** The text files it sent, by name and size. */
@@ -155,7 +157,7 @@ export type StripRound = {
   card?: ConversationCard;
 } & (
   | { kind: "message"; round: LastRound }
-  | { kind: "choice"; label: string }
+  | { kind: "choice"; label: string; at: number; undone?: true }
   | { kind: "reply"; you: string; files?: SentFile[] }
 );
 
@@ -220,7 +222,15 @@ export function stripRounds(input: StripInput): StripRound[] {
   for (const read of page?.rounds ?? []) {
     const card = read.kind === "message" ? {} : { card: read.card };
     if (read.kind === "choice") {
-      newest.push({ key: read.id, id: read.id, ...card, kind: "choice", label: read.label });
+      newest.push({
+        key: read.id,
+        id: read.id,
+        ...card,
+        kind: "choice",
+        label: read.label,
+        at: read.at,
+        ...(read.undone ? { undone: true as const } : {}),
+      });
       continue;
     }
     if (read.kind === "reply" && !sentAsMessage(read)) {

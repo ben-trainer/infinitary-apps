@@ -32,6 +32,7 @@ import { type AppearanceSlice, appearanceSlice } from "./appearance";
 import { type CardSlice, cardSlice } from "./cardActions";
 import { startCardDrafts } from "./cardDrafts";
 import { readCardsAgain } from "./cardsReadAgain";
+import { type CardUndoSlice, cardUndoSlice } from "./cardUndo";
 import { type ComposerSlice, composerSlice, mainInputHeld, mainSendWaits } from "./composer";
 import { keepWordsByFirstMate } from "./firstMateWords";
 import { followOverlayLending } from "./lendDraft";
@@ -257,7 +258,8 @@ export type ShellState = ShellCore &
   StackSlice &
   ComposerSlice &
   VoiceSlice &
-  CardSlice;
+  CardSlice &
+  CardUndoSlice;
 /** The store's own writer and reader, as each slice (`(set, get)`) is handed them. */
 export type ShellSet = StoreApi<ShellState>["setState"];
 export type ShellGet = StoreApi<ShellState>["getState"];
@@ -350,6 +352,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   ...composerSlice(set, get),
   ...voiceSlice(set, get),
   ...cardSlice(set, get),
+  ...cardUndoSlice(set, get),
   view: "home",
   readyCardId: null,
   cardOverlayArriving: false,

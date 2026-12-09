@@ -113,6 +113,8 @@
   "taskTagsRemovedByFirstMate": "Your first mate took {tags} off this task.",
   "taskTagsRemovedByYou": "You took {tags} off this task.",
   "taskTagsTagRemoved": "The tag {tag} was removed from this project, so this task no longer carries it.",
+  "taskUndoClosedChild": "You took back the answer that filed this task.",
+  "taskUndoReopened": "You took back your answer, so this task is open again.",
   "taskWaitBackgroundRunningSince": "Background work · running since {time}",
   "taskWaitChainUntil": "Waiting on {on} · {end} waits until {time}",
   "taskWaitChainUpdate": "Waiting on {on} · {end} waits for an app update",

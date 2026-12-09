@@ -81,7 +81,9 @@ const ASKS = `SELECT * FROM (
 // i18n-exempt: SQL, never shown to a person
 const ACTIONS = `SELECT * FROM (
   SELECT 'o:' || printf('%019d', o.seq) AS key, o.seq, o.recorded_at AS at, o.card_id, o.payload_json,
+    (u.observation_seq IS NOT NULL) AS undone,
     ${cardProject("o.card_id")} AS project_id FROM card_observations AS o
+  LEFT JOIN card_undos AS u ON u.observation_seq = o.seq
   WHERE o.kind = 'action' AND o.actor = 'captain') WHERE ${BEFORE} AND ${IN_FOCUS}
   ORDER BY at DESC, seq DESC LIMIT ?`;
 
@@ -131,7 +133,13 @@ type AskRow = Keyed & {
   replaced_facts: string | null;
   replaced_files: string | null;
 };
-type ActionRow = Keyed & { seq: number; card_id: string; payload_json: string };
+type ActionRow = Keyed & {
+  seq: number;
+  card_id: string;
+  payload_json: string;
+  /** The captain took this closing interaction back (docs/card-threads.md, "Taking back a card"). */
+  undone: number;
+};
 type LineRow = Keyed & {
   line: number;
   card_id: string;
@@ -300,6 +308,7 @@ function roundOf(
     kind: "choice",
     card,
     label,
+    ...(item.row.undone ? { undone: true as const } : {}),
     ...(sent ? { sent } : {}),
     ...(files.length ? { files } : {}),
   };

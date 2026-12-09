@@ -111,6 +111,8 @@
   "taskTagsRemovedByFirstMate": "Thuyền phó của bạn đã gỡ nhãn {tags} khỏi tác vụ này.",
   "taskTagsRemovedByYou": "Bạn đã gỡ nhãn {tags} khỏi tác vụ này.",
   "taskTagsTagRemoved": "Nhãn {tag} đã bị gỡ khỏi dự án này, nên tác vụ này không còn mang nhãn đó nữa.",
+  "taskUndoClosedChild": "Bạn đã lấy lại câu trả lời đã tạo ra việc này.",
+  "taskUndoReopened": "Bạn đã lấy lại câu trả lời, nên việc này mở lại.",
   "taskWaitBackgroundRunningSince": "Công việc chạy nền · đang chạy từ {time}",
   "taskWaitChainUntil": "Đang chờ {on} · {end} chờ đến {time}",
   "taskWaitChainUpdate": "Đang chờ {on} · {end} chờ cập nhật ứng dụng",

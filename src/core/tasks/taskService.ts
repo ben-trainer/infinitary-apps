@@ -1,6 +1,7 @@
 import type { ChangeRecord } from "@shared/change";
 import { type DecisionCards, decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
 import type { OverridableHold } from "@shared/holds";
+import * as m from "@shared/i18n/messages.generated";
 import type { ReasoningChoice } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
 import type { RepoView } from "@shared/repos";
@@ -1358,6 +1359,49 @@ export class TaskService {
   /** Close the record (`recordCloses.ts`). */
   close(id: string, input: CloseInput): void {
     this.closes.close(id, input);
+  }
+
+  /**
+   * A closed row the captain took their answer back from (the card undo,
+   * docs/card-threads.md "Taking back a card"): it returns to `to`, the
+   * close's fields clear, and its timeline keeps both lines. The caller has
+   * read that the close was made by this very answer; nothing settled - a
+   * merge, a land, a release, a discard or a failure - comes back here.
+   */
+  reopen(
+    id: string,
+    input: { to: Extract<TaskStatus, "open" | "active">; gate?: TaskGate | null },
+    actor: TaskEventActor = "captain",
+  ): boolean {
+    const at = this.writer.now();
+    let reopened = false;
+    const run = this.writer.write(() => {
+      const record = this.writer.mustGet(id);
+      if (!TaskService.isClosed(record)) return;
+      reopened = true;
+      this.writer.patch(id, {
+        status: input.to,
+        activity: null,
+        closedReason: null,
+        closedAt: null,
+        gate: input.gate ?? null,
+        pendingSettle: null,
+        updatedAt: at,
+      });
+      this.writer.addEvent({
+        taskId: id,
+        at,
+        actor,
+        kind: "status",
+        text: m.taskUndoReopened(),
+        data: {
+          status: input.to,
+          reopenedFrom: { status: record.status, reason: record.closedReason },
+        },
+      });
+    });
+    run();
+    return reopened;
   }
 
   /**

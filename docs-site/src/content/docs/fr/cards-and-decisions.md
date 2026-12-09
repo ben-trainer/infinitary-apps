@@ -14,6 +14,8 @@ source:
     "bf6b3aee1900440d"
   "#answering-a-decision":
     "bcfa5ef78ceec0be"
+  "#taking-back-an-answer":
+    "900b9eb6d2f5535b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -126,6 +128,18 @@ Pour envoyer vos réponses sans choisir, appuyez sur ⌘Enter (Ctrl+Enter sous L
   Quand les boutons ne tiennent pas sur une ligne, le compteur et **Refuser** se placent à côté du champ de réponse.
 - Chaque question à options se termine par **Autre chose**.
   Choisissez-la et écrivez votre propre réponse dans le champ qui s’ouvre.
+
+## Annuler une réponse {#taking-back-an-answer}
+
+Pendant une minute après avoir répondu à une carte, vous pouvez annuler cette réponse.
+Appuyez sur la touche d'annulation (Ctrl+Z, ou Cmd+Z sur un Mac) ou sur le bouton d'annulation en bas à gauche de la ligne la plus récente au-dessus du champ de message : la carte revient en haut avec vos choix, votre texte et vos notes dans ses champs, pour que vous puissiez choisir à nouveau.
+Ce que votre réponse a lancé est arrêté ou retiré avec elle, et les tâches qu'elle a créées et qui n'ont pas encore commencé sont annulées.
+
+Une carte ne revient pas quand l'annulation ne pourrait pas défaire ce qu'elle a fait : une fusion, un rejet, une autorisation ou tout choix qui a envoyé quelque chose hors de cet ordinateur ; une carte dont la tâche a déjà été fusionnée ou fermée ; une carte répondue il y a plus d'une minute.
+Une ligne sous le champ de message dit laquelle, en mots simples.
+
+Le champ de message garde sa propre annulation pour les mots que vous y avez tapés.
+Quand il est vide et que vous n'avez rien tapé, la touche d'annulation reprend la carte.
 
 ## Le champ de réponse et le fil {#the-reply-field-and-the-thread}
 

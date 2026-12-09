@@ -280,6 +280,22 @@ export class PutOffs {
     this.host.raise(card);
   }
 
+  /**
+   * The captain took the put-off back with the card (Ctrl+Z): its kept wait
+   * and the rule that would raise it go, and nothing is raised here.
+   */
+  dropFor(cardId: string): boolean {
+    const putOff = this.kept(cardId);
+    if (!putOff) return false;
+    const card = this.host.cardStore.get(cardId);
+    if (card) this.drop(card, putOff);
+    else {
+      this.host.cardStore.keepPutOff(cardId, undefined);
+      if (putOff.rule) this.rules?.cancel(putOff.rule);
+    }
+    return true;
+  }
+
   private letGo(taskId: string): void {
     for (const { card, putOff } of this.forTask(taskId)) this.drop(card, putOff);
   }

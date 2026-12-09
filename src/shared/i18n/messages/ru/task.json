@@ -117,6 +117,8 @@
   "taskTagsRemovedByFirstMate": "Ваш старпом снял с этой задачи метки: {tags}.",
   "taskTagsRemovedByYou": "Вы сняли с этой задачи метки: {tags}.",
   "taskTagsTagRemoved": "Метка {tag} удалена из этого проекта, поэтому эта задача её больше не носит.",
+  "taskUndoClosedChild": "Вы отменили ответ, создавший эту задачу.",
+  "taskUndoReopened": "Вы отменили свой ответ, поэтому задача снова открыта.",
   "taskWaitBackgroundRunningSince": "Фоновая работа · выполняется с {time}",
   "taskWaitChainUntil": "Ждёт {on} · {end} ждёт до {time}",
   "taskWaitChainUpdate": "Ждёт {on} · {end} ждёт обновления приложения",

@@ -21,11 +21,13 @@ import { CARD_SIZES } from "../cards/cardGeometry";
 import { VoiceInput } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
+import { CardUndoNotice } from "./CardUndoNotice";
 import { ComposerNotice } from "./ComposerNotice";
 import { ControlOffNotice } from "./ControlOffNotice";
 import { scrollShownCard } from "./cardStage";
 import { mainInputHeld, recordingIntoMain } from "./composer";
 import { DiagnosticsNotice } from "./DiagnosticsNotice";
+import { offerNotTypingKey } from "./focusLanding";
 import { focusTakenElsewhere } from "./focusRecovery";
 import { useCommandKeys } from "./keyHints";
 import { LastTurn, useCardUp } from "./LastTurn";
@@ -351,6 +353,7 @@ export const HomePrompt = memo(function HomePrompt() {
           onCaretChange={setInputCaret}
           files={fileIntake}
           onRecall={recallLastSent}
+          onEmptyUndo={(press) => offerNotTypingKey(press)}
           onScrollCard={scrollShownCard}
           replacing={replacing}
           onChange={(e) => setInputText(e.target.value)}
@@ -380,6 +383,7 @@ export const HomePrompt = memo(function HomePrompt() {
         }}
       >
         <ComposerNotice width={PROMPT_WIDTH} />
+        <CardUndoNotice width={PROMPT_WIDTH} />
         <VoiceNotice width={PROMPT_WIDTH} />
         <DiagnosticsNotice width={PROMPT_WIDTH} />
         <WorkSetupNotice width={PROMPT_WIDTH} />

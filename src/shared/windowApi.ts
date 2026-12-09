@@ -34,6 +34,7 @@ import type {
   TaskMoveFrom,
   TurnImage,
 } from "./cards";
+import type { CardUndoRequest, CardUndoResult } from "./cardUndo";
 import type {
   Idle,
   OpenExternalResult,
@@ -785,6 +786,7 @@ export type FirstmateApi = {
       value?: unknown,
       submission?: CardSubmission,
     ) => Promise<InvokeResponse<"inf:cards:act">>;
+    undo: (request: CardUndoRequest) => Promise<CardUndoResult>;
     minimize: (cardId: string, minimized: boolean) => Promise<{ ok: true }>;
     close: (cardId: string, submission?: CardSubmission) => Promise<{ ok: true }>;
     /**

@@ -17,6 +17,7 @@ import { prefersReducedMotion } from "../character/reducedMotion";
 import { IconButton, useRestLabel } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useWholeWords } from "../design/core/wholeWords";
+import { undoableCard, undoableFor } from "./cardUndo";
 import { useCommandKeys } from "./keyHints";
 import {
   fadeKey,
@@ -150,6 +151,34 @@ function RevertControl({ onRevert }: { onRevert: () => void }) {
       onClick={(event) => {
         event.stopPropagation();
         onRevert();
+      }}
+    >
+      {REVERT_GLYPH}
+    </IconButton>
+  );
+}
+
+/**
+ * The card the captain just answered, while it may still be taken back
+ * (docs/card-threads.md, "Taking back a card"): the same glyph as the
+ * message's revert control, at the round's bottom left and always drawn, as
+ * the captain chose ("bottom left of the newest card left aligned"). Its
+ * press is its own, never the round's, so it opens no conversation.
+ */
+function CardUndoControl({ onUndo }: { onUndo: () => void }) {
+  const keys = useCommandKeys("cards.undo");
+  return (
+    <IconButton
+      label={m.cardUndo()}
+      keys={keys.keys}
+      aria-keyshortcuts={keys["aria-keyshortcuts"]}
+      size={18}
+      className="undo"
+      style={{ opacity: undefined, color: undefined, transition: undefined }}
+      data-last-turn-undo=""
+      onClick={(event) => {
+        event.stopPropagation();
+        onUndo();
       }}
     >
       {REVERT_GLYPH}
@@ -462,6 +491,8 @@ export function LastTurnRound({
   act,
   opens = {},
   onRevert,
+  onUndo,
+  reverted = false,
 }: {
   round: LastRound;
   /** The Firstmate works on the newest round. */
@@ -492,6 +523,10 @@ export function LastTurnRound({
   opens?: ConversationEntry | null;
   /** The newest message may still be taken back: the revert control stands beside it. */
   onRevert?: () => void;
+  /** The newest card round may still be taken back: its control stands at the round's bottom left. */
+  onUndo?: () => void;
+  /** The card round's answer was taken back: it reads Reverted, as a taken-back message does. */
+  reverted?: boolean;
 }) {
   const writing = useShellStore((s) => s.firstmateWriting);
   const said = (round.words ?? round.you).trim();
@@ -516,7 +551,7 @@ export function LastTurnRound({
       data-leaving={leaving ? "" : undefined}
       data-fading={fading ? "" : undefined}
       data-card-round={act}
-      data-taken-back={round.takenBack ? "" : undefined}
+      data-taken-back={round.takenBack || reverted ? "" : undefined}
       inert={leaving || fading}
       aria-hidden={leaving || undefined}
     >
@@ -540,11 +575,12 @@ export function LastTurnRound({
           />
         ) : null}
         {onRevert && !act && !older && !leaving ? <RevertControl onRevert={onRevert} /> : null}
-        {round.takenBack ? (
+        {round.takenBack || reverted ? (
           <span className="reverted" data-last-turn-reverted="">
             {m.shellLastTurnReverted()}
           </span>
         ) : null}
+        {onUndo && !older && !leaving ? <CardUndoControl onUndo={onUndo} /> : null}
         <span
           data-last-turn-bubble="you"
           data-choice={act === "choice" ? "" : undefined}
@@ -611,6 +647,7 @@ function StripRoundView({
   fading = false,
   announce = false,
   onRevert,
+  onUndo,
 }: {
   shown: Shown;
   busy: boolean;
@@ -618,6 +655,7 @@ function StripRoundView({
   fading?: boolean;
   announce?: boolean;
   onRevert?: () => void;
+  onUndo?: () => void;
 }) {
   const { strip, older } = shown;
   const common = {
@@ -647,6 +685,8 @@ function StripRoundView({
       busy={busy}
       act={strip.kind}
       {...common}
+      {...(strip.kind === "choice" && strip.undone ? { reverted: true } : {})}
+      {...(onUndo ? { onUndo } : {})}
     />
   );
 }
@@ -694,6 +734,16 @@ export function LastTurn() {
     [turn, seq, page],
   );
   const strip = useMemo(() => (cardUp ? fullStrip.slice(-1) : fullStrip), [fullStrip, cardUp]);
+  // The card the captain just answered stands as the strip's newest round: its
+  // undo control goes with the minute, then a render takes it away.
+  const newestRound = fullStrip.at(-1);
+  const undoAsk = undoableCard(newestRound, Date.now(), thisMac);
+  useEffect(() => {
+    const wait = undoableFor(newestRound, Date.now());
+    if (wait === null) return;
+    const id = window.setTimeout(() => setTick((tick) => tick + 1), wait);
+    return () => window.clearTimeout(id);
+  }, [newestRound]);
   const key = fadeKey(fullStrip);
   const newestKey = fullStrip.at(-1)?.key;
   // Only a message's reply is read out, and only while that message is the newest round.
@@ -840,6 +890,11 @@ export function LastTurn() {
               shown.strip.kind === "message" &&
               shown.strip.round.askId === revertAsk
                 ? { onRevert: () => void takeBackLast() }
+                : {})}
+              {...(undoAsk !== undefined &&
+              shown.strip.kind === "choice" &&
+              shown.strip.card?.id === undoAsk
+                ? { onUndo: () => void useShellStore.getState().undoCard(undoAsk) }
                 : {})}
             />
           </div>

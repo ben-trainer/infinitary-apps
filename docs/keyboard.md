@@ -106,6 +106,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `cards.minimize-all`, Put every card aside or bring them back | window, run by the shell page | ⌥⇧⌘M |
 | `cards.done`, Press the note's Done or Got it | window, run by the shell page | none: chosen by name |
 | `cards.decline`, End the card with none of its choices | window, run by the shell page | none: chosen by name (decline, no, not now, none, reject, dismiss, close, settled and no longer needed find it too) |
+| `cards.undo`, Undo the last card answer | window, run by the shell page | ⌘Z on a Mac, Ctrl+Z on Linux and Windows, when not typing: a text field keeps its own undo (`docs/composer.md`, "Undo"), and an empty untouched main message hands the press on to it; the undo control at the bottom left of the newest card round (`docs/card-threads.md`, "Taking back a card") |
 | `cards.maximize`, Maximize or restore card | window, run by the shell page | none: chosen by name (full, screen, enlarge, expand and bigger find it too) |
 | `cards.find`, Find in this card | window, run by the shell page | ⌘F (Ctrl+F on Linux and Windows; search, look for, words, text, match and highlight find it too); "Finding in the shown card" |
 | `cards.find-next`, Find next match; `cards.find-previous`, Find previous match | window, run by the shell page | ⌘G and ⇧⌘G (Ctrl+G and Ctrl+Shift+G on Linux and Windows), while the find field is open |
@@ -173,7 +174,7 @@ What each message command does is `docs/composer.md` ("Keys", "Shell keys").
 These keys are not commands and keep their own owners:
 
 - Enter, which `enterAction` decides and which has no setting (`docs/composer.md`);
-- ⌘Z and ⇧⌘Z in a message field, which `historyKey` reads and the field answers from its own undo history, with no setting (`docs/composer.md`, "Undo");
+- ⌘Z and ⇧⌘Z in a message field, which `historyKey` reads and the field answers from its own undo history, with no setting (`docs/composer.md`, "Undo"); the same keys take a card back only when not typing (`cards.undo`, `docs/card-threads.md` "Taking back a card"), so a command may take them outside a field;
 - Tab and Shift+Tab, which move focus the platform's way;
 - the Mac's own editing keys (Cmd+C, Option+Delete, Ctrl+A, ...);
 - the dictation key, a lone right-hand modifier with its own tap-or-hold rules, which leave a shortcut held with right ⌘ or right ⌃ to that shortcut (`dictationKey.ts`; `docs/composer.md`, "Voice"; Settings → General → Dictation);
@@ -348,6 +349,8 @@ The main process's own commands, the size keys, are never refused by the page.
   It refuses while Settings is open, in a view with changes off, and when no card is shown or put aside.
   A ⌥-click on a card's minus or a click on the resting list title bar's minus puts every card aside too, and the minus's label says so.
 - `cards.done`, Press the note's Done or Got it, presses the shown note's footer button, or the host’s Done in an answer's record, and refuses when the card has neither.
+- `cards.undo`, Undo the last card answer, takes back the card the captain answered inside the minute (`docs/card-threads.md`, "Taking back a card"): the newest card round's control names its card, and the key takes the newest answer.
+  The core refuses in its own words under the message box, and the refusal makes no second attempt at an older card.
 - `cards.decline`, End the card with none of its choices, presses the shown decision's way to say no: its author's own marked choice or the app's Decline (INF-3108, `docs/card-authoring.md`); it refuses when the card has neither.
 - `cards.maximize`, Maximize or restore card, is the card's size control (the design skill's `components/cards/ResponseCard.prompt.md`, "Maximize"), with focus on that control after it.
   The card layer lends these to the commands (`cardStage.ts`) and says which entry it shows; a command acts only while the store still shows that entry.

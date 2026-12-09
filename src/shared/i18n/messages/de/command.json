@@ -83,6 +83,8 @@
   "commandCardsThreadNewWords": "springen, nach unten, neueste, Ende, ungelesen, Antworten",
   "commandCardsThreadWords": "einklappen, ausklappen, Chat, Antworten, Nachrichten",
   "commandCardsUnansweredQuestion": "Zur nächsten unbeantworteten Frage gehen",
+  "commandCardsUndo": "Die letzte Kartenantwort rückgängig machen",
+  "commandCardsUndoWords": "rückgängig, zurücknehmen, wieder öffnen, karte, antwort",
   "commandCardsView": "Zwischen Kartenstapel und Kartenliste wechseln",
   "commandCardsViewWords": "Liste, Posteingang, Stapel, Ansicht, Zeilen",
   "commandCommandsSearch": "Befehle suchen",

@@ -1245,6 +1245,23 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandFirstmateReplyWords());
     },
   },
+  // Taking back the card the captain just answered (docs/card-threads.md,
+  // "Taking back a card"): ⌘Z and, on Linux and Windows, Ctrl+Z, outside a
+  // text field only. A message field keeps its own undo (docs/composer.md,
+  // "Undo"), and an untouched empty main message hands the press here.
+  "cards.undo": {
+    get label() {
+      return m.commandCardsUndo();
+    },
+    get searchWords() {
+      return searchWords(m.commandCardsUndoWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "close",
+    keys: [{ key: "z", meta: true, when: "not-typing" }],
+  },
   // Taking back the newest message within a minute of sending it
   // (docs/composer.md "The last turn"): chosen by name, with no default key.
   "message.take-back": {

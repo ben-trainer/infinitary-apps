@@ -25,10 +25,11 @@ function fixture() {
     return clock;
   };
   const tasks = new TaskService({ db, strict: true, now: () => clock });
+  const cardStore = new CardStore(db);
   const cards = new CardService({
     now: () => clock,
     tasks,
-    cardStore: new CardStore(db),
+    cardStore,
     syncCaptainGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
@@ -61,7 +62,7 @@ function fixture() {
     cards.closeOut({ kind: "crewmate", taskId }, "report");
     return cards.shown(emitted) as Card;
   };
-  return { db, cards, tasks, message, crewCard, tick };
+  return { db, cards, cardStore, tasks, message, crewCard, tick };
 }
 
 const summary = (round: ConversationRound) =>
@@ -115,6 +116,37 @@ describe("the conversation's read", () => {
     expect(page.rounds[1]).toMatchObject({ card: { id: asked.id, taskKey: expect.any(String) } });
     expect(page.rounds[2]).toMatchObject({ card: { presentation: "decision" } });
     expect(page.rounds[0]).toMatchObject({ card: { presentation: "note" } });
+  });
+
+  // The captain's Ctrl+Z (docs/card-threads.md, "Taking back a card"): the
+  // round whose answer was taken back reads as reverted, and a later answer
+  // on another card reads as an ordinary choice.
+  it("marks the round the captain took back, and leaves a later choice unmarked", () => {
+    const { db, cards, cardStore, crewCard, tick } = fixture();
+    const taken = crewCard("plan", "A panel that charts your backlog");
+    tick();
+    cards.resolve(taken, "build", "build");
+    const later = crewCard("note", "A note read after it");
+    tick();
+    cards.resolve(later, "defer", "defer");
+    const [closing] = cardStore.undos.undoableClosings(taken.id);
+    if (!closing) throw new Error("the answered card kept no closing to take back");
+    cardStore.undos.recordCardUndo({
+      observationSeq: closing.seq,
+      cardId: taken.id,
+      lifecycleId: closing.lifecycleId,
+      at: tick(),
+      outcome: "reopened",
+      cancelledTasks: [],
+    });
+
+    const page = readConversation(db);
+    expect(page.rounds.map(summary)).toEqual([
+      "choice A note read after it: Save and defer",
+      "choice A panel that charts your backlog: Approve and build",
+    ]);
+    expect(page.rounds[0]?.kind === "choice" && page.rounds[0].undone).toBe(undefined);
+    expect(page.rounds[1]).toMatchObject({ kind: "choice", undone: true });
   });
 
   it("draws a line typed under the first mate's own card once, with its card and answer", () => {

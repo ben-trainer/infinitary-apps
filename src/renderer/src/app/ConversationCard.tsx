@@ -293,6 +293,7 @@ function RoundView({
         <CardTile card={round.card} onOpen={onOpen} />
         <You
           words={m.shellConversationChose({ label: round.label })}
+          takenBack={round.undone === true}
           sent={round.sent}
           files={round.files}
         />

@@ -760,6 +760,14 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.supervisor.cards.setMinimized(cardId, minimized);
       return { ok: true as const };
     },
+
+    // Taking back the card the captain just answered (the captain's Ctrl+Z;
+    // docs/card-threads.md, "Taking back a card").
+    "inf:cards:undo": async (request) => {
+      const result = await services.supervisor.undo.undo(request.cardId);
+      if (result.outcome === "undone") services.supervisor.cards.flushBroadcast();
+      return result;
+    },
     "inf:cards:show": (cardId) => {
       const { cards } = services.supervisor;
       if (cards.has(cardId)) cards.showOpenCard(cardId);

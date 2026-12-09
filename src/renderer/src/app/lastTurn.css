@@ -357,6 +357,25 @@ button[data-last-turn-bubble] {
 [data-last-turn] .revert:is(:hover, :focus-visible) {
   color: var(--fg-1);
 }
+/* The card the captain just answered can be taken back for a minute: the
+   control stands at the round's bottom left on rest too, as the captain
+   chose ("bottom left of the newest card left aligned"), with room kept at
+   the row's start so a long card name never runs under it. */
+[data-last-turn] .row.you:has(.undo) {
+  padding-inline-start: 22px;
+}
+[data-last-turn] .undo {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  /* The browser's own button padding would squeeze the glyph to 6 px. */
+  padding: 0;
+  color: var(--fg-2);
+  pointer-events: auto;
+}
+[data-last-turn] .undo:is(:hover, :focus-visible) {
+  color: var(--fg-1);
+}
 /* A message the captain took back: its words struck in --fg-3 in a 4%
    bubble, after a quiet "Reverted" mark. */
 [data-last-turn] .row.you .reverted {

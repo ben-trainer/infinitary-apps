@@ -13,6 +13,7 @@ import {
   migrateOneMergeEffect,
   restoreCloseControls,
 } from "./cardMigrations";
+import { createCardUndosTable } from "./cardUndos";
 import { computerCleanupStaysOn } from "./computerCleanupMigration";
 import { addOriginalCaptainText } from "./correctionMigrations";
 import type { AppDatabase } from "./db";
@@ -1688,6 +1689,8 @@ export const MIGRATIONS: readonly Migration[] = [
   addCrashCounts,
   // A task's conversations once its approved builder rested; docs/saved-data-compatibility.md says what and how to undo it.
   (db) => addColumn(db, "task_execution", "conversations_json", "TEXT"),
+  // Taking back a card the captain just answered (docs/card-threads.md, "Taking back a card").
+  createCardUndosTable,
 ];
 
 export function addPluginKind(db: AppDatabase): void {

@@ -50,6 +50,7 @@ export const REQUEST_COPY = {
     fallback: "Could not change this automation. Please try again.",
     prefix: "",
   },
+  "inf:cards:undo": { fallback: m.cardUndoFailed(), prefix: "" },
   "inf:repos:remove": { fallback: "Could not remove this project. Please try again.", prefix: "" },
   "inf:repos:move": { fallback: "Could not move this repository. Please try again.", prefix: "" },
   "inf:repos:configure": PROJECT_CHANGE,

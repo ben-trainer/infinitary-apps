@@ -37797,6 +37797,598 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The tradeoff as a table`;
   }
+  function cardUndo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تراجع`;
+      case "de":
+        return `Rückgängig`;
+      case "es":
+        return `Deshacer`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `元に戻す`;
+      case "ko":
+        return `실행 취소`;
+      case "pt-BR":
+        return `Desfazer`;
+      case "ru":
+        return `Отменить`;
+      case "vi":
+        return `Hoàn tác`;
+      case "zh-Hans":
+        return `撤销`;
+      case "zh-Hant":
+        return `復原`;
+      case "en-XA":
+        return `[Ûñðö ~~]`;
+      case "ar-XB":
+        return `‮Undo‬`;
+    }
+    return `Undo`;
+  }
+  function cardUndoAlreadyOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه البطاقة مفتوحة بالفعل.`;
+      case "de":
+        return `Diese Karte ist bereits offen.`;
+      case "es":
+        return `Esa tarjeta ya está abierta.`;
+      case "fr":
+        return `Cette carte est déjà ouverte.`;
+      case "ja":
+        return `このカードはすでに開いています。`;
+      case "ko":
+        return `이 카드는 이미 열려 있습니다.`;
+      case "pt-BR":
+        return `Esse cartão já está aberto.`;
+      case "ru":
+        return `Эта карточка уже открыта.`;
+      case "vi":
+        return `Thẻ này đã mở rồi.`;
+      case "zh-Hans":
+        return `这张卡片已经打开了。`;
+      case "zh-Hant":
+        return `這張卡片已經開啟了。`;
+      case "en-XA":
+        return `[Ţĥáţ çáŕð îš áļŕéáðý öþéñ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card is already open.‬`;
+    }
+    return `That card is already open.`;
+  }
+  function cardUndoChildWork(input2) {
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن التراجع عن هذه البطاقة: ${task} التي أنشأتها بدأت عملها بالفعل.`;
+      case "de":
+        return `Diese Karte lässt sich nicht zurücknehmen: ${task}, den sie angelegt hat, hat seine Arbeit schon begonnen.`;
+      case "es":
+        return `Esa tarjeta no se puede deshacer: ${task}, que creó, ya ha empezado su trabajo.`;
+      case "fr":
+        return `Cette carte ne peut pas être annulée : ${task}, qu'elle a créée, a déjà commencé son travail.`;
+      case "ja":
+        return `このカードは元に戻せません。カードが作成した ${task} はすでに作業を始めています。`;
+      case "ko":
+        return `이 카드는 되돌릴 수 없습니다. 카드가 만든 ${task} 작업이 이미 시작되었습니다.`;
+      case "pt-BR":
+        return `Não é possível desfazer esse cartão: ${task}, que ele criou, já começou o trabalho.`;
+      case "ru":
+        return `Эту карточку нельзя отменить: ${task}, созданная ею, уже начала работу.`;
+      case "vi":
+        return `Không thể hoàn tác thẻ này: ${task}, do thẻ tạo ra, đã bắt đầu công việc.`;
+      case "zh-Hans":
+        return `无法撤销这张卡片：它创建的 ${task} 已经开始工作。`;
+      case "zh-Hant":
+        return `無法復原這張卡片：它建立的 ${task} 已經開始工作。`;
+      case "en-XA":
+        return `[Ţĥáţ çáŕð çáñ'ţ ƀé ţáķéñ ƀáçķ: ${task}, ŵĥîçĥ îţ ƒîļéð, ĥáš áļŕéáðý šţáŕţéð îţš ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card can't be taken back: ‬${task}‮, which it filed, has already started its work.‬`;
+    }
+    return `That card can't be taken back: ${task}, which it filed, has already started its work.`;
+  }
+  function cardUndoChildWorkItself() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن التراجع عن هذه البطاقة: إحدى المهام التي أنشأتها بدأت عملها بالفعل.`;
+      case "de":
+        return `Diese Karte lässt sich nicht zurücknehmen: eine Aufgabe, die sie angelegt hat, hat ihre Arbeit schon begonnen.`;
+      case "es":
+        return `Esa tarjeta no se puede deshacer: una tarea que creó ya ha empezado su trabajo.`;
+      case "fr":
+        return `Cette carte ne peut pas être annulée : une tâche qu'elle a créée a déjà commencé son travail.`;
+      case "ja":
+        return `このカードは元に戻せません。カードが作成したタスクはすでに作業を始めています。`;
+      case "ko":
+        return `이 카드는 되돌릴 수 없습니다. 카드가 만든 작업이 이미 시작되었습니다.`;
+      case "pt-BR":
+        return `Não é possível desfazer esse cartão: uma tarefa que ele criou já começou o trabalho.`;
+      case "ru":
+        return `Эту карточку нельзя отменить: созданная ею задача уже начала работу.`;
+      case "vi":
+        return `Không thể hoàn tác thẻ này: một việc do thẻ tạo ra đã bắt đầu công việc.`;
+      case "zh-Hans":
+        return `无法撤销这张卡片：它创建的任务已经开始工作。`;
+      case "zh-Hant":
+        return `無法復原這張卡片：它建立的任務已經開始工作。`;
+      case "en-XA":
+        return `[Ţĥáţ çáŕð çáñ'ţ ƀé ţáķéñ ƀáçķ: á ţášķ îţ ƒîļéð ĥáš áļŕéáðý šţáŕţéð îţš ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card can't be taken back: a task it filed has already started its work.‬`;
+    }
+    return `That card can't be taken back: a task it filed has already started its work.`;
+  }
+  function cardUndoDismiss() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق`;
+      case "de":
+        return `Ausblenden`;
+      case "es":
+        return `Descartar`;
+      case "fr":
+        return `Fermer`;
+      case "ja":
+        return `閉じる`;
+      case "ko":
+        return `닫기`;
+      case "pt-BR":
+        return `Dispensar`;
+      case "ru":
+        return `Закрыть`;
+      case "vi":
+        return `Bỏ qua`;
+      case "zh-Hans":
+        return `关闭`;
+      case "zh-Hant":
+        return `關閉`;
+      case "en-XA":
+        return `[Ðîšɱîšš ~~~]`;
+      case "ar-XB":
+        return `‮Dismiss‬`;
+    }
+    return `Dismiss`;
+  }
+  function cardUndoEffect() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن التراجع عن هذه البطاقة: الاختيار فعل شيئًا لا يمكن الرجوع عنه.`;
+      case "de":
+        return `Diese Karte lässt sich nicht zurücknehmen: die Auswahl hat etwas getan, das sich nicht rückgängig machen lässt.`;
+      case "es":
+        return `Esa tarjeta no se puede deshacer: la elección hizo algo que no se puede revertir.`;
+      case "fr":
+        return `Cette carte ne peut pas être annulée : le choix a fait quelque chose d'irréversible.`;
+      case "ja":
+        return `このカードは元に戻せません。選択によっていくつかのことが実行され、取り消せません。`;
+      case "ko":
+        return `이 카드는 되돌릴 수 없습니다. 선택으로 되돌릴 수 없는 일이 일어났습니다.`;
+      case "pt-BR":
+        return `Não é possível desfazer esse cartão: a escolha fez algo que não pode ser revertido.`;
+      case "ru":
+        return `Эту карточку нельзя отменить: выбор сделал то, что нельзя вернуть.`;
+      case "vi":
+        return `Không thể hoàn tác thẻ này: lựa chọn đã làm một việc không thể lấy lại.`;
+      case "zh-Hans":
+        return `无法撤销这张卡片：这个选择做了无法挽回的事。`;
+      case "zh-Hant":
+        return `無法復原這張卡片：這個選擇做了無法挽回的事。`;
+      case "en-XA":
+        return `[Ţĥáţ çáŕð çáñ'ţ ƀé ţáķéñ ƀáçķ: ţĥé çĥöîçé ðîð šöɱéţĥîñĝ ţĥáţ çáñ'ţ ƀé ûñðöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card can't be taken back: the choice did something that can't be undone.‬`;
+    }
+    return `That card can't be taken back: the choice did something that can't be undone.`;
+  }
+  function cardUndoFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر التراجع عن تلك البطاقة. حاول مرة أخرى.`;
+      case "de":
+        return `Die Karte konnte nicht zurückgenommen werden. Versuch es noch einmal.`;
+      case "es":
+        return `No se pudo deshacer esa tarjeta. Inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible d'annuler cette carte. Réessayez.`;
+      case "ja":
+        return `このカードを元に戻せませんでした。もう一度お試しください。`;
+      case "ko":
+        return `이 카드를 되돌리지 못했습니다. 다시 시도해 주세요.`;
+      case "pt-BR":
+        return `Não foi possível desfazer esse cartão. Tente de novo.`;
+      case "ru":
+        return `Не удалось отменить эту карточку. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không hoàn tác được thẻ đó. Hãy thử lại.`;
+      case "zh-Hans":
+        return `无法撤销那张卡片。请再试一次。`;
+      case "zh-Hant":
+        return `無法復原那張卡片。請再試一次。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ţáķé ţĥáţ çáŕð ƀáçķ. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not take that card back. Please try again.‬`;
+    }
+    return `Could not take that card back. Please try again.`;
+  }
+  function cardUndoGranted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن التراجع عن هذه البطاقة: الاختيار منح إذنًا.`;
+      case "de":
+        return `Diese Karte lässt sich nicht zurücknehmen: ihre Auswahl hat eine Berechtigung erteilt.`;
+      case "es":
+        return `Esa tarjeta no se puede deshacer: su elección concedió un permiso.`;
+      case "fr":
+        return `Cette carte ne peut pas être annulée : son choix a accordé une autorisation.`;
+      case "ja":
+        return `このカードは元に戻せません。選択によって許可が与えられました。`;
+      case "ko":
+        return `이 카드는 되돌릴 수 없습니다. 선택으로 권한이 부여되었습니다.`;
+      case "pt-BR":
+        return `Não é possível desfazer esse cartão: a escolha concedeu uma permissão.`;
+      case "ru":
+        return `Эту карточку нельзя отменить: её выбор выдал разрешение.`;
+      case "vi":
+        return `Không thể hoàn tác thẻ này: lựa chọn đã cấp một quyền.`;
+      case "zh-Hans":
+        return `无法撤销这张卡片：这个选择授予了权限。`;
+      case "zh-Hant":
+        return `無法復原這張卡片：這個選擇授予了權限。`;
+      case "en-XA":
+        return `[Ţĥáţ çáŕð çáñ'ţ ƀé ţáķéñ ƀáçķ: îţš çĥöîçé ĝáṽé á þéŕɱîššîöñ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card can't be taken back: its choice gave a permission.‬`;
+    }
+    return `That card can't be taken back: its choice gave a permission.`;
+  }
+  function cardUndoNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء للتراجع عنه. يمكن التراجع عن البطاقة خلال دقيقة بعد إجابتك.`;
+      case "de":
+        return `Es gibt nichts zurückzunehmen. Eine Karte lässt sich eine Minute nach deiner Antwort zurücknehmen.`;
+      case "es":
+        return `No hay nada que deshacer. Una tarjeta se puede deshacer durante un minuto después de tu respuesta.`;
+      case "fr":
+        return `Rien à annuler. Une carte peut être annulée pendant une minute après votre réponse.`;
+      case "ja":
+        return `元に戻せるものはありません。カードは回答してから 1 分間だけ元に戻せます。`;
+      case "ko":
+        return `되돌릴 것이 없습니다. 카드는 답한 뒤 1분 동안 되돌릴 수 있습니다.`;
+      case "pt-BR":
+        return `Não há nada para desfazer. Um cartão pode ser desfeito por um minuto depois da sua resposta.`;
+      case "ru":
+        return `Отменять нечего. Карточку можно отменить в течение минуты после ответа.`;
+      case "vi":
+        return `Không có gì để hoàn tác. Có thể hoàn tác một thẻ trong vòng một phút sau khi bạn trả lời.`;
+      case "zh-Hans":
+        return `没有可撤销的内容。卡片在你回答后一分钟内可以撤销。`;
+      case "zh-Hant":
+        return `沒有可復原的內容。卡片在你回答後一分鐘內可以復原。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ţö ţáķé ƀáçķ. Å çáŕð çáñ ƀé ţáķéñ ƀáçķ ƒöŕ á ɱîñûţé áƒţéŕ ýöû áñšŵéŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing to take back. A card can be taken back for a minute after you answer it.‬`;
+    }
+    return `Nothing to take back. A card can be taken back for a minute after you answer it.`;
+  }
+  function cardUndoNotCaptain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُغلق تلك البطاقة بإجابتك، لذا لا يمكن التراجع عنها.`;
+      case "de":
+        return `Diese Karte wurde nicht durch deine Antwort geschlossen und lässt sich daher nicht zurücknehmen.`;
+      case "es":
+        return `Tu respuesta no cerró esa tarjeta, así que no se puede deshacer.`;
+      case "fr":
+        return `Cette carte n'a pas été fermée par votre réponse, elle ne peut donc pas être annulée.`;
+      case "ja":
+        return `このカードはあなたの回答で閉じられたものではないため、元に戻せません。`;
+      case "ko":
+        return `이 카드는 내 답으로 닫힌 것이 아니어서 되돌릴 수 없습니다.`;
+      case "pt-BR":
+        return `Esse cartão não foi fechado pela sua resposta, então não pode ser desfeito.`;
+      case "ru":
+        return `Эта карточка закрыта не вашим ответом, поэтому её нельзя отменить.`;
+      case "vi":
+        return `Thẻ đó không được đóng bởi câu trả lời của bạn, nên không thể hoàn tác.`;
+      case "zh-Hans":
+        return `那张卡片不是你的回答关闭的，所以无法撤销。`;
+      case "zh-Hant":
+        return `那張卡片不是你的回答關閉的，所以無法復原。`;
+      case "en-XA":
+        return `[Ţĥáţ çáŕð ŵášñ'ţ çļöšéð ƀý ýöûŕ áñšŵéŕ, šö îţ çáñ'ţ ƀé ţáķéñ ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card wasn't closed by your answer, so it can't be taken back.‬`;
+    }
+    return `That card wasn't closed by your answer, so it can't be taken back.`;
+  }
+  function cardUndoPastWindow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُجيب عن تلك البطاقة قبل أكثر من دقيقة، لذا لا يمكن التراجع عنها.`;
+      case "de":
+        return `Diese Karte wurde vor mehr als einer Minute beantwortet und lässt sich daher nicht zurücknehmen.`;
+      case "es":
+        return `Esa tarjeta se respondió hace más de un minuto, así que no se puede deshacer.`;
+      case "fr":
+        return `Cette carte a reçu une réponse il y a plus d'une minute, elle ne peut donc pas être annulée.`;
+      case "ja":
+        return `このカードは 1 分以上前に回答されたため、元に戻せません。`;
+      case "ko":
+        return `이 카드는 1분이 지나 답했기 때문에 되돌릴 수 없습니다.`;
+      case "pt-BR":
+        return `Esse cartão foi respondido há mais de um minuto, então não pode ser desfeito.`;
+      case "ru":
+        return `Ответ на эту карточку дан больше минуты назад, поэтому её нельзя отменить.`;
+      case "vi":
+        return `Thẻ đó đã được trả lời hơn một phút trước, nên không thể hoàn tác.`;
+      case "zh-Hans":
+        return `那张卡片是一分钟前回答的，所以无法撤销。`;
+      case "zh-Hant":
+        return `那張卡片是一分鐘前回答的，所以無法復原。`;
+      case "en-XA":
+        return `[Ţĥáţ çáŕð ŵáš áñšŵéŕéð ɱöŕé ţĥáñ á ɱîñûţé áĝö, šö îţ çáñ'ţ ƀé ţáķéñ ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card was answered more than a minute ago, so it can't be taken back.‬`;
+    }
+    return `That card was answered more than a minute ago, so it can't be taken back.`;
+  }
+  function cardUndoReopened(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُعيد فتح «${title}».`;
+      case "de":
+        return `„${title}“ wieder geöffnet.`;
+      case "es":
+        return `«${title}» reabierta.`;
+      case "fr":
+        return `« ${title} » rouverte.`;
+      case "ja":
+        return `「${title}」を開き直しました。`;
+      case "ko":
+        return `“${title}” 카드를 다시 열었습니다.`;
+      case "pt-BR":
+        return `“${title}” reaberto.`;
+      case "ru":
+        return `«${title}» открыта снова.`;
+      case "vi":
+        return `Đã mở lại “${title}”.`;
+      case "zh-Hans":
+        return `已重新打开“${title}”。`;
+      case "zh-Hant":
+        return `已重新開啟「${title}」。`;
+      case "en-XA":
+        return `[Ŕéöþéñéð “${title}”. ~~~~]`;
+      case "ar-XB":
+        return `‮Reopened “‬${title}‮”.‬`;
+    }
+    return `Reopened “${title}”.`;
+  }
+  function cardUndoSettled(input2) {
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن التراجع عن هذه البطاقة: ${task} دُمجت أو أُغلقت بالفعل.`;
+      case "de":
+        return `Diese Karte lässt sich nicht zurücknehmen: ${task} wurde bereits zusammengeführt oder geschlossen.`;
+      case "es":
+        return `Esa tarjeta no se puede deshacer: ${task} ya se fusionó o se cerró.`;
+      case "fr":
+        return `Cette carte ne peut pas être annulée : ${task} a déjà été fusionnée ou fermée.`;
+      case "ja":
+        return `このカードは元に戻せません。${task} はすでにマージまたはクローズされています。`;
+      case "ko":
+        return `이 카드는 되돌릴 수 없습니다. ${task} 작업이 이미 병합되었거나 닫혔습니다.`;
+      case "pt-BR":
+        return `Não é possível desfazer esse cartão: ${task} já foi mesclada ou fechada.`;
+      case "ru":
+        return `Эту карточку нельзя отменить: ${task} уже слита или закрыта.`;
+      case "vi":
+        return `Không thể hoàn tác thẻ này: ${task} đã được hợp nhất hoặc đã đóng.`;
+      case "zh-Hans":
+        return `无法撤销这张卡片：${task} 已经合并或关闭。`;
+      case "zh-Hant":
+        return `無法復原這張卡片：${task} 已經合併或關閉。`;
+      case "en-XA":
+        return `[Ţĥáţ çáŕð çáñ'ţ ƀé ţáķéñ ƀáçķ: ${task} ĥáš áļŕéáðý ɱéŕĝéð öŕ çļöšéð. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card can't be taken back: ‬${task}‮ has already merged or closed.‬`;
+    }
+    return `That card can't be taken back: ${task} has already merged or closed.`;
+  }
+  function cardUndoSettledItself() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن التراجع عن هذه البطاقة: عملها دُمج أو أُغلق بالفعل.`;
+      case "de":
+        return `Diese Karte lässt sich nicht zurücknehmen: ihre Arbeit wurde bereits zusammengeführt oder geschlossen.`;
+      case "es":
+        return `Esa tarjeta no se puede deshacer: su trabajo ya se fusionó o se cerró.`;
+      case "fr":
+        return `Cette carte ne peut pas être annulée : son travail a déjà été fusionné ou fermé.`;
+      case "ja":
+        return `このカードは元に戻せません。このカードの作業はすでにマージまたはクローズされています。`;
+      case "ko":
+        return `이 카드는 되돌릴 수 없습니다. 관련 작업이 이미 병합되었거나 닫혔습니다.`;
+      case "pt-BR":
+        return `Não é possível desfazer esse cartão: o trabalho dele já foi mesclado ou fechado.`;
+      case "ru":
+        return `Эту карточку нельзя отменить: её работа уже слита или закрыта.`;
+      case "vi":
+        return `Không thể hoàn tác thẻ này: công việc của nó đã được hợp nhất hoặc đã đóng.`;
+      case "zh-Hans":
+        return `无法撤销这张卡片：它的工作已经合并或关闭。`;
+      case "zh-Hant":
+        return `無法復原這張卡片：它的工作已經合併或關閉。`;
+      case "en-XA":
+        return `[Ţĥáţ çáŕð çáñ'ţ ƀé ţáķéñ ƀáçķ: îţš ŵöŕķ ĥáš áļŕéáðý ɱéŕĝéð öŕ çļöšéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card can't be taken back: its work has already merged or closed.‬`;
+    }
+    return `That card can't be taken back: its work has already merged or closed.`;
+  }
+  function cardUndoStoppedChildren() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُلغيت المهام التي أنشأتها.`;
+      case "de":
+        return `Die angelegten Aufgaben wurden abgebrochen.`;
+      case "es":
+        return `Se cancelaron las tareas que creó.`;
+      case "fr":
+        return `Les tâches qu'elle a créées ont été annulées.`;
+      case "ja":
+        return `カードが作成したタスクはキャンセルされました。`;
+      case "ko":
+        return `카드가 만든 작업을 취소했습니다.`;
+      case "pt-BR":
+        return `As tarefas que ele criou foram canceladas.`;
+      case "ru":
+        return `Созданные ею задачи отменены.`;
+      case "vi":
+        return `Đã hủy các việc do thẻ tạo ra.`;
+      case "zh-Hans":
+        return `已取消它创建的任务。`;
+      case "zh-Hant":
+        return `已取消它建立的任務。`;
+      case "en-XA":
+        return `[Çáñçéļļéð ţĥé ţášķš îţ ƒîļéð. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cancelled the tasks it filed.‬`;
+    }
+    return `Cancelled the tasks it filed.`;
+  }
+  function cardUndoStoppedTurn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُوقفت الجولة التي بدأتها.`;
+      case "de":
+        return `Der gestartete Durchlauf wurde gestoppt.`;
+      case "es":
+        return `Se detuvo el turno que inició.`;
+      case "fr":
+        return `Le tour qu'elle a lancé a été arrêté.`;
+      case "ja":
+        return `カードが開始したターンは停止されました。`;
+      case "ko":
+        return `카드가 시작한 턴을 중지했습니다.`;
+      case "pt-BR":
+        return `O turno que ele iniciou foi interrompido.`;
+      case "ru":
+        return `Запущенный ею ход остановлен.`;
+      case "vi":
+        return `Đã dừng lượt do thẻ bắt đầu.`;
+      case "zh-Hans":
+        return `已停止它启动的回合。`;
+      case "zh-Hant":
+        return `已停止它啟動的回合。`;
+      case "en-XA":
+        return `[Šţöþþéð ţĥé ţûŕñ îţ šţáŕţéð. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stopped the turn it started.‬`;
+    }
+    return `Stopped the turn it started.`;
+  }
+  function cardUndoStoppedWake() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُحب ما أرسلته.`;
+      case "de":
+        return `Das Gesendete wurde zurückgezogen.`;
+      case "es":
+        return `Se retiró lo que envió.`;
+      case "fr":
+        return `Ce qu'elle a envoyé a été retiré.`;
+      case "ja":
+        return `カードが送ったものは取り消されました。`;
+      case "ko":
+        return `카드가 보낸 내용을 철회했습니다.`;
+      case "pt-BR":
+        return `O que ele enviou foi retirado.`;
+      case "ru":
+        return `Отправленное ею отозвано.`;
+      case "vi":
+        return `Đã rút lại những gì thẻ đã gửi.`;
+      case "zh-Hans":
+        return `已撤回它发出的内容。`;
+      case "zh-Hant":
+        return `已撤回它發出的內容。`;
+      case "en-XA":
+        return `[Ŵîţĥðŕéŵ ŵĥáţ îţ šéñţ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Withdrew what it sent.‬`;
+    }
+    return `Withdrew what it sent.`;
+  }
+  function cardUndoTaskReopened() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مهمتها مفتوحة من جديد.`;
+      case "de":
+        return `Die zugehörige Aufgabe ist wieder offen.`;
+      case "es":
+        return `Su tarea vuelve a estar abierta.`;
+      case "fr":
+        return `Sa tâche est de nouveau ouverte.`;
+      case "ja":
+        return `このカードのタスクは再び開いています。`;
+      case "ko":
+        return `관련 작업이 다시 열려 있습니다.`;
+      case "pt-BR":
+        return `A tarefa dele está aberta de novo.`;
+      case "ru":
+        return `Её задача снова открыта.`;
+      case "vi":
+        return `Việc của nó đã mở lại.`;
+      case "zh-Hans":
+        return `它的任务已重新打开。`;
+      case "zh-Hant":
+        return `它的任務已重新開啟。`;
+      case "en-XA":
+        return `[Îţš ţášķ îš öþéñ áĝáîñ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its task is open again.‬`;
+    }
+    return `Its task is open again.`;
+  }
+  function cardUndoUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تلك البطاقة لم تعد في السجل.`;
+      case "de":
+        return `Diese Karte ist nicht mehr im Verlauf.`;
+      case "es":
+        return `Esa tarjeta ya no está en el historial.`;
+      case "fr":
+        return `Cette carte n'est plus dans l'historique.`;
+      case "ja":
+        return `このカードはもう記録にありません。`;
+      case "ko":
+        return `이 카드는 더 이상 기록에 없습니다.`;
+      case "pt-BR":
+        return `Esse cartão não está mais no histórico.`;
+      case "ru":
+        return `Этой карточки больше нет в истории.`;
+      case "vi":
+        return `Thẻ đó không còn trong lịch sử.`;
+      case "zh-Hans":
+        return `那张卡片已不在记录中。`;
+      case "zh-Hant":
+        return `那張卡片已不在記錄中。`;
+      case "en-XA":
+        return `[Ţĥáţ çáŕð îš ñö ļöñĝéŕ îñ ţĥé ŕéçöŕð. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card is no longer in the record.‬`;
+    }
+    return `That card is no longer in the record.`;
+  }
   function cardUseSavedReset() {
     switch (currentLanguage()) {
       case "ar":
@@ -40654,6 +41246,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Go to the next unanswered question‬`;
     }
     return `Go to the next unanswered question`;
+  }
+  function commandCardsUndo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التراجع عن آخر إجابة بطاقة`;
+      case "de":
+        return `Die letzte Kartenantwort rückgängig machen`;
+      case "es":
+        return `Deshacer la última respuesta a una tarjeta`;
+      case "fr":
+        return `Annuler la dernière réponse à une carte`;
+      case "ja":
+        return `最後のカードの回答を元に戻す`;
+      case "ko":
+        return `마지막 카드 답 되돌리기`;
+      case "pt-BR":
+        return `Desfazer a última resposta de cartão`;
+      case "ru":
+        return `Отменить последний ответ на карточку`;
+      case "vi":
+        return `Hoàn tác câu trả lời thẻ gần nhất`;
+      case "zh-Hans":
+        return `撤销上一次卡片回答`;
+      case "zh-Hant":
+        return `復原上一次卡片回答`;
+      case "en-XA":
+        return `[Ûñðö ţĥé ļášţ çáŕð áñšŵéŕ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Undo the last card answer‬`;
+    }
+    return `Undo the last card answer`;
+  }
+  function commandCardsUndoWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تراجع، إرجاع، إعادة فتح، بطاقة، إجابة`;
+      case "de":
+        return `rückgängig, zurücknehmen, wieder öffnen, karte, antwort`;
+      case "es":
+        return `deshacer, revertir, reabrir, tarjeta, respuesta`;
+      case "fr":
+        return `annuler, revenir, rouvrir, carte, réponse`;
+      case "ja":
+        return `元に戻す, 取り消す, 開き直す, カード, 回答`;
+      case "ko":
+        return `되돌리기, 실행 취소, 다시 열기, 카드, 답`;
+      case "pt-BR":
+        return `desfazer, reverter, reabrir, cartão, resposta`;
+      case "ru":
+        return `отменить, вернуть, открыть снова, карточка, ответ`;
+      case "vi":
+        return `hoàn tác, lấy lại, mở lại, thẻ, câu trả lời`;
+      case "zh-Hans":
+        return `撤销, 撤回, 重新打开, 卡片, 回答`;
+      case "zh-Hant":
+        return `復原, 撤回, 重新開啟, 卡片, 回答`;
+      case "en-XA":
+        return `[ûñðö, ţáķé ƀáçķ, ŕéṽéŕţ, ŕéöþéñ, çáŕð, áñšŵéŕ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮undo, take back, revert, reopen, card, answer‬`;
+    }
+    return `undo, take back, revert, reopen, card, answer`;
   }
   function commandCardsView() {
     switch (currentLanguage()) {
@@ -186453,6 +187107,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The tag ${tag} was removed from this project, so this task no longer carries it.`;
   }
+  function taskUndoClosedChild() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألغيت الإجابة التي أنشأت هذه المهمة.`;
+      case "de":
+        return `Du hast die Antwort zurückgenommen, die diese Aufgabe angelegt hat.`;
+      case "es":
+        return `Retiraste la respuesta que creó esta tarea.`;
+      case "fr":
+        return `Vous avez annulé la réponse qui a créé cette tâche.`;
+      case "ja":
+        return `このタスクを作成した回答を取り消しました。`;
+      case "ko":
+        return `이 작업을 만든 답을 되돌렸습니다.`;
+      case "pt-BR":
+        return `Você desfez a resposta que criou esta tarefa.`;
+      case "ru":
+        return `Вы отменили ответ, создавший эту задачу.`;
+      case "vi":
+        return `Bạn đã lấy lại câu trả lời đã tạo ra việc này.`;
+      case "zh-Hans":
+        return `你撤销了创建此任务的回答。`;
+      case "zh-Hant":
+        return `你復原了建立此任務的回答。`;
+      case "en-XA":
+        return `[Ýöû ţööķ ƀáçķ ţĥé áñšŵéŕ ţĥáţ ƒîļéð ţĥîš ţášķ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You took back the answer that filed this task.‬`;
+    }
+    return `You took back the answer that filed this task.`;
+  }
+  function taskUndoReopened() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألغيت إجابتك، فأصبحت هذه المهمة مفتوحة من جديد.`;
+      case "de":
+        return `Du hast deine Antwort zurückgenommen, diese Aufgabe ist wieder offen.`;
+      case "es":
+        return `Retiraste tu respuesta, así que esta tarea vuelve a estar abierta.`;
+      case "fr":
+        return `Vous avez annulé votre réponse : cette tâche est de nouveau ouverte.`;
+      case "ja":
+        return `回答を取り消したため、このタスクは再び開いています。`;
+      case "ko":
+        return `답을 되돌렸으므로 이 작업이 다시 열렸습니다.`;
+      case "pt-BR":
+        return `Você desfez sua resposta, então esta tarefa está aberta de novo.`;
+      case "ru":
+        return `Вы отменили свой ответ, поэтому задача снова открыта.`;
+      case "vi":
+        return `Bạn đã lấy lại câu trả lời, nên việc này mở lại.`;
+      case "zh-Hans":
+        return `你撤销了回答，因此此任务重新打开。`;
+      case "zh-Hant":
+        return `你復原了回答，因此此任務重新開啟。`;
+      case "en-XA":
+        return `[Ýöû ţööķ ƀáçķ ýöûŕ áñšŵéŕ, šö ţĥîš ţášķ îš öþéñ áĝáîñ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You took back your answer, so this task is open again.‬`;
+    }
+    return `You took back your answer, so this task is open again.`;
+  }
   function taskWaitBackgroundRunningSince(input2) {
     const time2 = input2.time;
     switch (currentLanguage()) {
@@ -197993,6 +198709,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardThreadWrittenBy,
     cardThreadWrittenByAfterClose,
     cardTradeoffTable,
+    cardUndo,
+    cardUndoAlreadyOpen,
+    cardUndoChildWork,
+    cardUndoChildWorkItself,
+    cardUndoDismiss,
+    cardUndoEffect,
+    cardUndoFailed,
+    cardUndoGranted,
+    cardUndoNone,
+    cardUndoNotCaptain,
+    cardUndoPastWindow,
+    cardUndoReopened,
+    cardUndoSettled,
+    cardUndoSettledItself,
+    cardUndoStoppedChildren,
+    cardUndoStoppedTurn,
+    cardUndoStoppedWake,
+    cardUndoTaskReopened,
+    cardUndoUnknown,
     cardUseSavedReset,
     cardUseSavedResets,
     cardWhyOnlyYou,
@@ -198085,6 +198820,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCardsThreadNewWords,
     commandCardsThreadWords,
     commandCardsUnansweredQuestion,
+    commandCardsUndo,
+    commandCardsUndoWords,
     commandCardsView,
     commandCardsViewWords,
     commandCommandsSearch,
@@ -202443,6 +203180,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskTagsRemovedByFirstMate,
     taskTagsRemovedByYou,
     taskTagsTagRemoved,
+    taskUndoClosedChild,
+    taskUndoReopened,
     taskWaitBackgroundRunningSince,
     taskWaitChainUntil,
     taskWaitChainUpdate,
@@ -203646,6 +204385,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardThreadWrittenBy": ["label"],
     "cardThreadWrittenByAfterClose": ["label"],
     "cardTradeoffTable": [],
+    "cardUndo": [],
+    "cardUndoAlreadyOpen": [],
+    "cardUndoChildWork": ["task"],
+    "cardUndoChildWorkItself": [],
+    "cardUndoDismiss": [],
+    "cardUndoEffect": [],
+    "cardUndoFailed": [],
+    "cardUndoGranted": [],
+    "cardUndoNone": [],
+    "cardUndoNotCaptain": [],
+    "cardUndoPastWindow": [],
+    "cardUndoReopened": ["title"],
+    "cardUndoSettled": ["task"],
+    "cardUndoSettledItself": [],
+    "cardUndoStoppedChildren": [],
+    "cardUndoStoppedTurn": [],
+    "cardUndoStoppedWake": [],
+    "cardUndoTaskReopened": [],
+    "cardUndoUnknown": [],
     "cardUseSavedReset": [],
     "cardUseSavedResets": [],
     "cardWhyOnlyYou": ["reason"],
@@ -203738,6 +204496,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCardsThreadNewWords": [],
     "commandCardsThreadWords": [],
     "commandCardsUnansweredQuestion": [],
+    "commandCardsUndo": [],
+    "commandCardsUndoWords": [],
     "commandCardsView": [],
     "commandCardsViewWords": [],
     "commandCommandsSearch": [],
@@ -208096,6 +208856,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskTagsRemovedByFirstMate": ["tags"],
     "taskTagsRemovedByYou": ["tags"],
     "taskTagsTagRemoved": ["tag"],
+    "taskUndoClosedChild": [],
+    "taskUndoReopened": [],
     "taskWaitBackgroundRunningSince": ["time"],
     "taskWaitChainUntil": ["end", "on", "time"],
     "taskWaitChainUpdate": ["end", "on"],
@@ -216049,6 +216811,23 @@ ${FRAME_KEYBOARD_SCRIPT}
       get searchWords() {
         return searchWords(commandFirstmateReplyWords());
       }
+    },
+    // Taking back the card the captain just answered (docs/card-threads.md,
+    // "Taking back a card"): ⌘Z and, on Linux and Windows, Ctrl+Z, outside a
+    // text field only. A message field keeps its own undo (docs/composer.md,
+    // "Undo"), and an untouched empty main message hands the press here.
+    "cards.undo": {
+      get label() {
+        return commandCardsUndo();
+      },
+      get searchWords() {
+        return searchWords(commandCardsUndoWords());
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "close",
+      keys: [{ key: "z", meta: true, when: "not-typing" }]
     },
     // Taking back the newest message within a minute of sending it
     // (docs/composer.md "The last turn"): chosen by name, with no default key.

@@ -1176,7 +1176,7 @@ export class CardService {
    * A host card that names no answerer gets the first mate here, the one door
    * every such card goes through (`withHostAnswerer`).
    */
-  put(next: Card, options: { revise?: boolean } = {}): void {
+  put(next: Card, options: { revise?: boolean; restore?: boolean } = {}): void {
     // A revision keeps the open card's wait for an answer, as an author's
     // revision does (`CardEmit`): the store writes the row whole, and a hold
     // lost here would let a card shown while the first mate was down come
@@ -1200,7 +1200,7 @@ export class CardService {
         ...(options.revise ? { revise: true } : {}),
         basis: "put",
         source: "host",
-        cause: "put",
+        cause: options.restore ? "restore" : "put",
       });
     });
     this.cards.set(card.id, card);

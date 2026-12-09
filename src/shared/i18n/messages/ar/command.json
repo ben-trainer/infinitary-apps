@@ -83,6 +83,8 @@
   "commandCardsThreadNewWords": "قفز, أسفل, الأحدث, النهاية, غير مقروءة, ردود",
   "commandCardsThreadWords": "طي, توسيع, دردشة, ردود, رسائل",
   "commandCardsUnansweredQuestion": "الانتقال إلى السؤال التالي دون إجابة",
+  "commandCardsUndo": "التراجع عن آخر إجابة بطاقة",
+  "commandCardsUndoWords": "تراجع، إرجاع، إعادة فتح، بطاقة، إجابة",
   "commandCardsView": "التبديل بين كومة البطاقات وقائمة البطاقات",
   "commandCardsViewWords": "قائمة, صندوق الوارد, كومة, عرض, صفوف",
   "commandCommandsSearch": "البحث في الأوامر",

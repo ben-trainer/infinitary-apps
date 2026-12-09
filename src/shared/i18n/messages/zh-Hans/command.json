@@ -83,6 +83,8 @@
   "commandCardsThreadNewWords": "跳转, 向下, 最新, 底部, 未读, 回复",
   "commandCardsThreadWords": "折叠, 展开, 聊天, 回复, 消息",
   "commandCardsUnansweredQuestion": "前往下一个未回答的问题",
+  "commandCardsUndo": "撤销上一次卡片回答",
+  "commandCardsUndoWords": "撤销, 撤回, 重新打开, 卡片, 回答",
   "commandCardsView": "在卡片堆和卡片列表之间切换",
   "commandCardsViewWords": "列表, 收件箱, 卡片堆, 视图, 行",
   "commandCommandsSearch": "搜索命令",

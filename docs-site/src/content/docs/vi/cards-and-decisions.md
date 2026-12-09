@@ -14,6 +14,8 @@ source:
     "bf6b3aee1900440d"
   "#answering-a-decision":
     "bcfa5ef78ceec0be"
+  "#taking-back-an-answer":
+    "900b9eb6d2f5535b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -126,6 +128,18 @@ Nhấp vào bên trong thẻ không bao giờ tự gửi đi điều gì.
   Khi các nút không vừa trên một hàng, con số đó và **Từ chối** nằm cạnh ô trả lời.
 - Mỗi câu hỏi có lựa chọn đều kết thúc bằng **Điều khác**.
   Chọn nó và viết câu trả lời của riêng bạn vào ô vừa mở ra.
+
+## Lấy lại một câu trả lời {#taking-back-an-answer}
+
+Trong một phút sau khi trả lời một thẻ, bạn có thể lấy lại câu trả lời đó.
+Nhấn phím hoàn tác (Ctrl+Z, hoặc Cmd+Z trên Mac) hoặc nút hoàn tác ở góc dưới bên trái của dòng mới nhất phía trên ô tin nhắn, và thẻ trở lại trên cùng với lựa chọn, chữ bạn viết và ghi chú trong các trường của nó, để bạn chọn lại.
+Những gì câu trả lời đã khởi động sẽ dừng lại hoặc được rút lại cùng với nó, và những việc nó tạo ra mà chưa bắt đầu sẽ bị hủy.
+
+Thẻ sẽ không trở lại khi việc lấy lại không thể hoàn nguyên những gì nó đã làm: hợp nhất, loại bỏ, cấp quyền, hoặc bất kỳ lựa chọn nào đã gửi thứ gì ra ngoài máy tính này; thẻ có công việc đã được hợp nhất hoặc đã đóng; thẻ đã được trả lời hơn một phút trước.
+Một dòng dưới ô tin nhắn nói rõ là trường hợp nào, bằng lời đơn giản.
+
+Ô tin nhắn giữ phần hoàn tác riêng cho những chữ bạn đã gõ ở đó.
+Khi ô trống và bạn chưa gõ gì, phím hoàn tác sẽ lấy lại thẻ.
 
 ## Ô trả lời và chuỗi trao đổi {#the-reply-field-and-the-thread}
 

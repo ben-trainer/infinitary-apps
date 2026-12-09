@@ -1907,6 +1907,10 @@
                     "label": {
                       "type": "string"
                     },
+                    "undone": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "sent": {
                       "type": "object",
                       "properties": {
@@ -32881,6 +32885,125 @@
             "type": "string"
           }
         }
+      }
+    },
+    "inf:cards:undo": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "cardId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "outcome": {
+                "type": "string",
+                "const": "undone"
+              },
+              "cardId": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "stopped": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "turn",
+                    "wake",
+                    "children",
+                    "nothing"
+                  ]
+                }
+              },
+              "cancelledTasks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "title"
+                  ]
+                }
+              },
+              "taskReopened": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "outcome",
+              "cardId",
+              "title",
+              "stopped",
+              "cancelledTasks",
+              "taskReopened"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "outcome": {
+                "type": "string",
+                "const": "refused"
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "past-window",
+                  "effect",
+                  "granted",
+                  "not-captain",
+                  "settled",
+                  "child-work",
+                  "already-open",
+                  "unknown"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "effect": {
+                "type": "string"
+              },
+              "taskKey": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "outcome",
+              "reason"
+            ]
+          }
+        ]
       }
     },
     "inf:cards:minimize": {

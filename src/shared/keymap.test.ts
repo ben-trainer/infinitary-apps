@@ -209,6 +209,20 @@ describe("the keys a command may take", () => {
     );
   });
 
+  // The captain's Ctrl+Z takes back the card just answered outside a text
+  // field; in a field the undo key stays the field's own, on every system.
+  it("lets the undo keys take a card back only when not typing", () => {
+    expect(bindingProblem({ key: "z", meta: true, when: "not-typing" }, "cards.undo")).toBeNull();
+    expect(
+      bindingProblem({ key: "z", ctrl: true, when: "not-typing" }, "cards.undo", [], "ctrl"),
+    ).toBeNull();
+    expect(bindingProblem({ key: "z", meta: true }, "cards.undo")).toBe("⌘Z undoes");
+    expect(bindingProblem({ key: "z", ctrl: true }, "cards.undo", [], "ctrl")).toBe(
+      "Ctrl+Z undoes",
+    );
+    expect(bindingProblem({ key: "z", meta: true, shift: true }, "cards.undo")).toBe("⇧⌘Z redoes");
+  });
+
   it("refuses the keys that keep their own jobs, and says which job", () => {
     expect(bindingProblem({ key: "Enter", meta: true }, "commands.search")).toMatch(/^Enter sends/);
     expect(bindingProblem({ key: "Tab", meta: true }, "commands.search")).toMatch(/^Tab moves/);

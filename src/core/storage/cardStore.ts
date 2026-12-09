@@ -140,6 +140,10 @@ export type DuplicateResult =
 
 export type DuplicateCardRef = { id: string; title: string; resolved: boolean };
 
+import { type CardUndoRecord, CardUndos } from "./cardUndos";
+
+export type { CardUndoRecord };
+
 /** One card's thread, counted, with its newest message (the context section). */
 export type ThreadSummary = { cardId: string; count: number; last: CardMessage };
 
@@ -253,7 +257,7 @@ function fromRow(row: Row): Card | undefined {
   return parsed.success ? parsed.data : undefined;
 }
 
-type ObservationRow = {
+export type ObservationRow = {
   seq: number;
   id: string;
   card_id: string;
@@ -272,7 +276,7 @@ type ObservationRow = {
   payload_json: string;
 };
 
-function observationOf(row: ObservationRow): CardObservation | undefined {
+export function observationOf(row: ObservationRow): CardObservation | undefined {
   const schema = cardObservationPayloadSchemas[row.kind];
   if (!schema) return undefined;
   let raw: unknown;
@@ -329,7 +333,11 @@ export type CaptainCardInput = {
 
 export class CardStore {
   private readonly captainListeners = new Set<(observation: string) => void>();
-  constructor(private readonly db: AppDatabase) {}
+  /** Taking back a card's answer (docs/card-threads.md, "Taking back a card"). */
+  readonly undos: CardUndos;
+  constructor(private readonly db: AppDatabase) {
+    this.undos = new CardUndos(db);
+  }
 
   /** Factual new-input notification inside the enclosing write, not a history scan. */
   onCaptainInteraction(listener: (observation: string) => void): () => void {
@@ -1343,6 +1351,12 @@ export class CardStore {
 
   deleteForTask(taskId: string): void {
     this.db.transaction(() => {
+      this.db
+        .prepare(
+          // i18n-exempt: SQL, never shown to a person
+          "DELETE FROM card_undos WHERE card_id IN (SELECT id FROM cards WHERE task_id = ?)",
+        )
+        .run(taskId);
       for (const table of [
         "card_messages",
         "card_revisions",
@@ -1368,7 +1382,14 @@ export class CardStore {
     if (cardIds.length === 0) return;
     this.db.transaction(() => {
       const remove = this.db.prepare("DELETE FROM card_observations WHERE card_id = ?");
-      for (const cardId of cardIds) remove.run(cardId);
+      const undos = this.db.prepare(
+        // i18n-exempt: SQL, never shown to a person
+        "DELETE FROM card_undos WHERE card_id = ?",
+      );
+      for (const cardId of cardIds) {
+        remove.run(cardId);
+        undos.run(cardId);
+      }
     })();
   }
 

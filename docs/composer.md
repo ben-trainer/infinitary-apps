@@ -92,6 +92,10 @@ The platform's history is not usable here: Chromium ends a run of typing wheneve
 Its history is also the whole window's, so it could undo an edit in another field.
 The Edit menu's Redo item reaches the page only when the platform has something to redo, so in a message field it does nothing; ⇧⌘Z is the way forward.
 
+A press of the undo key on the main message when it holds no words and its own history has nothing to step back to is not the field's: the field hands it to the window (`onEmptyUndo`, `offerNotTypingKey`), which takes the card the captain just answered back (`cards.undo`, `docs/card-threads.md` "Taking back a card").
+Focus lands in the main message as a card closes (`landLostFocus`), so the key the captain presses just after answering works there.
+A field holding words, or one whose typing was undone back to empty, keeps the key for its own undo.
+
 ## Growth and reflow
 
 - The field is a `<textarea rows=1>` named `task-prompt`, labelled "Task prompt" (the role stays `textbox`; `tests/e2e/prompt.ts` finds it by name).

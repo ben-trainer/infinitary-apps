@@ -34,7 +34,7 @@ import {
 import { readConversation } from "../storage/conversationRead";
 import { steerReceipt } from "../storage/sentFiles";
 import type { TaskEvent, TaskEventActor } from "../storage/taskEventStore";
-import type { TaskCoverageFields, TaskRecord } from "../storage/taskRecords";
+import type { TaskRecord } from "../storage/taskRecords";
 import { AskThreads, CARRIED_VIA, type ThreadCoverage } from "./askThreads";
 import {
   type AutomationOrigin,
@@ -691,6 +691,16 @@ export class TaskCapture {
     return pending?.status === "open" && pending.kind === "operation" && !pending.gate
       ? pending
       : undefined;
+  }
+
+  /**
+   * The row a card raised, open or closed: the decision filed without a task
+   * or the host card's operation. The card undo reads it to find the question
+   * its answer closed (docs/card-threads.md, "Taking back a card").
+   */
+  cardTaskFor(cardId: string): TaskRecord | undefined {
+    const id = this.writer.events.latestTaskForRef("card_raised", cardId);
+    return id ? this.writer.store.get(id) : undefined;
   }
 
   /**

@@ -14,6 +14,8 @@ source:
     "bf6b3aee1900440d"
   "#answering-a-decision":
     "bcfa5ef78ceec0be"
+  "#taking-back-an-answer":
+    "900b9eb6d2f5535b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -126,6 +128,18 @@ Para enviar suas respostas sem escolher, pressione ⌘Enter (Ctrl+Enter no Linux
   Quando os botões não cabem em uma linha, a contagem e **Recusar** ficam ao lado do campo de resposta.
 - Cada pergunta com opções termina com **Outra coisa**.
   Escolha essa opção e escreva sua própria resposta no campo que se abre.
+
+## Desfazer uma resposta {#taking-back-an-answer}
+
+Por um minuto depois de responder a um cartão, você pode desfazer essa resposta.
+Pressione a tecla de desfazer (Ctrl+Z, ou Cmd+Z no Mac) ou o controle de desfazer no canto inferior esquerdo da linha mais recente acima da caixa de mensagem, e o cartão volta ao topo com suas escolhas, seu texto e suas notas nos campos, para você escolher de novo.
+O que sua resposta iniciou é interrompido ou retirado junto com ela, e tarefas que ela criou e ainda não começaram são canceladas.
+
+Um cartão não volta quando desfazer não poderia reverter o que ele fez: uma mesclagem, um descarte, uma permissão ou qualquer escolha que tenha enviado algo para fora deste computador; um cartão cuja tarefa já foi mesclada ou fechada; um cartão respondido há mais de um minuto.
+Uma linha sob a caixa de mensagem diz qual, em palavras simples.
+
+A caixa de mensagem mantém o próprio desfazer para as palavras que você digitou ali.
+Quando ela está vazia e você não digitou nada, a tecla de desfazer recupera o cartão.
 
 ## O campo de resposta e a conversa {#the-reply-field-and-the-thread}
 

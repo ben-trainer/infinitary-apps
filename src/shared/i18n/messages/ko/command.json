@@ -83,6 +83,8 @@
   "commandCardsThreadNewWords": "건너뛰기, 아래, 최신, 맨 아래, 읽지 않음, 답장",
   "commandCardsThreadWords": "접기, 펼치기, 채팅, 답장, 메시지",
   "commandCardsUnansweredQuestion": "답하지 않은 다음 질문으로 이동",
+  "commandCardsUndo": "마지막 카드 답 되돌리기",
+  "commandCardsUndoWords": "되돌리기, 실행 취소, 다시 열기, 카드, 답",
   "commandCardsView": "카드 스택과 카드 목록 사이 전환",
   "commandCardsViewWords": "목록, 받은편지함, 스택, 보기, 행",
   "commandCommandsSearch": "명령 검색",

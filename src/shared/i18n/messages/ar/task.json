@@ -121,6 +121,8 @@
   "taskTagsRemovedByFirstMate": "أزال نائب القبطان {tags} عن هذه المهمة.",
   "taskTagsRemovedByYou": "أزلتَ {tags} عن هذه المهمة.",
   "taskTagsTagRemoved": "أُزيل الوسم {tag} من هذا المشروع، فلم تعد هذه المهمة تحمله.",
+  "taskUndoClosedChild": "ألغيت الإجابة التي أنشأت هذه المهمة.",
+  "taskUndoReopened": "ألغيت إجابتك، فأصبحت هذه المهمة مفتوحة من جديد.",
   "taskWaitBackgroundRunningSince": "العمل في الخلفية · قيد التشغيل منذ {time}",
   "taskWaitChainUntil": "بانتظار {on} · {end} ينتظر حتى {time}",
   "taskWaitChainUpdate": "بانتظار {on} · {end} ينتظر تحديث التطبيق",

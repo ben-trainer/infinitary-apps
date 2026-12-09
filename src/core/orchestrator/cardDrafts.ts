@@ -6,7 +6,14 @@ import {
   emptyDraft,
 } from "@shared/cardDrafts";
 import type { CardNote } from "@shared/cardNotes";
-import { CARD_ANSWERS_MAX_BYTES, CARD_MAX_ANSWERS, cardAnswersBytes } from "@shared/cards";
+import {
+  ANYTHING_ELSE_ANSWER,
+  anythingElseOf,
+  CARD_ANSWERS_MAX_BYTES,
+  CARD_MAX_ANSWERS,
+  type CardAnswer,
+  cardAnswersBytes,
+} from "@shared/cards";
 import type { FrameAnswer } from "@shared/plugins/bridge";
 import type { AppDatabase } from "../storage/db";
 
@@ -157,6 +164,35 @@ export class CardDrafts {
       for (const answer of next)
         keep.run(cardId, APP + answer.name, JSON.stringify(answer), revision);
     })();
+  }
+
+  /**
+   * The captain's last answer, back in a card the undo reopened (docs/
+   * card-threads.md, "Taking back a card"): its picks, the write-in as the
+   * field's words - never as a pick - and the notes the choice carried.
+   * Pushed like a window's change, so every open window shows them at once.
+   */
+  seed(
+    cardId: string,
+    lifecycle: string | undefined,
+    draft: { answers?: readonly CardAnswer[]; notes?: readonly CardNote[] },
+  ): CardDraft | undefined {
+    const since = this.rows(cardId).reduce((most, row) => Math.max(most, row.revision), 0);
+    const answers = draft.answers ?? [];
+    const picks = answers.filter((answer) => answer.name !== ANYTHING_ELSE_ANSWER);
+    const written = anythingElseOf(answers);
+    const changed = this.write(
+      cardId,
+      {
+        since,
+        ...(lifecycle ? { lifecycle } : {}),
+        ...(picks.length > 0 ? { answers: picks } : {}),
+        ...(written ? { words: written } : {}),
+        ...(draft.notes?.length ? { notes: [...draft.notes] } : {}),
+      },
+      true,
+    );
+    return "draft" in changed ? changed.draft : undefined;
   }
 
   private write(

@@ -115,6 +115,8 @@
   "taskTagsRemovedByFirstMate": "Votre second a retiré {tags} de cette tâche.",
   "taskTagsRemovedByYou": "Vous avez retiré {tags} de cette tâche.",
   "taskTagsTagRemoved": "L’étiquette {tag} a été retirée de ce projet, donc cette tâche ne la porte plus.",
+  "taskUndoClosedChild": "Vous avez annulé la réponse qui a créé cette tâche.",
+  "taskUndoReopened": "Vous avez annulé votre réponse : cette tâche est de nouveau ouverte.",
   "taskWaitBackgroundRunningSince": "Travail en arrière-plan · en cours depuis {time}",
   "taskWaitChainUntil": "Attend {on} · {end} attend jusqu’à {time}",
   "taskWaitChainUpdate": "Attend {on} · {end} attend une mise à jour de l’app",

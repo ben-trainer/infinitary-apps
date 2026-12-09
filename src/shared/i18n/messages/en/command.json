@@ -83,6 +83,8 @@
   "commandCardsThreadNewWords": "jump, down, latest, bottom, unread, replies",
   "commandCardsThreadWords": "collapse, expand, chat, replies, messages",
   "commandCardsUnansweredQuestion": "Go to the next unanswered question",
+  "commandCardsUndo": "Undo the last card answer",
+  "commandCardsUndoWords": "undo, take back, revert, reopen, card, answer",
   "commandCardsView": "Switch between the card stack and the card list",
   "commandCardsViewWords": "list, inbox, stack, view, rows",
   "commandCommandsSearch": "Search commands",

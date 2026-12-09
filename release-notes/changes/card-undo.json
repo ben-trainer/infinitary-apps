@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "card-undo",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Take back the card you just answered",
+      "body": "For one minute after you answer a card, the undo key (Ctrl+Z, or Cmd+Z on a Mac) or the control at the bottom left of the newest card row brings it back at the top with your picks, write-in and notes in its fields. The answer's turn or wake is stopped, and tasks it filed that have not started are cancelled. A choice that did something lasting, a task that already merged or closed, and an answer older than the minute stay as they are, with a line under the message box saying why.",
+      "picture": {
+        "dark": "card-undo-dark.webp",
+        "light": "card-undo-light.webp",
+        "alt": "The last card row above the message box, with the undo control at its bottom left"
+      },
+      "docsSite": [
+        "cards-and-decisions"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

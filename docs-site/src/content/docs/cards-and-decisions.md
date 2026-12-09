@@ -90,6 +90,18 @@ To send your answers without choosing, press ⌘Enter (Ctrl+Enter on Linux and W
 - Each question with options ends with **Something else**.
   Pick it and write your own answer in the field that opens.
 
+## Taking back an answer
+
+For one minute after you answer a card, you can take that answer back.
+Press the undo key (Ctrl+Z, or Cmd+Z on a Mac) or the undo control at the bottom left of the newest row above the message box, and the card comes back at the top with your picks, write-in and notes in its fields, so you can choose again.
+Whatever your answer started is stopped or withdrawn with it, and tasks it filed that have not started are cancelled.
+
+A card stays gone when taking the answer back could not undo what it did: a merge, a discard, a permission, or any choice that sent something outside this computer; a card whose task has already merged or closed; a card answered more than a minute ago.
+A line under the message box says which, in plain words.
+
+The message box keeps its own undo for the words you typed there.
+When it is empty and you have typed nothing, the undo key takes the card back instead.
+
 ## The reply field and the thread
 
 Every card has a field under its body that reads "anything to add?", except the welcome.

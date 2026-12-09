@@ -8,6 +8,7 @@ import {
   normalizeLineEndings,
   shouldChip,
 } from "@shared/composer";
+import type { KeyPress } from "@shared/keyboard";
 import type React from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
@@ -266,6 +267,13 @@ export type ComposerFieldProps = Omit<
   onKeystroke?: () => void;
   /** Up or Ctrl+P in an empty field: bring back the last message sent. */
   onRecall?: () => void;
+  /**
+   * The empty main message with nothing to step back: its undo key goes to
+   * the window, which takes the card just answered back from there
+   * (docs/card-threads.md, "Taking back a card"). A field with words, or
+   * one whose typing was undone to empty, keeps the key for its own undo.
+   */
+  onEmptyUndo?: (press: KeyPress) => void;
   /** Returns false when the key should keep its native editing behavior. */
   onScrollCard?: ((dir: 1 | -1) => boolean) | undefined;
   onPaste?: (e: React.ClipboardEvent<HTMLTextAreaElement>) => void;
@@ -305,6 +313,7 @@ export function ComposerField({
   onSend,
   onKeystroke,
   onRecall,
+  onEmptyUndo,
   onScrollCard,
   onPaste,
   onAttach,
@@ -581,6 +590,16 @@ export function ComposerField({
       // The platform's own redo never reaches the page while its history
       // is empty, so both keys are the field's (docs/composer.md, "Undo").
       e.preventDefault();
+      if (
+        direction === "undo" &&
+        messageField === "main-message" &&
+        onEmptyUndo &&
+        field.value === "" &&
+        history.current.undo.length === 0
+      ) {
+        onEmptyUndo(press);
+        return;
+      }
       stepHistory(field, direction);
       return;
     }

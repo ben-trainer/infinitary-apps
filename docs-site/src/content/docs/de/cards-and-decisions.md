@@ -14,6 +14,8 @@ source:
     "bf6b3aee1900440d"
   "#answering-a-decision":
     "bcfa5ef78ceec0be"
+  "#taking-back-an-answer":
+    "900b9eb6d2f5535b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -126,6 +128,18 @@ Um deine Antworten zu senden, ohne zu wählen, drück in einer Frage ⌘Enter (C
   Passen die Schaltflächen nicht in eine Zeile, stehen die Zahl und **Ablehnen** neben dem Antwortfeld.
 - Jede Frage mit Möglichkeiten endet mit **Etwas anderes**.
   Wähl es und schreib deine eigene Antwort in das Feld, das sich öffnet.
+
+## Eine Antwort zurücknehmen {#taking-back-an-answer}
+
+Eine Minute nach deiner Antwort auf eine Karte kannst du sie zurücknehmen.
+Drück die Taste zum Rückgängigmachen (Strg+Z, auf einem Mac Cmd+Z) oder die Rückgängig-Schaltfläche unten links in der neuesten Zeile über dem Nachrichtenfeld, und die Karte kommt oben zurück, mit deinen Auswahlen, deinem eigenen Text und deinen Notizen in ihren Feldern, sodass du neu wählen kannst.
+Was deine Antwort gestartet hat, wird mit ihr gestoppt oder zurückgezogen, und Aufgaben, die sie angelegt hat und die noch nicht begonnen haben, werden abgebrochen.
+
+Eine Karte bleibt weg, wenn das Zurücknehmen nicht rückgängig machen könnte, was sie getan hat: eine Zusammenführung, ein Verwerfen, eine Berechtigung oder jede Wahl, die etwas außerhalb dieses Computers gesendet hat; eine Karte, deren Aufgabe bereits zusammengeführt oder geschlossen wurde; eine Karte, die vor mehr als einer Minute beantwortet wurde.
+Eine Zeile unter dem Nachrichtenfeld sagt in einfachen Worten, was zutrifft.
+
+Das Nachrichtenfeld behält sein eigenes Rückgängigmachen für die Wörter, die du dort getippt hast.
+Ist es leer und hast du nichts getippt, nimmt die Taste stattdessen die Karte zurück.
 
 ## Das Antwortfeld und der Verlauf {#the-reply-field-and-the-thread}
 

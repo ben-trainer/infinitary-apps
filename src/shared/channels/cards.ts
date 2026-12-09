@@ -27,6 +27,7 @@ import {
   pastCardSchema,
   shellEffectSchema,
 } from "../cards";
+import { cardUndoRequestSchema, cardUndoResultSchema } from "../cardUndo";
 import { FILE_VIEW_ID, fileViewAnswerSchema } from "../fileViewer";
 import { messageFilesSchema, messagePicturesSchema } from "../pictureSets";
 import { taskBrowserHandleSchema } from "../taskBrowser";
@@ -58,6 +59,17 @@ export const cardChannels = {
       z.unknown().optional(),
     ]),
     response: z.object({ effect: shellEffectSchema.optional(), refusal: z.string().optional() }),
+  },
+  // Taking back the card the captain just answered (docs/card-threads.md,
+  // "Taking back a card"): the card a past round names, or the newest card
+  // answer not yet taken back, comes back, and what the answer started is
+  // stopped or withdrawn.
+  "inf:cards:undo": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([cardUndoRequestSchema]),
+    response: cardUndoResultSchema,
   },
   "inf:cards:minimize": {
     effect: "change",

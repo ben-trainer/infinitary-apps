@@ -78,6 +78,29 @@ Three facts carry the answer to the agent that might ask again, and one refusal 
   The author judges whether the question is the same: when its facts changed, `asks_again` `{ card, why }` names that newest card and the card goes up, opening with the earlier answer or decline and what changed; a different question that only shares the name takes a name of its own.
   A crewmate on a computer that runs work without the `card-asks-again` change cannot send `asks_again`, so its cards skip this check.
 
+## Taking back a card
+
+A card the captain answered can be taken back for a minute: the same minute a sent message may be taken back in (`TAKE_BACK_WINDOW_MS`, docs/composer.md "The last turn").
+The captain presses the undo control at the bottom left of the newest card round, or the undo key outside a text field (`cards.undo`; docs/keyboard.md), and the card comes back at the top of the stack with its last answer in its fields, so another choice can be made.
+`CardUndo` (`src/core/orchestrator/cardUndo.ts`) is the one owner; every window asks it through `inf:cards:undo`, and a paired window asks from a home that lists `card-undo`.
+
+- **What it names.**
+  The card a past round's control passes, else the newest captain answer not yet taken back (`CardStore.undoableClosings`).
+  Only a card the captain closed with a recognized action is a candidate, so a script's click, the host's automatic choice, an author's withdrawal and a put-off's own change are not.
+- **What it will not take back.**
+  A choice that carried an `effect` (a merge, a discard, a request write, a host action) is refused, naming the effect; so is a choice that granted an allowance or a live-validation permission, a card whose task has since merged, landed, released, been discarded or dropped, and a card whose answer filed a child task that has already started its work.
+  The refusal names the typed fact, never a guess from the card's words, and the undo never skips back to an older card.
+- **What it stops.**
+  The choice's own row in the first mate's inbox or the card's task lane is withdrawn before anything runs; a turn already holding it is interrupted without closing the task or dropping its worktree (`CrewSessions.interruptCrewmate`, actor captain, via card-undo).
+  Child tasks the answer filed are closed unstarted, or cancelled when running, when their work has not left this computer.
+  A put-off's Automation rule is cancelled (`PutOffs.dropFor`).
+  The task the answer closed returns: an answer task as active, a decision card's task as open and waiting on the captain again.
+- **What it leaves.**
+  `card_observations` stays append-only: the undo is its own row in `card_undos`, keyed by the closing observation, with the card, its lifecycle, when, the outcome and the cancelled tasks.
+  The reopened card starts a new lifecycle with the `restore` cause (`CardEvidence.stamp`), its picks, write-in and notes seeded into `card_drafts`, and every open window shows it at once.
+  The undone round in the conversation reads `Reverted`, as a taken-back message does.
+  A turn that had already made file edits keeps them; the choice that replaces the undone one tells its crewmate the earlier answer was taken back.
+
 ## When a card reaches the stage
 
 Captain-approved on a board in two rounds on 2026-09-27 ("ship it", verdict "Ship it as recommended"; the decided design is sections 0, 6 and R2 of `fm3000-card-return-closeout-r1/design-excerpt.md`).

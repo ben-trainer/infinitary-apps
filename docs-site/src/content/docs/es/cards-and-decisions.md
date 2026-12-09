@@ -14,6 +14,8 @@ source:
     "bf6b3aee1900440d"
   "#answering-a-decision":
     "bcfa5ef78ceec0be"
+  "#taking-back-an-answer":
+    "900b9eb6d2f5535b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -126,6 +128,18 @@ Para enviar tus respuestas sin elegir, presiona ⌘Enter (Ctrl+Enter en Linux y 
   Cuando los botones no caben en una fila, el contador y **Rechazar** se colocan junto al campo de respuesta.
 - Cada pregunta con opciones termina con **Otra cosa**.
   Elígela y escribe tu propia respuesta en el campo que se abre.
+
+## Deshacer una respuesta {#taking-back-an-answer}
+
+Durante un minuto después de responder a una tarjeta, puedes deshacer esa respuesta.
+Pulsa la tecla de deshacer (Ctrl+Z, o Cmd+Z en un Mac) o el control de deshacer en la esquina inferior izquierda de la fila más reciente sobre el cuadro de mensaje, y la tarjeta vuelve arriba con tus elecciones, tu texto escrito y tus notas en sus campos, para que puedas elegir otra vez.
+Lo que tu respuesta inició se detiene o se retira con ella, y las tareas que creó y aún no han empezado se cancelan.
+
+Una tarjeta no vuelve cuando deshacer no podría revertir lo que hizo: una fusión, un descarte, un permiso o cualquier elección que enviara algo fuera de este ordenador; una tarjeta cuya tarea ya se fusionó o se cerró; una tarjeta respondida hace más de un minuto.
+Una línea bajo el cuadro de mensaje dice cuál, en palabras sencillas.
+
+El cuadro de mensaje conserva su propio deshacer para las palabras que escribiste allí.
+Cuando está vacío y no has escrito nada, la tecla de deshacer recupera la tarjeta.
 
 ## El campo de respuesta y el hilo {#the-reply-field-and-the-thread}
 

@@ -13,6 +13,7 @@ import {
   typingSlashCommand,
 } from "@shared/composer";
 import * as m from "@shared/i18n/messages.generated";
+import type { KeyPress } from "@shared/keyboard";
 import { cutText } from "@shared/textCut";
 import type React from "react";
 import { useCallback, useId, useRef, useState } from "react";
@@ -227,6 +228,8 @@ export type VoiceInputProps = {
   onCaretChange?: (caret: number) => void;
   /** Up in an empty field: bring back the last message sent. */
   onRecall?: () => void;
+  /** The empty main message's undo key, which takes the last card answer back. */
+  onEmptyUndo?: (press: KeyPress) => void;
   onScrollCard?: ((dir: 1 | -1) => boolean) | undefined;
   /**
    * The draft replaces the newest message (docs/composer.md "Recall and a
@@ -472,6 +475,7 @@ export function VoiceInput({
   onRemoveAttachedFile,
   onCaretChange,
   onRecall,
+  onEmptyUndo,
   onScrollCard,
   replacing = false,
   files,
@@ -701,6 +705,7 @@ export function VoiceInput({
           onSend={onSubmit}
           onKeystroke={onKeystroke}
           onRecall={hasChips ? undefined : onRecall}
+          onEmptyUndo={onEmptyUndo}
           onScrollCard={onScrollCard}
           onPaste={onPaste}
           onAttach={onAttach}

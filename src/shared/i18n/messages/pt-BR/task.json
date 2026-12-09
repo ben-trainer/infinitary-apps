@@ -115,6 +115,8 @@
   "taskTagsRemovedByFirstMate": "Seu imediato tirou {tags} desta tarefa.",
   "taskTagsRemovedByYou": "Você tirou {tags} desta tarefa.",
   "taskTagsTagRemoved": "A etiqueta {tag} foi removida deste projeto, então esta tarefa não a leva mais.",
+  "taskUndoClosedChild": "Você desfez a resposta que criou esta tarefa.",
+  "taskUndoReopened": "Você desfez sua resposta, então esta tarefa está aberta de novo.",
   "taskWaitBackgroundRunningSince": "Trabalho em segundo plano · em execução desde {time}",
   "taskWaitChainUntil": "Aguardando {on} · {end} aguarda até {time}",
   "taskWaitChainUpdate": "Aguardando {on} · {end} aguarda uma atualização do app",

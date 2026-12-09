@@ -401,8 +401,10 @@ const PLATFORM_KEYS: readonly ReservedKey[] = [
   { chord: { key: "v", meta: true }, job: "pastes" },
   { chord: { key: "v", meta: true, alt: true, shift: true }, job: "pastes" },
   { chord: { key: "a", meta: true }, job: "selects all" },
-  { chord: { key: "z", meta: true }, job: "undoes" },
-  { chord: { key: "z", meta: true, shift: true }, job: "redoes" },
+  // Undo and redo only in a text field, so outside one they may be keys, as
+  // Emacs's are (the captain's Ctrl+Z, docs/card-threads.md "Taking back a card").
+  { chord: { key: "z", meta: true }, job: "undoes", field: true },
+  { chord: { key: "z", meta: true, shift: true }, job: "redoes", field: true },
   { chord: { key: "`", meta: true }, job: "moves between windows" },
   { chord: { key: " ", meta: true }, job: "opens Spotlight" },
   { chord: { key: " ", ctrl: true }, job: "changes the input source" },
@@ -440,9 +442,10 @@ const CTRL_SYSTEM_KEYS: readonly ReservedKey[] = [
   { chord: { key: "v", ctrl: true }, job: "pastes", field: true },
   { chord: { key: "v", ctrl: true, shift: true }, job: "pastes" },
   { chord: { key: "a", ctrl: true }, job: "selects all" },
-  { chord: { key: "z", ctrl: true }, job: "undoes" },
-  { chord: { key: "z", ctrl: true, shift: true }, job: "redoes" },
-  { chord: { key: "y", ctrl: true }, job: "redoes" },
+  // Undo and redo only in a text field, so outside one they may be keys.
+  { chord: { key: "z", ctrl: true }, job: "undoes", field: true },
+  { chord: { key: "z", ctrl: true, shift: true }, job: "redoes", field: true },
+  { chord: { key: "y", ctrl: true }, job: "redoes", field: true },
   { chord: { key: " ", ctrl: true }, job: "changes the input source" },
   { chord: { key: "u", ctrl: true, shift: true }, job: "types a character by its code" },
   { chord: { key: ".", ctrl: true }, job: "opens the emoji picker" },

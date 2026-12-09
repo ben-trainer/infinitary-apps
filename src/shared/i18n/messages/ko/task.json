@@ -111,6 +111,8 @@
   "taskTagsRemovedByFirstMate": "일등항해사가 이 작업에서 {tags} 태그를 뗐어요.",
   "taskTagsRemovedByYou": "이 작업에서 {tags} 태그를 뗐어요.",
   "taskTagsTagRemoved": "{tag} 태그가 이 프로젝트에서 제거되어 이 작업에는 더 이상 붙어 있지 않아요.",
+  "taskUndoClosedChild": "이 작업을 만든 답을 되돌렸습니다.",
+  "taskUndoReopened": "답을 되돌렸으므로 이 작업이 다시 열렸습니다.",
   "taskWaitBackgroundRunningSince": "백그라운드 작업 · {time}부터 실행 중",
   "taskWaitChainUntil": "{on} 기다리는 중 · {end}은(는) {time}까지 대기",
   "taskWaitChainUpdate": "{on} 기다리는 중 · {end}은(는) 앱 업데이트 대기",
