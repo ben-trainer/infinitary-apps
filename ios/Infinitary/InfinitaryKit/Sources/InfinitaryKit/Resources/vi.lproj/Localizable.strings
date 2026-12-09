@@ -5043,6 +5043,7 @@
 "settingsProjectsWorkingBranchInvalid" = "Nhập tên một nhánh, chẳng hạn staging, hoặc để trống.";
 "settingsProjectsWorkspace" = "Không gian làm việc";
 "settingsProjectsWorkspaceDescription" = "Xây dựng tại chỗ: không có bản sao làm việc và không có pull request.";
+"settingsQuotaWindowClaude" = "hàng tuần (Claude)";
 "settingsReaderApprove" = "Infinitary sẽ chạy lệnh này mỗi năm phút:";
 "settingsReaderApproveSave" = "Chạy và lưu";
 "settingsReaderBack" = "Quay lại";

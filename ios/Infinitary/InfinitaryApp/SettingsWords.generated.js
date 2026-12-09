@@ -23699,6 +23699,7 @@ ${events}` : prompt;
     }
     return { combined: true, bounding, scoped, excluded };
   }
+  const SEPARATE_POOLS = /* @__PURE__ */ new Set(["google-antigravity"]);
   function providerScopes(row, nowMs) {
     if (row.status !== "ok" || row.stale) return { combined: false, scopes: [] };
     const { combined, bounding, scoped } = classifyProviderWindows(row.provider, row.windows);
@@ -23706,8 +23707,10 @@ ${events}` : prompt;
     const scopes = [...scoped.entries()].map(
       ([scope, extra]) => scopeSignals({
         scope,
-        // A named scope is bounded by the account-wide windows plus its own.
-        windows: [...bounding, ...extra],
+        // A named scope is bounded by the account-wide windows plus its own, except
+        // where the provider keeps separate pools: another pool's week never bounds
+        // this pool's models (SEPARATE_POOLS).
+        windows: !SEPARATE_POOLS.has(row.provider) ? [...bounding, ...extra] : extra,
         nowMs
       })
     );

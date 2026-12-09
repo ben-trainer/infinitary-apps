@@ -1449,6 +1449,7 @@
   "settingsProjectsWorkingBranchInvalid": "Enter a branch name, such as staging, or leave it empty.",
   "settingsProjectsWorkspace": "Workspace",
   "settingsProjectsWorkspaceDescription": "Builds in place: no working copy and no pull request.",
+  "settingsQuotaWindowClaude": "weekly (Claude)",
   "settingsReaderApprove": "Infinitary will run this command every five minutes:",
   "settingsReaderApproveSave": "Run it and save",
   "settingsReaderBack": "Back",

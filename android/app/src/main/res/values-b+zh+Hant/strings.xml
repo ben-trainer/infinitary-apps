@@ -5630,6 +5630,7 @@
     <string name="settingsProjectsWorkingBranchInvalid">輸入分支名稱，例如 staging，或留空。</string>
     <string name="settingsProjectsWorkspace">工作區</string>
     <string name="settingsProjectsWorkspaceDescription">就地建置：沒有工作副本，也沒有 pull request。</string>
+    <string name="settingsQuotaWindowClaude">每週 (Claude)</string>
     <string name="settingsReaderApprove">Infinitary 將每五分鐘執行一次這個指令：</string>
     <string name="settingsReaderApproveSave">執行並儲存</string>
     <string name="settingsReaderBack">返回</string>

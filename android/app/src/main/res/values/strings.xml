@@ -5825,6 +5825,7 @@
     <string name="settingsProjectsWorkingBranchInvalid">Enter a branch name, such as staging, or leave it empty.</string>
     <string name="settingsProjectsWorkspace">Workspace</string>
     <string name="settingsProjectsWorkspaceDescription">Builds in place: no working copy and no pull request.</string>
+    <string name="settingsQuotaWindowClaude">weekly (Claude)</string>
     <string name="settingsReaderApprove">Infinitary will run this command every five minutes:</string>
     <string name="settingsReaderApproveSave">Run it and save</string>
     <string name="settingsReaderBack">Back</string>

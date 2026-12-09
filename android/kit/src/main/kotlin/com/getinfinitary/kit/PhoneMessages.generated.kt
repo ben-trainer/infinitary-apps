@@ -5243,6 +5243,7 @@ object PhoneMessages {
     fun `settingsProjectsWorkingBranchInvalid`(): String = PhoneWords.format("settingsProjectsWorkingBranchInvalid", listOf())
     fun `settingsProjectsWorkspace`(): String = PhoneWords.format("settingsProjectsWorkspace", listOf())
     fun `settingsProjectsWorkspaceDescription`(): String = PhoneWords.format("settingsProjectsWorkspaceDescription", listOf())
+    fun `settingsQuotaWindowClaude`(): String = PhoneWords.format("settingsQuotaWindowClaude", listOf())
     fun `settingsReaderApprove`(): String = PhoneWords.format("settingsReaderApprove", listOf())
     fun `settingsReaderApproveSave`(): String = PhoneWords.format("settingsReaderApproveSave", listOf())
     fun `settingsReaderBack`(): String = PhoneWords.format("settingsReaderBack", listOf())

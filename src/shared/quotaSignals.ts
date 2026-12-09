@@ -339,6 +339,15 @@ export type ProviderScopeView = {
 };
 
 /**
+ * Providers whose groups are separate pools: their vendor's own description
+ * says models share a limit within their group, so one group's window never
+ * bounds another group's models. Antigravity's usage report names a Gemini
+ * group and a Claude and GPT group, each with its own week
+ * (`src/core/antigravity/usageReport.ts`).
+ */
+const SEPARATE_POOLS: ReadonlySet<string> = new Set(["google-antigravity"]);
+
+/**
  * All scope signals for one account row. A stale row deliberately reports
  * nothing derived: a stale raw percentage must never read as current
  * headroom (the raw windows stay visible for diagnostics, marked stale).
@@ -357,8 +366,10 @@ export function providerScopes(row: QuotaProviderView, nowMs: number): ProviderS
   const scopes = [...scoped.entries()].map(([scope, extra]) =>
     scopeSignals({
       scope,
-      // A named scope is bounded by the account-wide windows plus its own.
-      windows: combined ? [...bounding, ...extra] : extra,
+      // A named scope is bounded by the account-wide windows plus its own, except
+      // where the provider keeps separate pools: another pool's week never bounds
+      // this pool's models (SEPARATE_POOLS).
+      windows: combined && !SEPARATE_POOLS.has(row.provider) ? [...bounding, ...extra] : extra,
       nowMs,
     }),
   );

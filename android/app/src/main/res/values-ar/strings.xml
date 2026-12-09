@@ -6605,6 +6605,7 @@
     <string name="settingsProjectsWorkingBranchInvalid">أدخل اسم فرع، مثل staging، أو اتركه فارغًا.</string>
     <string name="settingsProjectsWorkspace">مساحة العمل</string>
     <string name="settingsProjectsWorkspaceDescription">يُبنى في مكانه: لا نسخة عمل ولا طلب سحب.</string>
+    <string name="settingsQuotaWindowClaude">أسبوعي (Claude)</string>
     <string name="settingsReaderApprove">سيشغّل Infinitary هذا الأمر كل خمس دقائق:</string>
     <string name="settingsReaderApproveSave">شغّله واحفظ</string>
     <string name="settingsReaderBack">رجوع</string>

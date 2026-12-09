@@ -5630,6 +5630,7 @@
     <string name="settingsProjectsWorkingBranchInvalid">staging のようなブランチ名を入力するか、空のままにしてください。</string>
     <string name="settingsProjectsWorkspace">ワークスペース</string>
     <string name="settingsProjectsWorkspaceDescription">その場で作成：作業コピーもプルリクエストもありません。</string>
+    <string name="settingsQuotaWindowClaude">週間 (Claude)</string>
     <string name="settingsReaderApprove">Infinitary はこのコマンドを5分ごとに実行します:</string>
     <string name="settingsReaderApproveSave">実行して保存</string>
     <string name="settingsReaderBack">戻る</string>

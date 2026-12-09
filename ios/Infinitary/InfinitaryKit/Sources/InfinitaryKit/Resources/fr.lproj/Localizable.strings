@@ -5043,6 +5043,7 @@
 "settingsProjectsWorkingBranchInvalid" = "Saisissez un nom de branche, comme staging, ou laissez vide.";
 "settingsProjectsWorkspace" = "Espace de travail";
 "settingsProjectsWorkspaceDescription" = "Construit sur place : pas de copie de travail ni de demande de tirage.";
+"settingsQuotaWindowClaude" = "hebdomadaire (Claude)";
 "settingsReaderApprove" = "Infinitary exécutera cette commande toutes les cinq minutes :";
 "settingsReaderApproveSave" = "L’exécuter et enregistrer";
 "settingsReaderBack" = "Retour";

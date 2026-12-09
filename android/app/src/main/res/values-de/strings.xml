@@ -5825,6 +5825,7 @@
     <string name="settingsProjectsWorkingBranchInvalid">Geben Sie einen Branchnamen ein, zum Beispiel staging, oder lassen Sie das Feld leer.</string>
     <string name="settingsProjectsWorkspace">Arbeitsbereich</string>
     <string name="settingsProjectsWorkspaceDescription">Baut direkt im Ordner: keine Arbeitskopie und kein Pull Request.</string>
+    <string name="settingsQuotaWindowClaude">wöchentlich (Claude)</string>
     <string name="settingsReaderApprove">Infinitary führt diesen Befehl alle fünf Minuten aus:</string>
     <string name="settingsReaderApproveSave">Ausführen und sichern</string>
     <string name="settingsReaderBack">Zurück</string>

@@ -5043,6 +5043,7 @@
 "settingsProjectsWorkingBranchInvalid" = "Введите имя ветки, например staging, или оставьте поле пустым.";
 "settingsProjectsWorkspace" = "Рабочее пространство";
 "settingsProjectsWorkspaceDescription" = "Собирается прямо в папке: без рабочей копии и без пул-реквеста.";
+"settingsQuotaWindowClaude" = "недельный (Claude)";
 "settingsReaderApprove" = "Infinitary будет выполнять эту команду каждые пять минут:";
 "settingsReaderApproveSave" = "Выполнить и сохранить";
 "settingsReaderBack" = "Назад";

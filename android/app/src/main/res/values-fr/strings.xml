@@ -6020,6 +6020,7 @@
     <string name="settingsProjectsWorkingBranchInvalid">Saisissez un nom de branche, comme staging, ou laissez vide.</string>
     <string name="settingsProjectsWorkspace">Espace de travail</string>
     <string name="settingsProjectsWorkspaceDescription">Construit sur place : pas de copie de travail ni de demande de tirage.</string>
+    <string name="settingsQuotaWindowClaude">hebdomadaire (Claude)</string>
     <string name="settingsReaderApprove">Infinitary exécutera cette commande toutes les cinq minutes :</string>
     <string name="settingsReaderApproveSave">L’exécuter et enregistrer</string>
     <string name="settingsReaderBack">Retour</string>

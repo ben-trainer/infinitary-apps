@@ -6020,6 +6020,7 @@
     <string name="settingsProjectsWorkingBranchInvalid">Digite um nome de branch, como staging, ou deixe vazio.</string>
     <string name="settingsProjectsWorkspace">Espaço de trabalho</string>
     <string name="settingsProjectsWorkspaceDescription">Feito no local: sem cópia de trabalho e sem solicitação de pull.</string>
+    <string name="settingsQuotaWindowClaude">semanal (Claude)</string>
     <string name="settingsReaderApprove">O Infinitary vai executar este comando a cada cinco minutos:</string>
     <string name="settingsReaderApproveSave">Executar e salvar</string>
     <string name="settingsReaderBack">Voltar</string>

@@ -1409,6 +1409,7 @@
   "settingsProjectsWorkingBranchInvalid": "staging 같은 브랜치 이름을 입력하거나 비워 두세요.",
   "settingsProjectsWorkspace": "작업 공간",
   "settingsProjectsWorkspaceDescription": "그 자리에서 만들어요: 작업 사본도, 끌어오기 요청도 없어요.",
+  "settingsQuotaWindowClaude": "주간 (Claude)",
   "settingsReaderApprove": "Infinitary가 이 명령을 5분마다 실행합니다:",
   "settingsReaderApproveSave": "실행하고 저장",
   "settingsReaderBack": "뒤로",

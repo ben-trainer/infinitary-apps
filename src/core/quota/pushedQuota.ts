@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import type { QuotaCreditsView, QuotaProviderView } from "@shared/quota";
 import type { AppDatabase } from "../storage/db";
 import { buildWindow } from "./pace";
@@ -55,6 +56,9 @@ const WINDOW_LABELS: Record<string, string> = {
 };
 
 function windowLabel(windowId: string): string {
+  // The pools' own week names come from the catalog; the rest are the sensor's
+  // vocabulary the window has always shown as it is.
+  if (windowId === "model:claude") return m.settingsQuotaWindowClaude();
   return WINDOW_LABELS[windowId] ?? windowId.replace(/_/g, " ");
 }
 

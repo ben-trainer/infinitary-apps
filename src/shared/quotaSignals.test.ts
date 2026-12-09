@@ -295,6 +295,33 @@ describe("classifyProviderWindows / providerScopes", () => {
     expect(fable?.boundedBy).toEqual(["five_hour", "seven_day", "model:fable"]);
   });
 
+  it("keeps Antigravity's two pools out of each other's bounds", () => {
+    const row: QuotaProviderView = {
+      provider: "google-antigravity",
+      label: "Antigravity",
+      status: "ok",
+      stale: false,
+      windows: [
+        { ...claudeSevenDay, percentRemaining: 0 },
+        {
+          id: "model:claude",
+          label: "weekly (Claude)",
+          percentRemaining: 100,
+          resetsAtMs: Date.parse("2026-10-16T06:00:00.000Z"),
+          windowSeconds: 604_800,
+        },
+      ],
+    };
+    const view = providerScopes(row, NOW);
+
+    // Its groups are separate pools, so the spent Gemini week bounds only the
+    // account row, and the Claude pool keeps its own room.
+    expect(view.allModels?.effectivePercentRemaining).toBe(0);
+    const claude = view.scopes.find((scope) => scope.scope === "model:claude");
+    expect(claude?.boundedBy).toEqual(["model:claude"]);
+    expect(claude?.effectivePercentRemaining).toBe(100);
+  });
+
   it("scopes Claude's per-model weeklies and excludes overage windows from every bound", () => {
     const { bounding, scoped, excluded } = classifyProviderWindows("claude", [
       { id: "five_hour", label: "session", percentRemaining: 90 },

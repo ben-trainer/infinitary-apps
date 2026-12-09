@@ -5043,6 +5043,7 @@
 "settingsProjectsWorkingBranchInvalid" = "Digite um nome de branch, como staging, ou deixe vazio.";
 "settingsProjectsWorkspace" = "Espaço de trabalho";
 "settingsProjectsWorkspaceDescription" = "Feito no local: sem cópia de trabalho e sem solicitação de pull.";
+"settingsQuotaWindowClaude" = "semanal (Claude)";
 "settingsReaderApprove" = "O Infinitary vai executar este comando a cada cinco minutos:";
 "settingsReaderApproveSave" = "Executar e salvar";
 "settingsReaderBack" = "Voltar";

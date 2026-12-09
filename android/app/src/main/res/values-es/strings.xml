@@ -6020,6 +6020,7 @@
     <string name="settingsProjectsWorkingBranchInvalid">Escribe un nombre de rama, como staging, o déjalo vacío.</string>
     <string name="settingsProjectsWorkspace">Espacio de trabajo</string>
     <string name="settingsProjectsWorkspaceDescription">Se construye en el lugar: sin copia de trabajo y sin solicitud de incorporación de cambios.</string>
+    <string name="settingsQuotaWindowClaude">semanal (Claude)</string>
     <string name="settingsReaderApprove">Infinitary ejecutará este comando cada cinco minutos:</string>
     <string name="settingsReaderApproveSave">Ejecutarlo y guardar</string>
     <string name="settingsReaderBack">Atrás</string>

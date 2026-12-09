@@ -5243,6 +5243,7 @@ public enum PhoneMessages {
     public static func `settingsProjectsWorkingBranchInvalid`() -> String { PhoneWords.format("settingsProjectsWorkingBranchInvalid", []) }
     public static func `settingsProjectsWorkspace`() -> String { PhoneWords.format("settingsProjectsWorkspace", []) }
     public static func `settingsProjectsWorkspaceDescription`() -> String { PhoneWords.format("settingsProjectsWorkspaceDescription", []) }
+    public static func `settingsQuotaWindowClaude`() -> String { PhoneWords.format("settingsQuotaWindowClaude", []) }
     public static func `settingsReaderApprove`() -> String { PhoneWords.format("settingsReaderApprove", []) }
     public static func `settingsReaderApproveSave`() -> String { PhoneWords.format("settingsReaderApproveSave", []) }
     public static func `settingsReaderBack`() -> String { PhoneWords.format("settingsReaderBack", []) }
@@ -11812,6 +11813,7 @@ extension PhoneWords {
         "settingsProjectsWorkingBranchInvalid": [],
         "settingsProjectsWorkspace": [],
         "settingsProjectsWorkspaceDescription": [],
+        "settingsQuotaWindowClaude": [],
         "settingsReaderApprove": [],
         "settingsReaderApproveSave": [],
         "settingsReaderBack": [],

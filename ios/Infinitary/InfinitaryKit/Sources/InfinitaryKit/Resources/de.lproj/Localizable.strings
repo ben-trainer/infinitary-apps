@@ -5043,6 +5043,7 @@
 "settingsProjectsWorkingBranchInvalid" = "Geben Sie einen Branchnamen ein, zum Beispiel staging, oder lassen Sie das Feld leer.";
 "settingsProjectsWorkspace" = "Arbeitsbereich";
 "settingsProjectsWorkspaceDescription" = "Baut direkt im Ordner: keine Arbeitskopie und kein Pull Request.";
+"settingsQuotaWindowClaude" = "wöchentlich (Claude)";
 "settingsReaderApprove" = "Infinitary führt diesen Befehl alle fünf Minuten aus:";
 "settingsReaderApproveSave" = "Ausführen und sichern";
 "settingsReaderBack" = "Zurück";

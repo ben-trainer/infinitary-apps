@@ -6215,6 +6215,7 @@
     <string name="settingsProjectsWorkingBranchInvalid">Введите имя ветки, например staging, или оставьте поле пустым.</string>
     <string name="settingsProjectsWorkspace">Рабочее пространство</string>
     <string name="settingsProjectsWorkspaceDescription">Собирается прямо в папке: без рабочей копии и без пул-реквеста.</string>
+    <string name="settingsQuotaWindowClaude">недельный (Claude)</string>
     <string name="settingsReaderApprove">Infinitary будет выполнять эту команду каждые пять минут:</string>
     <string name="settingsReaderApproveSave">Выполнить и сохранить</string>
     <string name="settingsReaderBack">Назад</string>

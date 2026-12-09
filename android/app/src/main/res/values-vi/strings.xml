@@ -5630,6 +5630,7 @@
     <string name="settingsProjectsWorkingBranchInvalid">Nhập tên một nhánh, chẳng hạn staging, hoặc để trống.</string>
     <string name="settingsProjectsWorkspace">Không gian làm việc</string>
     <string name="settingsProjectsWorkspaceDescription">Xây dựng tại chỗ: không có bản sao làm việc và không có pull request.</string>
+    <string name="settingsQuotaWindowClaude">hàng tuần (Claude)</string>
     <string name="settingsReaderApprove">Infinitary sẽ chạy lệnh này mỗi năm phút:</string>
     <string name="settingsReaderApproveSave">Chạy và lưu</string>
     <string name="settingsReaderBack">Quay lại</string>

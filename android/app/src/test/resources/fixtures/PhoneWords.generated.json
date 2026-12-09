@@ -4369,6 +4369,7 @@
   {"said":{"m":"settingsProjectsWorkingBranchInvalid"},"words":"Enter a branch name, such as staging, or leave it empty."},
   {"said":{"m":"settingsProjectsWorkspace"},"words":"Workspace"},
   {"said":{"m":"settingsProjectsWorkspaceDescription"},"words":"Builds in place: no working copy and no pull request."},
+  {"said":{"m":"settingsQuotaWindowClaude"},"words":"weekly (Claude)"},
   {"said":{"m":"settingsReaderApprove"},"words":"Infinitary will run this command every five minutes:"},
   {"said":{"m":"settingsReaderApproveSave"},"words":"Run it and save"},
   {"said":{"m":"settingsReaderBack"},"words":"Back"},

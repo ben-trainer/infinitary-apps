@@ -142068,6 +142068,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Builds in place: no working copy and no pull request.`;
   }
+  function settingsQuotaWindowClaude() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أسبوعي (Claude)`;
+      case "de":
+        return `wöchentlich (Claude)`;
+      case "es":
+        return `semanal (Claude)`;
+      case "fr":
+        return `hebdomadaire (Claude)`;
+      case "ja":
+        return `週間 (Claude)`;
+      case "ko":
+        return `주간 (Claude)`;
+      case "pt-BR":
+        return `semanal (Claude)`;
+      case "ru":
+        return `недельный (Claude)`;
+      case "vi":
+        return `hàng tuần (Claude)`;
+      case "zh-Hans":
+        return `每周 (Claude)`;
+      case "zh-Hant":
+        return `每週 (Claude)`;
+      case "en-XA":
+        return `[ŵééķļý (Çļáûðé) ~~~~~]`;
+      case "ar-XB":
+        return `‮weekly (Claude)‬`;
+    }
+    return `weekly (Claude)`;
+  }
   function settingsReaderApprove() {
     switch (currentLanguage()) {
       case "ar":
@@ -189766,6 +189797,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsProjectsWorkingBranchInvalid,
     settingsProjectsWorkspace,
     settingsProjectsWorkspaceDescription,
+    settingsQuotaWindowClaude,
     settingsReaderApprove,
     settingsReaderApproveSave,
     settingsReaderBack,
@@ -195073,6 +195105,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsProjectsWorkingBranchInvalid": [],
     "settingsProjectsWorkspace": [],
     "settingsProjectsWorkspaceDescription": [],
+    "settingsQuotaWindowClaude": [],
     "settingsReaderApprove": [],
     "settingsReaderApproveSave": [],
     "settingsReaderBack": [],

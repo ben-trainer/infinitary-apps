@@ -1483,6 +1483,7 @@
   "settingsProjectsWorkingBranchInvalid": "Escribe un nombre de rama, como staging, o déjalo vacío.",
   "settingsProjectsWorkspace": "Espacio de trabajo",
   "settingsProjectsWorkspaceDescription": "Se construye en el lugar: sin copia de trabajo y sin solicitud de incorporación de cambios.",
+  "settingsQuotaWindowClaude": "semanal (Claude)",
   "settingsReaderApprove": "Infinitary ejecutará este comando cada cinco minutos:",
   "settingsReaderApproveSave": "Ejecutarlo y guardar",
   "settingsReaderBack": "Atrás",

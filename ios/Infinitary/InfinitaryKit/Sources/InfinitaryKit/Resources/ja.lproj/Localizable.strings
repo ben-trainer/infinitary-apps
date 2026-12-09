@@ -5043,6 +5043,7 @@
 "settingsProjectsWorkingBranchInvalid" = "staging のようなブランチ名を入力するか、空のままにしてください。";
 "settingsProjectsWorkspace" = "ワークスペース";
 "settingsProjectsWorkspaceDescription" = "その場で作成：作業コピーもプルリクエストもありません。";
+"settingsQuotaWindowClaude" = "週間 (Claude)";
 "settingsReaderApprove" = "Infinitary はこのコマンドを5分ごとに実行します:";
 "settingsReaderApproveSave" = "実行して保存";
 "settingsReaderBack" = "戻る";

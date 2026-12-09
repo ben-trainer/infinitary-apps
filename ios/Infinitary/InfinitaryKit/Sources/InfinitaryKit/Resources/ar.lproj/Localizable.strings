@@ -5043,6 +5043,7 @@
 "settingsProjectsWorkingBranchInvalid" = "أدخل اسم فرع، مثل staging، أو اتركه فارغًا.";
 "settingsProjectsWorkspace" = "مساحة العمل";
 "settingsProjectsWorkspaceDescription" = "يُبنى في مكانه: لا نسخة عمل ولا طلب سحب.";
+"settingsQuotaWindowClaude" = "أسبوعي (Claude)";
 "settingsReaderApprove" = "سيشغّل Infinitary هذا الأمر كل خمس دقائق:";
 "settingsReaderApproveSave" = "شغّله واحفظ";
 "settingsReaderBack" = "رجوع";

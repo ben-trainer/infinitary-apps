@@ -129,6 +129,21 @@ describe("pushedProviderViews", () => {
     );
     expect(row?.windows[0]?.label).toBe("some new window");
   });
+
+  it("names Antigravity's Claude week from the catalog, beside the plan's own weekly one", () => {
+    const [row] = pushedProviderViews(
+      accounts,
+      () => [
+        { windowId: "seven_day", utilization: 1, at: NOW },
+        { windowId: "model:claude", utilization: 0, at: NOW },
+      ],
+      NOW,
+    );
+
+    const labels = new Map(row?.windows.map((window) => [window.id, window.label]));
+    expect(labels.get("seven_day")).toBe("weekly");
+    expect(labels.get("model:claude")).toBe("weekly (Claude)");
+  });
 });
 
 /**

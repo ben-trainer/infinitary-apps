@@ -1415,6 +1415,7 @@
   "settingsProjectsWorkingBranchInvalid": "輸入分支名稱，例如 staging，或留空。",
   "settingsProjectsWorkspace": "工作區",
   "settingsProjectsWorkspaceDescription": "就地建置：沒有工作副本，也沒有 pull request。",
+  "settingsQuotaWindowClaude": "每週 (Claude)",
   "settingsReaderApprove": "Infinitary 將每五分鐘執行一次這個指令：",
   "settingsReaderApproveSave": "執行並儲存",
   "settingsReaderBack": "返回",
