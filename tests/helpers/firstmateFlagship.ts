@@ -99,8 +99,6 @@ export function setupWithFlagship(options: {
   attachReady?: () => Promise<void>;
   /** The automations the first mate's seat reads at a move. */
   scheduler?: Parameters<typeof createTrackedAgent>[0]["scheduler"];
-  /** A spent allowance held on one model of an account, as the vault records it (`modelHolds`). */
-  heldModels?: { accountId: string; model: string; resetsAt?: number }[];
 }) {
   const paths = appPathsFor(scratchDir("infinitary-agent-"));
   const db: HarnessDatabase = options.db ?? openInMemoryDatabase();
@@ -177,7 +175,7 @@ export function setupWithFlagship(options: {
     return undefined;
   };
   const tryAgains: string[] = [];
-  const heldModels = [...(options.heldModels ?? [])];
+  const heldModels: { accountId: string; model: string; resetsAt?: number }[] = [];
   const ledger: AccountDecisionInput[] = [];
   const vault: FlagshipVaultView = {
     list: (providerId?: string) =>
