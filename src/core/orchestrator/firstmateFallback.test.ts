@@ -5,6 +5,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it, vi } from "vitest";
 import { notes, setupWithFlagship } from "../../../tests/helpers/firstmateFlagship";
 import { type FakeSession, fakeClockEachTest, tick } from "../../../tests/helpers/firstmateHarness";
+import { firstmatePauseTitle } from "./hostCards";
 
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
@@ -137,5 +138,76 @@ describe("the first mate's saved fallback (docs/architecture.md §16.8)", () => 
     expect(card?.body).toContain(
       m.cardFallbackSpent({ sentence: "Grok has used up its allowance (resets Fri)." }),
     );
+  });
+
+  it("keeps today's refusal card when the main account is refused, not spent", async () => {
+    const t = seatOnMain();
+    await attachOnMain(t);
+    // A standing refusal outlives a spent allowance: the fallback is weighed
+    // only for a spent main model, so today's card and pause stand.
+    t.account("acct_codex").cutOff = { class: "refused" };
+    await queuedWake(t);
+    await tick();
+
+    expect(t.agent.boundAccount()).toBe("acct_codex");
+    expect(t.settings.getFirstmateFallbackActive()).toBeNull();
+    expect(t.specs.at(-1)?.model).toEqual(MAIN);
+    // Today's refusal card, naming the refusal: a move offered beside it,
+    // never the fallback's automatic one.
+    const titles = t.cards().map((card) => card.title);
+    expect(titles).toContain(firstmatePauseTitle("refused", "Codex"));
+    expect(titles).not.toContain(firstmatePauseTitle("no_headroom", "Codex"));
+  });
+
+  it("starts on the fallback when a restart finds its record, and a main pick clears it", async () => {
+    const t = seatOnMain();
+    // A previous run moved to the fallback and saved both records.
+    t.settings.setFirstmateAccount("acct_codex");
+    t.settings.setFirstmateFallbackActive({ model: FALLBACK, from: MAIN, at: Date.now() });
+    await t.agent.converse("first");
+
+    expect(t.specs[0]?.model).toEqual(FALLBACK);
+    expect(t.specs[0]?.binding.accountId).toBe("acct_grok");
+    expect(t.agent.boundAccount()).toBe("acct_grok");
+    expect(t.settings.getFirstmateModel()).toEqual(MAIN);
+    expect(t.settings.getFirstmateAccount()).toBe("acct_codex");
+
+    // The restart's first turn ends at an idle seat before the pick.
+    const seat = t.sessions[0] as FakeSession;
+    seat.emitTurnEnd("Hi.");
+    seat.resolveNextPrompt();
+    await tick();
+
+    // The captain picks the main model outright: the record is no longer the
+    // seat's, and the seat answers on the pick from its next idle moment.
+    await t.agent.applyModelSetting(MAIN);
+    await vi.waitFor(() => expect(t.specs.at(-1)?.model).toEqual(MAIN));
+    expect(t.settings.getFirstmateFallbackActive()).toBeNull();
+    expect(t.agent.boundAccount()).toBe("acct_codex");
+    expect(t.settings.getFirstmateFallbackModel()).toEqual(FALLBACK);
+  });
+
+  it("returns to the main model when the captain clears the saved fallback", async () => {
+    const t = seatOnMain();
+    await attachOnMain(t);
+    t.setHeadroom("acct_codex", 0);
+    await queuedWake(t);
+    await tick();
+    expect(t.agent.boundAccount()).toBe("acct_grok");
+    // The fallback answers the queued words and its turn ends at an idle seat.
+    const fallbackSeat = t.sessions[1] as FakeSession;
+    fallbackSeat.emitTurnEnd("Done.");
+    fallbackSeat.resolveNextPrompt();
+    await tick();
+
+    // Clearing the row ends the record at once and re-opens the idle seat on
+    // the model it should answer on; the bound account can stay the main one,
+    // so admission's pin check would never notice by itself.
+    t.settings.setFirstmateFallbackModel(null);
+    t.settings.setFirstmateFallbackActive(null);
+    await t.agent.applyFallbackSetting();
+    expect(t.specs.at(-1)?.model).toEqual(MAIN);
+    expect(t.agent.boundAccount()).toBe("acct_codex");
+    expect(t.settings.getFirstmateFallbackActive()).toBeNull();
   });
 });

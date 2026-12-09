@@ -320,7 +320,9 @@ export class FirstmateSeat {
     // failure card.
     const accountId = this.attaching;
     const pause =
-      accountId && !this.boundLocal ? this.options.flagship?.pause(accountId) : undefined;
+      accountId && !this.boundLocal
+        ? this.options.flagship?.pause(accountId, this.seatModel())
+        : undefined;
     if (accountId && pause) {
       const moved = await this.climbLadder(accountId, pause);
       this.pausedAtAttach = !moved;
@@ -679,6 +681,47 @@ export class FirstmateSeat {
   }
 
   /**
+   * The saved fallback changed at Settings (docs/architecture.md §16.8): the
+   * caller already ended a record the save no longer names, and an idle seat
+   * re-opens on the model it should answer on now. The bound account can stay
+   * the same - a fallback on the main account's provider - so admission's pin
+   * check would never notice by itself.
+   */
+  async applyFallbackSetting(): Promise<void> {
+    if (this.localSeat) return;
+    const seat = this.boundSeat;
+    const model = this.seatModel();
+    if (!seat || !model || (seat.provider === model.provider && seat.model === model.id)) return;
+    // An attach in flight already resolved the earlier model; admission,
+    // which every turn passes right after the attach, re-opens on this one.
+    if (this.creating) {
+      this.modelChanged = true;
+      return;
+    }
+    if (!this.session) return;
+    if (this.host.running() || this.session.isStreaming()) {
+      this.modelChanged = true;
+      return;
+    }
+    this.detach();
+    await this.ensureSession();
+    void this.host.drain();
+  }
+
+  /**
+   * The model the seat answers on now: the saved fallback while its record
+   * stands, else the captain's main pick. A pause reads it, so a hold on the
+   * fallback's own model stops a seat answering there too.
+   */
+  private seatModel(): { provider: string; id: string } | undefined {
+    if (this.localSeat) return undefined;
+    const active = this.options.settings.getFirstmateFallbackActive();
+    const fallback = this.options.settings.getFirstmateFallbackModel();
+    if (active && sameModelRef(active.model, fallback)) return active.model;
+    return this.options.settings.getFirstmateModel() ?? undefined;
+  }
+
+  /**
    * Whether the seat answers on the saved fallback now (docs/architecture.md
    * §16.8): both the saved row and the seat's record name the same model, so
    * a changed save ends the record rather than half-applying it.
@@ -807,7 +850,7 @@ export class FirstmateSeat {
     }
     const accountId = this.boundAccountId;
     if (!accountId || !this.session) return;
-    const pause = flagship.pause(accountId);
+    const pause = flagship.pause(accountId, this.seatModel());
     if (!pause) return;
     if (!this.fallbackMove(pause)) return;
     void this.fallBack(accountId, pause);
@@ -864,7 +907,7 @@ export class FirstmateSeat {
     }
     const accountId = this.boundAccountId;
     if (!accountId) return session;
-    const pause = flagship.pause(accountId);
+    const pause = flagship.pause(accountId, this.seatModel());
     if (!pause) {
       // Credits come after every included allowance: a seat on credits
       // moves first to a sibling of the same provider that still has some.
@@ -1070,16 +1113,16 @@ export class FirstmateSeat {
           : ""
       }`;
       const resets = this.savedResetsWords(accountId, providerName);
-      const fallbackSpent = this.fallbackSpentWords();
+      const fallbackSpent = this.fallbackSpentWords(accountId);
       const offer = flagship.creditsOffer(accountId);
       if (offer)
-        return `${spent} ${creditsOfferSentence(offer)} Your messages are kept, and your first mate and crew wait until then unless you keep going on credits.${checked}${resets}`;
+        return `${spent} ${creditsOfferSentence(offer)} Your messages are kept, and your first mate and crew wait until then unless you keep going on credits.${fallbackSpent}${checked}${resets}`;
       if (pause.model)
         return moveTo
-          ? `${spent} ${m.cardModelCreditsOthers()}${checked} ${m.cardModelCreditsMove({ model: moveTo })}`
-          : `${spent} ${m.cardModelCreditsWaits()}${checked}`;
+          ? `${spent} ${m.cardModelCreditsOthers()}${fallbackSpent}${checked} ${m.cardModelCreditsMove({ model: moveTo })}`
+          : `${spent} ${m.cardModelCreditsWaits()}${fallbackSpent}${checked}`;
       return moveTo
-        ? `${spent} Your messages are kept.${checked}${resets} Move your first mate to ${moveTo} until then?`
+        ? `${spent} Your messages are kept.${fallbackSpent}${checked}${resets} Move your first mate to ${moveTo} until then?`
         : `No connected account has allowance left for your first mate right now${
             summary ? ` (${summary})` : ""
           }.${fallbackSpent} Your messages are kept. It will resume when one resets.${checked}${resets}`;
@@ -1104,14 +1147,16 @@ export class FirstmateSeat {
 
   /**
    * The saved fallback's own spent sentence, when it cannot serve either, so
-   * the pause card names both resets (docs/architecture.md §16.8).
+   * the pause card names both resets (docs/architecture.md §16.8). A seat
+   * already answering on that same account says it in the card's own words,
+   * so the sentence is left out there rather than naming one account twice.
    */
-  private fallbackSpentWords(): string {
+  private fallbackSpentWords(seatAccountId: string): string {
     const flagship = this.options.flagship;
     const fallback = this.options.settings.getFirstmateFallbackModel();
     if (!flagship || !fallback) return "";
     const accountId = flagship.fallbackAccount(fallback);
-    if (!accountId) return "";
+    if (!accountId || accountId === seatAccountId) return "";
     const pause = flagship.pause(accountId, fallback);
     if (pause?.class !== "no_headroom") return "";
     // The leading space joins this sentence to the one before it.
@@ -1196,7 +1241,11 @@ export class FirstmateSeat {
     // allowance and an idle seat is the move its row promised.
     this.checkFallback();
     const paused = this.paused;
-    if (paused && (paused.accountId !== this.seatAccount() || !flagship.pause(paused.accountId))) {
+    if (
+      paused &&
+      (paused.accountId !== this.seatAccount() ||
+        !flagship.pause(paused.accountId, this.seatModel()))
+    ) {
       this.servesAgain();
     }
     const movedFrom = this.options.settings.getFirstmateMovedFrom();
@@ -1210,7 +1259,7 @@ export class FirstmateSeat {
       );
       return;
     }
-    const back = !flagship.pause(movedFrom.accountId);
+    const back = !flagship.pause(movedFrom.accountId, this.seatModel());
     if (back && !movedFrom.offered) {
       const label = flagship.labelOf(movedFrom.accountId) ?? movedFrom.accountId;
       const providerName = flagship.providerNameOf(movedFrom.providerId);
@@ -1301,7 +1350,7 @@ export class FirstmateSeat {
     // On a spent allowance, trying again is reading it again; the attempt
     // the card offers once a reading saw no change goes by the provider's
     // answer instead (`Flagship.tryPastSpent`).
-    if (flagship.pause(accountId)?.class === "no_headroom") {
+    if (flagship.pause(accountId, this.seatModel())?.class === "no_headroom") {
       if (attempt === undefined) {
         void this.recheckAllowance({ fromCard: true });
         return;
@@ -1387,7 +1436,7 @@ export class FirstmateSeat {
     const flagship = this.options.flagship;
     const paused = this.paused;
     if (!flagship || paused?.class !== "no_headroom") return;
-    const pause = flagship.pause(paused.accountId);
+    const pause = flagship.pause(paused.accountId, this.seatModel());
     if (pause?.class !== "no_headroom") return;
     this.options.supervisor.cards.hostCards.addFirstmatePauseCard(
       this.pauseCard(paused.accountId, pause),
@@ -1451,7 +1500,7 @@ export class FirstmateSeat {
     const fromAccount = this.boundAccountId;
     const fromProvider =
       (fromAccount ? flagship?.providerOf(fromAccount) : undefined) ?? this.boundSeat?.provider;
-    const pause = fromAccount ? flagship?.pause(fromAccount) : undefined;
+    const pause = fromAccount ? flagship?.pause(fromAccount, this.seatModel()) : undefined;
     const movedFrom = this.options.settings.getFirstmateMovedFrom();
     if (movedFrom?.providerId === providerId) {
       this.options.settings.setFirstmateMovedFrom(null);
@@ -1509,7 +1558,7 @@ export class FirstmateSeat {
   /** Whether the bound account, as the cut-off just left it, pauses the seat. */
   pausesNow(): boolean {
     const accountId = this.boundAccountId;
-    return Boolean(accountId && this.options.flagship?.pause(accountId));
+    return Boolean(accountId && this.options.flagship?.pause(accountId, this.seatModel()));
   }
 
   /** Auth-vs-generic dispatch for every failure channel (create, throw, provider). */

@@ -18,7 +18,7 @@ import {
   type MockProviderServer,
   startMockProvider,
 } from "./mockProvider";
-import { heroShot, regionShot } from "./pictures";
+import { heroShot, regionShot, windowShot } from "./pictures";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { expandDock, feedLine, restOnWords } from "./rails";
 import { shownCard } from "./stack";
@@ -35,8 +35,6 @@ import { setThemeViaSettings } from "./theme";
  * allowance is back. With no fallback saved, or with both spent, the
  * ordinary spent-allowance pause stands and its card names every reset.
  */
-
-const EVIDENCE = "/home/ben-trainer/.config/infinitary/crewmates/3e6c4506/evidence";
 
 const MAIN = { provider: "openai-codex", id: starterFor("openai-codex", "high") };
 
@@ -140,7 +138,7 @@ test("Settings → Intelligence saves the fallback under First mate model, and p
   await setThemeViaSettings(page, "dark", { close: false });
   await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
   await block.scrollIntoViewIfNeeded();
-  await regionShot(block, `${EVIDENCE}/settings-intelligence-after.png`);
+  await regionShot(block, test.info().outputPath("settings-intelligence-after.png"));
   await heroShot(app, page, {
     region: block,
     anchors: [page.locator('[data-setting="firstmate-model"]')],
@@ -151,7 +149,17 @@ test("Settings → Intelligence saves the fallback under First mate model, and p
     },
   });
 
-  // The main model is now Claude, so picking it as the fallback clears to None.
+  // Picking the main model as the fallback clears it to None: a move to it
+  // would change nothing.
+  await select.selectOption(`openai-codex/${MAIN.id}`);
+  await expect(select).toHaveValue("", { timeout: 20_000 });
+  expect(
+    await page.evaluate(() => window.infinitary.settings.getFirstmateFallback()),
+  ).toMatchObject({ model: null });
+
+  // A main change that makes the saved fallback the main model clears it too.
+  await select.selectOption(claude);
+  await expect(select).toHaveValue(claude, { timeout: 20_000 });
   await page.evaluate(
     (model) => window.infinitary.settings.setFirstmateModel(model),
     CLAUDE_SEAT_MODEL,
@@ -159,7 +167,7 @@ test("Settings → Intelligence saves the fallback under First mate model, and p
   await expect(select).toHaveValue("", { timeout: 20_000 });
   expect(
     await page.evaluate(() => window.infinitary.settings.getFirstmateFallback()),
-  ).toMatchObject({ model: null });
+  ).toMatchObject({ model: null, main: CLAUDE_SEAT_MODEL });
 });
 
 test("a spent main allowance moves the seat to the saved fallback and back by itself, with one feed line each and no card", async () => {
@@ -206,7 +214,7 @@ test("a spent main allowance moves the seat to the saved fallback and back by it
   await expect(
     page.locator("[data-line-summary]:not([aria-hidden]) [data-line-summary-text]"),
   ).toHaveText(m.cardFallbackMoved({ provider: "Claude", model: CLAUDE_SEAT_MODEL.id }));
-  await page.screenshot({ path: `${EVIDENCE}/firstmate-fallback-moved.png` });
+  await windowShot(page, test.info().outputPath("firstmate-fallback-moved.png"));
 
   // The Settings row says it answers on the fallback.
   await page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -219,7 +227,7 @@ test("a spent main allowance moves the seat to the saved fallback and back by it
   await setThemeViaSettings(page, "dark");
   // The window fades its content while a theme lands; the picture waits it out.
   await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0);
-  await page.screenshot({ path: `${EVIDENCE}/firstmate-fallback-active-row.png` });
+  await windowShot(page, test.info().outputPath("firstmate-fallback-active-row.png"));
   // Activity is unmounted while Settings is open, and the feed lines are read there.
   await leaveSettings(page);
 
@@ -245,7 +253,7 @@ test("a spent main allowance moves the seat to the saved fallback and back by it
   await expect(
     page.locator("[data-line-summary]:not([aria-hidden]) [data-line-summary-text]"),
   ).toHaveText(m.cardFallbackReturned({ provider: "Codex", model: MAIN.id }));
-  await page.screenshot({ path: `${EVIDENCE}/firstmate-fallback-returned.png` });
+  await windowShot(page, test.info().outputPath("firstmate-fallback-returned.png"));
 });
 
 test("with no fallback saved, the spent seat pauses on today's card and does not move", async () => {
@@ -275,7 +283,7 @@ test("with no fallback saved, the spent seat pauses on today's card and does not
   expect(
     await page.evaluate(() => window.infinitary.settings.getFirstmateFallback()),
   ).toMatchObject({ model: null, active: null });
-  await page.screenshot({ path: `${EVIDENCE}/firstmate-fallback-unset-pause.png` });
+  await windowShot(page, test.info().outputPath("firstmate-fallback-unset-pause.png"));
 });
 
 test("with the fallback spent too, the pause card names both resets and nothing moves", async () => {
@@ -306,5 +314,5 @@ test("with the fallback spent too, the pause card names both resets and nothing 
   expect(
     await page.evaluate(() => window.infinitary.settings.getFirstmateFallback()),
   ).toMatchObject({ model: CLAUDE_SEAT_MODEL, active: null });
-  await page.screenshot({ path: `${EVIDENCE}/firstmate-fallback-both-spent.png` });
+  await windowShot(page, test.info().outputPath("firstmate-fallback-both-spent.png"));
 });

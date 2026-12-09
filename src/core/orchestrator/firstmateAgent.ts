@@ -957,6 +957,11 @@ export class FirstmateAgent {
     return this.seat.applyModelSetting(model);
   }
 
+  /** The saved fallback changed in Settings (`FirstmateSeat.applyFallbackSetting`). */
+  applyFallbackSetting(): Promise<void> {
+    return this.seat.applyFallbackSetting();
+  }
+
   /** The captain's Recheck allowance (`FirstmateSeat.recheckAllowance`). */
   recheckAllowance(options: { fromCard?: boolean } = {}): Promise<QuotaSnapshotView | undefined> {
     return this.seat.recheckAllowance(options);

@@ -1242,7 +1242,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:settings:firstmate-fallback:get": () => firstmateFallbackView(services.settings),
 
-    "inf:settings:firstmate-fallback:set": (model) => {
+    "inf:settings:firstmate-fallback:set": async (model) => {
       // The row saves only a model the first mate can run, in the main
       // picker's words; picking the main model clears the fallback, since a
       // move to it would change nothing.
@@ -1253,6 +1253,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       const active = services.settings.getFirstmateFallbackActive();
       if (active && !sameModelRef(active.model, saved))
         services.settings.setFirstmateFallbackActive(null);
+      // A changed save reaches the seat at once: an idle seat re-opens on the
+      // model it should answer on, never staying on the one just replaced.
+      await services.firstmate.applyFallbackSetting();
       emit("inf:models:changed", { ok: true });
       return firstmateFallbackView(services.settings);
     },
