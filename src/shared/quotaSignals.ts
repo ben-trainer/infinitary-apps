@@ -345,8 +345,13 @@ export type ProviderScopeView = {
  * bounds another group's models. Antigravity's usage report names a Gemini
  * group and a Claude and GPT group, each with its own week
  * (`src/core/antigravity/usageReport.ts`).
+ *
+ * Both of its ids are here on purpose: a quota row names the provider
+ * "antigravity", while an account's own record names it "google-antigravity"
+ * (`QUOTA_TO_PI_PROVIDER` in src/shared/quota.ts). Reading one list at both
+ * places keeps a row's scopes and a record's hold on the same rule.
  */
-export const SEPARATE_POOLS: ReadonlySet<string> = new Set(["google-antigravity"]);
+export const SEPARATE_POOLS: ReadonlySet<string> = new Set(["antigravity", "google-antigravity"]);
 
 /**
  * All scope signals for one account row. A stale row deliberately reports

@@ -13,7 +13,7 @@ import { effectiveFromProvider } from "./catalog";
 const NOW = Date.parse("2026-11-12T05:40:00Z");
 
 const antigravity = (geminiPercent: number): QuotaProviderView => ({
-  provider: "google-antigravity",
+  provider: "antigravity",
   label: "Antigravity",
   status: "ok",
   stale: false,

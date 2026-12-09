@@ -18,7 +18,7 @@ import {
   type QuotaSnapshotView,
   savedResetsNow,
 } from "@shared/quota";
-import { allowanceSpent } from "@shared/quotaSignals";
+import { allowanceSpent, SEPARATE_POOLS } from "@shared/quotaSignals";
 import { usedOn } from "../../shared/accountUseOn";
 import { CUT_OFF_REFUSED, CUT_OFF_SIGNED_OUT } from "../accounts/credentialHealth";
 import { claudeModelName } from "../claude/claudeModels";
@@ -383,33 +383,43 @@ export class Flagship {
     if (withheld === CUT_OFF_SIGNED_OUT) return { class: "signed_out" };
     if (isClientIssueReason(withheld)) return { class: "client" };
     if (!this.isEligible(accountId)) return { class: "unavailable" };
+    const model = this.options.settings.getFirstmateModel?.();
+    const onModel = model && model.provider === account.providerId ? model.id : undefined;
     const cutOff = vault.cutOff(accountId);
-    if (cutOff?.class === "no_headroom") {
-      return {
-        class: "no_headroom",
-        ...(cutOff.resetsAt !== undefined ? { resetsAt: cutOff.resetsAt } : {}),
-      };
-    }
+    const held = {
+      class: "no_headroom" as const,
+      ...(cutOff?.resetsAt !== undefined ? { resetsAt: cutOff.resetsAt } : {}),
+    };
+    // A provider whose groups are separate pools records a cut-off when one
+    // group runs out, so it cannot say whether the seat's own pool is spent:
+    // that pool's own windows decide below. Everywhere else the cut-off is
+    // the account's, and it pauses the seat at once.
+    const separatePool = onModel !== undefined && SEPARATE_POOLS.has(account.providerId);
+    if (cutOff?.class === "no_headroom" && !separatePool) return held;
     // A credits-only model refused on its own: the account serves its
     // other models, so only a seat on that one waits.
-    const model = this.options.settings.getFirstmateModel?.();
-    const held =
-      model && model.provider === account.providerId
-        ? vault.modelHolds?.held(accountId, model.id)
-        : undefined;
-    if (model && held) return { class: "no_headroom", resetsAt: held.resetsAt, model: model.id };
+    const modelHold = onModel ? vault.modelHolds?.held(accountId, onModel) : undefined;
+    if (model && modelHold) {
+      return { class: "no_headroom", resetsAt: modelHold.resetsAt, model: model.id };
+    }
     // An account that keeps going on credits answers past a spent
     // allowance, and so does one the captain tried past its reading; only
     // the provider's own refusal (the cut-off above) stops either.
     if (vault.goesByAnswers?.(accountId)) return undefined;
     // The seat reads its own model's allowance: on a provider whose groups are
     // separate pools (Antigravity) another pool's spent week does not pause it.
-    const effective = effectiveFromProvider(
-      this.snapshotRow(accountId),
-      Date.now(),
-      model && model.provider === account.providerId ? model.id : undefined,
-    );
-    return allowanceSpent(effective) ? { class: "no_headroom" } : undefined;
+    const effective = effectiveFromProvider(this.snapshotRow(accountId), Date.now(), onModel);
+    if (allowanceSpent(effective)) return { class: "no_headroom" };
+    // Nothing read the seat's pool, so the saved cut-off is still the one
+    // fact saying a group on this account ran out.
+    if (
+      separatePool &&
+      cutOff?.class === "no_headroom" &&
+      effective.effectivePercentRemaining === undefined
+    ) {
+      return held;
+    }
+    return undefined;
   }
 
   /** Whether a credits-only model's spent allowance holds `model` on the account. */

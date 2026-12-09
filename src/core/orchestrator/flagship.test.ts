@@ -408,14 +408,14 @@ describe("a paused seat's class, words and ledger (W1 S9)", () => {
 
   // The captain's answer on the Antigravity review: each pool gates its own
   // models, so a spent Gemini week does not pause a seat on a Claude model.
-  it("reads the seat's own model's pool, so Antigravity's two weeks gate apart", () => {
+  it("reads the seat's own model's pool, so Antigravity's two weeks gate apart, a saved cut-off included", () => {
     const now = Date.now();
     const pools = (): QuotaSnapshotView => ({
       generatedAt: new Date(now).toISOString(),
       fetchedAt: now,
       providers: [
         {
-          provider: "google-antigravity",
+          provider: "antigravity",
           label: "Antigravity",
           accountId: "acct",
           status: "ok",
@@ -432,23 +432,36 @@ describe("a paused seat's class, words and ledger (W1 S9)", () => {
         },
       ],
     });
-    const over = (model: { provider: string; id: string }) =>
+    const over = (model: { provider: string; id: string }, saved?: number) =>
       new Flagship({
         vault: {
-          ...vaultOf([account({ providerId: "google-antigravity", via: "antigravity-folder" })]),
+          ...vaultOf([
+            account({
+              providerId: "google-antigravity",
+              via: "antigravity-folder",
+              // A week one pool spent, recorded account-wide by an earlier turn
+              // or an earlier version, before models kept their own holds.
+              ...(saved !== undefined
+                ? { cutOff: { class: "no_headroom" as const, resetsAt: saved } }
+                : {}),
+            }),
+          ]),
           pinnedAccount: () => "acct",
         },
         settings: settingsOf("acct", model),
         quota: { latest: pools },
         baseRuntime,
       });
+    const claude = { provider: "google-antigravity", id: "claude-opus-5-5" };
+    const gemini = { provider: "google-antigravity", id: "gemini-4-neon" };
+    const saved = now + 3_600_000;
 
-    expect(
-      over({ provider: "google-antigravity", id: "claude-opus-5-5" }).pause("acct"),
-    ).toBeUndefined();
-    expect(over({ provider: "google-antigravity", id: "gemini-4-neon" }).pause("acct")).toEqual({
-      class: "no_headroom",
-    });
+    expect(over(claude).pause("acct")).toBeUndefined();
+    expect(over(gemini).pause("acct")).toEqual({ class: "no_headroom" });
+    // The saved cut-off is one pool running out: it never reaches across, and
+    // the seat's own pool's reading still stops the Gemini seat.
+    expect(over(claude, saved).pause("acct")).toBeUndefined();
+    expect(over(gemini, saved).pause("acct")).toEqual({ class: "no_headroom" });
   });
 
   it("reads each class from typed facts, never from words", () => {

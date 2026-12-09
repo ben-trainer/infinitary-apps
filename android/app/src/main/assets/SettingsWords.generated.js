@@ -23699,7 +23699,7 @@ ${events}` : prompt;
     }
     return { combined: true, bounding, scoped, excluded };
   }
-  const SEPARATE_POOLS = /* @__PURE__ */ new Set(["google-antigravity"]);
+  const SEPARATE_POOLS = /* @__PURE__ */ new Set(["antigravity", "google-antigravity"]);
   function providerScopes(row, nowMs) {
     if (row.status !== "ok" || row.stale) return { combined: false, scopes: [] };
     const { combined, bounding, scoped } = classifyProviderWindows(row.provider, row.windows);
