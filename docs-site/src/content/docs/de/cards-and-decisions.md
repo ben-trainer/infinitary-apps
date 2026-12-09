@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "1a7c11089dffd9a4"
+    "336c46be815b3f4b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -122,6 +122,8 @@ Ein Klick in die Karte sendet nie von selbst etwas.
   Passen die Schaltflächen nicht in eine Zeile, stehen die Zahl und **Ablehnen** neben dem Antwortfeld.
 - Jede Frage mit Möglichkeiten endet mit **Etwas anderes**.
   Wähl es und schreib deine eigene Antwort in das Feld, das sich öffnet.
+- Drück ⌘Z (Ctrl+Z unter Linux und Windows), um eine Auswahl auf der Karte rückgängig zu machen, und ⇧⌘Z (Ctrl+Shift+Z oder Ctrl+Y unter Linux und Windows), um sie wiederherzustellen.
+  Während du in einem Textfeld tippst, bleibt das Rückgängigmachen in diesem Feld.
 
 ## Das Antwortfeld und der Verlauf {#the-reply-field-and-the-thread}
 

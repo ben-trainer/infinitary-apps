@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "1a7c11089dffd9a4"
+    "336c46be815b3f4b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -122,6 +122,8 @@ Esc 会回到你来自的那一列；只有两列时，在对话中按 Esc 会�
   按钮在一行中放不下时，计数和 **拒绝** 会移到回复栏旁边。
 - 每个带选项的问题最后都有 **其他**。
   选择它，在打开的输入栏中写下你自己的答案。
+- 按 ⌘Z（Linux 和 Windows 上为 Ctrl+Z）可以撤销你在卡片上做出的选择，按 ⇧⌘Z（Linux 和 Windows 上为 Ctrl+Shift+Z 或 Ctrl+Y）可以重做。
+  在文本框中输入时，撤销仍然只作用于该文本框。
 
 ## 回复栏和讨论 {#the-reply-field-and-the-thread}
 

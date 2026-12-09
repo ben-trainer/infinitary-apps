@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "1a7c11089dffd9a4"
+    "336c46be815b3f4b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -122,6 +122,8 @@ Esc는 이전에 있던 열로 돌아가요. 두 열일 때 대화에서 Esc를 
   버튼이 한 줄에 다 들어가지 않으면, 숫자와 **거절**이 답장 칸 옆에 놓여요.
 - 선택지가 있는 질문은 모두 **기타**로 끝나요.
   그것을 고르고 열리는 칸에 직접 답을 쓰세요.
+- ⌘Z(Linux와 Windows에서는 Ctrl+Z)를 누르면 카드에서 고른 선택을 되돌리고, ⇧⌘Z(Linux와 Windows에서는 Ctrl+Shift+Z 또는 Ctrl+Y)로 다시 실행해요.
+  텍스트 칸에 입력하는 동안에는 되돌리기가 그 칸 안에서만 동작해요.
 
 ## 답장 칸과 스레드 {#the-reply-field-and-the-thread}
 

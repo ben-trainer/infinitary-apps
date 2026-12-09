@@ -15,6 +15,7 @@ import {
   type PersonalStoreResponse,
   personalStoreRequestSchema,
 } from "@shared/personal/manifest";
+import type { KeySystem } from "@shared/platform";
 import type { FrameAnnotationTarget } from "@shared/plugins/bridge";
 import {
   ACTION_VALUE_MAX_BYTES,
@@ -309,6 +310,8 @@ export type FrameMountSpec = {
      * demo's Play button, which only opens the viewer.
      */
     readOnly?: true;
+    /** Whose undo keys this window uses: `"mac"` for Cmd+Z, `"ctrl"` for Ctrl+Z. */
+    keySystem?: KeySystem;
   };
 };
 
@@ -694,6 +697,7 @@ export class FrameController {
             type: "form",
             fill: this.spec.form.fill() ?? null,
             ...(this.spec.form.readOnly ? { readOnly: true as const } : {}),
+            ...(this.spec.form.keySystem ? { keySystem: this.spec.form.keySystem } : {}),
           });
         }
         if (this.spec.width) this.port.post(widthMessage(this.spec.width, this.spec.maximized));
@@ -1141,6 +1145,16 @@ export class FrameController {
   fill(answers: CardAnswer[]): boolean {
     if (this.disposed || !this.ready || !this.spec.form || this.spec.form.readOnly) return false;
     this.port.post({ fm: V, type: "fill", answers });
+    return true;
+  }
+
+  /**
+   * Steps the card body's form selection history back or forward when focus
+   * sits on the card's own chrome outside text fields (docs/card-authoring.md).
+   */
+  formHistory(direction: "undo" | "redo"): boolean {
+    if (this.disposed || !this.ready || !this.spec.form || this.spec.form.readOnly) return false;
+    this.port.post({ fm: V, type: "form-history", direction });
     return true;
   }
 

@@ -207758,6 +207758,222 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   findStyle.textContent = "::highlight(inf-find){background:var(--accent-dim)}::highlight(inf-find-current){background:var(--accent);color:var(--bg-0)}";
   document.head.appendChild(findStyle);
 `;
+  const FRAME_FORM_HISTORY_SCRIPT = `  var FORM_HISTORY_STEPS = 200;
+  function isSelectionControl(control) {
+    if (!control || !control.name || control.disabled) return false;
+    var kind = kindOf(control);
+    if (kind === "radio" || kind === "checkbox" || kind === "select") return true;
+    return kind === "text" && !takesWords(control);
+  }
+  function isTextEditingTarget(target) {
+    if (!target || target.nodeType !== 1) return false;
+    if (takesWords(target)) return true;
+    return Boolean(target.closest && target.closest('[contenteditable=""], [contenteditable="true"], [role="textbox"]'));
+  }
+  function isMacKeySystem() {
+    if (form.keySystem) return form.keySystem === "mac";
+    var platform = navigator.platform || navigator.userAgent || "";
+    return /Mac|iPhone|iPad|iPod/i.test(platform);
+  }
+  function formHistoryDirection(event) {
+    if (event.isComposing || event.keyCode === 229 || event.altKey) return "";
+    var key = typeof event.key === "string" ? event.key.toLowerCase() : "";
+    var isZ = key === "z" || event.code === "KeyZ";
+    var isY = key === "y" || event.code === "KeyY";
+    if (isMacKeySystem()) {
+      if (!event.metaKey || event.ctrlKey || !isZ) return "";
+      return event.shiftKey ? "redo" : "undo";
+    }
+    if (!event.ctrlKey || event.metaKey) return "";
+    if (isZ) return event.shiftKey ? "redo" : "undo";
+    if (isY && !event.shiftKey) return "redo";
+    return "";
+  }
+  function captureSelectionState() {
+    var state = {};
+    var controls = document.querySelectorAll("input[name], select[name]");
+    for (var i = 0; i < controls.length; i++) {
+      var control = controls[i];
+      if (!isSelectionControl(control)) continue;
+      var name = control.name;
+      var entry = state[name];
+      if (!entry) entry = state[name] = { touched: form.touched[name] === true, items: [] };
+      var kind = kindOf(control);
+      if (kind === "radio" || kind === "checkbox") {
+        entry.items.push({ el: control, kind: kind, checked: control.checked });
+      } else if (kind === "select") {
+        var selected = [];
+        for (var j = 0; j < control.options.length; j++) selected.push(control.options[j].selected);
+        entry.items.push({ el: control, kind: "select", selected: selected });
+      } else {
+        entry.items.push({ el: control, kind: "value", value: control.value });
+      }
+    }
+    return state;
+  }
+  function sameQuestionState(a, b) {
+    if (a.touched !== b.touched || a.items.length !== b.items.length) return false;
+    for (var i = 0; i < a.items.length; i++) {
+      var left = a.items[i];
+      var right = b.items[i];
+      if (left.el !== right.el || left.kind !== right.kind) return false;
+      if (left.kind === "radio" || left.kind === "checkbox") {
+        if (left.checked !== right.checked) return false;
+      } else if (left.kind === "select") {
+        if (left.selected.length !== right.selected.length) return false;
+        for (var j = 0; j < left.selected.length; j++) {
+          if (left.selected[j] !== right.selected[j]) return false;
+        }
+      } else if (left.value !== right.value) {
+        return false;
+      }
+    }
+    return true;
+  }
+  function initSelectionHistory() {
+    form.history.undo = [];
+    form.history.redo = [];
+    form.history.current = captureSelectionState();
+  }
+  function syncSelectionBaseline() {
+    form.history.current = captureSelectionState();
+  }
+  function syncAddedSelectionState() {
+    if (!form.history.current) return;
+    var current = captureSelectionState();
+    for (var name in current) {
+      if (!Object.prototype.hasOwnProperty.call(form.history.current, name)) {
+        form.history.current[name] = current[name];
+      }
+    }
+  }
+  function recordSelectionChange(event) {
+    if (!form.on || form.filling || form.batching || form.locked) return;
+    // Range sliders fire input on every drag step; record one step on change.
+    if (event && event.type === "input" && event.target && event.target.tagName === "INPUT" && event.target.type === "range") return;
+    var prev = form.history.current;
+    if (!prev) {
+      form.history.current = captureSelectionState();
+      return;
+    }
+    var next = captureSelectionState();
+    var before = {};
+    var after = {};
+    var changed = false;
+    for (var name in next) {
+      if (!Object.prototype.hasOwnProperty.call(prev, name)) {
+        prev[name] = next[name];
+        continue;
+      }
+      if (!sameQuestionState(prev[name], next[name])) {
+        before[name] = prev[name];
+        after[name] = next[name];
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    form.history.undo.push({ before: before, after: after });
+    if (form.history.undo.length > FORM_HISTORY_STEPS) form.history.undo.shift();
+    form.history.redo = [];
+    form.history.current = next;
+  }
+  function applySelectionSnapshot(snapshot, fromParent) {
+    var touchedControls = [];
+    var focusTarget = null;
+    var fallbackFocus = null;
+    for (var name in snapshot) {
+      if (!Object.prototype.hasOwnProperty.call(snapshot, name)) continue;
+      var entry = snapshot[name];
+      if (entry.touched) form.touched[name] = true;
+      else delete form.touched[name];
+      delete form.unshown[name];
+      for (var i = 0; i < entry.items.length; i++) {
+        var item = entry.items[i];
+        var el = item.el;
+        if (!el || !el.isConnected || el.disabled) continue;
+        var changed = false;
+        if (item.kind === "radio" || item.kind === "checkbox") {
+          if (el.checked !== item.checked) {
+            el.checked = item.checked;
+            changed = true;
+            if (item.checked && !focusTarget && !boxless(el)) focusTarget = el;
+            else if (!fallbackFocus && !boxless(el)) fallbackFocus = el;
+          }
+        } else if (item.kind === "select") {
+          if (!el.multiple) {
+            var targetIndex = item.selected.indexOf(true);
+            if (el.selectedIndex !== targetIndex) {
+              el.selectedIndex = targetIndex;
+              changed = true;
+            }
+          } else {
+            for (var j = 0; j < el.options.length && j < item.selected.length; j++) {
+              if (el.options[j].selected !== item.selected[j]) {
+                el.options[j].selected = item.selected[j];
+                changed = true;
+              }
+            }
+          }
+          if (changed && !focusTarget && !boxless(el)) focusTarget = el;
+        } else if (item.kind === "value") {
+          if (el.value !== item.value) {
+            el.value = item.value;
+            changed = true;
+            if (!focusTarget && !boxless(el)) focusTarget = el;
+          }
+        }
+        if (changed) touchedControls.push(el);
+      }
+    }
+    form.filling = true;
+    try {
+      touchedControls.forEach(function (control) {
+        control.dispatchEvent(new Event("input", { bubbles: true }));
+        control.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    } finally {
+      form.filling = false;
+    }
+    dressForm();
+    readForm();
+    form.history.current = captureSelectionState();
+    if (!fromParent && document.hasFocus() && !visual.on) {
+      var nextFocus = focusTarget || fallbackFocus;
+      if (nextFocus && nextFocus.isConnected && !nextFocus.disabled && !boxless(nextFocus)) {
+        nextFocus.focus({ preventScroll: true });
+      }
+    }
+  }
+  function stepFormHistory(direction, fromParent) {
+    if (!form.on || form.locked) return false;
+    var entry;
+    if (direction === "undo") {
+      if (form.history.undo.length === 0) return false;
+      entry = form.history.undo.pop();
+      form.history.redo.push(entry);
+      applySelectionSnapshot(entry.before, fromParent);
+      return true;
+    }
+    if (direction === "redo") {
+      if (form.history.redo.length === 0) return false;
+      entry = form.history.redo.pop();
+      form.history.undo.push(entry);
+      applySelectionSnapshot(entry.after, fromParent);
+      return true;
+    }
+    return false;
+  }
+  // After the body's own handlers: undo or redo form selection changes when
+  // focus is outside text-editing controls, preventing Chromium from silently
+  // reverting an unfocused text input elsewhere on the card.
+  document.addEventListener("keydown", function (event) {
+    if (!form.on || form.locked || event.defaultPrevented) return;
+    var direction = formHistoryDirection(event);
+    if (!direction) return;
+    if (isTextEditingTarget(event.target)) return;
+    event.preventDefault();
+    stepFormHistory(direction, false);
+  });`;
   const FRAME_QUESTION_SCRIPT = `  // Moving between the body's questions (docs/keyboard.md, "Moving between a
   // card's questions"): each question with a control a person can reach, in
   // the order the body asks them. A preview's staged settings have none.
@@ -208518,8 +208734,10 @@ ${FRAME_QUESTION_SCRIPT}
       form.applying = false;
     }
     if ((applied.length > 0 || unshown) && form.on) readForm();
+    if (live && form.on) syncSelectionBaseline();
   }
 ${FRAME_TAG_SCRIPT}
+${FRAME_FORM_HISTORY_SCRIPT}
   // The field under a Something else row: the app's own, with no name, so
   // its words ride the row's question as "written" and never a question of
   // their own. One line that grows to three (the frame stylesheet).
@@ -208600,11 +208818,17 @@ ${FRAME_TAG_SCRIPT}
     var all = event.target;
     if (form.filling || form.locked || !all || !all.matches || !all.matches("input[data-inf-check-all]")) return;
     var on = all.checked;
-    checkAllRows(all).forEach(function (row) {
-      if (row.checked === on) return;
-      row.checked = on;
-      row.dispatchEvent(new Event("change", { bubbles: true }));
-    });
+    form.batching = true;
+    try {
+      checkAllRows(all).forEach(function (row) {
+        if (row.checked === on) return;
+        row.checked = on;
+        row.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    } finally {
+      form.batching = false;
+    }
+    recordSelectionChange();
   }
   function dressForm() {
     tagRecommendations();
@@ -208621,6 +208845,7 @@ ${FRAME_TAG_SCRIPT}
     // over a picked radio drops every press on it.
     dressForm();
     if (form.locked) lockForm();
+    initSelectionHistory();
     if (!form.on) {
       form.on = true;
       var watch = function () { dressForm(); if (form.locked) lockForm(); readForm(); };
@@ -208634,6 +208859,7 @@ ${FRAME_TAG_SCRIPT}
       };
       document.addEventListener("input", checkAll, true);
       document.addEventListener("input", touch, true);
+      document.addEventListener("input", recordSelectionChange, true);
       // The captain's words in a preview's field outrank a setting waiting on them.
       document.addEventListener("input", function (event) {
         if (form.filling || form.applying || !event.target || !takesWords(event.target)) return;
@@ -208642,6 +208868,7 @@ ${FRAME_TAG_SCRIPT}
         });
       }, true);
       document.addEventListener("change", touch, true);
+      document.addEventListener("change", recordSelectionChange, true);
       document.addEventListener("input", watch, true);
       document.addEventListener("change", watch, true);
       document.addEventListener("change", focusWriteIn);
@@ -208655,6 +208882,7 @@ ${FRAME_TAG_SCRIPT}
       // Visibility can change without changing a draft, including on an ancestor of a question.
       var visibility = ["hidden", "class", "style", "open", "inert"];
       new MutationObserver(function (changes) {
+        syncAddedSelectionState();
         if (changes.some(function (change) { return visibility.indexOf(change.attributeName) < 0; })) watch();
         else resize();
       }).observe(document.documentElement, {
@@ -210477,7 +210705,7 @@ ${FRAME_TAG_SCRIPT}
   var documentId = Date.now().toString(36) + Math.random().toString(36).slice(2);
   var capped = new WeakSet();
   var theme = document.documentElement.getAttribute("data-theme") || "dark";
-  var form = { on: false, locked: false, fill: null, filling: false, applying: false, staged: {}, appliers: {}, waiting: {}, unshown: {}, touched: {}, first: new WeakMap(), last: "", steps: undefined, fields: new WeakMap(), current: null };
+  var form = { on: false, locked: false, fill: null, filling: false, batching: false, applying: false, keySystem: null, history: { undo: [], redo: [], current: null }, staged: {}, appliers: {}, waiting: {}, unshown: {}, touched: {}, first: new WeakMap(), last: "", steps: undefined, fields: new WeakMap(), current: null };
   var KEY_IN_TEXT = new RegExp(${JSON.stringify(`${TASK_KEY_IN_TEXT}|${KNOWLEDGE_ID_IN_TEXT}`)}, "g");
   var UNLINKED = "a, button, summary, input, select, option, textarea, script, style, svg, [role=button], [data-inf-action], [data-inf-draft], [contenteditable]";
   var ADDRESS_IN_TEXT = new RegExp(${JSON.stringify(URL_IN_TEXT)}, "gi");
@@ -210725,9 +210953,12 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
     } else if (data.type === "form") {
       form.fill = Array.isArray(data.fill) ? data.fill : null;
       form.locked = data.readOnly === true;
+      form.keySystem = data.keySystem === "mac" || data.keySystem === "ctrl" ? data.keySystem : null;
       if (hold) hold.form = true;
       else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startForm);
       else startForm();
+    } else if (data.type === "form-history") {
+      if (data.direction === "undo" || data.direction === "redo") stepFormHistory(data.direction, true);
     } else if (data.type === "fill") {
       // Another window's change to the draft: applied to the body on screen.
       if (form.on && !form.locked && Array.isArray(data.answers)) fillForm(data.answers, true);
@@ -211213,7 +211444,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-nYUzQ76kKfgZ0FT3kaUN7KlhaVRYCDetJFGk5Eg+ETM=";
+  const FRAME_BRIDGE_SHA256 = "sha256-KPC2K+ZtRGAxF0Sn0jbII89dx8Ar1uQ7KgOyvbskb5s=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";

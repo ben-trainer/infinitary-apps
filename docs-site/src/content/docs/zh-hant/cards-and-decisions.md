@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "1a7c11089dffd9a4"
+    "336c46be815b3f4b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -122,6 +122,8 @@ Esc 會回到你來自的那一欄；只有兩欄時，在對話中按 Esc 會�
   按鈕在一列中放不下時，數字和 **拒絕** 會移到回覆欄旁邊。
 - 每個有選項的問題最後都有 **其他**。
   選它之後，在打開的欄位裡寫下你自己的答案。
+- 按 ⌘Z（Linux 和 Windows 上是 Ctrl+Z）可以復原你在卡片上做出的選擇，按 ⇧⌘Z（Linux 和 Windows 上是 Ctrl+Shift+Z 或 Ctrl+Y）可以重做。
+  在文字欄位裡輸入時，復原仍會留在那個欄位裡。
 
 ## 回覆欄與討論串 {#the-reply-field-and-the-thread}
 

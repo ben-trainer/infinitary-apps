@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "1a7c11089dffd9a4"
+    "336c46be815b3f4b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -122,6 +122,8 @@ Hacer clic dentro de la tarjeta nunca envía nada por sí solo.
   Cuando los botones no caben en una fila, el contador y **Rechazar** se colocan junto al campo de respuesta.
 - Cada pregunta con opciones termina con **Otra cosa**.
   Elígela y escribe tu propia respuesta en el campo que se abre.
+- Presiona ⌘Z (Ctrl+Z en Linux y Windows) para deshacer una selección que hiciste en la tarjeta, y ⇧⌘Z (Ctrl+Shift+Z o Ctrl+Y en Linux y Windows) para rehacerla.
+  Mientras escribes en un campo de texto, deshacer se queda en ese campo.
 
 ## El campo de respuesta y el hilo {#the-reply-field-and-the-thread}
 

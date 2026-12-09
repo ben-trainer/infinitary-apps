@@ -87,6 +87,8 @@ Clicking inside the card never sends anything on its own.
   When the buttons would not fit on one row, the count and **Decline** sit beside the reply field.
 - Each question with options ends with **Something else**.
   Pick it and write your own answer in the field that opens.
+- Press ⌘Z (Ctrl+Z on Linux and Windows) to undo a selection you made on the card, and ⇧⌘Z (Ctrl+Shift+Z or Ctrl+Y on Linux and Windows) to redo it.
+  While you are typing in a text field, undo stays in that field.
 
 ## The reply field and the thread
 

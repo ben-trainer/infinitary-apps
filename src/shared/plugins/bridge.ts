@@ -12,6 +12,7 @@ import {
 import type { MoveKey } from "../keyboard";
 import { offeredKeySchema } from "../keyboardOffer";
 import { KNOWLEDGE_ID_EXACT } from "../knowledge";
+import type { KeySystem } from "../platform";
 import { TASK_KEY_EXACT } from "../taskKeys";
 import { mediatedFetchRequestSchema } from "./fetch";
 import type { ReadTransfer } from "./readTransfer";
@@ -766,7 +767,11 @@ export type HostMessage =
       type: "form";
       fill: CardAnswer[] | null;
       readOnly?: true;
+      /** Whose undo keys this computer uses: `"mac"` for Cmd+Z, `"ctrl"` for Ctrl+Z. */
+      keySystem?: KeySystem;
     }
+  /** Steps the card body's form selection history back or forward from the host card chrome. */
+  | { fm: typeof FRAME_BRIDGE_VERSION; type: "form-history"; direction: "undo" | "redo" }
   /**
    * Another window changed these answers of the card's draft (docs/card-authoring.md,
    * "Unsent picks follow you"): the bridge applies them by name to the body on screen,

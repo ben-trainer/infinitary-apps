@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "1a7c11089dffd9a4"
+    "336c46be815b3f4b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -122,6 +122,8 @@ Esc يعود إلى العمود الذي جئت منه؛ ومع عمودين، 
   عندما لا تتسع الأزرار في صف واحد، يظهر العدّاد و**رفض** بجانب حقل الرد.
 - ينتهي كل سؤال ذي خيارات بـ **شيء آخر**.
   اختره واكتب إجابتك في الحقل الذي ينفتح.
+- اضغط <bdi dir="ltr">⌘Z</bdi> (<bdi dir="ltr">Ctrl+Z</bdi> على Linux وWindows) للتراجع عن اختيار قمت به في البطاقة، و<bdi dir="ltr">⇧⌘Z</bdi> (<bdi dir="ltr">Ctrl+Shift+Z</bdi> أو <bdi dir="ltr">Ctrl+Y</bdi> على Linux وWindows) لإعادته.
+  أثناء الكتابة في حقل نصي، يبقى التراجع داخل ذلك الحقل.
 
 ## حقل الرد والسلسلة {#the-reply-field-and-the-thread}
 

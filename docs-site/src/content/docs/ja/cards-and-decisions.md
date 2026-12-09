@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "1a7c11089dffd9a4"
+    "336c46be815b3f4b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -122,6 +122,8 @@ Esc で移動元の列に戻ります。2 列のときは、会話で Esc を押
   ボタンが 1 行に収まらないときは、数字と **お断り** が返信欄の横に移ります。
 - 選択肢のある質問の最後には、どれも **その他** があります。
   これを選ぶと入力欄が開くので、自分の答えを書きます。
+- ⌘Z （Linux と Windows では Ctrl+Z ）でカード上の選択を元に戻し、⇧⌘Z （Linux と Windows では Ctrl+Shift+Z または Ctrl+Y ）でやり直せます。
+  テキスト入力欄に入力しているときは、その入力欄の中で元に戻ります。
 
 ## 返信欄とスレッド {#the-reply-field-and-the-thread}
 

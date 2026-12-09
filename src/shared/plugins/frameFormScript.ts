@@ -33,6 +33,7 @@
  * body script, runs it, so the host's gap checklist (docs/delivery-rigor.md)
  * carries no script of its own.
  */
+import { FRAME_FORM_HISTORY_SCRIPT } from "./frameFormHistoryScript";
 import { FRAME_QUESTION_SCRIPT } from "./frameQuestionScript";
 import { FRAME_TAG_SCRIPT } from "./frameTagScript";
 
@@ -507,8 +508,10 @@ ${FRAME_QUESTION_SCRIPT}
       form.applying = false;
     }
     if ((applied.length > 0 || unshown) && form.on) readForm();
+    if (live && form.on) syncSelectionBaseline();
   }
 ${FRAME_TAG_SCRIPT}
+${FRAME_FORM_HISTORY_SCRIPT}
   // The field under a Something else row: the app's own, with no name, so
   // its words ride the row's question as "written" and never a question of
   // their own. One line that grows to three (the frame stylesheet).
@@ -589,11 +592,17 @@ ${FRAME_TAG_SCRIPT}
     var all = event.target;
     if (form.filling || form.locked || !all || !all.matches || !all.matches("input[data-inf-check-all]")) return;
     var on = all.checked;
-    checkAllRows(all).forEach(function (row) {
-      if (row.checked === on) return;
-      row.checked = on;
-      row.dispatchEvent(new Event("change", { bubbles: true }));
-    });
+    form.batching = true;
+    try {
+      checkAllRows(all).forEach(function (row) {
+        if (row.checked === on) return;
+        row.checked = on;
+        row.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    } finally {
+      form.batching = false;
+    }
+    recordSelectionChange();
   }
   function dressForm() {
     tagRecommendations();
@@ -610,6 +619,7 @@ ${FRAME_TAG_SCRIPT}
     // over a picked radio drops every press on it.
     dressForm();
     if (form.locked) lockForm();
+    initSelectionHistory();
     if (!form.on) {
       form.on = true;
       var watch = function () { dressForm(); if (form.locked) lockForm(); readForm(); };
@@ -623,6 +633,7 @@ ${FRAME_TAG_SCRIPT}
       };
       document.addEventListener("input", checkAll, true);
       document.addEventListener("input", touch, true);
+      document.addEventListener("input", recordSelectionChange, true);
       // The captain's words in a preview's field outrank a setting waiting on them.
       document.addEventListener("input", function (event) {
         if (form.filling || form.applying || !event.target || !takesWords(event.target)) return;
@@ -631,6 +642,7 @@ ${FRAME_TAG_SCRIPT}
         });
       }, true);
       document.addEventListener("change", touch, true);
+      document.addEventListener("change", recordSelectionChange, true);
       document.addEventListener("input", watch, true);
       document.addEventListener("change", watch, true);
       document.addEventListener("change", focusWriteIn);
@@ -644,6 +656,7 @@ ${FRAME_TAG_SCRIPT}
       // Visibility can change without changing a draft, including on an ancestor of a question.
       var visibility = ["hidden", "class", "style", "open", "inert"];
       new MutationObserver(function (changes) {
+        syncAddedSelectionState();
         if (changes.some(function (change) { return visibility.indexOf(change.attributeName) < 0; })) watch();
         else resize();
       }).observe(document.documentElement, {

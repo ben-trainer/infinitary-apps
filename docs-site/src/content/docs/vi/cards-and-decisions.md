@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "1a7c11089dffd9a4"
+    "336c46be815b3f4b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -122,6 +122,8 @@ Nhấp vào bên trong thẻ không bao giờ tự gửi đi điều gì.
   Khi các nút không vừa trên một hàng, con số đó và **Từ chối** nằm cạnh ô trả lời.
 - Mỗi câu hỏi có lựa chọn đều kết thúc bằng **Điều khác**.
   Chọn nó và viết câu trả lời của riêng bạn vào ô vừa mở ra.
+- Nhấn ⌘Z (Ctrl+Z trên Linux và Windows) để hoàn tác một lựa chọn bạn đã chọn trên thẻ, và ⇧⌘Z (Ctrl+Shift+Z hoặc Ctrl+Y trên Linux và Windows) để làm lại.
+  Khi bạn đang gõ trong một ô nhập chữ, thao tác hoàn tác vẫn giữ nguyên trong ô đó.
 
 ## Ô trả lời và chuỗi trao đổi {#the-reply-field-and-the-thread}
 

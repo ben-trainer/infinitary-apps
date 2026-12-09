@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "1a7c11089dffd9a4"
+    "336c46be815b3f4b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -122,6 +122,8 @@ Clicar dentro do cartão nunca envia nada por conta própria.
   Quando os botões não cabem em uma linha, a contagem e **Recusar** ficam ao lado do campo de resposta.
 - Cada pergunta com opções termina com **Outra coisa**.
   Escolha essa opção e escreva sua própria resposta no campo que se abre.
+- Pressione ⌘Z (Ctrl+Z no Linux e no Windows) para desfazer uma seleção feita no cartão e ⇧⌘Z (Ctrl+Shift+Z ou Ctrl+Y no Linux e no Windows) para refazê-la.
+  Enquanto você digita em um campo de texto, desfazer continua agindo nesse campo.
 
 ## O campo de resposta e a conversa {#the-reply-field-and-the-thread}
 

@@ -43,6 +43,7 @@ import { fontFrameStyle, useFontsDrawn } from "../app/fonts";
 import { Button } from "../design";
 import type { ViewerLog } from "../design/cards/LogReader";
 import type { ViewerDemo } from "../design/cards/PictureViewer";
+import { thisDesktop } from "../design/core/desktop";
 import { focusWithRing } from "../design/focus";
 import { useFrameController } from "../plugins/frames/FrameMount";
 import { windowGesture } from "../plugins/frames/frameActivation";
@@ -199,6 +200,8 @@ type BodyProps = {
   collectRef?: React.MutableRefObject<CollectAnswers | null>;
   /** Filled with a way to step through the body's questions while it is mounted. */
   questionRef?: React.MutableRefObject<StepQuestions | null>;
+  /** Filled with a way to undo or redo the body's form selections while it is mounted. */
+  historyRef?: React.MutableRefObject<StepFormHistory | null>;
   /** The body's own Enter stepped past its last question: focus goes to the card's buttons. */
   onQuestionEnd?: () => void;
   /**
@@ -358,6 +361,9 @@ export type StepQuestions = (ask: {
   restart: boolean;
   keyboard: boolean;
 }) => Promise<"moved" | "end" | "none">;
+
+/** Steps the card body's form selection history back or forward. */
+export type StepFormHistory = (direction: "undo" | "redo") => void;
 
 /** Brings the question a step landed on into the card's view. */
 function landed(
@@ -738,7 +744,7 @@ function cardFrameSpec(
           },
         }
       : {}),
-    ...(props.form ? { form: props.form } : {}),
+    ...(props.form ? { form: { keySystem: thisDesktop().keys, ...props.form } } : {}),
     // The body's own Enter or Shift+Enter on a question moved its focus: the
     // card brings that question into view, or past the last one goes on
     // to the card's buttons.
@@ -866,6 +872,23 @@ function useQuestions(
       if (questionRef.current === step) questionRef.current = null;
     };
   }, [questionRef, controllerRef, frameRef]);
+}
+
+/** Points the card's form-history handle at this frame's controller while it is mounted. */
+function useFormHistory(
+  historyRef: BodyProps["historyRef"],
+  controllerRef: React.RefObject<FrameController | null>,
+): void {
+  useEffect(() => {
+    if (!historyRef) return;
+    const step: StepFormHistory = (direction) => {
+      controllerRef.current?.formHistory(direction);
+    };
+    historyRef.current = step;
+    return () => {
+      if (historyRef.current === step) historyRef.current = null;
+    };
+  }, [historyRef, controllerRef]);
 }
 
 /** A link can be pressed while the frame is still drawing its initial document. */
@@ -1032,6 +1055,7 @@ function SrcdocCardBody(props: SrcdocProps) {
   useCollect(props.collectRef, controllerRef, frameRef);
   useDraftFill(props.form ? props.cardId : undefined, controllerRef);
   useQuestions(props.questionRef, controllerRef, frameRef);
+  useFormHistory(props.historyRef, controllerRef);
   useBodyReveal(props, controllerRef, frameRef);
   useAnnotationBridge(
     props.cardId,
@@ -1199,6 +1223,7 @@ function ScriptedCardBody(props: SrcdocProps) {
   useCollect(props.collectRef, controllerRef, frameRef);
   useDraftFill(props.form ? props.cardId : undefined, controllerRef);
   useQuestions(props.questionRef, controllerRef, frameRef);
+  useFormHistory(props.historyRef, controllerRef);
   useBodyReveal(props, controllerRef, frameRef);
   useAnnotationBridge(
     props.cardId,

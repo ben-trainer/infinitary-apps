@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "1a7c11089dffd9a4"
+    "336c46be815b3f4b"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -122,6 +122,8 @@ Cliquer dans la carte n’envoie jamais rien à lui seul.
   Quand les boutons ne tiennent pas sur une ligne, le compteur et **Refuser** se placent à côté du champ de réponse.
 - Chaque question à options se termine par **Autre chose**.
   Choisissez-la et écrivez votre propre réponse dans le champ qui s’ouvre.
+- Appuyez sur ⌘Z (Ctrl+Z sous Linux et Windows) pour annuler un choix fait sur la carte, et sur ⇧⌘Z (Ctrl+Shift+Z ou Ctrl+Y sous Linux et Windows) pour le rétablir.
+  Lorsque vous écrivez dans un champ texte, l’annulation reste dans ce champ.
 
 ## Le champ de réponse et le fil {#the-reply-field-and-the-thread}
 

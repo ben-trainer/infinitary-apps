@@ -16,7 +16,7 @@ import {
 import { carriedWithChoiceWords } from "@shared/choiceCarried";
 import * as m from "@shared/i18n/messages.generated";
 import { wordedCardText } from "@shared/i18n/said";
-import { CARD_CHOICE_COMMANDS } from "@shared/keyboard";
+import { CARD_CHOICE_COMMANDS, type KeyPress } from "@shared/keyboard";
 import type { FrameAnswers } from "@shared/plugins/bridge";
 import type { Theme } from "@shared/preferences";
 import { secretBringRows } from "@shared/secretBring";
@@ -51,6 +51,7 @@ import {
   CardFactsFrame,
   type CollectAnswers,
   HtmlCardBody,
+  type StepFormHistory,
   type StepQuestions,
 } from "../../cards/PrototypeBody";
 import { playCardSound, stopCardSound, useCardSound } from "../../cards/playingSound";
@@ -65,6 +66,8 @@ import { useChoiceAttachmentsHome } from "../../cards/useAnnotationHome";
 import { Button, ResponseCard } from "../../design";
 import { RiskChart, riskBodyInset, riskChartBox } from "../../design/cards/RiskChart";
 import { RISK_CHART_GAP } from "../../design/cards/riskRadar";
+import { historyKey } from "../../design/core/composerKeys";
+import { thisDesktop } from "../../design/core/desktop";
 import { focusWithRing } from "../../design/focus";
 import { useConnectionNoticeCovers } from "../../devices/RemoteControl";
 import { changesOff, changesOffWords, doneThereWords, isView } from "../../devices/viewWords";
@@ -73,6 +76,7 @@ import { startFirstmateMove } from "../../settings/firstmateMove";
 import type { CardMount } from "../cardActions";
 import { mainMessageRefusal } from "../composer";
 import { useCommandKeys } from "../keyHints";
+import { typingTarget } from "../notTypingKeys";
 import { pressInputOf } from "../pressInput";
 import {
   folderAddedWords,
@@ -334,6 +338,7 @@ export function StackedCard({
   const steps = bodyPending || showThread ? 0 : (answers?.steps ?? 0);
   const stepping = steps > 0;
   const questionRef = useRef<StepQuestions | null>(null);
+  const historyRef = useRef<StepFormHistory | null>(null);
   const bodyElement = useRef<HTMLDivElement | null>(null);
   const placeRef = useCardReadingPlace(card.id, active);
   const bodyRef = useCallback(
@@ -384,6 +389,37 @@ export function StackedCard({
     body.addEventListener(QUESTION_EVENT, heard);
     return () => body.removeEventListener(QUESTION_EVENT, heard);
   });
+  // Undo or redo card form selections from the shown card's chrome (surface,
+  // footer buttons, cursor mode) while leaving text inputs and reply fields
+  // to their own undo history.
+  useEffect(() => {
+    if (!active || !asking || bodyPending || showThread) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || !admitted.current) return;
+      const press: KeyPress = {
+        key: event.key,
+        code: event.code,
+        meta: event.metaKey,
+        ctrl: event.ctrlKey,
+        alt: event.altKey,
+        shift: event.shiftKey,
+        composing: event.isComposing || event.keyCode === 229,
+        repeat: event.repeat,
+      };
+      const direction = historyKey(press, thisDesktop().keys);
+      if (!direction) return;
+      if (event.composedPath().some(typingTarget)) return;
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      const entry = bodyElement.current?.closest('[data-stage-entry="shown"]');
+      const inCard = Boolean(entry?.contains(target)) || Boolean(choicesIn?.contains(target));
+      if (!inCard) return;
+      event.preventDefault();
+      historyRef.current?.(direction);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [active, asking, bodyPending, showThread, choicesIn]);
   // The task the card is about leads its head as the card's door to the
   // task's record (INF-358); a card about no task draws no key. A first mate
   // card is its own (INF-2714): its head says first mate, after the projects
@@ -900,6 +936,7 @@ export function StackedCard({
             }}
             collectRef={collectRef}
             questionRef={questionRef}
+            historyRef={historyRef}
             onQuestionEnd={toButtons}
           />
         )}

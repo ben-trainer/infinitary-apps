@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "card-form-selection-undo",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "Undo and redo your selections on a decision card with Ctrl+Z or Cmd+Z",
+      "body": "When answering questions on a decision card, pressing Cmd+Z on a Mac or Ctrl+Z on Linux and Windows now steps back through your radio, checkbox and menu selections, and Cmd+Shift+Z, Ctrl+Shift+Z or Ctrl+Y steps forward again. Undo inside text fields and the card's reply box keeps working as before.",
+      "noPicture": "Card form controls look unchanged; Ctrl+Z and Cmd+Z step back through selection changes.",
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
