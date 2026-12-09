@@ -4,11 +4,18 @@ import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { describe, expect, it, onTestFinished } from "vitest";
 import type { AgyCommandScenario } from "../../../tests/helpers/agyCommandStandIn";
 import type { AgyScenario } from "../../../tests/helpers/agyStandIn";
+import { codingSpec } from "../../../tests/helpers/codingSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
+import { signInsReport } from "../computers/signInsReport";
 import { createAccountStore } from "../models/accountStore";
 import type { AuthInteractionBridge } from "../pi/piAuth";
+import { ModelSlots } from "../routing/modelSlots";
+import type { ThinkingLevel } from "../session/session";
+import { openInMemoryDatabase } from "../storage/db";
+import { SettingsStore } from "../storage/settingsStore";
 import { AntigravityHome, OFFERS_FRESH_MS } from "./antigravityHome";
+import { createAntigravitySessionFactory } from "./session";
 
 /**
  * Intent: INF-8664's approved plan, part 1 - "check Antigravity's offered
@@ -166,12 +173,30 @@ describe("Antigravity's background offer check", () => {
     await app.home.checkOffers({ staleOnly: true });
     expect(app.listed()).toEqual([B.id]);
 
-    // Each check opened one session with no tool servers, sent no prompt and closed it,
-    // in a folder inside the account's own, which it removed.
+    // Each check opened one session with no tool servers, sent no prompt
+    // and closed it, in a folder inside the account's own, which it removed;
+    // the middle check also moved that session to the model B offered, to
+    // read B's own thinking levels. A model's switches are config options,
+    // never a conversation.
     const log = app.agy.log();
-    expect(methods(log)).toEqual(
-      Array(3).fill(["initialize", "session/new", "session/close"]).flat(),
-    );
+    expect(methods(log)).toEqual([
+      "initialize",
+      "session/new",
+      "session/close",
+      "initialize",
+      "session/new",
+      "session/set_config_option",
+      "session/close",
+      "initialize",
+      "session/new",
+      "session/close",
+    ]);
+    const switches = log.filter((entry) => entry.method === "session/set_config_option");
+    expect(switches).toHaveLength(1);
+    const switched = switches[0];
+    if (!switched) throw new Error("the check switched no model");
+    expect((switched.params as { configId: string; value: string }).value).toBe(B.id);
+    expect(methods(log)).not.toContain("session/prompt");
     for (const start of starts(log)) {
       expect(start.args).toEqual(["acp", "--gemini-dir", join(app.folder, "offer-check")]);
     }
@@ -358,9 +383,17 @@ describe("Check for new models on an Antigravity account", () => {
 
     expect(await app.home.checkAccount(ACCOUNT_ID)).toBe("checked");
     expect(app.listed()).toEqual([A.id, B.id]);
-    expect(methods(app.agy.log())).toEqual(
-      Array(2).fill(["initialize", "session/new", "session/close"]).flat(),
-    );
+    // The first check offered one model, so it moved nowhere; the second
+    // moved to B to read B's own thinking levels.
+    expect(methods(app.agy.log())).toEqual([
+      "initialize",
+      "session/new",
+      "session/close",
+      "initialize",
+      "session/new",
+      "session/set_config_option",
+      "session/close",
+    ]);
   });
 
   it.each([
@@ -483,4 +516,209 @@ describe("Check for new models on an Antigravity account", () => {
       join(accountsDir, ANTIGRAVITY_PROVIDER_ID, "acct_agy_other", "offer-check"),
     ]);
   });
+});
+
+/**
+ * Outside issue #997: the Models board offers the thinking levels the
+ * program names for each Antigravity model, Extra high where it offers it
+ * and the model's own where it offers none, and Auto in a slot shows the
+ * level the session sends. The board and the session read the same
+ * stand-in answer, so the shown level and the wire value cannot disagree.
+ */
+describe("the thinking levels the Models board offers each Antigravity model", () => {
+  const HYDROGEN = { id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen" };
+  const NEON = { id: "gemini-4-neon", name: "Gemini 4 Neon" };
+  const FLASH = { id: "gemini-3-flash", name: "Gemini 3 Flash" };
+  /** Each model's own levels; Flash is left out, so its answer lists no thought level. */
+  const LEVELS = {
+    [HYDROGEN.id]: ["low", "medium", "high", "xhigh"],
+    [NEON.id]: ["low", "medium", "high", "xhigh"],
+  };
+
+  const offered = (app: Awaited<ReturnType<typeof setUp>>) =>
+    app.vault.availableModelsByAccount().find((row) => row.accountId === ACCOUNT_ID)?.models ?? [];
+
+  /** The Models board as the home composes it, over the account store's own rows. */
+  function board(app: Awaited<ReturnType<typeof setUp>>) {
+    const slots = new ModelSlots({
+      settings: new SettingsStore(openInMemoryDatabase()),
+      accounts: () =>
+        app.vault.availableModelsByAccount().map((row) => ({
+          accountId: row.accountId,
+          accountLabel: row.accountLabel,
+          providerId: row.providerId,
+          models: row.models,
+        })),
+      quotaModels: () => undefined,
+    });
+    slots.reconcile();
+    const view = slots.view();
+    const rows = [...view.models, ...view.byName];
+    return {
+      slots,
+      capabilities: (id: string) => rows.find((model) => model.id === id)?.reasoningCapabilities,
+      effective: (id: string) => rows.find((model) => model.id === id)?.reasoning?.high?.effective,
+    };
+  }
+
+  /** A conversation on the scripted program, and the settings it heard once it opened. */
+  async function openSession(model: string, thinking: ThinkingLevel) {
+    const home = scratchDir("infinitary-agy-board-");
+    const scenarioPath = join(home, "scenario.json");
+    const logPath = join(home, "agy-log.jsonl");
+    writeFileSync(
+      scenarioPath,
+      JSON.stringify({
+        version: "1.5.23",
+        models: [HYDROGEN, NEON],
+        currentModel: HYDROGEN.id,
+        thoughtLevelsByModel: LEVELS,
+        turns: [],
+      } satisfies AgyScenario),
+    );
+    writeFileSync(logPath, "");
+    const personHome = join(home, "person");
+    const cwd = join(home, "project");
+    mkdirSync(personHome);
+    mkdirSync(cwd);
+    const factory = createAntigravitySessionFactory({
+      clientVersion: "9.9.9-test",
+      cancelGraceMs: 2_000,
+      home: personHome,
+      launch: () => ({
+        command: process.execPath,
+        args: [
+          join(import.meta.dirname, "../../../tests/helpers/agyStandIn.ts"),
+          scenarioPath,
+          logPath,
+        ],
+      }),
+    });
+    const session = await factory.open(
+      codingSpec({
+        binding: { backend: "antigravity", accountId: ACCOUNT_ID },
+        cwd,
+        model: { provider: ANTIGRAVITY_PROVIDER_ID, id: model },
+        thinking,
+      }),
+    );
+    const heard = () =>
+      readFileSync(logPath, "utf8")
+        .split("\n")
+        .filter(Boolean)
+        .map((line) => JSON.parse(line) as Entry)
+        .filter((entry) => entry.method === "session/set_config_option")
+        .map((entry) => {
+          const params = entry.params as { configId: string; value: string };
+          return `${params.configId}=${params.value}`;
+        });
+    return { session, heard };
+  }
+
+  it("offers Extra high where the program offers it, and the model's own where it offers none", async () => {
+    const app = await setUp({
+      models: [HYDROGEN, NEON, FLASH],
+      currentModel: HYDROGEN.id,
+      thoughtLevelsByModel: LEVELS,
+      turns: [],
+    });
+    await app.home.checkOffers();
+
+    const models = offered(app);
+    expect(models.map((model) => model.id)).toEqual([HYDROGEN.id, NEON.id, FLASH.id]);
+    expect(models.find((model) => model.id === NEON.id)?.reasoningCapabilities).toEqual({
+      levels: ["low", "medium", "high", "xhigh"],
+    });
+    expect(models.find((model) => model.id === FLASH.id)?.reasoningCapabilities).toEqual({
+      levels: [],
+      fixed: "default",
+    });
+
+    const view = board(app);
+    expect(view.capabilities(NEON.id)).toEqual({ levels: ["low", "medium", "high", "xhigh"] });
+    expect(view.capabilities(HYDROGEN.id)).toEqual({
+      levels: ["low", "medium", "high", "xhigh"],
+    });
+    expect(view.capabilities(FLASH.id)).toEqual({ levels: [], fixed: "default" });
+  }, 15_000);
+
+  it("shows Auto at the level the session sends, and saves Extra high", async () => {
+    const app = await setUp({
+      models: [HYDROGEN, NEON],
+      currentModel: HYDROGEN.id,
+      thoughtLevelsByModel: LEVELS,
+      turns: [],
+    });
+    await app.home.checkOffers();
+    const view = board(app);
+
+    // No saved choice: the Hard slot's own level, as the board shows it and
+    // the session sends it, is the Extra high the program offers.
+    expect(view.effective(NEON.id)).toEqual({ level: "xhigh" });
+    const saved = await openSession(NEON.id, "xhigh");
+    await saved.session.dispose();
+    await saved.session.closed();
+    expect(saved.heard()).toEqual(["model=gemini-4-neon", "thinking=xhigh"]);
+
+    // The picker can represent it: saving Extra high is accepted, and that
+    // choice is what a later conversation sends.
+    expect(() =>
+      view.slots.setReasoning(`${ANTIGRAVITY_PROVIDER_ID}/${NEON.id}`, "high", "xhigh"),
+    ).not.toThrow();
+    expect(view.slots.view().models.find((model) => model.id === NEON.id)?.reasoning?.high).toEqual(
+      { chosen: "xhigh", effective: { level: "xhigh" } },
+    );
+    const chosen = await openSession(NEON.id, "xhigh");
+    await chosen.session.dispose();
+    await chosen.session.closed();
+    expect(chosen.heard()).toEqual(["model=gemini-4-neon", "thinking=xhigh"]);
+  }, 20_000);
+
+  it("keeps the offers and the levels it heard when the program refuses a model switch", async () => {
+    const app = await setUp({
+      models: [HYDROGEN, NEON],
+      currentModel: HYDROGEN.id,
+      thoughtLevelsByModel: LEVELS,
+      refuseModelSets: 99,
+      turns: [],
+    });
+    expect(await app.home.checkAccount(ACCOUNT_ID)).toBe("checked");
+
+    // The opening model's levels were in the answer; the refused switch
+    // leaves Neon's unnamed, so the board keeps Low to High for it.
+    expect(app.listed()).toEqual([HYDROGEN.id, NEON.id]);
+    const models = offered(app);
+    expect(models.find((model) => model.id === HYDROGEN.id)?.reasoningCapabilities).toEqual({
+      levels: ["low", "medium", "high", "xhigh"],
+    });
+    expect(models.find((model) => model.id === NEON.id)?.reasoningCapabilities).toEqual({
+      levels: ["low", "medium", "high"],
+    });
+    expect(app.logged).toEqual([]);
+    expect(methods(app.agy.log())).not.toContain("session/prompt");
+    expect(ranLogin(app.agy.log())).toBe(false);
+  }, 15_000);
+
+  it("reports each model's levels from a computer that runs work to its home", async () => {
+    const app = await setUp({
+      models: [HYDROGEN, NEON, FLASH],
+      currentModel: HYDROGEN.id,
+      thoughtLevelsByModel: LEVELS,
+      turns: [],
+    });
+    await app.home.checkOffers();
+    const report = await signInsReport({
+      vault: app.vault,
+      providers: () => [],
+      allowance: () => null,
+    });
+    const models = report.served?.find((row) => row.accountId === ACCOUNT_ID)?.models ?? [];
+    expect(models.find((model) => model.id === NEON.id)?.reasoningCapabilities).toEqual({
+      levels: ["low", "medium", "high", "xhigh"],
+    });
+    expect(models.find((model) => model.id === FLASH.id)?.reasoningCapabilities).toEqual({
+      levels: [],
+      fixed: "default",
+    });
+  }, 15_000);
 });

@@ -5,6 +5,7 @@ import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
 import {
   type AntigravityOffers,
   antigravityAvailableModels,
+  antigravityReasoningCapabilities,
 } from "../antigravity/antigravityModels";
 import { claudeAvailableModels } from "../claude/claudeModels";
 import type { AppPaths } from "../paths";
@@ -146,15 +147,32 @@ export function createAccountStore(
     ...vaultOptions,
     pi,
     modelsForAccount: ({ accountId, providerId }) => {
+      // Each Antigravity model's thinking levels are the program's own answer
+      // for that model (docs/antigravity-client.md, "The model list"): the
+      // Models board offers them here, and a computer that runs work reports
+      // them to its home with the model.
+      const capabilities = (id: string) =>
+        providerId === ANTIGRAVITY_PROVIDER_ID
+          ? {
+              reasoningCapabilities: antigravityReasoningCapabilities(
+                antigravityOffers?.levelsOf(id, accountId),
+              ),
+            }
+          : {};
       const read = served?.read(accountId);
       if (read)
         return read.models.map((model) => ({
           provider: providerId,
           id: model.id,
           ...(model.name ? { name: model.name } : {}),
+          ...capabilities(model.id),
         }));
       if (providerId === CLAUDE_PROVIDER_ID) return claudeAvailableModels();
-      if (providerId === ANTIGRAVITY_PROVIDER_ID) return antigravityAvailableModels();
+      if (providerId === ANTIGRAVITY_PROVIDER_ID)
+        return antigravityAvailableModels().map((model) => ({
+          ...model,
+          ...capabilities(model.id),
+        }));
       return [];
     },
     ...(rail === "home"

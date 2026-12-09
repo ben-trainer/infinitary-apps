@@ -40,6 +40,7 @@ import {
   type ModelChoice,
   modelChoiceOf,
   type OfferedModel,
+  offeredThinkingLevels,
   openingThinking,
   type ThinkingChoice,
   thinkingChoiceOf,
@@ -282,6 +283,12 @@ export type AntigravitySessionDeps = {
   accountFolder?: (accountId: string) => string | undefined;
   /** The models the program offered when a conversation opened, for the account's own list. */
   onOffered?: (accountId: string, models: readonly OfferedModel[]) => void;
+  /**
+   * The thinking levels the program named for one model, when a conversation
+   * opened on it or moved to it: each model offers its own
+   * (docs/antigravity-client.md, "The model list").
+   */
+  onLevels?: (accountId: string, modelId: string, levels: readonly ThinkingLevel[]) => void;
   /**
    * A turn started (true) or ended (false), once each, so the allowance is
    * read while work runs (`AntigravityAllowance.turnStarted`).
@@ -946,6 +953,10 @@ export class AntigravitySession implements ModelSession {
         ? this.startup.levels
         : new Map<string, ThinkingChoice | undefined>();
     levels.set(live.sessionId, thinkingChoiceOf(opened));
+    // The answer's thought_level options are the opening model's, never the
+    // chosen one's: they are that model's levels only while it is the one
+    // the conversation runs on.
+    if (choice.current === chosen.id) this.noteLevels(chosen.id, opened);
     const said = {
       get current() {
         return models.get(live.sessionId);
@@ -971,6 +982,7 @@ export class AntigravitySession implements ModelSession {
           : chosen.id;
         if (isRecord(reply) && Array.isArray(reply.configOptions)) {
           levels.set(live.sessionId, thinkingChoiceOf(reply));
+          this.noteLevels(chosen.id, reply);
         }
       });
     }
@@ -1010,6 +1022,14 @@ export class AntigravitySession implements ModelSession {
       ? { choice: choiceOfThinking, value: thinking.value }
       : undefined;
     this.serve(chosen);
+  }
+
+  /** Tells the account's offers the levels the program named for one model. */
+  private noteLevels(modelId: string, answer: unknown): void {
+    const binding = this.spec.binding;
+    const levels = offeredThinkingLevels(answer);
+    if (binding.backend !== "antigravity" || !levels) return;
+    this.deps.onLevels?.(binding.accountId, modelId, levels);
   }
 
   /**

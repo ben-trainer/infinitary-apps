@@ -1,6 +1,7 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { ReasoningCapabilities } from "@shared/modelSlots";
 import type { CatalogReader, ServedModel } from "../models/servedModels";
+import type { ThinkingLevel } from "../session/session";
 import { isOfferedAntigravityModel, type OfferedModel } from "./acpReading";
 
 /**
@@ -33,24 +34,35 @@ export function antigravityAvailableModels(): { provider: string; id: string; na
 }
 
 /**
- * The thinking levels an Antigravity crewmate opens at: the program offers
- * Low, Medium and High as its own choice beside the model, and the session
- * picks among what it offers when it opens (`openingThinking`).
+ * The thinking levels one Antigravity model offers, as the program last
+ * named them (docs/antigravity-client.md, "The model list"): its own
+ * `thought_level` options beside that model, which the session picks among
+ * when it opens (`openingThinking`). A model the program named no thought
+ * level for offers none and keeps its own. Until the program has named a
+ * model's levels, Low, Medium and High stand, the three it has always
+ * offered, so the picker never offers a level no answer named.
  */
-export function antigravityReasoningCapabilities(): ReasoningCapabilities {
-  return { levels: ["low", "medium", "high"] };
+export function antigravityReasoningCapabilities(
+  levels?: readonly ThinkingLevel[],
+): ReasoningCapabilities {
+  if (!levels) return { levels: ["low", "medium", "high"] };
+  if (levels.length === 0) return { levels: [], fixed: "default" };
+  return { levels: [...levels] };
 }
 
 /**
- * The models the program last offered each account, Gemini only. A session
- * hands them over when its conversation opens, as does the background offer
- * check, which opens a session with no prompt (`AntigravityHome.checkOffers`),
- * so the list is the program's own answer on that sign-in
+ * The models the program last offered each account, Gemini only, and the
+ * thinking levels it named for each. A session hands them over when its
+ * conversation opens, as does the background offer check, which opens a
+ * session with no prompt (`AntigravityHome.checkOffers`), so the list and
+ * the levels are the program's own answer on that sign-in
  * (docs/antigravity-client.md, "The model list").
  */
 export class AntigravityOffers {
   private readonly offered = new Map<string, ServedModel[]>();
   private readonly heard = new Map<string, number>();
+  /** Each account's thinking levels, by model id; an empty list is a model that offers none. */
+  private readonly levels = new Map<string, Map<string, ThinkingLevel[]>>();
 
   constructor(private readonly now: () => number = Date.now) {}
 
@@ -61,10 +73,43 @@ export class AntigravityOffers {
       .map((model) => ({ id: model.id, name: model.name }));
     if (gemini.length === 0) return false;
     this.heard.set(accountId, this.now());
+    // A model the program stopped offering takes its levels with it.
+    const levels = this.levels.get(accountId);
+    if (levels) {
+      for (const id of levels.keys()) {
+        if (!gemini.some((model) => model.id === id)) levels.delete(id);
+      }
+    }
     const before = this.offered.get(accountId);
     if (before && sameModels(before, gemini)) return false;
     this.offered.set(accountId, gemini);
     return true;
+  }
+
+  /**
+   * Keeps the thinking levels the program named for one model: its own
+   * `thought_level` options, or an empty list for a model whose answer
+   * lists none, which keeps its own level.
+   */
+  noteLevels(accountId: string, modelId: string, levels: readonly ThinkingLevel[]): void {
+    const known = this.levels.get(accountId) ?? new Map<string, ThinkingLevel[]>();
+    known.set(modelId, [...levels]);
+    this.levels.set(accountId, known);
+  }
+
+  /**
+   * The levels the program named for one model: an empty list when it named
+   * none, undefined when it has not named this model's yet. `accountId`
+   * names the account that heard it; left out, the first account that knows
+   * the model answers, since one program serves one model's levels alike.
+   */
+  levelsOf(modelId: string, accountId?: string): ThinkingLevel[] | undefined {
+    if (accountId) return this.levels.get(accountId)?.get(modelId);
+    for (const known of this.levels.values()) {
+      const levels = known.get(modelId);
+      if (levels) return levels;
+    }
+    return undefined;
   }
 
   /** When the program last named this account's offers, changed or not. */

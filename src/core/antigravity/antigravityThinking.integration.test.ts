@@ -33,6 +33,9 @@ const LEVELS = {
   [CARBON.id]: ["low", "medium", "high"],
 };
 
+/** A model's levels the session handed to the account's offers, in the order it handed them. */
+type Learned = { accountId: string; modelId: string; levels: readonly string[] };
+
 const open: ModelSession[] = [];
 afterEach(async () => {
   for (const session of open.splice(0)) {
@@ -73,7 +76,12 @@ function program(scenario: AgyScenario) {
   return { home, launch, settings };
 }
 
-async function openCoding(scenario: AgyScenario, model: string, thinking: ThinkingLevel) {
+async function openCoding(
+  scenario: AgyScenario,
+  model: string,
+  thinking: ThinkingLevel,
+  learned: Learned[] = [],
+) {
   const agy = program(scenario);
   const personHome = join(agy.home, "person");
   const cwd = join(agy.home, "project");
@@ -84,6 +92,7 @@ async function openCoding(scenario: AgyScenario, model: string, thinking: Thinki
     cancelGraceMs: 2_000,
     home: personHome,
     launch: agy.launch,
+    onLevels: (accountId, modelId, levels) => learned.push({ accountId, modelId, levels }),
   });
   const session = await factory.open(
     codingSpec({
@@ -140,5 +149,30 @@ describe("an Antigravity conversation switched off the program's model", () => {
     seat.setThinkingLevel("xhigh");
     await seat.prompt("The captain asks.");
     expect(agy.settings()).toEqual(["model=gemini-4-carbon", "thinking=low", "thinking=high"]);
+  });
+});
+
+// Intent: outside issue #997 - each model's own thinking levels reach the
+// account's offers when a conversation moves to it, so the Models board
+// offers the levels a model used before the next offer check accepts.
+describe("the levels a conversation hands over for each model", () => {
+  it("hands over the model's own levels when it moves off the program's model, and when it stays", async () => {
+    const moved: Learned[] = [];
+    await openCoding(onNeon(), CARBON.id, "xhigh", moved);
+    expect(moved).toEqual([
+      { accountId: "antigravity", modelId: CARBON.id, levels: ["low", "medium", "high"] },
+    ]);
+
+    const stayed: Learned[] = [];
+    await openCoding(onNeon(), NEON.id, "xhigh", stayed);
+    expect(stayed).toEqual([
+      { accountId: "antigravity", modelId: NEON.id, levels: ["low", "medium", "high", "xhigh"] },
+    ]);
+  });
+
+  it("hands over no levels for a model whose answer lists none, so it keeps its own", async () => {
+    const learned: Learned[] = [];
+    await openCoding(onNeon(), FLASH.id, "xhigh", learned);
+    expect(learned).toEqual([{ accountId: "antigravity", modelId: FLASH.id, levels: [] }]);
   });
 });

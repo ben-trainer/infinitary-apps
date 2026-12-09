@@ -7,11 +7,12 @@ import {
   chooseGeminiModel,
   isOfferedAntigravityModel,
   type OfferedModel,
+  offeredThinkingLevels,
   openingThinking,
   thinkingChoiceOf,
   toolNameOf,
 } from "./acpReading";
-import { AntigravityOffers } from "./antigravityModels";
+import { AntigravityOffers, antigravityReasoningCapabilities } from "./antigravityModels";
 
 /**
  * Intent: INF-3776's approved plan - an Antigravity crewmate's Activity
@@ -291,5 +292,75 @@ describe("the thinking level a session opens at", () => {
     expect(openingThinking(thinkingChoiceOf({}), "high", false)).toEqual({
       reasoning: { level: "default" },
     });
+  });
+});
+
+// Intent: outside issue #997 - the Models board must offer the level the
+// program offers for each model, and the model's own where it offers none.
+describe("the thinking levels an answer names for the model it runs on", () => {
+  const answer = {
+    configOptions: [
+      {
+        id: "thinking",
+        category: "thought_level",
+        type: "select",
+        currentValue: "high",
+        options: [
+          { value: "low", name: "Low" },
+          { value: "medium", name: "Medium" },
+          { value: "high", name: "High" },
+          { value: "xhigh", name: "Extra" },
+        ],
+      },
+    ],
+  };
+
+  it("lists the model's own levels in the program's order, Extra high included", () => {
+    expect(offeredThinkingLevels(answer)).toEqual(["low", "medium", "high", "xhigh"]);
+  });
+
+  it("names none for a model whose option lists carry no thought level", () => {
+    expect(
+      offeredThinkingLevels({
+        configOptions: [{ id: "model", category: "model", type: "select" }],
+      }),
+    ).toEqual([]);
+  });
+
+  it("names nothing when the answer lists no options at all", () => {
+    expect(offeredThinkingLevels({ sessionId: "s" })).toBeUndefined();
+    expect(offeredThinkingLevels(undefined)).toBeUndefined();
+  });
+
+  it("offers a model the levels the program named, its own where it named none, and Low to High until it names any", () => {
+    expect(antigravityReasoningCapabilities(["low", "medium", "high", "xhigh"])).toEqual({
+      levels: ["low", "medium", "high", "xhigh"],
+    });
+    expect(antigravityReasoningCapabilities([])).toEqual({ levels: [], fixed: "default" });
+    expect(antigravityReasoningCapabilities()).toEqual({ levels: ["low", "medium", "high"] });
+  });
+});
+
+describe("the thinking levels the program named for each model", () => {
+  it("keeps them per account and model, and takes a model's levels with it when the program stops offering it", () => {
+    const offers = new AntigravityOffers(() => 1_000);
+    offers.note("acct-1", [
+      { id: "gemini-4-neon", name: "Gemini 4 Neon" },
+      { id: "gemini-4-carbon", name: "Gemini 4 Carbon" },
+    ]);
+    offers.noteLevels("acct-1", "gemini-4-neon", ["low", "medium", "high", "xhigh"]);
+    offers.noteLevels("acct-1", "gemini-4-carbon", ["low", "medium", "high"]);
+    offers.noteLevels("acct-1", "gemini-3-flash", []);
+
+    expect(offers.levelsOf("gemini-4-neon", "acct-1")).toEqual(["low", "medium", "high", "xhigh"]);
+    // A reader that names no account takes the first that knows the model.
+    expect(offers.levelsOf("gemini-4-neon")).toEqual(["low", "medium", "high", "xhigh"]);
+    // An empty list is the program's answer that the model offers none.
+    expect(offers.levelsOf("gemini-3-flash", "acct-1")).toEqual([]);
+    expect(offers.levelsOf("gemini-4-hydrogen", "acct-1")).toBeUndefined();
+
+    expect(offers.note("acct-1", [{ id: "gemini-4-carbon", name: "Gemini 4 Carbon" }])).toBe(true);
+    expect(offers.levelsOf("gemini-4-neon", "acct-1")).toBeUndefined();
+    expect(offers.levelsOf("gemini-4-carbon", "acct-1")).toEqual(["low", "medium", "high"]);
   });
 });

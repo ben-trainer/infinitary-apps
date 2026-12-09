@@ -1,3 +1,4 @@
+import type { ReasoningCapabilities } from "@shared/modelSlots";
 import type { AccountBackend } from "../accounts/accountBackend";
 import type { PiAccountBackend } from "./piAccountBackend";
 
@@ -14,10 +15,13 @@ export type AccountVaultOptions = {
    * that list gives it, which the Models board shows until the quota
    * catalog names it.
    */
-  modelsForAccount?: (account: {
-    accountId: string;
-    providerId: string;
-  }) => { provider: string; id: string; name?: string }[];
+  modelsForAccount?: (account: { accountId: string; providerId: string }) => {
+    provider: string;
+    id: string;
+    name?: string;
+    /** The levels the provider's own answer named for this model, where it names them. */
+    reasoningCapabilities?: ReasoningCapabilities;
+  }[];
   /**
    * The account's own model list, when a successful read of it is in hand:
    * a Pi account then serves only the catalog ids it names. Undefined means

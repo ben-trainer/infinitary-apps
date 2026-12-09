@@ -330,12 +330,12 @@ An explicit choice stays exact for Quick care, subject to the executing backend'
 Membership changes never copy reasoning to another level, and removing and re-adding a model restores that level's choice.
 Provider/model keys follow the existing placements across projects and computers, never individual accounts.
 
-Pi's `getSupportedThinkingLevels` and the Claude coding resolver own capability choices, and the Models view carries those choices rather than a second renderer catalog.
+Pi's `getSupportedThinkingLevels` and the Claude coding resolver own capability choices, and Antigravity's are the program's own `thought_level` options for each model (`docs/antigravity-client.md`, "The model list"); the Models view carries those choices rather than a second renderer catalog.
 The app's selectable crew range is Low through Max, each offered only where the model lists it, so a model whose top level is Max offers Max without Extra high; Minimal's catalog alias is not another menu choice, and new None choices are not supported.
 A fixed model shows None or Model's own, and unknown capabilities offer no menu.
 A saved choice that loses support remains saved beside its effective value; unknown capabilities say choices are unavailable instead of inventing support.
 Failed writes keep the saved view and show an inline explanation, and a keyboard save returns focus after the settings writer re-enables its controls.
-The existing computer sign-in catalog carries optional backend capability metadata for models served elsewhere.
+The existing computer sign-in catalog carries optional backend capability metadata for models served elsewhere, Antigravity's per-model levels included.
 The home sends a chosen request through the existing placed-session spec, and the executing backend validates it against its own runtime.
 Only new crew conversations read these choices; resumed and running conversations, the first mate, Decisions, routing, pins and account selection retain their existing behavior.
 A reasoning effort the captain names for one task (`spawn_crewmate.shape.override_reasoning`, `update_task reasoning`) takes that task's place in this menu: its crewmate opens at it, under the same cap and exact for Quick care, and the saved choice stays as it was (`docs/task-record.md`, "Requested reasoning").

@@ -212,6 +212,20 @@ export function thinkingChoiceOf(response: unknown): ThinkingChoice | undefined 
 }
 
 /**
+ * The thinking levels an answer's option lists name for the model the
+ * session runs on, in the program's order: `thinkingChoiceOf` as a list.
+ * An empty list is an answer whose lists name no thought level, which is a
+ * model that offers none; `undefined` is an answer that lists no options at
+ * all, so that model's levels stay unknown.
+ */
+export function offeredThinkingLevels(response: unknown): ThinkingLevel[] | undefined {
+  if (!isRecord(response) || !Array.isArray(response.configOptions)) return undefined;
+  const levels = thinkingChoiceOf(response)?.levels;
+  if (!levels) return [];
+  return LEVEL_ORDER.filter((level) => levels.has(level));
+}
+
+/**
  * The level a coding session opens at (FI3-439): the one asked for, or the
  * nearest below it the session offers, one rung lower for Quick care; the
  * model's own when the session offers none or the spec asks for none.

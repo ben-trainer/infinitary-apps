@@ -1,6 +1,12 @@
 import { mkdirSync, rmSync } from "node:fs";
+import type { ThinkingLevel } from "../session/session";
 import { ACP_AUTH_REQUIRED, AcpConnection, AcpError, isRecord } from "./acpConnection";
-import { modelChoiceOf, type OfferedModel } from "./acpReading";
+import {
+  isOfferedAntigravityModel,
+  modelChoiceOf,
+  type OfferedModel,
+  offeredThinkingLevels,
+} from "./acpReading";
 import { buildAgyFolderLaunch, hasAntigravityTokenFile } from "./antigravityFolder";
 
 /**
@@ -29,6 +35,12 @@ export type SignInCheck =
       tier?: string;
       /** The models the opened session offered. */
       offered: OfferedModel[];
+      /**
+       * The thinking levels the program named for each model, by model id: its
+       * own `thought_level` options, an empty list for a model that offers
+       * none, and no entry for one it did not name.
+       */
+      levels?: Record<string, ThinkingLevel[]>;
     }
   | { signedIn: false; why: "signed-out" | "timed-out" | "stopped" | "other" };
 
@@ -47,7 +59,18 @@ export type SignInCheckOptions = {
   clientVersion: string;
   waitMs?: number;
   signal?: AbortSignal;
+  /**
+   * Read each offered Gemini model's thinking levels too, by moving the
+   * opened session to it and taking the levels its answer names (the offer
+   * check does; a sign-in check keeps to the model it opened on).
+   */
+  readLevels?: boolean;
 };
+
+/** How long the models' thinking levels may take together, inside the check's own limit. */
+const MODEL_LEVELS_MS = 3_000;
+/** How long one model's switch may take before the rest are left for the next check. */
+const MODEL_LEVELS_EACH_MS = 1_000;
 
 /** The protocol version the app speaks, as `antigravitySession.ts` does. */
 const ACP_PROTOCOL_VERSION = 1;
@@ -103,6 +126,7 @@ export async function checkSignIn(options: SignInCheckOptions): Promise<SignInCh
     if (!isRecord(opened) || typeof opened.sessionId !== "string" || !opened.sessionId) {
       return { signedIn: false, why: "other" };
     }
+    const levels = await modelLevels(acp, opened, options.readLevels === true);
     // The session opened: that is the answer. Closing it is good manners,
     // and a program that refuses or never answers the close changes nothing.
     await acp.request("session/close", { sessionId: opened.sessionId }, 2_000).catch(() => {});
@@ -111,6 +135,7 @@ export async function checkSignIn(options: SignInCheckOptions): Promise<SignInCh
       signedIn: true,
       ...(tier ? { tier } : {}),
       offered: modelChoiceOf(opened).offered,
+      ...(Object.keys(levels).length > 0 ? { levels } : {}),
     };
   } catch (caught) {
     if (timedOut) return { signedIn: false, why: "timed-out" };
@@ -131,6 +156,48 @@ export async function checkSignIn(options: SignInCheckOptions): Promise<SignInCh
       } catch {}
     }
   }
+}
+
+/**
+ * The thinking levels a `session/new` answer names, and when asked, every
+ * other offered Gemini model's too: each model offers its own, so the
+ * session is moved to each and its answer's full option list read
+ * (docs/antigravity-client.md, "The model list"). A refused or slow switch
+ * leaves that model unnamed and stops the rest, so the check still answers
+ * with what it heard; no prompt is sent and nothing of the plan is spent.
+ */
+async function modelLevels(
+  acp: AcpConnection,
+  opened: Record<string, unknown>,
+  readOthers: boolean,
+): Promise<Record<string, ThinkingLevel[]>> {
+  const choice = modelChoiceOf(opened);
+  const levels: Record<string, ThinkingLevel[]> = {};
+  const current = offeredThinkingLevels(opened);
+  if (current && choice.current) levels[choice.current] = current;
+  if (!readOthers || !choice.configId) return levels;
+  const deadline = Date.now() + MODEL_LEVELS_MS;
+  for (const model of choice.offered.filter(isOfferedAntigravityModel)) {
+    if (model.id === choice.current) continue;
+    const left = deadline - Date.now();
+    if (left <= 0) break;
+    try {
+      const reply = await acp.request(
+        "session/set_config_option",
+        {
+          sessionId: opened.sessionId,
+          configId: choice.configId,
+          value: model.id,
+        },
+        Math.min(left, MODEL_LEVELS_EACH_MS),
+      );
+      const named = offeredThinkingLevels(reply);
+      if (named) levels[model.id] = named;
+    } catch {
+      break;
+    }
+  }
+  return levels;
 }
 
 /** The plan tier a `session/new` answer names, as the program 1.5.20 names it. */

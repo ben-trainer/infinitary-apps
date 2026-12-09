@@ -9,7 +9,7 @@ import type { AppPaths } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
 import type { PushedQuotaStore } from "../quota/pushedQuota";
 import type { QuotaService } from "../quota/quotaService";
-import type { SessionFactory } from "../session/session";
+import type { SessionFactory, ThinkingLevel } from "../session/session";
 import type { OfferedModel } from "./acpReading";
 import { type AgyProgram, AntigravityAuthBackend, type OfferCheck } from "./antigravityAuth";
 import { ANTIGRAVITY_READ_HOME } from "./antigravityFolder";
@@ -97,6 +97,7 @@ export class AntigravityHome {
       onOffered: (accountId, models) => {
         this.offers.note(accountId, models);
       },
+      onLevels: (accountId, modelId, levels) => this.offers.noteLevels(accountId, modelId, levels),
     });
   }
 
@@ -170,6 +171,9 @@ export class AntigravityHome {
       log: (line) => console.warn(`[antigravity-session] ${line}`),
       onOffered: (accountId: string, models: readonly OfferedModel[]) => {
         if (this.offers.note(accountId, models)) void served.refresh(accountId);
+      },
+      onLevels: (accountId: string, modelId: string, levels: readonly ThinkingLevel[]) => {
+        this.offers.noteLevels(accountId, modelId, levels);
       },
       onTurn: (running) => this.allowance?.onTurn(running),
       onCutOff: (accountId, cutOff) => this.noteCutOff?.(accountId, cutOff),
@@ -298,6 +302,9 @@ export class AntigravityHome {
     }
     this.loggedFailure.delete(id);
     if (this.offers.note(id, checked.offered)) await this.served?.refresh(id).catch(() => {});
+    for (const [modelId, levels] of Object.entries(checked.levels ?? {})) {
+      this.offers.noteLevels(id, modelId, levels);
+    }
     if (checked.tierChanged) await vault.health(id, { refresh: true }).catch(() => {});
     return checked;
   }

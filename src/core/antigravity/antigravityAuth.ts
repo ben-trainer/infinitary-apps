@@ -22,6 +22,7 @@ import {
 } from "../accounts/accountBackend";
 import type { CredentialHealth, RenewalOutcome } from "../accounts/credentialHealth";
 import { hostEnv } from "../hostEnv";
+import type { ThinkingLevel } from "../session/session";
 import { AcpConnection, AcpTimeout, isRecord } from "./acpConnection";
 import {
   isOfferedAntigravityModel,
@@ -125,7 +126,13 @@ const OFFER_CHECK_FOLDER = "offer-check";
  * offered no Gemini model (`no-gemini`).
  */
 export type OfferCheck =
-  | { outcome: "opened"; offered: OfferedModel[]; tierChanged: boolean }
+  | {
+      outcome: "opened";
+      offered: OfferedModel[];
+      /** The thinking levels the program named for each model, by model id. */
+      levels?: Record<string, ThinkingLevel[]>;
+      tierChanged: boolean;
+    }
   | { outcome: "skipped"; why: "missing" | "signing-in" }
   | { outcome: "failed"; why: "signed-out" | "timed-out" | "stopped" | "other" | "no-gemini" };
 
@@ -143,6 +150,8 @@ export type AntigravityAuthBackendOptions = {
   appFound?: (env: NodeJS.ProcessEnv) => boolean;
   /** Hears the models a check's opened session offered, as each session's are heard. */
   onOffered?: (accountId: string, models: readonly OfferedModel[]) => void;
+  /** Hears the thinking levels the program named for a model, as each session hears them. */
+  onLevels?: (accountId: string, modelId: string, levels: readonly ThinkingLevel[]) => void;
 };
 
 export class AntigravityAuthBackend implements AccountBackend {
@@ -263,6 +272,9 @@ export class AntigravityAuthBackend implements AccountBackend {
         : {}),
       clientVersion: this.options.clientVersion ?? "0.0.0",
       ...(this.options.checkTimeoutMs !== undefined ? { waitMs: this.options.checkTimeoutMs } : {}),
+      // Each model's thinking levels too: the offers are the account's list
+      // and the levels its Models board offers are the same answer.
+      readLevels: true,
     });
     if (!checked.signedIn) return { outcome: "failed", why: checked.why };
     if (!checked.offered.some(isOfferedAntigravityModel))
@@ -278,7 +290,12 @@ export class AntigravityAuthBackend implements AccountBackend {
         // The row keeps the tier it named; the next check writes again.
       }
     }
-    return { outcome: "opened", offered: checked.offered, tierChanged };
+    return {
+      outcome: "opened",
+      offered: checked.offered,
+      ...(checked.levels ? { levels: checked.levels } : {}),
+      tierChanged,
+    };
   }
 
   /** Asks the program whether the account's folder is signed in; true when its session opened. */
@@ -306,6 +323,9 @@ export class AntigravityAuthBackend implements AccountBackend {
     if (!checked.signedIn) return false;
     writeTier(request.dir, checked.tier ?? null);
     this.options.onOffered?.(request.accountId, checked.offered);
+    for (const [modelId, levels] of Object.entries(checked.levels ?? {})) {
+      this.options.onLevels?.(request.accountId, modelId, levels);
+    }
     return true;
   }
 

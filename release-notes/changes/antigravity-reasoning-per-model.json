@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "antigravity-reasoning-per-model",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Each Antigravity model offers the reasoning levels it really has",
+      "body": "In Settings → Intelligence, an Antigravity Gemini model's reasoning picker offered Auto, Low, Medium and High even when Gemini 4 Neon or Gemini 4 Hydrogen also offers Extra high. Leaving a level on Auto could then show High while the task ran at Extra high, which costs more. The picker now offers the levels Antigravity names for that model, Extra high included, and shows the level a task will really run at when a level stays on Auto. A model Antigravity offers no levels for shows Model's own. Choosing High still sends High.",
+      "picture": {
+        "dark": "antigravity-reasoning-per-model-dark.webp",
+        "light": "antigravity-reasoning-per-model-light.webp",
+        "alt": "Settings, Intelligence: the Models board's Hard level with the Antigravity Gemini 4 Neon row, its reasoning picker reading Extra high"
+      },
+      "noDocsSite": "No docs site page describes which reasoning levels an Antigravity model offers.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
