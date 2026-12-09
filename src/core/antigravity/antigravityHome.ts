@@ -173,7 +173,9 @@ export class AntigravityHome {
         if (this.offers.note(accountId, models)) void served.refresh(accountId);
       },
       onLevels: (accountId: string, modelId: string, levels: readonly ThinkingLevel[]) => {
-        this.offers.noteLevels(accountId, modelId, levels);
+        // The served list carries each model's levels: republish it so a
+        // task, and a work computer's report, offers them at once.
+        if (this.offers.noteLevels(accountId, modelId, levels)) void served.refresh(accountId);
       },
       onTurn: (running) => this.allowance?.onTurn(running),
       onCutOff: (accountId, cutOff) => this.noteCutOff?.(accountId, cutOff),
@@ -301,10 +303,15 @@ export class AntigravityHome {
       return checked;
     }
     this.loggedFailure.delete(id);
-    if (this.offers.note(id, checked.offered)) await this.served?.refresh(id).catch(() => {});
+    // The levels go in before the served list is republished, which builds
+    // the rows a work computer reports: a refresh in between would publish
+    // the fallback list and leave the program's own levels unseen until the
+    // next check.
+    let changed = this.offers.note(id, checked.offered);
     for (const [modelId, levels] of Object.entries(checked.levels ?? {})) {
-      this.offers.noteLevels(id, modelId, levels);
+      if (this.offers.noteLevels(id, modelId, levels)) changed = true;
     }
+    if (changed) await this.served?.refresh(id).catch(() => {});
     if (checked.tierChanged) await vault.health(id, { refresh: true }).catch(() => {});
     return checked;
   }

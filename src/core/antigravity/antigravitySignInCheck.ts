@@ -174,7 +174,10 @@ async function modelLevels(
   const choice = modelChoiceOf(opened);
   const levels: Record<string, ThinkingLevel[]> = {};
   const current = offeredThinkingLevels(opened);
-  if (current && choice.current) levels[choice.current] = current;
+  // The answer's options are the opening model's, and a model the app does not
+  // offer keeps no row: record them only for a Gemini model the program lists.
+  const opening = choice.offered.find((model) => model.id === choice.current);
+  if (current && opening && isOfferedAntigravityModel(opening)) levels[opening.id] = current;
   if (!readOthers || !choice.configId) return levels;
   const deadline = Date.now() + MODEL_LEVELS_MS;
   for (const model of choice.offered.filter(isOfferedAntigravityModel)) {
@@ -191,6 +194,10 @@ async function modelLevels(
         },
         Math.min(left, MODEL_LEVELS_EACH_MS),
       );
+      // The reply lists the options of the model the session now runs on: keep
+      // them for this model only when the program's own answer says the switch
+      // reached it, never another model's levels under its name.
+      if (modelChoiceOf(reply).current !== model.id) continue;
       const named = offeredThinkingLevels(reply);
       if (named) levels[model.id] = named;
     } catch {

@@ -363,4 +363,30 @@ describe("the thinking levels the program named for each model", () => {
     expect(offers.levelsOf("gemini-4-neon", "acct-1")).toBeUndefined();
     expect(offers.levelsOf("gemini-4-carbon", "acct-1")).toEqual(["low", "medium", "high"]);
   });
+
+  it("answers an account that has not heard a model with the levels another account heard", () => {
+    // One program serves one model's levels alike, and a background check runs
+    // for the active account only: an inactive row must not shadow them.
+    const offers = new AntigravityOffers(() => 1_000);
+    offers.noteLevels("acct-active", "gemini-4-neon", ["low", "medium", "high", "xhigh"]);
+
+    expect(offers.levelsOf("gemini-4-neon", "acct-inactive")).toEqual([
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+    ]);
+    // A model no account has heard stays unknown, and an empty answer is still
+    // the program's own: the model keeps its own level.
+    expect(offers.levelsOf("gemini-3-flash", "acct-inactive")).toBeUndefined();
+    offers.noteLevels("acct-active", "gemini-3-flash", []);
+    expect(offers.levelsOf("gemini-3-flash", "acct-inactive")).toEqual([]);
+  });
+
+  it("says whether the levels it kept changed, so a publisher refreshes only then", () => {
+    const offers = new AntigravityOffers(() => 1_000);
+    expect(offers.noteLevels("acct-1", "gemini-4-neon", ["low", "medium"])).toBe(true);
+    expect(offers.noteLevels("acct-1", "gemini-4-neon", ["low", "medium"])).toBe(false);
+    expect(offers.noteLevels("acct-1", "gemini-4-neon", ["low", "medium", "high"])).toBe(true);
+  });
 });

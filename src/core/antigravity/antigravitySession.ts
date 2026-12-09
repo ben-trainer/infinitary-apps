@@ -982,7 +982,10 @@ export class AntigravitySession implements ModelSession {
           : chosen.id;
         if (isRecord(reply) && Array.isArray(reply.configOptions)) {
           levels.set(live.sessionId, thinkingChoiceOf(reply));
-          this.noteLevels(chosen.id, reply);
+          // An answer lists the options of the model the session runs on: they
+          // are the chosen model's only when that answer names it. A switch the
+          // program ignored would otherwise stamp another model's levels here.
+          if (modelChoiceOf(reply).current === chosen.id) this.noteLevels(chosen.id, reply);
         }
       });
     }

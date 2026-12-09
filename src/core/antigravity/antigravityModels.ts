@@ -89,22 +89,30 @@ export class AntigravityOffers {
   /**
    * Keeps the thinking levels the program named for one model: its own
    * `thought_level` options, or an empty list for a model whose answer
-   * lists none, which keeps its own level.
+   * lists none, which keeps its own level. True when they changed, so the
+   * caller republishes a served list that carries them.
    */
-  noteLevels(accountId: string, modelId: string, levels: readonly ThinkingLevel[]): void {
+  noteLevels(accountId: string, modelId: string, levels: readonly ThinkingLevel[]): boolean {
     const known = this.levels.get(accountId) ?? new Map<string, ThinkingLevel[]>();
-    known.set(modelId, [...levels]);
+    const before = known.get(modelId);
+    const next = [...levels];
+    if (before && before.length === next.length && before.every((l, i) => l === next[i]))
+      return false;
+    known.set(modelId, next);
     this.levels.set(accountId, known);
+    return true;
   }
 
   /**
    * The levels the program named for one model: an empty list when it named
    * none, undefined when it has not named this model's yet. `accountId`
-   * names the account that heard it; left out, the first account that knows
-   * the model answers, since one program serves one model's levels alike.
+   * names the account that heard it; an account that has not heard this
+   * model's takes the first account that has, since one program serves one
+   * model's levels alike, as does a caller that names no account.
    */
   levelsOf(modelId: string, accountId?: string): ThinkingLevel[] | undefined {
-    if (accountId) return this.levels.get(accountId)?.get(modelId);
+    const own = accountId ? this.levels.get(accountId)?.get(modelId) : undefined;
+    if (own) return own;
     for (const known of this.levels.values()) {
       const levels = known.get(modelId);
       if (levels) return levels;

@@ -15,6 +15,7 @@ import type { ThinkingLevel } from "../session/session";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { AntigravityHome, OFFERS_FRESH_MS } from "./antigravityHome";
+import type { AntigravityOffers } from "./antigravityModels";
 import { createAntigravitySessionFactory } from "./session";
 
 /**
@@ -71,7 +72,13 @@ const ranLogin = (log: Entry[]) =>
 /** This Mac's account store with one saved Antigravity account, and the home that checks its offers. */
 async function setUp(
   acp: AgyScenario,
-  options: { enabled?: boolean; program?: "missing"; checkTimeoutMs?: number } = {},
+  options: {
+    enabled?: boolean;
+    program?: "missing";
+    checkTimeoutMs?: number;
+    /** Called as each catalog read settles, before the store publishes it. */
+    onSettled?: (accountId: string) => void;
+  } = {},
 ) {
   const agy = standIn(acp);
   const accountsDir = join(scratchDir("infinitary-agy-offers-vault-"), "accounts");
@@ -113,7 +120,10 @@ async function setUp(
       packaged: false,
       claudeConfigDir: () => join(accountsDir, "no-claude"),
       rail: { protectedIds: () => [] },
-      onSettled: (account) => settled.push(account.accountId),
+      onSettled: (account) => {
+        settled.push(account.accountId);
+        options.onSettled?.(account.accountId);
+      },
     },
   );
   home.connect(
@@ -674,6 +684,45 @@ describe("the thinking levels the Models board offers each Antigravity model", (
     expect(chosen.heard()).toEqual(["model=gemini-4-neon", "thinking=xhigh"]);
   }, 20_000);
 
+  it("sends High when High is chosen, never the Extra high a slot on Auto runs at", async () => {
+    const app = await setUp({
+      models: [HYDROGEN, NEON],
+      currentModel: HYDROGEN.id,
+      thoughtLevelsByModel: LEVELS,
+      turns: [],
+    });
+    await app.home.checkOffers();
+    expect(board(app).effective(NEON.id)).toEqual({ level: "xhigh" });
+
+    const chosen = await openSession(NEON.id, "high");
+    await chosen.session.dispose();
+    await chosen.session.closed();
+    expect(chosen.heard()).toEqual(["model=gemini-4-neon", "thinking=high"]);
+  }, 20_000);
+
+  it("keeps a model unnamed when the program answers a switch without moving to it", async () => {
+    const app = await setUp({
+      models: [HYDROGEN, NEON],
+      currentModel: HYDROGEN.id,
+      thoughtLevelsByModel: {
+        [HYDROGEN.id]: ["low", "medium"],
+        [NEON.id]: ["low", "medium", "high", "xhigh"],
+      },
+      ignoreModelSets: 99,
+      turns: [],
+    });
+    await app.home.checkOffers();
+    const models = offered(app);
+    expect(models.find((model) => model.id === HYDROGEN.id)?.reasoningCapabilities).toEqual({
+      levels: ["low", "medium"],
+    });
+    // Its answer named the model it stayed on: Neon's own levels were never
+    // heard, so it keeps Low to High instead of taking the other model's.
+    expect(models.find((model) => model.id === NEON.id)?.reasoningCapabilities).toEqual({
+      levels: ["low", "medium", "high"],
+    });
+  }, 15_000);
+
   it("keeps the offers and the levels it heard when the program refuses a model switch", async () => {
     const app = await setUp({
       models: [HYDROGEN, NEON],
@@ -698,6 +747,42 @@ describe("the thinking levels the Models board offers each Antigravity model", (
     expect(methods(app.agy.log())).not.toContain("session/prompt");
     expect(ranLogin(app.agy.log())).toBe(false);
   }, 15_000);
+
+  it("has the program's own levels in hand when the check publishes the account", async () => {
+    // What a publisher reads as the check settles is what a work computer
+    // reports: the levels must already be recorded when the served list is
+    // refreshed, and a later check that changes only levels must refresh too.
+    const seen: (string | undefined)[] = [];
+    let offers: AntigravityOffers | undefined;
+    const app = await setUp(
+      {
+        models: [HYDROGEN, NEON],
+        currentModel: HYDROGEN.id,
+        thoughtLevelsByModel: LEVELS,
+        turns: [],
+      },
+      {
+        onSettled: (accountId) => seen.push(offers?.levelsOf(NEON.id, accountId)?.join(",")),
+      },
+    );
+    offers = app.home.offers;
+    seen.length = 0;
+    await app.home.checkOffers();
+    expect(seen[0]).toBe("low,medium,high,xhigh");
+
+    // The same offers, one model's levels changed: the check still publishes
+    // again, so the account never keeps the list from before the answer.
+    const settledBefore = seen.length;
+    app.agy.play({
+      models: [HYDROGEN, NEON],
+      currentModel: HYDROGEN.id,
+      thoughtLevelsByModel: { ...LEVELS, [NEON.id]: ["low", "medium", "high"] },
+      turns: [],
+    });
+    expect(await app.home.checkAccount(ACCOUNT_ID)).toBe("checked");
+    expect(seen.length).toBeGreaterThan(settledBefore);
+    expect(seen.at(-1)).toBe("low,medium,high");
+  }, 20_000);
 
   it("reports each model's levels from a computer that runs work to its home", async () => {
     const app = await setUp({
