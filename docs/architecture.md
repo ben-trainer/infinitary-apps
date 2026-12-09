@@ -893,6 +893,7 @@ Every class reaches the seat through the one admission ladder, the same for a Pi
   At an idle boundary, when the seat's own account reads a spent allowance (`no_headroom`) and rung 1 found no sibling, `FirstmateSeat` moves the seat to the saved fallback instead of pausing: the best account of the fallback's provider on All projects that can serve that model (its own model's hold weighed, `Flagship.fallbackTarget`), bound for this attachment alone (`Flagship.resolveFallbackBinding`).
   One feed line and one ledger row ("fell back"), and no card.
   A durable `firstmate-fallback-active` record names the fallback and the model it left, so a restart comes up on the fallback and the return knows its way; a main model or account pick in Settings, and a move the captain chooses, clear it.
+  A save that replaces or clears the fallback ends a record it no longer names and re-opens an idle seat on the model it should answer on, so a fallback on the main account's own provider still leaves it.
   With no fallback saved, or one no signed-in account can serve, today's pause stands, and the spent-allowance card names the fallback's own reset when it is spent too.
   A refusal, a lost sign-in or a missing client never moves the seat: the fallback is weighed only for a spent allowance.
 - **Nothing is attempted while paused.**
