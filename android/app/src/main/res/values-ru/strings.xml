@@ -913,6 +913,9 @@
     <string name="cardCrewmateSendFailed">Эту строку сейчас не удалось отправить.</string>
     <string name="cardCrewmateSurface">Член экипажа</string>
     <string name="cardDecline">Отклонить</string>
+    <string name="cardFallbackMoved">Ваш старпом перешёл на %2$s · %1$s, потому что лимит его модели закончился. Он сам вернётся, когда лимит восстановится.</string>
+    <string name="cardFallbackReturned">Ваш старпом вернулся на %2$s · %1$s: лимит восстановился.</string>
+    <string name="cardFallbackSpent">Резервная модель сможет отвечать не раньше: %1$s</string>
     <string name="cardFileInChange">в изменении</string>
     <string name="cardFileInFolder">сохранён в папке %1$s</string>
     <string name="cardFileLabel">Файл</string>
@@ -5545,6 +5548,10 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Работа пока не может начаться: прежнее удаление на компьютере %1$s ещё не завершено.</string>
     <string name="settingsDevicesWorkStarting">Работа на компьютере %1$s запускается.</string>
     <string name="settingsDevicesWorksOnce">действует один раз · осталось %1$s</string>
+    <string name="settingsFallbackModel">Резервная модель</string>
+    <string name="settingsFallbackModelActive">Отвечает на %1$s, пока не вернётся лимит вашей основной модели.</string>
+    <string name="settingsFallbackModelDescription">Модель, на которой ваш старпом отвечает, когда у его собственной заканчивается лимит. Переход происходит в ближайший момент простоя, и он сам возвращается, когда лимит восстанавливается. Модель старпома выше остаётся вашим выбором.</string>
+    <string name="settingsFallbackModelNone">Нет</string>
     <string name="settingsFirstMatesLabel">Ваши старпомы</string>
     <string name="settingsFirstMatesListedAsWork">Старпом на компьютере %1$s числит этот компьютер среди тех, что выполняют работу; здесь ничего не выполняется</string>
     <string name="settingsFirstMatesRunsWork">Этот компьютер выполняет его работу</string>

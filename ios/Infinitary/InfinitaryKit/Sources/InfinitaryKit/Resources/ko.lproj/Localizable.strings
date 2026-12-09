@@ -701,6 +701,9 @@
 "cardCrewmateSendFailed" = "지금은 이 줄을 보낼 수 없어요.";
 "cardCrewmateSurface" = "선원";
 "cardDecline" = "거절";
+"cardFallbackMoved" = "일등항해사의 모델 할당량이 다 떨어져 %2$@ · %1$@(으)로 옮겼습니다. 할당량이 돌아오면 스스로 돌아옵니다.";
+"cardFallbackReturned" = "일등항해사가 %2$@ · %1$@(으)로 돌아왔습니다. 할당량이 돌아왔어요.";
+"cardFallbackSpent" = "대체 모델은 그전까지 응답할 수 없습니다: %1$@";
 "cardFileInChange" = "변경에 포함됨";
 "cardFileInFolder" = "%1$@ 폴더에 저장됨";
 "cardFileLabel" = "파일";
@@ -4481,6 +4484,10 @@
 "settingsDevicesWorkRemovalUnfinished" = "아직 작업을 시작할 수 없어요. %1$@에서 이전 제거가 끝나지 않았어요.";
 "settingsDevicesWorkStarting" = "%1$@의 작업을 시작하고 있어요.";
 "settingsDevicesWorksOnce" = "한 번만 사용 가능 · %1$@ 남음";
+"settingsFallbackModel" = "대체 모델";
+"settingsFallbackModelActive" = "메인 모델의 할당량이 돌아올 때까지 %1$@(으)로 응답합니다.";
+"settingsFallbackModelDescription" = "일등항해사 자체 모델의 할당량이 다 떨어졌을 때 응답하는 모델입니다. 다음 유휴 시점에 옮겨가며, 할당량이 돌아오면 스스로 돌아옵니다. 위의 일등항해사 모델은 그대로 당신의 선택입니다.";
+"settingsFallbackModelNone" = "없음";
 "settingsFirstMatesLabel" = "내 일등항해사";
 "settingsFirstMatesListedAsWork" = "%1$@은(는) 이 컴퓨터를 작업을 실행하는 컴퓨터로 표시하지만, 여기서는 아무 작업도 실행되지 않아요";
 "settingsFirstMatesRunsWork" = "이 컴퓨터가 작업을 실행해요";

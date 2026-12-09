@@ -18285,7 +18285,17 @@ ${events}` : prompt;
     models: array(catalogModelViewSchema)
   });
   const modelPinSchema = object({ provider: string(), id: string() });
-  object({ provider: string(), id: string() });
+  const piModelRefViewSchema = object({ provider: string(), id: string() });
+  const firstmateFallbackActiveSchema = object({
+    model: piModelRefViewSchema,
+    from: piModelRefViewSchema,
+    at: number().finite()
+  });
+  object({
+    model: piModelRefViewSchema.nullable(),
+    main: piModelRefViewSchema.nullable(),
+    active: firstmateFallbackActiveSchema.pick({ model: true, at: true }).nullable()
+  });
   object({
     // Kept on the wire for older paired views; the home always reports true.
     dynamicRouting: boolean(),

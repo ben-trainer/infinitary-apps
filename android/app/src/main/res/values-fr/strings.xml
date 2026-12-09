@@ -878,6 +878,9 @@
     <string name="cardCrewmateSendFailed">Cette ligne n’a pas pu être envoyée pour l’instant.</string>
     <string name="cardCrewmateSurface">Équipier</string>
     <string name="cardDecline">Refuser</string>
+    <string name="cardFallbackMoved">Votre second est passé à %2$s · %1$s parce que son propre modèle n\'a plus de quota. Il revient de lui-même quand le quota revient.</string>
+    <string name="cardFallbackReturned">Votre second est revenu à %2$s · %1$s : son quota est de retour.</string>
+    <string name="cardFallbackSpent">Le modèle de secours ne pourra pas servir avant : %1$s</string>
     <string name="cardFileInChange">dans la modification</string>
     <string name="cardFileInFolder">enregistré dans le dossier %1$s</string>
     <string name="cardFileLabel">Fichier</string>
@@ -5368,6 +5371,10 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Son travail ne peut pas encore démarrer : un retrait précédent sur %1$s n’est pas terminé.</string>
     <string name="settingsDevicesWorkStarting">Son travail sur %1$s démarre.</string>
     <string name="settingsDevicesWorksOnce">fonctionne une fois · reste %1$s</string>
+    <string name="settingsFallbackModel">Modèle de secours</string>
+    <string name="settingsFallbackModelActive">Répond sur %1$s jusqu\'au retour du quota de votre modèle principal.</string>
+    <string name="settingsFallbackModelDescription">Le modèle sur lequel votre second répond quand le sien n\'a plus de quota. Il bascule au prochain moment d\'inactivité et revient de lui-même quand le quota revient. Votre modèle du second ci-dessus reste votre choix.</string>
+    <string name="settingsFallbackModelNone">Aucun</string>
     <string name="settingsFirstMatesLabel">Vos seconds</string>
     <string name="settingsFirstMatesListedAsWork">%1$s indique que cet ordinateur exécute du travail ; aucun ne tourne ici</string>
     <string name="settingsFirstMatesRunsWork">Cet ordinateur exécute son travail</string>

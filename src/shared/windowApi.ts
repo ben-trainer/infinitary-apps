@@ -139,6 +139,7 @@ import type {
 import type { PrivateSiteChange, PrivateSitesView } from "./privateSites";
 import type { AuthNotice, AuthPromptView, ProviderView } from "./providers";
 import type {
+  FirstmateFallbackView,
   ModelsCatalogView,
   PiModelRefView,
   QuotaSnapshotView,
@@ -1000,6 +1001,9 @@ export type FirstmateApi = {
     setRouting: (settings: RoutingSettings) => Promise<RoutingSettings>;
     getFirstmateModel: () => Promise<PiModelRefView | null>;
     setFirstmateModel: (model: PiModelRefView | null) => Promise<PiModelRefView | null>;
+    /** The saved fallback the seat answers on when its own allowance is spent. */
+    getFirstmateFallback: () => Promise<FirstmateFallbackView>;
+    setFirstmateFallback: (model: PiModelRefView | null) => Promise<FirstmateFallbackView>;
     getFirstmateAccount: () => Promise<string | null>;
     setFirstmateAccount: (accountId: string | null) => Promise<string | null>;
     /**

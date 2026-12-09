@@ -642,6 +642,68 @@ describe("a Claude account seats the Firstmate on the machine's login (W1 S12)",
     ).toBe(false);
   });
 
+  // The captain's ask (INA-8's approved plan): the saved fallback answers on
+  // the best of its provider that can serve it on All projects, and its own
+  // model's allowance is weighed, never the main model's.
+  it("picks the fallback's account by headroom, weighs its own model, and leaves the main pin alone", async () => {
+    const accounts: FakeAccount[] = [
+      { id: "acct_codex", providerId: "openai-codex", label: "Personal", enabled: true },
+      { id: "acct_grok_low", providerId: "xai", label: "Grok One", enabled: true },
+      { id: "acct_grok_high", providerId: "xai", label: "Grok Two", enabled: true },
+    ];
+    const settings = settingsOf("acct_codex");
+    const flagship = new Flagship({
+      vault: vaultOf(accounts),
+      settings,
+      quota: {
+        latest: () =>
+          snapshot([
+            { accountId: "acct_grok_low", percent: 20 },
+            { accountId: "acct_grok_high", percent: 90 },
+          ]),
+      },
+      baseRuntime,
+    });
+    const fallback = { provider: "xai", id: "grok-4" };
+    expect(flagship.fallbackTarget(fallback)).toEqual({
+      accountId: "acct_grok_high",
+      label: "Grok Two",
+    });
+    const binding = await flagship.resolveFallbackBinding(fallback);
+    expect(binding.accountId).toBe("acct_grok_high");
+    expect(settings.getFirstmateAccount()).toBe("acct_codex");
+
+    // A spent reading on the fallback's own account sends the move to the other one.
+    const spent = new Flagship({
+      vault: vaultOf(accounts),
+      settings,
+      quota: {
+        latest: () =>
+          snapshot([
+            { accountId: "acct_grok_low", percent: 20 },
+            { accountId: "acct_grok_high", percent: 0 },
+          ]),
+      },
+      baseRuntime,
+    });
+    expect(spent.fallbackTarget(fallback)?.accountId).toBe("acct_grok_low");
+    // Spent on both, there is nowhere to move, and the pause can still name its reset.
+    const bothSpent = new Flagship({
+      vault: vaultOf(accounts),
+      settings,
+      quota: {
+        latest: () =>
+          snapshot([
+            { accountId: "acct_grok_low", percent: 0 },
+            { accountId: "acct_grok_high", percent: 0 },
+          ]),
+      },
+      baseRuntime,
+    });
+    expect(bothSpent.fallbackTarget(fallback)).toBeUndefined();
+    expect(bothSpent.fallbackAccount(fallback)).toBe("acct_grok_low");
+  });
+
   it("explains a withheld Claude login in the user's terms, never the machinery's", () => {
     expect(flagshipOver([claude()]).flagship.ineligibilityReason("acct_claude")).toBeUndefined();
     const reason = flagshipOver([claude({ withheld: "refused" })]).flagship.ineligibilityReason(

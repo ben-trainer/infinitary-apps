@@ -867,7 +867,7 @@ The app's own sign-in to the host a project lives on - GitHub, for now - is a SI
 ### 16.8 A paused seat (W1 S9, 2026-09-26)
 
 A cut-off is a designed path, never a retry into a wall (the owner's rider on W1).
-Every class reaches the seat through the one admission ladder, the same for a Pi seat and a Claude seat (the owner's Q5 a), and every move asks (answer 1): nothing moves or retries until the captain clicks.
+Every class reaches the seat through the one admission ladder, the same for a Pi seat and a Claude seat (the owner's Q5 a), and every move asks (answer 1): nothing moves or retries until the captain clicks - except the saved fallback, which the captain answered for in advance (§16.8, "The saved fallback").
 
 - **The class is a typed fact.**
   `Flagship.pause(accountId)` reads the account the vault holds - gone or paused is `unavailable`; a standing refusal is `refused`, read before the connection, since signing in again does not clear it; a proven sign-out or a standing `signed_out` cut-off is `signed_out`; a missing or outdated client is `client`; a standing spent allowance (with its reset) or a zero reading is `no_headroom`, except a zero reading on an account that keeps going on credits (`docs/quota.md` "Keep going on credits") or one the captain tried past its reading (`AccountRecord.goesByAnswers`); a hold on the first mate's own model (`docs/quota.md`, "A hold on one model") is `no_headroom` naming that model - and `undefined` when it can serve.
@@ -887,6 +887,14 @@ Every class reaches the seat through the one admission ladder, the same for a Pi
   The minus keeps the pause card pending, while a changed class or rung replaces it.
   The pause card also replaces the generic sign-in card a failed turn raised before the proof.
   Whenever the seat's account serves, any pause card up - one a previous run left too - is taken down.
+- **The saved fallback** (the captain's answer to INA-8, 2026-12-09).
+  Settings → Intelligence holds one **Fallback model** under **First mate model**, `firstmate-fallback-model`, empty until the captain picks one; a pick the first mate cannot run is refused in the main picker's words, and picking the main model saves none (a move to it would change nothing).
+  The row never writes `firstmate-model` or `firstmate-account`: those stay the main picks the seat returns to.
+  At an idle boundary, when the seat's own account reads a spent allowance (`no_headroom`) and rung 1 found no sibling, `FirstmateSeat` moves the seat to the saved fallback instead of pausing: the best account of the fallback's provider on All projects that can serve that model (its own model's hold weighed, `Flagship.fallbackTarget`), bound for this attachment alone (`Flagship.resolveFallbackBinding`).
+  One feed line and one ledger row ("fell back"), and no card.
+  A durable `firstmate-fallback-active` record names the fallback and the model it left, so a restart comes up on the fallback and the return knows its way; a main model or account pick in Settings, and a move the captain chooses, clear it.
+  With no fallback saved, or one no signed-in account can serve, today's pause stands, and the spent-allowance card names the fallback's own reset when it is spent too.
+  A refusal, a lost sign-in or a missing client never moves the seat: the fallback is weighed only for a spent allowance.
 - **Nothing is attempted while paused.**
   The drain returns at admission before any prompt; a failed seat turn releases its rows through the honest retry (`releaseAfterProviderFailure`, never before a spent allowance's reset) instead of spending attempts; a cut-off turn that pauses the seat parks the captain's live words and every steer it took in on the inbox as theirs; a cut-off the account does not hold (a spent allowance with no known reset) pauses nothing, so it is an ordinary failure with its card, its words - live and steered - waiting through the honest retry like any failed turn's, never invisible and retried.
   Once the words are a row, that row is their one copy: the failure card's Retry makes the lane due now rather than re-sending them, and a clean turn takes the card down; and the seat lets go of a client that holds its sign-in's store (`ModelSession.detach`), so an idle rejection can ask the client without racing the seat.
@@ -901,6 +909,7 @@ Every class reaches the seat through the one admission ladder, the same for a Pi
   A pause card the captain replied under stays until the first mate answers there (`docs/card-threads.md`, "A reply while the first mate is down").
   A cut-off recorded or cleared on any account is heard at once, as the crew lanes hear it (`AccountVault.onCutOffChange` → `FirstmateAgent.onCutOffChanged`), rather than at the next tick.
   A seat the captain moved off a paused account remembers where it was (`firstmate-moved-from`), and when that account serves again it is offered "Move your first mate back to <provider>?" once (`card-fm-move-back`), which does nothing until clicked.
+  A seat answering on the saved fallback needs no question (the captain's saved answer, "Move back by itself"): the same tick and a quota refresh read whether the main model's own account can serve again (`Flagship.canServeModel`), and when it can, the seat clears the fallback record and returns at that idle boundary with one feed line, one ledger row ("fallback returned") and no card; a turn in flight always finishes on the model it started on.
   Its `Stay on <current provider>` (`decline-move-back`, `declines`) clears `firstmate-moved-from` as a Settings pick does, withdraws the card, records a `move-back-declined` row and writes one feed line naming Settings → Intelligence, so later recoveries raise nothing until a new move off a paused account writes `firstmate-moved-from` again.
   The refused card's "Try again" clears the refusal (S7's `tryAgain`) and drains once: that drain is the attempt.
   The spent-allowance card's "Recheck allowance" reads the account's login and its allowance again (`FirstmateAgent.recheckAllowance`), then reads the way back and drains once; a switched login clears the old login's spent allowance, so the kept words go through once.
@@ -911,7 +920,7 @@ Every class reaches the seat through the one admission ladder, the same for a Pi
   The context block stays the host's truth.
   A move makes the rows held for the account it left due at once.
 - **The ledger.**
-  Every seat-binding decision - derived, pinned, rebound, move offered, paused, moved, move back offered, move back declined, serves again, try again - is an `account` row with `taskId: "firstmate"` (`Flagship.record`).
+  Every seat-binding decision - derived, pinned, rebound, move offered, paused, moved, fell back, fallback returned, move back offered, move back declined, serves again, try again - is an `account` row with `taskId: "firstmate"` (`Flagship.record`).
 - **While paused the idle ladder waits too** (the owner's Q2 a, `docs/report-sort.md`): a wake still waiting on the first mate's lane is not ignored, so the captain sees the one seat card, never a stall card per idle crewmate.
 
 ## 17. The core/host split (daemon study D0 + D1, 2026-09-01)

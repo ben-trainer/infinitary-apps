@@ -218,3 +218,35 @@ describe("Firstmate account picker", () => {
     expect(render("acct_gone")).toContain("Not chosen yet");
   });
 });
+
+// The captain's ask (INA-8's approved plan): the Fallback model row reads
+// None until a model is picked, and its own words name it, never the main
+// model's Auto.
+describe("Firstmate fallback model options", () => {
+  it("shows None and the fallback row's own name, with the saved model beside", () => {
+    const saved = { provider: "xai", id: "grok-4" };
+    const html = renderToStaticMarkup(
+      <FirstmateModelSelect
+        chosen={null}
+        available={[saved]}
+        autoLabel="None"
+        ariaLabel="Fallback model"
+        onChange={() => {}}
+      />,
+    );
+    expect(html).toContain('aria-label="Fallback model"');
+    expect(html).toMatch(/<option value="" selected="">None<\/option>/);
+    expect(html).toContain("Grok · grok-4");
+
+    const picked = renderToStaticMarkup(
+      <FirstmateModelSelect
+        chosen={saved}
+        available={[saved]}
+        autoLabel="None"
+        ariaLabel="Fallback model"
+        onChange={() => {}}
+      />,
+    );
+    expect(picked).toMatch(/<option value="xai\/grok-4" selected="">Grok · grok-4<\/option>/);
+  });
+});

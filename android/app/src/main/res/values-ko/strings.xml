@@ -808,6 +808,9 @@
     <string name="cardCrewmateSendFailed">지금은 이 줄을 보낼 수 없어요.</string>
     <string name="cardCrewmateSurface">선원</string>
     <string name="cardDecline">거절</string>
+    <string name="cardFallbackMoved">일등항해사의 모델 할당량이 다 떨어져 %2$s · %1$s(으)로 옮겼습니다. 할당량이 돌아오면 스스로 돌아옵니다.</string>
+    <string name="cardFallbackReturned">일등항해사가 %2$s · %1$s(으)로 돌아왔습니다. 할당량이 돌아왔어요.</string>
+    <string name="cardFallbackSpent">대체 모델은 그전까지 응답할 수 없습니다: %1$s</string>
     <string name="cardFileInChange">변경에 포함됨</string>
     <string name="cardFileInFolder">%1$s 폴더에 저장됨</string>
     <string name="cardFileLabel">파일</string>
@@ -5014,6 +5017,10 @@
     <string name="settingsDevicesWorkRemovalUnfinished">아직 작업을 시작할 수 없어요. %1$s에서 이전 제거가 끝나지 않았어요.</string>
     <string name="settingsDevicesWorkStarting">%1$s의 작업을 시작하고 있어요.</string>
     <string name="settingsDevicesWorksOnce">한 번만 사용 가능 · %1$s 남음</string>
+    <string name="settingsFallbackModel">대체 모델</string>
+    <string name="settingsFallbackModelActive">메인 모델의 할당량이 돌아올 때까지 %1$s(으)로 응답합니다.</string>
+    <string name="settingsFallbackModelDescription">일등항해사 자체 모델의 할당량이 다 떨어졌을 때 응답하는 모델입니다. 다음 유휴 시점에 옮겨가며, 할당량이 돌아오면 스스로 돌아옵니다. 위의 일등항해사 모델은 그대로 당신의 선택입니다.</string>
+    <string name="settingsFallbackModelNone">없음</string>
     <string name="settingsFirstMatesLabel">내 일등항해사</string>
     <string name="settingsFirstMatesListedAsWork">%1$s은(는) 이 컴퓨터를 작업을 실행하는 컴퓨터로 표시하지만, 여기서는 아무 작업도 실행되지 않아요</string>
     <string name="settingsFirstMatesRunsWork">이 컴퓨터가 작업을 실행해요</string>

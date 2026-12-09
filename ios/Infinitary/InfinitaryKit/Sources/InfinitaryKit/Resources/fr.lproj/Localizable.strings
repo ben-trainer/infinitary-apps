@@ -701,6 +701,9 @@
 "cardCrewmateSendFailed" = "Cette ligne n’a pas pu être envoyée pour l’instant.";
 "cardCrewmateSurface" = "Équipier";
 "cardDecline" = "Refuser";
+"cardFallbackMoved" = "Votre second est passé à %2$@ · %1$@ parce que son propre modèle n'a plus de quota. Il revient de lui-même quand le quota revient.";
+"cardFallbackReturned" = "Votre second est revenu à %2$@ · %1$@ : son quota est de retour.";
+"cardFallbackSpent" = "Le modèle de secours ne pourra pas servir avant : %1$@";
 "cardFileInChange" = "dans la modification";
 "cardFileInFolder" = "enregistré dans le dossier %1$@";
 "cardFileLabel" = "Fichier";
@@ -4481,6 +4484,10 @@
 "settingsDevicesWorkRemovalUnfinished" = "Son travail ne peut pas encore démarrer : un retrait précédent sur %1$@ n’est pas terminé.";
 "settingsDevicesWorkStarting" = "Son travail sur %1$@ démarre.";
 "settingsDevicesWorksOnce" = "fonctionne une fois · reste %1$@";
+"settingsFallbackModel" = "Modèle de secours";
+"settingsFallbackModelActive" = "Répond sur %1$@ jusqu'au retour du quota de votre modèle principal.";
+"settingsFallbackModelDescription" = "Le modèle sur lequel votre second répond quand le sien n'a plus de quota. Il bascule au prochain moment d'inactivité et revient de lui-même quand le quota revient. Votre modèle du second ci-dessus reste votre choix.";
+"settingsFallbackModelNone" = "Aucun";
 "settingsFirstMatesLabel" = "Vos seconds";
 "settingsFirstMatesListedAsWork" = "%1$@ indique que cet ordinateur exécute du travail ; aucun ne tourne ici";
 "settingsFirstMatesRunsWork" = "Cet ordinateur exécute son travail";

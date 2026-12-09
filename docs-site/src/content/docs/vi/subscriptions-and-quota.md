@@ -21,7 +21,7 @@ source:
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
-    "16dffff33b0481de"
+    "a3f186bb950e4aa1"
   "#saved-codex-resets":
     "3df18a1eafaf612a"
   "#sign-in-again":
@@ -229,6 +229,8 @@ Nếu không có, một thẻ sẽ báo **Thuyền phó của bạn đã dùng h
 Lời nhắn của bạn được giữ chờ, và không có gì bị mất.
 Trên thẻ, bạn có thể chọn **Kiểm tra lại hạn mức**, chuyển thuyền phó sang nhà cung cấp khác, hoặc **Mở cài đặt**.
 Nếu lần kiểm tra lại cho thấy không có gì thay đổi, thẻ cũng đề nghị thử lại nhà cung cấp của bạn, chẳng hạn **Thử lại Claude**, cho trường hợp thuyền phó kết nối được nhà cung cấp đó qua một đăng nhập khác; nếu hạn mức vẫn đã hết, thuyền phó lại tạm dừng.
+
+Nếu bạn đã lưu **Mô hình dự phòng** trong Cài đặt → Trí tuệ, thuyền phó chuyển sang đó ở lần rảnh kế tiếp và Hoạt động cho biết. Nó tự quay về **Mô hình của thuyền phó** khi hạn mức của mô hình đó trở lại. Nếu không có, hoặc mô hình dự phòng cũng hết hạn mức, thẻ sẽ cho biết và nêu lần đặt lại kế tiếp.
 
 Một số nhà cung cấp có thể tiếp tục trả lời bằng tín dụng bạn thiết lập với họ.
 Với tài khoản Claude hoặc Codex, menu có **Tiếp tục dùng tín dụng**.

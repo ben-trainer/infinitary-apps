@@ -19,7 +19,7 @@ source:
   "#the-whole-conversation":
     "263cf06d77e02559"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "e5a6735788189178"
   "#keep-its-computer-on":
     "08c683de7b7b2fe4"
 title: El primer oficial
@@ -125,6 +125,8 @@ Tu primer oficial responde a través de una de tus suscripciones.
 Para elegir qué modelo, abre Configuración → Inteligencia y usa **Modelo del primer oficial**.
 **Automático (según las suscripciones)** deja que Infinitary elija entre lo que ofrecen tus suscripciones.
 Un cambio se aplica la próxima vez que tu primer oficial esté inactivo.
+
+Para que siga respondiendo cuando se agote la cuota de su modelo, elige **Modelo alternativo** debajo. Tu primer oficial cambia allí en el siguiente momento de inactividad, lo dice en Actividad y vuelve por sí solo cuando la cuota regresa. Hasta que elijas uno, la fila dice **Ninguno**, y una cuota agotada pausa a tu primer oficial como antes.
 
 Si tienes dos cuentas con el mismo proveedor, la fila dice **Modelo y cuenta del primer oficial**, y también puedes elegir la cuenta.
 El trabajo de tu tripulación puede preferir otra cuenta: usa **Preferir para el trabajo de la tripulación** en el menú de esa cuenta.

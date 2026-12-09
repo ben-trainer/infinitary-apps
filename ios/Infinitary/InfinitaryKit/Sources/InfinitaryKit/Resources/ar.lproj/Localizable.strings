@@ -701,6 +701,9 @@
 "cardCrewmateSendFailed" = "تعذّر إرسال هذا السطر الآن.";
 "cardCrewmateSurface" = "فرد الطاقم";
 "cardDecline" = "رفض";
+"cardFallbackMoved" = "انتقل نائب القبطان إلى %2$@ · %1$@ لأن حصة نموذجه نفدت. سيعود من تلقاء نفسه عندما تعود الحصة.";
+"cardFallbackReturned" = "عاد نائب القبطان إلى %2$@ · %1$@: حصته عادت.";
+"cardFallbackSpent" = "لا يمكن للنموذج الاحتياطي أن يخدم قبل ذلك: %1$@";
 "cardFileInChange" = "ضمن التغيير";
 "cardFileInFolder" = "حُفظ في المجلد %1$@";
 "cardFileLabel" = "ملف";
@@ -4481,6 +4484,10 @@
 "settingsDevicesWorkRemovalUnfinished" = "لا يمكن أن يبدأ عمله بعد: لم تنتهِ إزالة سابقة على %1$@.";
 "settingsDevicesWorkStarting" = "عمله على %1$@ يبدأ الآن.";
 "settingsDevicesWorksOnce" = "يعمل مرة واحدة · متبقٍّ %1$@";
+"settingsFallbackModel" = "النموذج الاحتياطي";
+"settingsFallbackModelActive" = "يجيب على %1$@ حتى تعود حصة نموذجك الرئيسي.";
+"settingsFallbackModelDescription" = "النموذج الذي يجيب عليه نائب القبطان عندما تنفد حصة نموذجه. ينتقل في أول لحظة خمول، ويعود من تلقاء نفسه عندما تعود الحصة. يبقى نموذج نائب القبطان أعلاه اختيارك.";
+"settingsFallbackModelNone" = "بلا";
 "settingsFirstMatesLabel" = "نواب القبطان لديك";
 "settingsFirstMatesListedAsWork" = "يُدرج %1$@ هذا الكمبيوتر كجهاز يشغّل العمل، لكن لا عمل يعمل هنا";
 "settingsFirstMatesRunsWork" = "يشغّل هذا الكمبيوتر عمله";

@@ -983,6 +983,9 @@
     <string name="cardCrewmateSendFailed">تعذّر إرسال هذا السطر الآن.</string>
     <string name="cardCrewmateSurface">فرد الطاقم</string>
     <string name="cardDecline">رفض</string>
+    <string name="cardFallbackMoved">انتقل نائب القبطان إلى %2$s · %1$s لأن حصة نموذجه نفدت. سيعود من تلقاء نفسه عندما تعود الحصة.</string>
+    <string name="cardFallbackReturned">عاد نائب القبطان إلى %2$s · %1$s: حصته عادت.</string>
+    <string name="cardFallbackSpent">لا يمكن للنموذج الاحتياطي أن يخدم قبل ذلك: %1$s</string>
     <string name="cardFileInChange">ضمن التغيير</string>
     <string name="cardFileInFolder">حُفظ في المجلد %1$s</string>
     <string name="cardFileLabel">ملف</string>
@@ -5899,6 +5902,10 @@
     <string name="settingsDevicesWorkRemovalUnfinished">لا يمكن أن يبدأ عمله بعد: لم تنتهِ إزالة سابقة على %1$s.</string>
     <string name="settingsDevicesWorkStarting">عمله على %1$s يبدأ الآن.</string>
     <string name="settingsDevicesWorksOnce">يعمل مرة واحدة · متبقٍّ %1$s</string>
+    <string name="settingsFallbackModel">النموذج الاحتياطي</string>
+    <string name="settingsFallbackModelActive">يجيب على %1$s حتى تعود حصة نموذجك الرئيسي.</string>
+    <string name="settingsFallbackModelDescription">النموذج الذي يجيب عليه نائب القبطان عندما تنفد حصة نموذجه. ينتقل في أول لحظة خمول، ويعود من تلقاء نفسه عندما تعود الحصة. يبقى نموذج نائب القبطان أعلاه اختيارك.</string>
+    <string name="settingsFallbackModelNone">بلا</string>
     <string name="settingsFirstMatesLabel">نواب القبطان لديك</string>
     <string name="settingsFirstMatesListedAsWork">يُدرج %1$s هذا الكمبيوتر كجهاز يشغّل العمل، لكن لا عمل يعمل هنا</string>
     <string name="settingsFirstMatesRunsWork">يشغّل هذا الكمبيوتر عمله</string>

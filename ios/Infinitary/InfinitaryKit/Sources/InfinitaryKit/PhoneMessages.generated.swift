@@ -741,6 +741,9 @@ public enum PhoneMessages {
     public static func `cardCrewmateSendFailed`() -> String { PhoneWords.format("cardCrewmateSendFailed", []) }
     public static func `cardCrewmateSurface`() -> String { PhoneWords.format("cardCrewmateSurface", []) }
     public static func `cardDecline`() -> String { PhoneWords.format("cardDecline", []) }
+    public static func `cardFallbackMoved`(`model`: String, `provider`: String) -> String { PhoneWords.format("cardFallbackMoved", [`model`, `provider`]) }
+    public static func `cardFallbackReturned`(`model`: String, `provider`: String) -> String { PhoneWords.format("cardFallbackReturned", [`model`, `provider`]) }
+    public static func `cardFallbackSpent`(`sentence`: String) -> String { PhoneWords.format("cardFallbackSpent", [`sentence`]) }
     public static func `cardFileInChange`() -> String { PhoneWords.format("cardFileInChange", []) }
     public static func `cardFileInFolder`(`folder`: String) -> String { PhoneWords.format("cardFileInFolder", [`folder`]) }
     public static func `cardFileLabel`() -> String { PhoneWords.format("cardFileLabel", []) }
@@ -4663,6 +4666,10 @@ public enum PhoneMessages {
     public static func `settingsDevicesWorkRemovalUnfinished`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkRemovalUnfinished", [`device`]) }
     public static func `settingsDevicesWorkStarting`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkStarting", [`device`]) }
     public static func `settingsDevicesWorksOnce`(`left`: String) -> String { PhoneWords.format("settingsDevicesWorksOnce", [`left`]) }
+    public static func `settingsFallbackModel`() -> String { PhoneWords.format("settingsFallbackModel", []) }
+    public static func `settingsFallbackModelActive`(`model`: String) -> String { PhoneWords.format("settingsFallbackModelActive", [`model`]) }
+    public static func `settingsFallbackModelDescription`() -> String { PhoneWords.format("settingsFallbackModelDescription", []) }
+    public static func `settingsFallbackModelNone`() -> String { PhoneWords.format("settingsFallbackModelNone", []) }
     public static func `settingsFirstMatesLabel`() -> String { PhoneWords.format("settingsFirstMatesLabel", []) }
     public static func `settingsFirstMatesListedAsWork`(`name`: String) -> String { PhoneWords.format("settingsFirstMatesListedAsWork", [`name`]) }
     public static func `settingsFirstMatesRunsWork`() -> String { PhoneWords.format("settingsFirstMatesRunsWork", []) }
@@ -7337,6 +7344,9 @@ extension PhoneWords {
         "cardCrewmateSendFailed": [],
         "cardCrewmateSurface": [],
         "cardDecline": [],
+        "cardFallbackMoved": ["model", "provider"],
+        "cardFallbackReturned": ["model", "provider"],
+        "cardFallbackSpent": ["sentence"],
         "cardFileInChange": [],
         "cardFileInFolder": ["folder"],
         "cardFileLabel": [],
@@ -11259,6 +11269,10 @@ extension PhoneWords {
         "settingsDevicesWorkRemovalUnfinished": ["device"],
         "settingsDevicesWorkStarting": ["device"],
         "settingsDevicesWorksOnce": ["left"],
+        "settingsFallbackModel": [],
+        "settingsFallbackModelActive": ["model"],
+        "settingsFallbackModelDescription": [],
+        "settingsFallbackModelNone": [],
         "settingsFirstMatesLabel": [],
         "settingsFirstMatesListedAsWork": ["name"],
         "settingsFirstMatesRunsWork": [],

@@ -701,6 +701,9 @@
 "cardCrewmateSendFailed" = "Эту строку сейчас не удалось отправить.";
 "cardCrewmateSurface" = "Член экипажа";
 "cardDecline" = "Отклонить";
+"cardFallbackMoved" = "Ваш старпом перешёл на %2$@ · %1$@, потому что лимит его модели закончился. Он сам вернётся, когда лимит восстановится.";
+"cardFallbackReturned" = "Ваш старпом вернулся на %2$@ · %1$@: лимит восстановился.";
+"cardFallbackSpent" = "Резервная модель сможет отвечать не раньше: %1$@";
 "cardFileInChange" = "в изменении";
 "cardFileInFolder" = "сохранён в папке %1$@";
 "cardFileLabel" = "Файл";
@@ -4481,6 +4484,10 @@
 "settingsDevicesWorkRemovalUnfinished" = "Работа пока не может начаться: прежнее удаление на компьютере %1$@ ещё не завершено.";
 "settingsDevicesWorkStarting" = "Работа на компьютере %1$@ запускается.";
 "settingsDevicesWorksOnce" = "действует один раз · осталось %1$@";
+"settingsFallbackModel" = "Резервная модель";
+"settingsFallbackModelActive" = "Отвечает на %1$@, пока не вернётся лимит вашей основной модели.";
+"settingsFallbackModelDescription" = "Модель, на которой ваш старпом отвечает, когда у его собственной заканчивается лимит. Переход происходит в ближайший момент простоя, и он сам возвращается, когда лимит восстанавливается. Модель старпома выше остаётся вашим выбором.";
+"settingsFallbackModelNone" = "Нет";
 "settingsFirstMatesLabel" = "Ваши старпомы";
 "settingsFirstMatesListedAsWork" = "Старпом на компьютере %1$@ числит этот компьютер среди тех, что выполняют работу; здесь ничего не выполняется";
 "settingsFirstMatesRunsWork" = "Этот компьютер выполняет его работу";

@@ -123,6 +123,8 @@ export type SeatDecision =
   | "serves-again"
   | "try-again"
   | "keep-going-on-credits"
+  | "fell-back"
+  | "fallback-returned"
   | "renewed";
 
 export type FlagshipOptions = {
@@ -179,6 +181,85 @@ export class Flagship {
     }
     // A resolved account is seatable, so its provider's backend is its seat's.
     return this.binder.bind(accountId, this.providerOf(accountId));
+  }
+
+  /**
+   * The account a model would bind now without changing the saved main
+   * pick: the pin that names its provider, else the best of that provider on
+   * All projects. Used to ask whether the main model can serve again while
+   * the seat answers on its fallback, and to name a pause's other reset.
+   */
+  accountForModel(model: { provider: string; id: string }): string | undefined {
+    const persisted = this.options.settings.getFirstmateAccount();
+    if (persisted && this.providerOf(persisted) === model.provider) {
+      if (isCustomApiProvider(model.provider) || this.isEligible(persisted)) return persisted;
+    }
+    if (isCustomApiProvider(model.provider)) return undefined;
+    return this.deriveForProvider(model.provider);
+  }
+
+  /** Whether the seat could answer on `model` now, with no saved pick changed. */
+  canServeModel(model: { provider: string; id: string }): boolean {
+    const accountId = this.accountForModel(model);
+    return Boolean(accountId && !this.pause(accountId, model));
+  }
+
+  /**
+   * The account a fallback would answer on (docs/architecture.md §16.8):
+   * the best of its provider on All projects that can serve that model, its
+   * own allowance being read as routing reads it. Undefined when none can.
+   */
+  fallbackTarget(model: {
+    provider: string;
+    id: string;
+  }): { accountId: string; label: string } | undefined {
+    const candidate = this.fallbackCandidates(model).find(
+      (account) => !this.pause(account.id, model),
+    );
+    return candidate ? { accountId: candidate.id, label: candidate.label } : undefined;
+  }
+
+  /**
+   * The account whose allowance a spent fallback is named by, so a pause on
+   * the main model can say both resets. Undefined with no account of it.
+   */
+  fallbackAccount(model: { provider: string; id: string }): string | undefined {
+    return this.fallbackCandidates(model)[0]?.id;
+  }
+
+  /** A fallback's accounts on All projects, most room first, then list order. */
+  private fallbackCandidates(model: { provider: string; id: string }): {
+    id: string;
+    label: string;
+  }[] {
+    if (!providerServesRole(model.provider, "firstmate")) return [];
+    const candidates = this.options.vault
+      .list(model.provider)
+      .filter((account) => this.isEligible(account.id) && this.onAllProjects(account.id))
+      .map((account) => ({ account, headroom: this.headroom(account.id) }));
+    const measured = candidates
+      .filter(
+        (entry): entry is { account: (typeof candidates)[number]["account"]; headroom: number } =>
+          typeof entry.headroom === "number",
+      )
+      .sort((a, b) => b.headroom - a.headroom);
+    const unknown = candidates.filter((entry) => entry.headroom === undefined);
+    return [...measured, ...unknown].map((entry) => entry.account);
+  }
+
+  /**
+   * The fallback's binding at an attachment: the best account that can serve
+   * it, never written to the main account pick (the fallback attach keeps
+   * `firstmate-account` for the model it returns to).
+   */
+  async resolveFallbackBinding(model: { provider: string; id: string }): Promise<SeatBinding> {
+    const target = this.fallbackTarget(model);
+    if (!target) {
+      throw new Error(
+        `No signed-in account can run the saved fallback model ${this.providerNameOf(model.provider)} (${model.id}) now.`,
+      );
+    }
+    return this.binder.bind(target.accountId, this.providerOf(target.accountId));
   }
 
   resolveAccountId(modelProvider: string | undefined): string | undefined {
@@ -364,7 +445,7 @@ export class Flagship {
    * reset, else the quota reading), or eligibility's other rules. Every
    * input is a typed fact the vault or the quota reading holds.
    */
-  pause(accountId: string): SeatPause | undefined {
+  pause(accountId: string, heldModel?: { provider: string; id: string }): SeatPause | undefined {
     const vault = this.options.vault;
     const account = vault.get(accountId);
     if (!account?.enabled) return { class: "unavailable" };
@@ -391,8 +472,10 @@ export class Flagship {
       };
     }
     // A credits-only model refused on its own: the account serves its
-    // other models, so only a seat on that one waits.
-    const model = this.options.settings.getFirstmateModel?.();
+    // other models, so only a seat on that one waits. A fallback is weighed
+    // with its own model, since the account serves the main one meanwhile.
+    const seatModel = this.options.settings.getFirstmateModel?.();
+    const model = heldModel && account.providerId === heldModel.provider ? heldModel : seatModel;
     const held =
       model && model.provider === account.providerId
         ? vault.modelHolds?.held(accountId, model.id)

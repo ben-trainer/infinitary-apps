@@ -21,7 +21,7 @@ source:
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
-    "16dffff33b0481de"
+    "a3f186bb950e4aa1"
   "#saved-codex-resets":
     "3df18a1eafaf612a"
   "#sign-in-again":
@@ -229,6 +229,8 @@ Gibt es keins, sagt eine Karte **Dein erster Offizier hat sein Kontingent aufgeb
 Deine Worte warten, und nichts geht verloren.
 Auf der Karte kannst du **Kontingent erneut prüfen** wählen, deinen ersten Offizier zu einem anderen Anbieter wechseln lassen oder **Einstellungen öffnen**.
 Findet die erneute Prüfung keine Änderung, bietet die Karte auch an, es bei deinem Anbieter noch einmal zu versuchen, etwa mit **Try Claude again**, für den Fall, dass dein erster Offizier ihn über eine andere Anmeldung erreicht; ist das Kontingent noch aufgebraucht, pausiert er wieder.
+
+Wenn du unter Einstellungen → Intelligenz ein **Ausweichmodell** gespeichert hast, wechselt dein erster Offizier im nächsten Ruhemoment dorthin, und die Aktivität sagt es. Er wechselt von selbst zum **Modell des ersten Offiziers** zurück, sobald dessen Kontingent wieder da ist. Ohne eines, oder wenn auch das Ausweichmodell aufgebraucht ist, sagt die Karte das und nennt den nächsten Reset.
 
 Manche Anbieter können weiter antworten, und zwar mit Guthaben, das du bei ihnen eingerichtet hast.
 Bei einem Claude- oder Codex-Konto enthält das Menü **Mit Guthaben weitermachen**.

@@ -808,6 +808,9 @@
     <string name="cardCrewmateSendFailed">Không thể gửi dòng này ngay lúc này.</string>
     <string name="cardCrewmateSurface">Thủy thủ</string>
     <string name="cardDecline">Từ chối</string>
+    <string name="cardFallbackMoved">Thuyền phó đã chuyển sang %2$s · %1$s vì mô hình của nó hết hạn mức. Nó tự quay lại khi hạn mức trở lại.</string>
+    <string name="cardFallbackReturned">Thuyền phó đã quay lại %2$s · %1$s: hạn mức đã trở lại.</string>
+    <string name="cardFallbackSpent">Mô hình dự phòng chưa thể phục vụ trước: %1$s</string>
     <string name="cardFileInChange">trong thay đổi</string>
     <string name="cardFileInFolder">đã lưu trong thư mục %1$s</string>
     <string name="cardFileLabel">Tệp</string>
@@ -5014,6 +5017,10 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Chưa thể khởi chạy công việc: lần gỡ bỏ trước đó trên %1$s chưa hoàn tất.</string>
     <string name="settingsDevicesWorkStarting">Công việc trên %1$s đang khởi chạy.</string>
     <string name="settingsDevicesWorksOnce">dùng một lần · còn %1$s</string>
+    <string name="settingsFallbackModel">Mô hình dự phòng</string>
+    <string name="settingsFallbackModelActive">Đang trả lời trên %1$s cho đến khi hạn mức của mô hình chính trở lại.</string>
+    <string name="settingsFallbackModelDescription">Mô hình mà thuyền phó trả lời khi mô hình của nó hết hạn mức. Nó chuyển ở lần rảnh kế tiếp và tự quay lại khi hạn mức trở lại. Mô hình thuyền phó ở trên vẫn là lựa chọn của bạn.</string>
+    <string name="settingsFallbackModelNone">Không</string>
     <string name="settingsFirstMatesLabel">Các thuyền phó của bạn</string>
     <string name="settingsFirstMatesListedAsWork">%1$s ghi máy tính này là máy chạy công việc; nhưng không có công việc nào chạy ở đây</string>
     <string name="settingsFirstMatesRunsWork">Máy tính này chạy công việc của thuyền phó đó</string>

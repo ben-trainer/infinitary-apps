@@ -169,6 +169,9 @@ export const REQUEST_COPY = {
     fallback: "Could not change Firstmate's model. Please try again.",
     prefix: "Could not change Firstmate's model: ",
   },
+  // The row's own words for a refused save are the picker's; a failed one
+  // reads as any other unsaved setting.
+  "inf:settings:firstmate-fallback:set": APPEARANCE_SAVE,
   "inf:settings:appearance:set": APPEARANCE_SAVE,
   // Remove in Settings saves the look the same way.
   "inf:settings:own-list:remove": APPEARANCE_SAVE,

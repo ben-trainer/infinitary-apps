@@ -27511,6 +27511,104 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Decline`;
   }
+  function cardFallbackMoved(input2) {
+    const model = input2.model;
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقل نائب القبطان إلى ${provider} · ${model} لأن حصة نموذجه نفدت. سيعود من تلقاء نفسه عندما تعود الحصة.`;
+      case "de":
+        return `Dein erster Offizier ist zu ${provider} · ${model} gewechselt, weil sein eigenes Modell kein Kontingent mehr hat. Er wechselt von selbst zurück, sobald das Kontingent wieder da ist.`;
+      case "es":
+        return `Tu primer oficial cambió a ${provider} · ${model} porque su propio modelo se quedó sin cuota. Vuelve por sí solo cuando la cuota regrese.`;
+      case "fr":
+        return `Votre second est passé à ${provider} · ${model} parce que son propre modèle n'a plus de quota. Il revient de lui-même quand le quota revient.`;
+      case "ja":
+        return `一等航海士のモデルの割り当てが尽きたため、${provider} · ${model} に移動しました。割り当てが戻ると自動で戻ります。`;
+      case "ko":
+        return `일등항해사의 모델 할당량이 다 떨어져 ${provider} · ${model}(으)로 옮겼습니다. 할당량이 돌아오면 스스로 돌아옵니다.`;
+      case "pt-BR":
+        return `Seu imediato mudou para ${provider} · ${model} porque o próprio modelo dele ficou sem cota. Ele volta sozinho quando a cota retornar.`;
+      case "ru":
+        return `Ваш старпом перешёл на ${provider} · ${model}, потому что лимит его модели закончился. Он сам вернётся, когда лимит восстановится.`;
+      case "vi":
+        return `Thuyền phó đã chuyển sang ${provider} · ${model} vì mô hình của nó hết hạn mức. Nó tự quay lại khi hạn mức trở lại.`;
+      case "zh-Hans":
+        return `由于自身模型额度用尽，大副已切换到 ${provider} · ${model}。额度恢复后它会自行切回。`;
+      case "zh-Hant":
+        return `由於自身模型額度用完，大副已切換到 ${provider} · ${model}。額度恢復後它會自行切回。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱöṽéð ţö ${provider} · ${model} ƀéçáûšé îţš öŵñ ɱöðéļ ŕáñ öûţ öƒ áļļöŵáñçé. Îţ ɱöṽéš ƀáçķ ƀý îţšéļƒ ŵĥéñ ţĥé áļļöŵáñçé ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate moved to ‬${provider}‮ · ‬${model}‮ because its own model ran out of allowance. It moves back by itself when the allowance returns.‬`;
+    }
+    return `Your first mate moved to ${provider} · ${model} because its own model ran out of allowance. It moves back by itself when the allowance returns.`;
+  }
+  function cardFallbackReturned(input2) {
+    const model = input2.model;
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عاد نائب القبطان إلى ${provider} · ${model}: حصته عادت.`;
+      case "de":
+        return `Dein erster Offizier ist zu ${provider} · ${model} zurückgekehrt: das Kontingent ist wieder da.`;
+      case "es":
+        return `Tu primer oficial volvió a ${provider} · ${model}: su cuota ha vuelto.`;
+      case "fr":
+        return `Votre second est revenu à ${provider} · ${model} : son quota est de retour.`;
+      case "ja":
+        return `一等航海士が ${provider} · ${model} に戻りました。割り当てが戻りました。`;
+      case "ko":
+        return `일등항해사가 ${provider} · ${model}(으)로 돌아왔습니다. 할당량이 돌아왔어요.`;
+      case "pt-BR":
+        return `Seu imediato voltou para ${provider} · ${model}: a cota voltou.`;
+      case "ru":
+        return `Ваш старпом вернулся на ${provider} · ${model}: лимит восстановился.`;
+      case "vi":
+        return `Thuyền phó đã quay lại ${provider} · ${model}: hạn mức đã trở lại.`;
+      case "zh-Hans":
+        return `大副已切回 ${provider} · ${model}：额度已恢复。`;
+      case "zh-Hant":
+        return `大副已切回 ${provider} · ${model}：額度已恢復。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱöṽéð ƀáçķ ţö ${provider} · ${model}: îţš áļļöŵáñçé îš ƀáçķ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate moved back to ‬${provider}‮ · ‬${model}‮: its allowance is back.‬`;
+    }
+    return `Your first mate moved back to ${provider} · ${model}: its allowance is back.`;
+  }
+  function cardFallbackSpent(input2) {
+    const sentence = input2.sentence;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن للنموذج الاحتياطي أن يخدم قبل ذلك: ${sentence}`;
+      case "de":
+        return `Das Ausweichmodell kann nicht früher dienen: ${sentence}`;
+      case "es":
+        return `El modelo alternativo no podrá atender antes: ${sentence}`;
+      case "fr":
+        return `Le modèle de secours ne pourra pas servir avant : ${sentence}`;
+      case "ja":
+        return `フォールバックモデルが使えるようになるのはそれ以降です: ${sentence}`;
+      case "ko":
+        return `대체 모델은 그전까지 응답할 수 없습니다: ${sentence}`;
+      case "pt-BR":
+        return `O modelo reserva não poderá atender antes: ${sentence}`;
+      case "ru":
+        return `Резервная модель сможет отвечать не раньше: ${sentence}`;
+      case "vi":
+        return `Mô hình dự phòng chưa thể phục vụ trước: ${sentence}`;
+      case "zh-Hans":
+        return `备用模型要到这时才能使用：${sentence}`;
+      case "zh-Hant":
+        return `備用模型要到這時才能使用：${sentence}`;
+      case "en-XA":
+        return `[Ţĥé šáṽéð ƒáļļƀáçķ çáñ šéŕṽé ñö šööñéŕ: ${sentence} ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The saved fallback can serve no sooner: ‬${sentence}`;
+    }
+    return `The saved fallback can serve no sooner: ${sentence}`;
+  }
   function cardFileInChange() {
     switch (currentLanguage()) {
       case "ar":
@@ -122248,6 +122346,131 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `works once · ${left} left`;
   }
+  function settingsFallbackModel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النموذج الاحتياطي`;
+      case "de":
+        return `Ausweichmodell`;
+      case "es":
+        return `Modelo alternativo`;
+      case "fr":
+        return `Modèle de secours`;
+      case "ja":
+        return `フォールバックモデル`;
+      case "ko":
+        return `대체 모델`;
+      case "pt-BR":
+        return `Modelo reserva`;
+      case "ru":
+        return `Резервная модель`;
+      case "vi":
+        return `Mô hình dự phòng`;
+      case "zh-Hans":
+        return `备用模型`;
+      case "zh-Hant":
+        return `備用模型`;
+      case "en-XA":
+        return `[Ƒáļļƀáçķ ɱöðéļ ~~~~~]`;
+      case "ar-XB":
+        return `‮Fallback model‬`;
+    }
+    return `Fallback model`;
+  }
+  function settingsFallbackModelActive(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجيب على ${model} حتى تعود حصة نموذجك الرئيسي.`;
+      case "de":
+        return `Antwortet auf ${model}, bis das Kontingent deines Hauptmodells wieder da ist.`;
+      case "es":
+        return `Respondiendo con ${model} hasta que vuelva la cuota de tu modelo principal.`;
+      case "fr":
+        return `Répond sur ${model} jusqu'au retour du quota de votre modèle principal.`;
+      case "ja":
+        return `メインモデルの割り当てが戻るまで ${model} で応答します。`;
+      case "ko":
+        return `메인 모델의 할당량이 돌아올 때까지 ${model}(으)로 응답합니다.`;
+      case "pt-BR":
+        return `Respondendo em ${model} até a cota do seu modelo principal voltar.`;
+      case "ru":
+        return `Отвечает на ${model}, пока не вернётся лимит вашей основной модели.`;
+      case "vi":
+        return `Đang trả lời trên ${model} cho đến khi hạn mức của mô hình chính trở lại.`;
+      case "zh-Hans":
+        return `在主管模型额度恢复前，由 ${model} 回答。`;
+      case "zh-Hant":
+        return `在主要模型額度恢復前，由 ${model} 回答。`;
+      case "en-XA":
+        return `[Åñšŵéŕîñĝ öñ ${model} ûñţîļ ýöûŕ ɱáîñ ɱöðéļ'š áļļöŵáñçé îš ƀáçķ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Answering on ‬${model}‮ until your main model's allowance is back.‬`;
+    }
+    return `Answering on ${model} until your main model's allowance is back.`;
+  }
+  function settingsFallbackModelDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النموذج الذي يجيب عليه نائب القبطان عندما تنفد حصة نموذجه. ينتقل في أول لحظة خمول، ويعود من تلقاء نفسه عندما تعود الحصة. يبقى نموذج نائب القبطان أعلاه اختيارك.`;
+      case "de":
+        return `Das Modell, auf dem dein erster Offizier antwortet, wenn sein eigenes Kontingent aufgebraucht ist. Er wechselt im nächsten Ruhemoment und wechselt von selbst zurück, sobald das Kontingent wieder da ist. Dein Modell des ersten Offiziers oben bleibt deine Wahl.`;
+      case "es":
+        return `El modelo con el que responde tu primer oficial cuando el suyo se queda sin cuota. Cambia en el siguiente momento de inactividad y vuelve por sí solo cuando la cuota regresa. Tu modelo del primer oficial de arriba sigue siendo tu elección.`;
+      case "fr":
+        return `Le modèle sur lequel votre second répond quand le sien n'a plus de quota. Il bascule au prochain moment d'inactivité et revient de lui-même quand le quota revient. Votre modèle du second ci-dessus reste votre choix.`;
+      case "ja":
+        return `一等航海士自身のモデルの割り当てが尽きたときに使うモデルです。次のアイドル時に切り替わり、割り当てが戻ると自動で戻ります。上の一等航海士のモデルはあなたの選択のままです。`;
+      case "ko":
+        return `일등항해사 자체 모델의 할당량이 다 떨어졌을 때 응답하는 모델입니다. 다음 유휴 시점에 옮겨가며, 할당량이 돌아오면 스스로 돌아옵니다. 위의 일등항해사 모델은 그대로 당신의 선택입니다.`;
+      case "pt-BR":
+        return `O modelo em que seu imediato responde quando o dele fica sem cota. Ele muda no próximo momento ocioso e volta sozinho quando a cota retorna. O modelo do imediato acima continua sendo sua escolha.`;
+      case "ru":
+        return `Модель, на которой ваш старпом отвечает, когда у его собственной заканчивается лимит. Переход происходит в ближайший момент простоя, и он сам возвращается, когда лимит восстанавливается. Модель старпома выше остаётся вашим выбором.`;
+      case "vi":
+        return `Mô hình mà thuyền phó trả lời khi mô hình của nó hết hạn mức. Nó chuyển ở lần rảnh kế tiếp và tự quay lại khi hạn mức trở lại. Mô hình thuyền phó ở trên vẫn là lựa chọn của bạn.`;
+      case "zh-Hans":
+        return `大副自身模型额度用尽时改用的模型。它会在下一个空闲时刻切换，并在额度恢复后自行切回。上方的大副模型仍是你的选择。`;
+      case "zh-Hant":
+        return `大副自身模型額度用完時改用的模型。它會在下一個閒置時刻切換，並在額度恢復後自行切回。上方的大副模型仍是你的選擇。`;
+      case "en-XA":
+        return `[Ţĥé ɱöðéļ ýöûŕ ƒîŕšţ ɱáţé áñšŵéŕš öñ ŵĥéñ îţš öŵñ ŕûñš öûţ öƒ áļļöŵáñçé. Îţ ɱöṽéš áţ ţĥé ñéẋţ îðļé ɱöɱéñţ, áñð îţ ɱöṽéš ƀáçķ ƀý îţšéļƒ ŵĥéñ ţĥé áļļöŵáñçé ŕéţûŕñš. Ýöûŕ ƒîŕšţ ɱáţé ɱöðéļ áƀöṽé šţáýš ýöûŕ çĥöîçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The model your first mate answers on when its own runs out of allowance. It moves at the next idle moment, and it moves back by itself when the allowance returns. Your first mate model above stays your choice.‬`;
+    }
+    return `The model your first mate answers on when its own runs out of allowance. It moves at the next idle moment, and it moves back by itself when the allowance returns. Your first mate model above stays your choice.`;
+  }
+  function settingsFallbackModelNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا`;
+      case "de":
+        return `Keines`;
+      case "es":
+        return `Ninguno`;
+      case "fr":
+        return `Aucun`;
+      case "ja":
+        return `なし`;
+      case "ko":
+        return `없음`;
+      case "pt-BR":
+        return `Nenhum`;
+      case "ru":
+        return `Нет`;
+      case "vi":
+        return `Không`;
+      case "zh-Hans":
+        return `无`;
+      case "zh-Hant":
+        return `無`;
+      case "en-XA":
+        return `[Ñöñé ~~]`;
+      case "ar-XB":
+        return `‮None‬`;
+    }
+    return `None`;
+  }
   function settingsFirstMatesLabel() {
     switch (currentLanguage()) {
       case "ar":
@@ -187181,6 +187404,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardCrewmateSendFailed,
     cardCrewmateSurface,
     cardDecline,
+    cardFallbackMoved,
+    cardFallbackReturned,
+    cardFallbackSpent,
     cardFileInChange,
     cardFileInFolder,
     cardFileLabel,
@@ -189973,6 +190199,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesWorkRemovalUnfinished,
     settingsDevicesWorkStarting,
     settingsDevicesWorksOnce,
+    settingsFallbackModel,
+    settingsFallbackModelActive,
+    settingsFallbackModelDescription,
+    settingsFallbackModelNone,
     settingsFirstMatesLabel,
     settingsFirstMatesListedAsWork,
     settingsFirstMatesRunsWork,
@@ -192515,6 +192745,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardCrewmateSendFailed": [],
     "cardCrewmateSurface": [],
     "cardDecline": [],
+    "cardFallbackMoved": ["model", "provider"],
+    "cardFallbackReturned": ["model", "provider"],
+    "cardFallbackSpent": ["sentence"],
     "cardFileInChange": [],
     "cardFileInFolder": ["folder"],
     "cardFileLabel": [],
@@ -195307,6 +195540,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesWorkRemovalUnfinished": ["device"],
     "settingsDevicesWorkStarting": ["device"],
     "settingsDevicesWorksOnce": ["left"],
+    "settingsFallbackModel": [],
+    "settingsFallbackModelActive": ["model"],
+    "settingsFallbackModelDescription": [],
+    "settingsFallbackModelNone": [],
     "settingsFirstMatesLabel": [],
     "settingsFirstMatesListedAsWork": ["name"],
     "settingsFirstMatesRunsWork": [],
@@ -213547,7 +213784,17 @@ ${startersHtml()}`;
     models: array(catalogModelViewSchema)
   });
   const modelPinSchema = object({ provider: string(), id: string() });
-  object({ provider: string(), id: string() });
+  const piModelRefViewSchema = object({ provider: string(), id: string() });
+  const firstmateFallbackActiveSchema = object({
+    model: piModelRefViewSchema,
+    from: piModelRefViewSchema,
+    at: number().finite()
+  });
+  object({
+    model: piModelRefViewSchema.nullable(),
+    main: piModelRefViewSchema.nullable(),
+    active: firstmateFallbackActiveSchema.pick({ model: true, at: true }).nullable()
+  });
   object({
     // Kept on the wire for older paired views; the home always reports true.
     dynamicRouting: boolean(),

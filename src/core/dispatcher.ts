@@ -23,6 +23,7 @@ import { KNOWLEDGE_OFF } from "@shared/knowledge";
 import { OWN_WINDOW_WORDS } from "@shared/ownWindow";
 import { panelSettingsNow } from "@shared/panelSettings";
 import { type AuthPromptView, providerServesRole } from "@shared/providers";
+import { sameModelRef } from "@shared/quota";
 import { releaseNoteToShow } from "@shared/releaseTracking";
 import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
@@ -50,6 +51,7 @@ import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
 import type { CoreEventSink } from "./events";
+import { assertFirstmateModelRef, firstmateFallbackView } from "./firstmateFallback";
 import { SignInRequiredError, signInRefusal } from "./forge";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
@@ -1222,37 +1224,37 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       // cannot run on - a provider without the role, or one whose every
       // account is out of the seat's reach - is refused with the reason,
       // never pinned for the next attach to fail on.
-      if (
-        model !== null &&
-        !(isCustomApiProvider(model.provider)
-          ? services.vault
-              .list(model.provider)
-              .some(
-                (account) => account.enabled && services.vault.customChecked(account.id, model.id),
-              )
-          : services.flagship.servesFirstmate(model.provider))
-      ) {
-        const account = services.vault.list(model.provider)[0];
-        const name = services.flagship.providerNameOf(model.provider);
-        throw new Error(
-          account
-            ? (services.flagship.ineligibilityReason(account.id) ??
-                `${name} cannot run your first mate.`)
-            : providerServesRole(model.provider, "firstmate")
-              ? `${name} is not connected.`
-              : `${name} cannot run your first mate.`,
-        );
-      }
+      if (model !== null) assertFirstmateModelRef(model, services.flagship, services.vault);
       // Choosing a checked custom model is the explicit seat placement. Its
       // generated provider belongs to exactly one account, never a fallback.
       if (model && isCustomApiProvider(model.provider)) {
         const account = services.vault.list(model.provider)[0];
         if (account) services.settings.setFirstmateAccount(account.id);
       }
+      // A fallback that is the main model is no fallback at all.
+      if (model && sameModelRef(services.settings.getFirstmateFallbackModel(), model))
+        services.settings.setFirstmateFallbackModel(null);
       await services.firstmate.applyModelSetting(model);
       services.firstRun.reconcile();
       emit("inf:models:changed", { ok: true });
       return services.settings.getFirstmateModel();
+    },
+
+    "inf:settings:firstmate-fallback:get": () => firstmateFallbackView(services.settings),
+
+    "inf:settings:firstmate-fallback:set": (model) => {
+      // The row saves only a model the first mate can run, in the main
+      // picker's words; picking the main model clears the fallback, since a
+      // move to it would change nothing.
+      const saved =
+        model !== null && sameModelRef(model, services.settings.getFirstmateModel()) ? null : model;
+      if (saved !== null) assertFirstmateModelRef(saved, services.flagship, services.vault);
+      services.settings.setFirstmateFallbackModel(saved);
+      const active = services.settings.getFirstmateFallbackActive();
+      if (active && !sameModelRef(active.model, saved))
+        services.settings.setFirstmateFallbackActive(null);
+      emit("inf:models:changed", { ok: true });
+      return firstmateFallbackView(services.settings);
     },
 
     "inf:settings:local-orchestrator:get": () => services.localOrchestrator.view(),

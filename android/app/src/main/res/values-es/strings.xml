@@ -878,6 +878,9 @@
     <string name="cardCrewmateSendFailed">No se pudo enviar esta línea en este momento.</string>
     <string name="cardCrewmateSurface">Tripulante</string>
     <string name="cardDecline">Rechazar</string>
+    <string name="cardFallbackMoved">Tu primer oficial cambió a %2$s · %1$s porque su propio modelo se quedó sin cuota. Vuelve por sí solo cuando la cuota regrese.</string>
+    <string name="cardFallbackReturned">Tu primer oficial volvió a %2$s · %1$s: su cuota ha vuelto.</string>
+    <string name="cardFallbackSpent">El modelo alternativo no podrá atender antes: %1$s</string>
     <string name="cardFileInChange">en el cambio</string>
     <string name="cardFileInFolder">guardado en la carpeta %1$s</string>
     <string name="cardFileLabel">Archivo</string>
@@ -5368,6 +5371,10 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Su trabajo todavía no puede empezar: una eliminación anterior en %1$s no ha terminado.</string>
     <string name="settingsDevicesWorkStarting">Su trabajo en %1$s está empezando.</string>
     <string name="settingsDevicesWorksOnce">funciona una vez · quedan %1$s</string>
+    <string name="settingsFallbackModel">Modelo alternativo</string>
+    <string name="settingsFallbackModelActive">Respondiendo con %1$s hasta que vuelva la cuota de tu modelo principal.</string>
+    <string name="settingsFallbackModelDescription">El modelo con el que responde tu primer oficial cuando el suyo se queda sin cuota. Cambia en el siguiente momento de inactividad y vuelve por sí solo cuando la cuota regresa. Tu modelo del primer oficial de arriba sigue siendo tu elección.</string>
+    <string name="settingsFallbackModelNone">Ninguno</string>
     <string name="settingsFirstMatesLabel">Tus primeros oficiales</string>
     <string name="settingsFirstMatesListedAsWork">%1$s indica que este ordenador ejecuta trabajo, pero aquí no se ejecuta ninguno</string>
     <string name="settingsFirstMatesRunsWork">Este ordenador ejecuta su trabajo</string>

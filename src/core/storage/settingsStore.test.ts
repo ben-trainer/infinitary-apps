@@ -670,3 +670,44 @@ it("keeps personal resources off until explicitly enabled and persists the choic
     db.close();
   }
 });
+
+// The captain's ask (INA-8's approved plan): a saved fallback model, and the
+// seat's own record while it answers on it, survive a relaunch apart from the
+// main picks.
+it("keeps the fallback model and the seat's fallback record apart from the main picks", () => {
+  const db = openInMemoryDatabase();
+  try {
+    const settings = new SettingsStore(db);
+    const main = { provider: "openai-codex", id: "gpt-6.1-sol" };
+    const fallback = { provider: "anthropic", id: "opus" };
+    settings.setFirstmateModel(main);
+    settings.setFirstmateAccount("acct_codex");
+    expect(settings.getFirstmateFallbackModel()).toBeNull();
+    expect(settings.getFirstmateFallbackActive()).toBeNull();
+
+    settings.setFirstmateFallbackModel(fallback);
+    settings.setFirstmateFallbackActive({ model: fallback, from: main, at: 1_700_000_000_000 });
+    const restarted = new SettingsStore(db);
+    expect(restarted.getFirstmateFallbackModel()).toEqual(fallback);
+    expect(restarted.getFirstmateFallbackActive()).toEqual({
+      model: fallback,
+      from: main,
+      at: 1_700_000_000_000,
+    });
+    expect(restarted.getFirstmateModel()).toEqual(main);
+    expect(restarted.getFirstmateAccount()).toBe("acct_codex");
+
+    restarted.setFirstmateFallbackActive(null);
+    restarted.setFirstmateFallbackModel(null);
+    expect(new SettingsStore(db).getFirstmateFallbackActive()).toBeNull();
+    expect(new SettingsStore(db).getFirstmateFallbackModel()).toBeNull();
+
+    // A row a future build wrote is no record this build can read.
+    db.prepare(
+      "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+    ).run("firstmate-fallback-model", JSON.stringify({ provider: 7 }));
+    expect(new SettingsStore(db).getFirstmateFallbackModel()).toBeNull();
+  } finally {
+    db.close();
+  }
+});

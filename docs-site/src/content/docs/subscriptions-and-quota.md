@@ -185,6 +185,8 @@ Your words wait, and nothing is lost.
 On the card you can choose **Recheck allowance**, move your first mate to another provider, or **Open settings**.
 If a recheck finds nothing changed, the card also offers to try your provider again, such as **Try Claude again**, for when your first mate reaches it on another sign-in; if the allowance is still used up, it pauses again.
 
+If you saved a **Fallback model** in Settings → Intelligence, your first mate moves to it at the next moment it is idle, and Activity says so. It moves back to **First mate model** by itself when that model's allowance returns. Without one, or with one that is spent too, the card says so and names the next reset.
+
 Some providers can keep answering on credits you set up with them.
 For a Claude or Codex account, the menu holds **Keep going on credits**.
 Your crew then spends credits only after every included allowance.

@@ -808,6 +808,9 @@
     <string name="cardCrewmateSendFailed">這一行現在無法送出。</string>
     <string name="cardCrewmateSurface">船員</string>
     <string name="cardDecline">拒絕</string>
+    <string name="cardFallbackMoved">由於自身模型額度用完，大副已切換到 %2$s · %1$s。額度恢復後它會自行切回。</string>
+    <string name="cardFallbackReturned">大副已切回 %2$s · %1$s：額度已恢復。</string>
+    <string name="cardFallbackSpent">備用模型要到這時才能使用：%1$s</string>
     <string name="cardFileInChange">在這次變更中</string>
     <string name="cardFileInFolder">已儲存到檔案夾 %1$s</string>
     <string name="cardFileLabel">檔案</string>
@@ -5014,6 +5017,10 @@
     <string name="settingsDevicesWorkRemovalUnfinished">它的工作暫時無法開始：%1$s 上先前的一次移除還沒有完成。</string>
     <string name="settingsDevicesWorkStarting">%1$s 上的工作正在啟動。</string>
     <string name="settingsDevicesWorksOnce">只能用一次 · 剩餘 %1$s</string>
+    <string name="settingsFallbackModel">備用模型</string>
+    <string name="settingsFallbackModelActive">在主要模型額度恢復前，由 %1$s 回答。</string>
+    <string name="settingsFallbackModelDescription">大副自身模型額度用完時改用的模型。它會在下一個閒置時刻切換，並在額度恢復後自行切回。上方的大副模型仍是你的選擇。</string>
+    <string name="settingsFallbackModelNone">無</string>
     <string name="settingsFirstMatesLabel">你的大副</string>
     <string name="settingsFirstMatesListedAsWork">%1$s 將這台電腦列為執行工作的電腦，但這裡沒有執行任何工作</string>
     <string name="settingsFirstMatesRunsWork">這台電腦執行它的工作</string>

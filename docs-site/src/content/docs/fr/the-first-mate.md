@@ -19,7 +19,7 @@ source:
   "#the-whole-conversation":
     "263cf06d77e02559"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "e5a6735788189178"
   "#keep-its-computer-on":
     "08c683de7b7b2fe4"
 title: Le second
@@ -125,6 +125,8 @@ Votre second répond grâce à l’un de vos abonnements.
 Pour choisir le modèle, ouvrez Réglages → Intelligence et utilisez **Modèle du second**.
 **Auto (selon les abonnements)** laisse Infinitary choisir parmi ce que proposent vos abonnements.
 Un changement s’applique la prochaine fois que votre second est inactif.
+
+Pour qu’il continue de répondre quand le quota de son modèle est épuisé, choisissez **Modèle de secours** en dessous. Votre second y bascule au prochain moment d’inactivité, l’annonce dans l’activité et revient de lui-même quand le quota revient. Tant que vous n’en choisissez pas, la ligne indique **Aucun**, et un quota épuisé met votre second en pause comme avant.
 
 Si vous avez deux comptes chez le même fournisseur, la ligne indique **Modèle et compte du second**, et vous pouvez aussi choisir le compte.
 Le travail de votre équipage peut privilégier un autre compte : utilisez **Privilégier pour le travail de l’équipage** dans le menu de ce compte.

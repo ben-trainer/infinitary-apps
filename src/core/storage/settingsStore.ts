@@ -66,6 +66,8 @@ import {
   themeSchema,
 } from "@shared/preferences";
 import {
+  type FirstmateFallbackActive,
+  firstmateFallbackActiveSchema,
   type PiModelRefView,
   piModelRefViewSchema,
   type RoutingSettings,
@@ -955,6 +957,35 @@ export class SettingsStore {
 
   setFirstmateModel(model: PiModelRefView | null): void {
     this.set("firstmate-model", model);
+  }
+
+  /**
+   * The one model the first mate answers on when the model above runs out of
+   * allowance (docs/architecture.md §16.8), or null until the captain picks
+   * one. Off by default: unasked work would spend a subscription they did not
+   * choose for it.
+   */
+  getFirstmateFallbackModel(): PiModelRefView | null {
+    const parsed = piModelRefViewSchema.safeParse(this.get("firstmate-fallback-model"));
+    return parsed.success ? parsed.data : null;
+  }
+
+  setFirstmateFallbackModel(model: PiModelRefView | null): void {
+    this.set("firstmate-fallback-model", model);
+  }
+
+  /**
+   * The fallback the seat answers on while it is active, and the model it
+   * left: durable, so a restart comes up on the fallback and the return knows
+   * its way back. Null while the seat answers on the saved main model.
+   */
+  getFirstmateFallbackActive(): FirstmateFallbackActive | null {
+    const parsed = firstmateFallbackActiveSchema.safeParse(this.get("firstmate-fallback-active"));
+    return parsed.success ? parsed.data : null;
+  }
+
+  setFirstmateFallbackActive(active: FirstmateFallbackActive | null): void {
+    this.set("firstmate-fallback-active", active);
   }
 
   /** Persist the model and its provider-compatible account as one attachment choice. */

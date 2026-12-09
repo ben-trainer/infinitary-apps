@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "firstmate-fallback-model",
+      "kind": "feature",
+      "title": "A fallback model for your first mate",
+      "body": "Settings → Intelligence now has a Fallback model under First mate model. When your first mate's model runs out of allowance, it moves to the fallback at the next moment it is idle and says so in Activity, and it moves back by itself when the allowance returns. Your First mate model stays your choice.",
+      "highlight": 2,
+      "area": "firstmate",
+      "picture": {
+        "dark": "firstmate-fallback-model-dark.webp",
+        "light": "firstmate-fallback-model-light.webp",
+        "alt": "The Fallback model row on Settings → Intelligence, under First mate model, with a Claude model saved as the fallback"
+      },
+      "docsSite": ["the-first-mate", "subscriptions-and-quota"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

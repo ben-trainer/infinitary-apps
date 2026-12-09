@@ -701,6 +701,9 @@
 "cardCrewmateSendFailed" = "Não foi possível enviar esta linha agora.";
 "cardCrewmateSurface" = "Tripulante";
 "cardDecline" = "Recusar";
+"cardFallbackMoved" = "Seu imediato mudou para %2$@ · %1$@ porque o próprio modelo dele ficou sem cota. Ele volta sozinho quando a cota retornar.";
+"cardFallbackReturned" = "Seu imediato voltou para %2$@ · %1$@: a cota voltou.";
+"cardFallbackSpent" = "O modelo reserva não poderá atender antes: %1$@";
 "cardFileInChange" = "na mudança";
 "cardFileInFolder" = "salvo na pasta %1$@";
 "cardFileLabel" = "Arquivo";
@@ -4481,6 +4484,10 @@
 "settingsDevicesWorkRemovalUnfinished" = "O trabalho dele ainda não pode começar: uma remoção anterior em %1$@ não terminou.";
 "settingsDevicesWorkStarting" = "O trabalho dele em %1$@ está começando.";
 "settingsDevicesWorksOnce" = "funciona uma vez · faltam %1$@";
+"settingsFallbackModel" = "Modelo reserva";
+"settingsFallbackModelActive" = "Respondendo em %1$@ até a cota do seu modelo principal voltar.";
+"settingsFallbackModelDescription" = "O modelo em que seu imediato responde quando o dele fica sem cota. Ele muda no próximo momento ocioso e volta sozinho quando a cota retorna. O modelo do imediato acima continua sendo sua escolha.";
+"settingsFallbackModelNone" = "Nenhum";
 "settingsFirstMatesLabel" = "Seus imediatos";
 "settingsFirstMatesListedAsWork" = "%1$@ lista este computador como um que executa trabalho; nenhum é executado aqui";
 "settingsFirstMatesRunsWork" = "Este computador executa o trabalho dele";

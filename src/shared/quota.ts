@@ -458,6 +458,29 @@ export type ModelPin = z.infer<typeof modelPinSchema>;
 export const piModelRefViewSchema = z.object({ provider: z.string(), id: z.string() });
 export type PiModelRefView = z.infer<typeof piModelRefViewSchema>;
 
+/**
+ * The first mate's saved fallback while it answers on it (docs/architecture.md
+ * §16.8): the model it moved to and the model it left, so a restart comes up
+ * on the fallback and the return knows where it goes back to.
+ */
+export const firstmateFallbackActiveSchema = z.object({
+  model: piModelRefViewSchema,
+  from: piModelRefViewSchema,
+  at: z.number().finite(),
+});
+export type FirstmateFallbackActive = z.infer<typeof firstmateFallbackActiveSchema>;
+
+/**
+ * The Settings → Intelligence row's read: the saved fallback, the main model
+ * it returns to, and the record while the seat answers on the fallback.
+ */
+export const firstmateFallbackViewSchema = z.object({
+  model: piModelRefViewSchema.nullable(),
+  main: piModelRefViewSchema.nullable(),
+  active: firstmateFallbackActiveSchema.pick({ model: true, at: true }).nullable(),
+});
+export type FirstmateFallbackView = z.infer<typeof firstmateFallbackViewSchema>;
+
 export const routingSettingsSchema = z.object({
   // Kept on the wire for older paired views; the home always reports true.
   dynamicRouting: z.boolean(),
@@ -515,6 +538,16 @@ export function allowanceProviderOf(provider: string): string | undefined {
  */
 export function servedModelKey(model: { provider: string; id: string }): `${string}/${string}` {
   return `${servedProviderOf(model.provider)}/${model.id}`;
+}
+
+/** Whether two saved model refs name the same offering, however their providers are written. */
+export function sameModelRef(
+  left: { provider: string; id: string } | null | undefined,
+  right: { provider: string; id: string } | null | undefined,
+): boolean {
+  return left !== null && left !== undefined && right !== null && right !== undefined
+    ? servedModelKey(left) === servedModelKey(right)
+    : left === right;
 }
 
 /**

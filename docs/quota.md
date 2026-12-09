@@ -332,6 +332,15 @@ The fact lives on the account's registry row (`cutOff`, additive: a row an older
   With no room on the plan, or no reading, the cut-off holds the account as above.
   The hold keeps the extra usage left the reading showed, and ends at its reset, when a later reading shows more extra usage left (so Recheck allowance ends it once extra usage has room again), when the store names another login, or on the captain's "Try <provider> again".
   The first mate's seat pauses while its own model is held (`Flagship.pause`), and its card offers to move it to another model of the same provider (`docs/architecture.md` §16.8).
+- **The saved fallback** (the captain's answer to INA-8).
+  Settings → Intelligence's **Fallback model** row saves one model the first mate answers on when its own allowance is spent (`firstmate-fallback-model`); a model the first mate cannot run is refused in the main picker's words, and it is no fallback while it is the main model.
+  The seat weighs it only for a spent allowance: a refusal, a lost sign-in or a missing client keeps today's card and pause.
+  At an idle boundary, with the seat's account spent and no sibling of its provider able to serve, the seat moves to the best account of the fallback's provider on All projects that can serve that model, its own model's hold read as `Flagship.pause(accountId, model)` reads it, and binds it for that attachment alone (`Flagship.fallbackTarget`, `Flagship.resolveFallbackBinding`).
+  The main model and account picks are never written by it; a durable `firstmate-fallback-active` record names the fallback and the model it left, so a restart comes up on the fallback and the return knows its way.
+  One feed line and one ledger row ("fell back"), and no card.
+  The captain's answer is what happens when the main allowance returns: the seat moves back by itself (`Flagship.canServeModel`), one feed line and one ledger row ("fallback returned"), and no card; a turn in flight finishes on the model it started on.
+  A main model or account pick in Settings, or a move the captain chooses, clears the record and returns the seat to the main model.
+  With the fallback spent too, the seat does not move and the spent-allowance card names both resets (`FirstmateSeat.fallbackSpentWords`).
 - **Clearing, only when a fact changes** (owner Q1 a: never an automatic attempt).
   Each fact carries the stamp it was seen under (`CredentialStamp`): which login the store holds (a digest of the account and organisation the client's config names), when the credential was last written (the plain-file store's modification time, else the Keychain item's), and the client's version, projected from the shared store result by `claudeCredentialStamp` and never carrying a token.
   Its existing digest and file-first modification-date format stay compatible with saved refusals and records of pasted-code logins; neither needs a second reader.

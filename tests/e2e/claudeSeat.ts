@@ -184,7 +184,7 @@ function seatModelsJson(port: number): string {
 
 export type ClaudeSeatLaunch = Pick<
   LaunchOptions,
-  "userDataDir" | "homeDir" | "prepareHome" | "env"
+  "userDataDir" | "homeDir" | "prepareHome" | "env" | "gpuBenchmarking"
 > &
   ClaudeLoginChoice & {
     mockProvider: MockProviderServer;
@@ -225,6 +225,8 @@ export async function launchClaudeSeat(options: ClaudeSeatLaunch): Promise<Launc
         ...(options.client ? { client: options.client } : {}),
       },
       userDataDir,
+      // Journeys that rest the routed pointer on a drawn line launch this way.
+      ...(options.gpuBenchmarking ? { gpuBenchmarking: true } : {}),
       ...(options.claudeLogin ? { claudeLogin: options.claudeLogin } : {}),
       ...(options.homeDir ? { homeDir: options.homeDir } : {}),
       // Signed in, as the client and the store both say: the store keeps its

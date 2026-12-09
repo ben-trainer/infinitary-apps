@@ -19,7 +19,7 @@ source:
   "#the-whole-conversation":
     "263cf06d77e02559"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "e5a6735788189178"
   "#keep-its-computer-on":
     "08c683de7b7b2fe4"
 title: Der erste Offizier
@@ -125,6 +125,8 @@ Dein erster Offizier antwortet über eines deiner Abos.
 Um das Modell zu wählen, öffne Einstellungen → Intelligenz und nutz **Modell des ersten Offiziers**.
 **Automatisch (aus den Abos)** lässt Infinitary aus dem wählen, was deine Abos bieten.
 Eine Änderung gilt, sobald dein erster Offizier das nächste Mal untätig ist.
+
+Damit er weiter antwortet, wenn das Kontingent seines Modells aufgebraucht ist, wähle darunter **Ausweichmodell**. Dein erster Offizier wechselt im nächsten Ruhemoment dorthin, sagt es in der Aktivität und wechselt von selbst zurück, sobald das Kontingent wieder da ist. Bis du eines wählst, zeigt die Zeile **Keines**, und ein aufgebrauchtes Kontingent pausiert deinen ersten Offizier wie bisher.
 
 Hast du zwei Konten beim selben Anbieter, heißt die Zeile **Modell und Konto des ersten Offiziers**, und du kannst auch das Konto wählen.
 Die Arbeit deiner Crew kann ein anderes Konto bevorzugen: Nutz **Für Crew-Arbeit bevorzugen** im Menü dieses Kontos.

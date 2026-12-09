@@ -301,6 +301,16 @@ export async function slideOnStill(
   await slidePointer(page, to, to, 1);
 }
 
+/** Rests the pointer on a feed line's visible cell, opening the summary that reads it whole. */
+export async function restOnWords(page: Page, row: Locator): Promise<void> {
+  await atRest(page, row);
+  // The inline text's box extends beyond its clipped cell; rest on the visible cell.
+  const box = await row.locator("[data-feed-line]").boundingBox();
+  if (!box) throw new Error("The Activity line is not drawn");
+  const at = { x: box.x + box.width - 2, y: box.y + box.height / 2 };
+  await slidePointer(page, at, at, 1);
+}
+
 /**
  * Brings a task key into view as it is drawn now. A record draws every key
  * it linked anew with each push (FI3-1279), and an opening record's reads

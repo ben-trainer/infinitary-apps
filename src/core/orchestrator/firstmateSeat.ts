@@ -6,7 +6,7 @@ import { isCustomApiProvider } from "@shared/customApi";
 import * as m from "@shared/i18n/messages.generated";
 import { isRunawayProviderError } from "@shared/plainProblem";
 import { backendForProvider, catalogEntry } from "@shared/providers";
-import { clockTime, type QuotaSnapshotView } from "@shared/quota";
+import { clockTime, type QuotaSnapshotView, sameModelRef } from "@shared/quota";
 import type { ServedSequences } from "../personal/sequencesSkill";
 import { firstmatePromptSha, toolsFingerprint } from "../pi/piResources";
 import { createPiSessionFactory } from "../pi/sessionFactory";
@@ -164,7 +164,13 @@ export class FirstmateSeat {
    * out: that attachment's first turn gets the `seat-moved` wake.
    */
   private pendingMove:
-    | { from: WakeSeat; fromIdentity: string | undefined; reason?: SeatMoveReason }
+    | {
+        from: WakeSeat;
+        fromIdentity: string | undefined;
+        reason?: SeatMoveReason;
+        /** The saved fallback answering, or the seat returning to its main model. */
+        fallback?: "falling-back" | "returning";
+      }
     | undefined;
 
   constructor(
@@ -334,18 +340,39 @@ export class FirstmateSeat {
   sessionFailure: string | undefined;
 
   private async doCreateSession(): Promise<ModelSession> {
-    const model = resolveModel(this.options, this.localSeat);
+    let model = resolveModel(this.options, this.localSeat);
     if (!model) {
       throw new Error("No signed-in model is available for your first mate.");
     }
     // The flagship binding is a property of this ATTACHMENT: resolved here
     // (app start and every rebind), never mid-transcript.
     const local = this.localSeat;
+    const flagship = this.options.flagship;
+    // A saved fallback whose accounts can serve no more is no fallback: the
+    // main model's own pause names both resets, rather than a fallback
+    // attach failing on an account fact it cannot explain. While the record
+    // names the saved fallback, this attachment answers on that model: the
+    // main model stays the captain's pick, untouched, for the return.
+    const active = this.options.settings.getFirstmateFallbackActive();
+    const saved = this.options.settings.getFirstmateFallbackModel();
+    if (!local && flagship && active && saved && model && sameModelRef(active.model, saved))
+      model = saved;
+    let onFallback = Boolean(
+      !local && flagship && active && model && sameModelRef(active.model, model),
+    );
+    if (onFallback && model && !flagship?.fallbackTarget(model)) {
+      this.options.settings.setFirstmateFallbackActive(null);
+      model = resolveModel(this.options, this.localSeat);
+      if (!model) throw new Error("No signed-in model is available for your first mate.");
+      onFallback = false;
+    }
     await local?.prepare?.();
     const binding: SeatBinding = local
       ? { backend: "pi", runtime: local.runtime, local: true }
-      : this.options.flagship
-        ? await this.options.flagship.resolveBinding(model.provider)
+      : flagship
+        ? await (onFallback
+            ? flagship.resolveFallbackBinding(model)
+            : flagship.resolveBinding(model.provider))
         : { backend: "pi", runtime: this.options.modelRuntime };
     if (this.disposed) throw new Error(QUIT_STOPPED_ATTACH);
     const factory = this.seats[binding.backend];
@@ -353,7 +380,6 @@ export class FirstmateSeat {
       // No factory seats this backend: the create fails like any other, so
       // the turn takes the existing session-failure path and its card.
       const accountId = binding.accountId;
-      const flagship = this.options.flagship;
       throw new Error(
         (accountId ? flagship?.ineligibilityReason(accountId) : undefined) ??
           `${(accountId ? flagship?.labelOf(accountId) : undefined) ?? "That account"} cannot run your first mate.`,
@@ -503,7 +529,15 @@ export class FirstmateSeat {
       "agent",
       SEAT_MOVED_REF,
     );
-    this.options.broadcastEvent({ type: "firstmate_note", text: seatMovedLine(to, move.reason) });
+    this.options.broadcastEvent({
+      type: "firstmate_note",
+      text:
+        move.fallback === "falling-back"
+          ? m.cardFallbackMoved({ provider: to.provider, model: to.model })
+          : move.fallback === "returning"
+            ? m.cardFallbackReturned({ provider: to.provider, model: to.model })
+            : seatMovedLine(to, move.reason),
+    });
   }
 
   private providerNameOf(providerId: string): string {
@@ -553,7 +587,9 @@ export class FirstmateSeat {
    */
   async rebind(accountId: string, note?: string): Promise<ModelSession | undefined> {
     if (this.host.running() || this.session?.isStreaming()) return undefined;
-    this.options.settings.setFirstmateAccount(accountId);
+    // A fallback answers on an account its own move picked; the saved main
+    // account is the return's, and only a pick off the fallback writes it.
+    if (!this.onFallbackSeat()) this.options.settings.setFirstmateAccount(accountId);
     this.detach();
     const session = await this.ensureSession();
     if (session && note) {
@@ -573,7 +609,11 @@ export class FirstmateSeat {
     if (this.localSeat) return;
     if (this.host.running() || this.session.isStreaming()) return;
     const persisted = this.options.settings.getFirstmateAccount();
-    if (!persisted || persisted === this.boundAccountId) return;
+    if (!persisted) return;
+    // A main account pick ends a fallback: the captain chose where the main
+    // model answers, and the seat goes there.
+    if (this.onFallbackSeat()) this.options.settings.setFirstmateFallbackActive(null);
+    if (persisted === this.boundAccountId) return;
     if (!flagship.isEligible(persisted)) return;
     // The same ledger row admission writes when the change waits for idle.
     flagship.record("pinned", persisted, [
@@ -588,6 +628,10 @@ export class FirstmateSeat {
    */
   async applyModelSetting(model: { provider: string; id: string } | null): Promise<void> {
     const flagship = this.options.flagship;
+    // The captain chose the seat outright: a fallback the seat answers on is
+    // no longer the seat's model.
+    if (this.options.settings.getFirstmateFallbackActive())
+      this.options.settings.setFirstmateFallbackActive(null);
     const accountId = model ? flagship?.deriveForProvider(model.provider) : undefined;
     const seat = this.boundSeat;
     // A pick that takes the seat to another account or backend is a move:
@@ -635,6 +679,141 @@ export class FirstmateSeat {
   }
 
   /**
+   * Whether the seat answers on the saved fallback now (docs/architecture.md
+   * §16.8): both the saved row and the seat's record name the same model, so
+   * a changed save ends the record rather than half-applying it.
+   */
+  private onFallbackSeat(): boolean {
+    const active = this.options.settings.getFirstmateFallbackActive();
+    return Boolean(
+      active && sameModelRef(active.model, this.options.settings.getFirstmateFallbackModel()),
+    );
+  }
+
+  /**
+   * The move a spent main allowance makes at an idle boundary: the saved
+   * fallback, when it is not the main model and an account of its provider
+   * can serve it on All projects. Undefined for every other pause class: a
+   * refusal or a lost sign-in keeps today's card and pause.
+   */
+  private fallbackMove(
+    pause: SeatPause,
+  ): { model: { provider: string; id: string }; accountId: string; label: string } | undefined {
+    const flagship = this.options.flagship;
+    if (!flagship || this.localSeat || pause.class !== "no_headroom") return undefined;
+    if (this.host.running() || this.session?.isStreaming() || this.creating) return undefined;
+    if (this.onFallbackSeat()) return undefined;
+    const model = this.options.settings.getFirstmateFallbackModel();
+    const main = this.options.settings.getFirstmateModel();
+    if (!model || sameModelRef(model, main)) return undefined;
+    const target = flagship.fallbackTarget(model);
+    return target ? { model, accountId: target.accountId, label: target.label } : undefined;
+  }
+
+  /**
+   * Rung between the siblings and the pause card: the seat answers on the
+   * saved fallback. One feed line and one ledger row, no card; the main
+   * model and account picks stay exactly as the captain saved them.
+   */
+  private async fallBack(accountId: string, pause: SeatPause): Promise<ModelSession | undefined> {
+    const flagship = this.options.flagship;
+    const move = this.fallbackMove(pause);
+    const main = this.options.settings.getFirstmateModel();
+    if (!flagship || !move || !main) return undefined;
+    flagship.record("fell-back", move.accountId, [
+      `${flagship.labelOf(accountId) ?? accountId}: ${pause.class}`,
+      // i18n-exempt: an account decision ledger line, never shown to a person
+      `picked ${move.label}: the saved fallback ${this.options.modelName?.(move.model) ?? move.model.id}`,
+    ]);
+    this.options.settings.setFirstmateFallbackActive({
+      model: move.model,
+      from: main,
+      at: Date.now(),
+    });
+    this.paused = undefined;
+    this.attemptOffered = undefined;
+    // i18n-exempt: a withdrawal reason, never shown to a person
+    this.options.supervisor.cards.hostCards.withdrawFirstmatePauseCards("moving to the fallback");
+    // A card asking to move back to the account it left is moot now.
+    if (this.options.settings.getFirstmateMovedFrom()) {
+      this.options.settings.setFirstmateMovedFrom(null);
+      // i18n-exempt: a withdrawal reason, never shown to a person
+      this.options.supervisor.cards.hostCards.withdrawHostCard(
+        FIRSTMATE_MOVE_BACK_CARD_ID,
+        "moved to the fallback",
+      );
+    }
+    // What the cut-off turn read was held for the main account's reset; the
+    // fallback serves it now, as a sibling move does (INF-8296).
+    this.options.inbox.endOutage(FIRSTMATE_RECIPIENT);
+    if (this.boundSeat) {
+      this.pendingMove = {
+        from: {
+          provider: this.providerNameOf(this.boundSeat.provider),
+          model: this.boundSeat.model,
+        },
+        fromIdentity: this.boundSeat.identity,
+        reason: "no_headroom",
+        fallback: "falling-back",
+      };
+    }
+    this.detach();
+    return this.ensureSession();
+  }
+
+  /**
+   * The captain's saved answer, "move back by itself": the saved main model
+   * and account can serve again, so the seat returns at this idle boundary.
+   * One feed line and one ledger row, no card.
+   */
+  private async returnToMain(main: { provider: string; id: string }): Promise<void> {
+    const flagship = this.options.flagship;
+    if (!flagship) return;
+    if (this.host.running() || this.session?.isStreaming() || this.creating) return;
+    if (!flagship.canServeModel(main)) return;
+    this.options.settings.setFirstmateFallbackActive(null);
+    // i18n-exempt: an account decision ledger line, never shown to a person
+    flagship.record("fallback-returned", flagship.accountForModel(main) ?? null, [
+      `${this.providerNameOf(main.provider)} (${main.id}): the allowance is back`,
+    ]);
+    if (this.boundSeat) {
+      this.pendingMove = {
+        from: {
+          provider: this.providerNameOf(this.boundSeat.provider),
+          model: this.boundSeat.model,
+        },
+        fromIdentity: this.boundSeat.identity,
+        fallback: "returning",
+      };
+    }
+    this.detach();
+    await this.ensureSession();
+  }
+
+  /**
+   * The watchdog's own reading of the fallback: a spent main allowance moves
+   * the seat over, and a main allowance back moves it home. Both wait for an
+   * idle seat, exactly as a pinned change does; a turn in flight finishes
+   * on the model it started with.
+   */
+  private checkFallback(): void {
+    const flagship = this.options.flagship;
+    if (!flagship || this.localSeat) return;
+    if (this.host.running() || this.session?.isStreaming() || this.creating) return;
+    if (this.onFallbackSeat()) {
+      const main = this.options.settings.getFirstmateModel();
+      if (main && flagship.canServeModel(main)) void this.returnToMain(main);
+      return;
+    }
+    const accountId = this.boundAccountId;
+    if (!accountId || !this.session) return;
+    const pause = flagship.pause(accountId);
+    if (!pause) return;
+    if (!this.fallbackMove(pause)) return;
+    void this.fallBack(accountId, pause);
+  }
+
+  /**
    * The pre-turn admission check and exhaustion ladder. Returns the session
    * to run on (possibly rebound to a sibling), or undefined when the
    * orchestrator is benched - rung 2 and 3 raise their cards and the turn
@@ -668,9 +847,16 @@ export class FirstmateSeat {
     // A sign-in or sign-out is rewriting the bound account's store: the
     // seat waits it out, its turns kept on the inbox.
     if (this.boundAccountId && this.storeHolds.has(this.boundAccountId)) return undefined;
-    // An explicit pin change in Settings applies at this idle boundary.
+    // An explicit pin change in Settings applies at this idle boundary. A
+    // fallback the seat answers on keeps the main pin for its return, so a
+    // main account pick is read only off the fallback.
     const persisted = this.options.settings.getFirstmateAccount();
-    if (persisted && persisted !== this.boundAccountId && flagship.isEligible(persisted)) {
+    if (
+      !this.onFallbackSeat() &&
+      persisted &&
+      persisted !== this.boundAccountId &&
+      flagship.isEligible(persisted)
+    ) {
       flagship.record("pinned", persisted, [
         `the setting names ${flagship.labelOf(persisted) ?? persisted}`,
       ]);
@@ -743,6 +929,11 @@ export class FirstmateSeat {
       this.options.inbox.endOutage(FIRSTMATE_RECIPIENT);
       return this.rebind(sibling.id, seatSiblingLine(sibling.label, why));
     }
+    // The saved fallback answers next (docs/architecture.md §16.8): one feed
+    // line and one ledger row, no card. It is weighed only for a spent
+    // allowance, never for a refusal or a lost sign-in.
+    const fellBack = await this.fallBack(accountId, pause);
+    if (fellBack) return fellBack;
     // No sibling has room: a saved reset may end the pause, when the account's
     // switch is on and it beats waiting; a higher reading then resumes the seat.
     if (pause.class === "no_headroom") this.options.savedResetsSpent?.(accountId);
@@ -879,6 +1070,7 @@ export class FirstmateSeat {
           : ""
       }`;
       const resets = this.savedResetsWords(accountId, providerName);
+      const fallbackSpent = this.fallbackSpentWords();
       const offer = flagship.creditsOffer(accountId);
       if (offer)
         return `${spent} ${creditsOfferSentence(offer)} Your messages are kept, and your first mate and crew wait until then unless you keep going on credits.${checked}${resets}`;
@@ -890,7 +1082,7 @@ export class FirstmateSeat {
         ? `${spent} Your messages are kept.${checked}${resets} Move your first mate to ${moveTo} until then?`
         : `No connected account has allowance left for your first mate right now${
             summary ? ` (${summary})` : ""
-          }. Your messages are kept. It will resume when one resets.${checked}${resets}`;
+          }.${fallbackSpent} Your messages are kept. It will resume when one resets.${checked}${resets}`;
     }
     if (pause.class === "unavailable" && !moveTo) {
       return "Your first mate's account was disconnected and no other account can serve it. Connect an account to continue.";
@@ -908,6 +1100,22 @@ export class FirstmateSeat {
         : `${said} Your first mate picks them up once you sign in.`;
     }
     return `${said} Your first mate picks them up once it can run.`;
+  }
+
+  /**
+   * The saved fallback's own spent sentence, when it cannot serve either, so
+   * the pause card names both resets (docs/architecture.md §16.8).
+   */
+  private fallbackSpentWords(): string {
+    const flagship = this.options.flagship;
+    const fallback = this.options.settings.getFirstmateFallbackModel();
+    if (!flagship || !fallback) return "";
+    const accountId = flagship.fallbackAccount(fallback);
+    if (!accountId) return "";
+    const pause = flagship.pause(accountId, fallback);
+    if (pause?.class !== "no_headroom") return "";
+    // The leading space joins this sentence to the one before it.
+    return ` ${m.cardFallbackSpent({ sentence: flagship.pauseSentence(accountId, pause) })}`;
   }
 
   /**
@@ -984,6 +1192,9 @@ export class FirstmateSeat {
   checkSeat(): void {
     const flagship = this.options.flagship;
     if (!flagship || this.localSeat) return;
+    // The saved fallback reads before the pause questions do: a spent main
+    // allowance and an idle seat is the move its row promised.
+    this.checkFallback();
     const paused = this.paused;
     if (paused && (paused.accountId !== this.seatAccount() || !flagship.pause(paused.accountId))) {
       this.servesAgain();
@@ -1216,6 +1427,9 @@ export class FirstmateSeat {
    * that carries it out tells its first turn (`announceMove`).
    */
   async moveFlagship(target: string): Promise<void> {
+    // The captain chose the seat outright, so a fallback the seat answers on is moot.
+    if (this.options.settings.getFirstmateFallbackActive())
+      this.options.settings.setFirstmateFallbackActive(null);
     // Provider ids hold no slash; model ids may (`deepseek/deepseek-v4-pro`).
     const slash = target.indexOf("/");
     const providerId = slash < 0 ? target : target.slice(0, slash);

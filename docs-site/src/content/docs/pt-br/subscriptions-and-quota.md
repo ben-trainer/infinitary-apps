@@ -21,7 +21,7 @@ source:
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
-    "16dffff33b0481de"
+    "a3f186bb950e4aa1"
   "#saved-codex-resets":
     "3df18a1eafaf612a"
   "#sign-in-again":
@@ -229,6 +229,8 @@ Se não houver nenhuma, um cartão diz **Seu imediato esgotou a franquia**.
 Suas palavras esperam, e nada se perde.
 No cartão, você pode escolher **Verificar a franquia de novo**, passar seu imediato para outro provedor ou **Abrir Ajustes**.
 Se a verificação não encontrar mudança, o cartão também oferece tentar seu provedor de novo, como **Try Claude again**, para quando seu imediato chega a ele por outro login; se a franquia ainda estiver esgotada, ele pausa de novo.
+
+Se você salvou um **Modelo reserva** em Ajustes → Inteligência, seu imediato muda para ele no próximo momento ocioso, e Atividade avisa. Ele volta sozinho para o **Modelo do imediato** quando a cota desse modelo retorna. Sem um, ou com um que também acabou, o cartão diz isso e informa o próximo reset.
 
 Alguns provedores podem continuar respondendo com créditos que você configura com eles.
 Em uma conta do Claude ou do Codex, o menu tem **Continuar com créditos**.

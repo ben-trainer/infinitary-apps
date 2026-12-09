@@ -1,19 +1,19 @@
-import { expect, type Locator, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { waitRecordedTime } from "../../src/shared/taskPresentation";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
-import { expectClearOf, resizeWindow, slidePointer } from "./layout";
+import { expectClearOf, resizeWindow } from "./layout";
 import {
   activityFrame,
-  atRest,
   dockRegion,
   expandDock,
   projectSummary,
   reportLine,
   restOnTaskKey,
+  restOnWords,
   rowSummary,
   startedLine,
   taskKeyLinks,
@@ -25,15 +25,6 @@ import { pressKey } from "./windowKeys";
  * Real TaskService records and feed reads; completion is the drawn summary and preserved key journey.
  * Hidden desktop, isolated HOME/data, no accounts or shared data. Pointer routing owns the desktop lane.
  */
-async function restOnWords(page: Page, row: Locator) {
-  await atRest(page, row);
-  // The inline text's box extends beyond its clipped cell; rest on the visible cell.
-  const box = await row.locator("[data-feed-line]").boundingBox();
-  if (!box) throw new Error("The Activity line is not drawn");
-  const at = { x: box.x + box.width - 2, y: box.y + box.height / 2 };
-  await slidePointer(page, at, at, 1);
-}
-
 test("every Activity line reads in full beside the panel; keys and collapsed header keep their own focus", async () => {
   const userDataDir = scratchDir("infinitary-line-preview-");
   const db = openDatabase(userDataDir);

@@ -114,6 +114,8 @@ const isolatedUnit = [
   "src/core/orchestrator/localOrchestrator.test.ts",
   // Both mock the allowance HTTP client (`src/core/quota/http`).
   "src/core/orchestrator/firstmateSpentAttempt.test.ts",
+  // Importing the Claude SDK through the seat helper writes a process environment variable.
+  "src/core/orchestrator/firstmateFallback.test.ts",
   "src/core/quota/homeQuota.test.ts",
   // It counts card bodies read through a module mock of the card words reader (INF-3909).
   "src/core/tasks/taskTimeline.test.ts",

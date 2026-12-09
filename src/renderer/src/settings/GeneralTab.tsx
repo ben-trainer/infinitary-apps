@@ -175,6 +175,8 @@ export function FirstmateModelSelect({
   available,
   byName = [],
   disabled = false,
+  autoLabel,
+  ariaLabel,
   onChange,
 }: {
   chosen: PiModelRefView | null;
@@ -187,6 +189,9 @@ export function FirstmateModelSelect({
   byName?: readonly ByNameModel[];
   /** While the saved choice is unread or a change is still being saved. */
   disabled?: boolean;
+  /** The empty choice's words; Auto for the first mate's own model, None for its fallback. */
+  autoLabel?: string;
+  ariaLabel?: string;
   onChange: (model: PiModelRefView | null) => void;
 }) {
   const [naming, setNaming] = useState(false);
@@ -253,7 +258,7 @@ export function FirstmateModelSelect({
   }
   return (
     <select
-      aria-label={m.settingsGeneralFirstMateModel()}
+      aria-label={ariaLabel ?? m.settingsGeneralFirstMateModel()}
       disabled={disabled}
       value={chosen ? firstmateModelKey(chosen) : ""}
       onChange={(event) => {
@@ -265,7 +270,7 @@ export function FirstmateModelSelect({
       }}
       style={FIRSTMATE_SELECT_STYLE}
     >
-      <option value="">{m.settingsGeneralModelAuto()}</option>
+      <option value="">{autoLabel ?? m.settingsGeneralModelAuto()}</option>
       {stranded && chosen && !namedPin ? (
         <option value={firstmateModelKey(chosen)}>
           {m.settingsGeneralModelStranded({ model: firstmateModelOptionLabel(chosen) })}
@@ -313,26 +318,12 @@ export function firstmateSeatDescription(providerName?: string): string {
  * account to choose, its picker is a second dropdown beside the model.
  */
 export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot } = {}) {
-  const [available, setAvailable] = useState<PiModelRefView[] | null>(null);
-  const [byName, setByName] = useState<ByNameModel[]>([]);
+  const { available, byName, readLists } = useFirstmateModelLists();
   // Auto is a saved choice too, so the saved value is boxed: null is "not read yet".
   const save = useSettingSave(async () => ({
     model: await window.infinitary.settings.getFirstmateModel(),
   }));
   const chosen = save.value?.model ?? null;
-
-  const readLists = useCallback(() => {
-    void window.infinitary.models.available().then(setAvailable);
-    void window.infinitary.models.slots().then((view) =>
-      setByName(
-        view.byName.map((model) => ({
-          provider: model.provider,
-          id: model.id,
-          label: `${model.providerLabel} · ${model.label}`,
-        })),
-      ),
-    );
-  }, []);
 
   useEffect(() => {
     const refresh = () => {
@@ -380,6 +371,92 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
         ) : (
           model
         )
+      }
+    />
+  );
+}
+
+/**
+ * The lists both Firstmate rows offer: the models that can run it and the
+ * unlisted models its subscriptions serve by name (docs/model-lists.md).
+ */
+function useFirstmateModelLists(): {
+  available: PiModelRefView[] | null;
+  byName: ByNameModel[];
+  readLists: () => void;
+} {
+  const [available, setAvailable] = useState<PiModelRefView[] | null>(null);
+  const [byName, setByName] = useState<ByNameModel[]>([]);
+  const readLists = useCallback(() => {
+    void window.infinitary.models.available().then(setAvailable);
+    void window.infinitary.models.slots().then((view) =>
+      setByName(
+        view.byName.map((model) => ({
+          provider: model.provider,
+          id: model.id,
+          label: `${model.providerLabel} · ${model.label}`,
+        })),
+      ),
+    );
+  }, []);
+  return { available, byName, readLists };
+}
+
+/**
+ * The first mate's saved fallback (docs/architecture.md §16.8): the model
+ * the seat answers on when its own runs out of allowance. None until the
+ * captain picks one, and it never changes the model above.
+ */
+export function FallbackModelRow() {
+  const { available, byName, readLists } = useFirstmateModelLists();
+  const save = useSettingSave(async () => ({
+    view: await window.infinitary.settings.getFirstmateFallback(),
+  }));
+  const view = save.value?.view;
+  const chosen = view?.model ?? null;
+  const active = view?.active ?? null;
+
+  useEffect(() => {
+    const refresh = () => {
+      readLists();
+      void save.refresh();
+    };
+    refresh();
+    const off = window.infinitary.models.onChanged(refresh);
+    // The seat moves at an idle boundary on its own, so the active line follows it on the tab's own refresh.
+    const timer = setInterval(() => void save.refresh(), 10_000);
+    return () => {
+      off();
+      clearInterval(timer);
+    };
+  }, [readLists, save.refresh]);
+
+  const choose = (model: PiModelRefView | null) => {
+    void save.save(async () => ({
+      view: await window.infinitary.settings.setFirstmateFallback(model),
+    }));
+  };
+
+  return (
+    <SettingRow
+      id="firstmate-fallback-model"
+      title={m.settingsFallbackModel()}
+      description={
+        active
+          ? m.settingsFallbackModelActive({ model: firstmateModelOptionLabel(active.model) })
+          : m.settingsFallbackModelDescription()
+      }
+      error={save.error}
+      control={
+        <FirstmateModelSelect
+          chosen={chosen}
+          available={available}
+          byName={byName}
+          disabled={!save.value || save.saving}
+          autoLabel={m.settingsFallbackModelNone()}
+          ariaLabel={m.settingsFallbackModel()}
+          onChange={choose}
+        />
       }
     />
   );

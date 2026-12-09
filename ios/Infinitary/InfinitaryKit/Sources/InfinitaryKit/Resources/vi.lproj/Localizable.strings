@@ -701,6 +701,9 @@
 "cardCrewmateSendFailed" = "Không thể gửi dòng này ngay lúc này.";
 "cardCrewmateSurface" = "Thủy thủ";
 "cardDecline" = "Từ chối";
+"cardFallbackMoved" = "Thuyền phó đã chuyển sang %2$@ · %1$@ vì mô hình của nó hết hạn mức. Nó tự quay lại khi hạn mức trở lại.";
+"cardFallbackReturned" = "Thuyền phó đã quay lại %2$@ · %1$@: hạn mức đã trở lại.";
+"cardFallbackSpent" = "Mô hình dự phòng chưa thể phục vụ trước: %1$@";
 "cardFileInChange" = "trong thay đổi";
 "cardFileInFolder" = "đã lưu trong thư mục %1$@";
 "cardFileLabel" = "Tệp";
@@ -4481,6 +4484,10 @@
 "settingsDevicesWorkRemovalUnfinished" = "Chưa thể khởi chạy công việc: lần gỡ bỏ trước đó trên %1$@ chưa hoàn tất.";
 "settingsDevicesWorkStarting" = "Công việc trên %1$@ đang khởi chạy.";
 "settingsDevicesWorksOnce" = "dùng một lần · còn %1$@";
+"settingsFallbackModel" = "Mô hình dự phòng";
+"settingsFallbackModelActive" = "Đang trả lời trên %1$@ cho đến khi hạn mức của mô hình chính trở lại.";
+"settingsFallbackModelDescription" = "Mô hình mà thuyền phó trả lời khi mô hình của nó hết hạn mức. Nó chuyển ở lần rảnh kế tiếp và tự quay lại khi hạn mức trở lại. Mô hình thuyền phó ở trên vẫn là lựa chọn của bạn.";
+"settingsFallbackModelNone" = "Không";
 "settingsFirstMatesLabel" = "Các thuyền phó của bạn";
 "settingsFirstMatesListedAsWork" = "%1$@ ghi máy tính này là máy chạy công việc; nhưng không có công việc nào chạy ở đây";
 "settingsFirstMatesRunsWork" = "Máy tính này chạy công việc của thuyền phó đó";

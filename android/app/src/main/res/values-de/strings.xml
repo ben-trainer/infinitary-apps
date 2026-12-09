@@ -843,6 +843,9 @@
     <string name="cardCrewmateSendFailed">Diese Zeile konnte gerade nicht gesendet werden.</string>
     <string name="cardCrewmateSurface">Crewmitglied</string>
     <string name="cardDecline">Ablehnen</string>
+    <string name="cardFallbackMoved">Dein erster Offizier ist zu %2$s · %1$s gewechselt, weil sein eigenes Modell kein Kontingent mehr hat. Er wechselt von selbst zurück, sobald das Kontingent wieder da ist.</string>
+    <string name="cardFallbackReturned">Dein erster Offizier ist zu %2$s · %1$s zurückgekehrt: das Kontingent ist wieder da.</string>
+    <string name="cardFallbackSpent">Das Ausweichmodell kann nicht früher dienen: %1$s</string>
     <string name="cardFileInChange">in der Änderung</string>
     <string name="cardFileInFolder">im Ordner %1$s gesichert</string>
     <string name="cardFileLabel">Datei</string>
@@ -5191,6 +5194,10 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Seine Arbeit kann noch nicht starten: Eine frühere Entfernung auf %1$s ist nicht abgeschlossen.</string>
     <string name="settingsDevicesWorkStarting">Seine Arbeit auf %1$s startet.</string>
     <string name="settingsDevicesWorksOnce">funktioniert einmal · noch %1$s</string>
+    <string name="settingsFallbackModel">Ausweichmodell</string>
+    <string name="settingsFallbackModelActive">Antwortet auf %1$s, bis das Kontingent deines Hauptmodells wieder da ist.</string>
+    <string name="settingsFallbackModelDescription">Das Modell, auf dem dein erster Offizier antwortet, wenn sein eigenes Kontingent aufgebraucht ist. Er wechselt im nächsten Ruhemoment und wechselt von selbst zurück, sobald das Kontingent wieder da ist. Dein Modell des ersten Offiziers oben bleibt deine Wahl.</string>
+    <string name="settingsFallbackModelNone">Keines</string>
     <string name="settingsFirstMatesLabel">Deine ersten Offiziere</string>
     <string name="settingsFirstMatesListedAsWork">%1$s führt diesen Computer als einen, der Arbeit ausführt; hier läuft keine</string>
     <string name="settingsFirstMatesRunsWork">Dieser Computer führt seine Arbeit aus</string>

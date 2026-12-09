@@ -843,6 +843,9 @@
     <string name="cardCrewmateSendFailed">This line could not be sent right now.</string>
     <string name="cardCrewmateSurface">Crewmate</string>
     <string name="cardDecline">Decline</string>
+    <string name="cardFallbackMoved">Your first mate moved to %2$s · %1$s because its own model ran out of allowance. It moves back by itself when the allowance returns.</string>
+    <string name="cardFallbackReturned">Your first mate moved back to %2$s · %1$s: its allowance is back.</string>
+    <string name="cardFallbackSpent">The saved fallback can serve no sooner: %1$s</string>
     <string name="cardFileInChange">in the change</string>
     <string name="cardFileInFolder">saved in the folder %1$s</string>
     <string name="cardFileLabel">File</string>
@@ -5191,6 +5194,10 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Its work cannot start yet: an earlier removal on %1$s has not finished.</string>
     <string name="settingsDevicesWorkStarting">Its work on %1$s is starting.</string>
     <string name="settingsDevicesWorksOnce">works once · %1$s left</string>
+    <string name="settingsFallbackModel">Fallback model</string>
+    <string name="settingsFallbackModelActive">Answering on %1$s until your main model\'s allowance is back.</string>
+    <string name="settingsFallbackModelDescription">The model your first mate answers on when its own runs out of allowance. It moves at the next idle moment, and it moves back by itself when the allowance returns. Your first mate model above stays your choice.</string>
+    <string name="settingsFallbackModelNone">None</string>
     <string name="settingsFirstMatesLabel">Your first mates</string>
     <string name="settingsFirstMatesListedAsWork">%1$s lists this computer as one that runs work; none runs here</string>
     <string name="settingsFirstMatesRunsWork">This computer runs its work</string>

@@ -19,7 +19,7 @@ source:
   "#the-whole-conversation":
     "263cf06d77e02559"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "e5a6735788189178"
   "#keep-its-computer-on":
     "08c683de7b7b2fe4"
 title: Thuyền phó
@@ -125,6 +125,8 @@ Thuyền phó của bạn trả lời qua một trong các gói đăng ký của
 Để chọn mô hình, hãy mở Cài đặt → Trí tuệ và dùng **Mô hình của thuyền phó**.
 **Tự động (từ các gói đăng ký)** để Infinitary chọn từ những gì các gói đăng ký của bạn cung cấp.
 Thay đổi có hiệu lực vào lần tới thuyền phó của bạn rảnh.
+
+Để thuyền phó tiếp tục trả lời khi hết hạn mức của mô hình, hãy chọn **Mô hình dự phòng** ngay bên dưới. Thuyền phó chuyển sang đó ở lần rảnh kế tiếp, báo trong Hoạt động và tự quay lại khi hạn mức trở lại. Cho đến khi bạn chọn, dòng này hiển thị **Không**, và hạn mức hết sẽ tạm dừng thuyền phó như trước.
 
 Nếu bạn có hai tài khoản với cùng một nhà cung cấp, hàng đó hiển thị **Mô hình và tài khoản của thuyền phó**, và bạn cũng có thể chọn tài khoản.
 Công việc của thủy thủ đoàn có thể ưu tiên một tài khoản khác: hãy dùng **Ưu tiên cho công việc thủy thủ đoàn** trong menu của tài khoản đó.

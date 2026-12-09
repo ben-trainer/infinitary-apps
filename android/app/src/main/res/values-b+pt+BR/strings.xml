@@ -878,6 +878,9 @@
     <string name="cardCrewmateSendFailed">Não foi possível enviar esta linha agora.</string>
     <string name="cardCrewmateSurface">Tripulante</string>
     <string name="cardDecline">Recusar</string>
+    <string name="cardFallbackMoved">Seu imediato mudou para %2$s · %1$s porque o próprio modelo dele ficou sem cota. Ele volta sozinho quando a cota retornar.</string>
+    <string name="cardFallbackReturned">Seu imediato voltou para %2$s · %1$s: a cota voltou.</string>
+    <string name="cardFallbackSpent">O modelo reserva não poderá atender antes: %1$s</string>
     <string name="cardFileInChange">na mudança</string>
     <string name="cardFileInFolder">salvo na pasta %1$s</string>
     <string name="cardFileLabel">Arquivo</string>
@@ -5368,6 +5371,10 @@
     <string name="settingsDevicesWorkRemovalUnfinished">O trabalho dele ainda não pode começar: uma remoção anterior em %1$s não terminou.</string>
     <string name="settingsDevicesWorkStarting">O trabalho dele em %1$s está começando.</string>
     <string name="settingsDevicesWorksOnce">funciona uma vez · faltam %1$s</string>
+    <string name="settingsFallbackModel">Modelo reserva</string>
+    <string name="settingsFallbackModelActive">Respondendo em %1$s até a cota do seu modelo principal voltar.</string>
+    <string name="settingsFallbackModelDescription">O modelo em que seu imediato responde quando o dele fica sem cota. Ele muda no próximo momento ocioso e volta sozinho quando a cota retorna. O modelo do imediato acima continua sendo sua escolha.</string>
+    <string name="settingsFallbackModelNone">Nenhum</string>
     <string name="settingsFirstMatesLabel">Seus imediatos</string>
     <string name="settingsFirstMatesListedAsWork">%1$s lista este computador como um que executa trabalho; nenhum é executado aqui</string>
     <string name="settingsFirstMatesRunsWork">Este computador executa o trabalho dele</string>

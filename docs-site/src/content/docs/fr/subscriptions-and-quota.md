@@ -21,7 +21,7 @@ source:
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
-    "16dffff33b0481de"
+    "a3f186bb950e4aa1"
   "#saved-codex-resets":
     "3df18a1eafaf612a"
   "#sign-in-again":
@@ -229,6 +229,8 @@ S’il n’y en a aucun, une carte indique **Votre second a épuisé son allocat
 Vos mots attendent, et rien n’est perdu.
 Sur la carte, vous pouvez choisir **Revérifier l’allocation**, faire passer votre second à un autre fournisseur, ou **Ouvrir les Réglages**.
 Si la revérification ne trouve aucun changement, la carte propose aussi de réessayer votre fournisseur, par exemple **Try Claude again**, pour le cas où votre second l’atteint avec une autre connexion ; si l’allocation est toujours épuisée, il se met de nouveau en pause.
+
+Si vous avez enregistré un **Modèle de secours** dans Réglages → Intelligence, votre second y bascule au prochain moment d’inactivité, et l’activité l’annonce. Il revient de lui-même au **Modèle du second** quand le quota de ce modèle revient. Sans modèle de secours, ou si celui-ci est épuisé aussi, la carte le dit et nomme la prochaine réinitialisation.
 
 Certains fournisseurs peuvent continuer à répondre avec des crédits que vous avez configurés chez eux.
 Pour un compte Claude ou Codex, le menu propose **Continuer avec les crédits**.

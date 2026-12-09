@@ -103,6 +103,8 @@ To choose which model, open Settings → Intelligence and use **First mate model
 **Auto (from subscriptions)** lets Infinitary pick from what your subscriptions offer.
 A change applies the next time your first mate is idle.
 
+To keep it answering when its model's allowance runs out, choose **Fallback model** under it. Your first mate moves there at the next moment it is idle, says so in Activity, and moves back by itself when the allowance returns. Until you pick one, the row reads **None**, and a spent allowance pauses your first mate as before.
+
 If you have two accounts with the same provider, the row reads **First mate model and account**, and you can pick the account too.
 Your crew's work can prefer another account: use **Prefer for crew work** in that account's menu.
 See [Subscriptions and allowance](/subscriptions-and-quota/).

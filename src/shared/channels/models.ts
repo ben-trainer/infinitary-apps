@@ -4,6 +4,7 @@ import { localOrchestratorSettingSchema, localOrchestratorViewSchema } from "../
 import { modelCheckSchema } from "../modelCheck";
 import { modelSlotsViewSchema, reasoningChoiceSchema, slotSchema } from "../modelSlots";
 import {
+  firstmateFallbackViewSchema,
   modelsCatalogViewSchema,
   piModelRefViewSchema,
   quotaSnapshotViewSchema,
@@ -93,6 +94,23 @@ export const modelChannels = {
     reach: "views",
     request: z.tuple([piModelRefViewSchema.nullable()]),
     response: piModelRefViewSchema.nullable(),
+  },
+  // The one model the first mate answers on when its own runs out of
+  // allowance: saved, shown with the seat's fallback record while it is on
+  // it (docs/architecture.md §16.8).
+  "inf:settings:firstmate-fallback:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: firstmateFallbackViewSchema,
+  },
+  "inf:settings:firstmate-fallback:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([piModelRefViewSchema.nullable()]),
+    response: firstmateFallbackViewSchema,
   },
   // The dev-only local seat (roadmap 1.7): a packaged build answers
   // `available: false` and refuses the write; docs/local-orchestrator.md.

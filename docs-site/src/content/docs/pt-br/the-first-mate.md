@@ -19,7 +19,7 @@ source:
   "#the-whole-conversation":
     "263cf06d77e02559"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "e5a6735788189178"
   "#keep-its-computer-on":
     "08c683de7b7b2fe4"
 title: O imediato
@@ -125,6 +125,8 @@ Seu imediato responde por meio de uma das suas assinaturas.
 Para escolher o modelo, abra Ajustes → Inteligência e use **Modelo do imediato**.
 **Automático (pelas assinaturas)** deixa o Infinitary escolher entre o que as suas assinaturas oferecem.
 Uma mudança vale a partir da próxima vez que o seu imediato estiver ocioso.
+
+Para ele continuar respondendo quando a cota do modelo dele acabar, escolha **Modelo reserva** logo abaixo. Seu imediato muda para lá no próximo momento ocioso, avisa em Atividade e volta sozinho quando a cota retorna. Até você escolher um, a linha mostra **Nenhum**, e uma cota esgotada pausa o imediato como antes.
 
 Se você tem duas contas no mesmo provedor, a linha mostra **Modelo e conta do imediato**, e você também pode escolher a conta.
 O trabalho da sua tripulação pode preferir outra conta: use **Preferir para o trabalho da tripulação** no menu dessa conta.

@@ -701,6 +701,9 @@
 "cardCrewmateSendFailed" = "這一行現在無法送出。";
 "cardCrewmateSurface" = "船員";
 "cardDecline" = "拒絕";
+"cardFallbackMoved" = "由於自身模型額度用完，大副已切換到 %2$@ · %1$@。額度恢復後它會自行切回。";
+"cardFallbackReturned" = "大副已切回 %2$@ · %1$@：額度已恢復。";
+"cardFallbackSpent" = "備用模型要到這時才能使用：%1$@";
 "cardFileInChange" = "在這次變更中";
 "cardFileInFolder" = "已儲存到檔案夾 %1$@";
 "cardFileLabel" = "檔案";
@@ -4481,6 +4484,10 @@
 "settingsDevicesWorkRemovalUnfinished" = "它的工作暫時無法開始：%1$@ 上先前的一次移除還沒有完成。";
 "settingsDevicesWorkStarting" = "%1$@ 上的工作正在啟動。";
 "settingsDevicesWorksOnce" = "只能用一次 · 剩餘 %1$@";
+"settingsFallbackModel" = "備用模型";
+"settingsFallbackModelActive" = "在主要模型額度恢復前，由 %1$@ 回答。";
+"settingsFallbackModelDescription" = "大副自身模型額度用完時改用的模型。它會在下一個閒置時刻切換，並在額度恢復後自行切回。上方的大副模型仍是你的選擇。";
+"settingsFallbackModelNone" = "無";
 "settingsFirstMatesLabel" = "你的大副";
 "settingsFirstMatesListedAsWork" = "%1$@ 將這台電腦列為執行工作的電腦，但這裡沒有執行任何工作";
 "settingsFirstMatesRunsWork" = "這台電腦執行它的工作";

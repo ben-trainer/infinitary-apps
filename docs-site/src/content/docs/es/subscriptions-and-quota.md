@@ -21,7 +21,7 @@ source:
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
-    "16dffff33b0481de"
+    "a3f186bb950e4aa1"
   "#saved-codex-resets":
     "3df18a1eafaf612a"
   "#sign-in-again":
@@ -229,6 +229,8 @@ Si no hay ninguna, una tarjeta dice **Tu primer oficial agotó su asignación**.
 Tus palabras esperan, y no se pierde nada.
 En la tarjeta puedes elegir **Volver a consultar la asignación**, pasar a tu primer oficial a otro proveedor, o **Abrir Configuración**.
 Si la consulta no encuentra ningún cambio, la tarjeta también ofrece intentarlo de nuevo con tu proveedor, como **Try Claude again**, para cuando tu primer oficial llegue a él con otro inicio de sesión; si la asignación sigue agotada, se vuelve a pausar.
+
+Si guardaste un **Modelo alternativo** en Configuración → Inteligencia, tu primer oficial cambia allí en el siguiente momento de inactividad y Actividad lo dice. Vuelve por sí solo al **Modelo del primer oficial** cuando vuelve la cuota de ese modelo. Sin uno, o con uno agotado también, la tarjeta lo dice y nombra el próximo restablecimiento.
 
 Algunos proveedores pueden seguir respondiendo con créditos que configuras con ellos.
 Para una cuenta de Claude o de Codex, el menú tiene **Seguir con créditos**.

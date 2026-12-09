@@ -808,6 +808,9 @@
     <string name="cardCrewmateSendFailed">この行は今は送信できませんでした。</string>
     <string name="cardCrewmateSurface">乗組員</string>
     <string name="cardDecline">お断り</string>
+    <string name="cardFallbackMoved">一等航海士のモデルの割り当てが尽きたため、%2$s · %1$s に移動しました。割り当てが戻ると自動で戻ります。</string>
+    <string name="cardFallbackReturned">一等航海士が %2$s · %1$s に戻りました。割り当てが戻りました。</string>
+    <string name="cardFallbackSpent">フォールバックモデルが使えるようになるのはそれ以降です: %1$s</string>
     <string name="cardFileInChange">変更に含まれる</string>
     <string name="cardFileInFolder">フォルダ %1$s に保存しました</string>
     <string name="cardFileLabel">ファイル</string>
@@ -5014,6 +5017,10 @@
     <string name="settingsDevicesWorkRemovalUnfinished">まだ作業を開始できません。%1$s で以前の削除が完了していません。</string>
     <string name="settingsDevicesWorkStarting">%1$s の作業を開始しています。</string>
     <string name="settingsDevicesWorksOnce">1回だけ有効 · 残り %1$s</string>
+    <string name="settingsFallbackModel">フォールバックモデル</string>
+    <string name="settingsFallbackModelActive">メインモデルの割り当てが戻るまで %1$s で応答します。</string>
+    <string name="settingsFallbackModelDescription">一等航海士自身のモデルの割り当てが尽きたときに使うモデルです。次のアイドル時に切り替わり、割り当てが戻ると自動で戻ります。上の一等航海士のモデルはあなたの選択のままです。</string>
+    <string name="settingsFallbackModelNone">なし</string>
     <string name="settingsFirstMatesLabel">一等航海士</string>
     <string name="settingsFirstMatesListedAsWork">%1$s はこのコンピュータを作業を実行するものとして記載していますが、ここでは何も実行されません</string>
     <string name="settingsFirstMatesRunsWork">このコンピュータでその作業を実行しています</string>

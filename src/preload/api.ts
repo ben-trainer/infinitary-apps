@@ -574,6 +574,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:settings:firstmate-model:set", () =>
           invoke("inf:settings:firstmate-model:set", model),
         ),
+      getFirstmateFallback: () => invoke("inf:settings:firstmate-fallback:get"),
+      setFirstmateFallback: (model) =>
+        readableRequest("inf:settings:firstmate-fallback:set", () =>
+          invoke("inf:settings:firstmate-fallback:set", model),
+        ),
       getFirstmateAccount: () => invoke("inf:settings:firstmate-account:get"),
       setFirstmateAccount: (accountId) =>
         readableRequest("inf:settings:firstmate-account:set", () =>

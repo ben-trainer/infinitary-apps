@@ -701,6 +701,9 @@
 "cardCrewmateSendFailed" = "This line could not be sent right now.";
 "cardCrewmateSurface" = "Crewmate";
 "cardDecline" = "Decline";
+"cardFallbackMoved" = "Your first mate moved to %2$@ · %1$@ because its own model ran out of allowance. It moves back by itself when the allowance returns.";
+"cardFallbackReturned" = "Your first mate moved back to %2$@ · %1$@: its allowance is back.";
+"cardFallbackSpent" = "The saved fallback can serve no sooner: %1$@";
 "cardFileInChange" = "in the change";
 "cardFileInFolder" = "saved in the folder %1$@";
 "cardFileLabel" = "File";
@@ -4481,6 +4484,10 @@
 "settingsDevicesWorkRemovalUnfinished" = "Its work cannot start yet: an earlier removal on %1$@ has not finished.";
 "settingsDevicesWorkStarting" = "Its work on %1$@ is starting.";
 "settingsDevicesWorksOnce" = "works once · %1$@ left";
+"settingsFallbackModel" = "Fallback model";
+"settingsFallbackModelActive" = "Answering on %1$@ until your main model's allowance is back.";
+"settingsFallbackModelDescription" = "The model your first mate answers on when its own runs out of allowance. It moves at the next idle moment, and it moves back by itself when the allowance returns. Your first mate model above stays your choice.";
+"settingsFallbackModelNone" = "None";
 "settingsFirstMatesLabel" = "Your first mates";
 "settingsFirstMatesListedAsWork" = "%1$@ lists this computer as one that runs work; none runs here";
 "settingsFirstMatesRunsWork" = "This computer runs its work";

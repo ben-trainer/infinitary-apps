@@ -701,6 +701,9 @@
 "cardCrewmateSendFailed" = "この行は今は送信できませんでした。";
 "cardCrewmateSurface" = "乗組員";
 "cardDecline" = "お断り";
+"cardFallbackMoved" = "一等航海士のモデルの割り当てが尽きたため、%2$@ · %1$@ に移動しました。割り当てが戻ると自動で戻ります。";
+"cardFallbackReturned" = "一等航海士が %2$@ · %1$@ に戻りました。割り当てが戻りました。";
+"cardFallbackSpent" = "フォールバックモデルが使えるようになるのはそれ以降です: %1$@";
 "cardFileInChange" = "変更に含まれる";
 "cardFileInFolder" = "フォルダ %1$@ に保存しました";
 "cardFileLabel" = "ファイル";
@@ -4481,6 +4484,10 @@
 "settingsDevicesWorkRemovalUnfinished" = "まだ作業を開始できません。%1$@ で以前の削除が完了していません。";
 "settingsDevicesWorkStarting" = "%1$@ の作業を開始しています。";
 "settingsDevicesWorksOnce" = "1回だけ有効 · 残り %1$@";
+"settingsFallbackModel" = "フォールバックモデル";
+"settingsFallbackModelActive" = "メインモデルの割り当てが戻るまで %1$@ で応答します。";
+"settingsFallbackModelDescription" = "一等航海士自身のモデルの割り当てが尽きたときに使うモデルです。次のアイドル時に切り替わり、割り当てが戻ると自動で戻ります。上の一等航海士のモデルはあなたの選択のままです。";
+"settingsFallbackModelNone" = "なし";
 "settingsFirstMatesLabel" = "一等航海士";
 "settingsFirstMatesListedAsWork" = "%1$@ はこのコンピュータを作業を実行するものとして記載していますが、ここでは何も実行されません";
 "settingsFirstMatesRunsWork" = "このコンピュータでその作業を実行しています";
