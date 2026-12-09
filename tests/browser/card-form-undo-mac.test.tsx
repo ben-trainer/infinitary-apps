@@ -81,7 +81,8 @@ test("Cmd+Z undoes and Cmd+Shift+Z redoes card form selections on macOS, while C
     });
     expect(await readState()).toEqual({ strategy: "rolling", region: "eu-west" });
 
-    // IME composition must not undo under macOS keySystem.
+    // IME composition and non-QWERTY Latin keys (QWERTZ Cmd+Y / AZERTY Cmd+W on KeyZ)
+    // must not undo under macOS keySystem.
     await inCardBody(TITLE, () => {
       const target = document.getElementById("region-select") as HTMLElement;
       target.focus();
@@ -91,6 +92,24 @@ test("Cmd+Z undoes and Cmd+Shift+Z redoes card form selections on macOS, while C
           code: "KeyZ",
           metaKey: true,
           isComposing: true,
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+      target.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "y",
+          code: "KeyZ",
+          metaKey: true,
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+      target.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "w",
+          code: "KeyZ",
+          metaKey: true,
           bubbles: true,
           cancelable: true,
         }),

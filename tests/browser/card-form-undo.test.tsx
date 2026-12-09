@@ -1,8 +1,10 @@
 import type { CardAction } from "@shared/cards";
 import { PLATFORM_ATTRIBUTE } from "@shared/platform";
-import type { FrameAnswer } from "@shared/plugins/bridge";
+import { FRAME_BRIDGE_VERSION, type FrameAnswer } from "@shared/plugins/bridge";
+import { frameCsp } from "@shared/plugins/containment";
+import { buildFrameDocument } from "@shared/plugins/frameDocument";
 import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { commands, page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { draftStandIn, seededHome, subscribed } from "./freshHome";
 import { bodyDrawn, inCardBody, inShown, stageAtRest } from "./stack";
@@ -135,7 +137,23 @@ test("Ctrl+Z undoes and Ctrl+Shift+Z/Ctrl+Y redoes card form selections while pr
   document.documentElement.setAttribute(PLATFORM_ATTRIBUTE, "linux");
   try {
     const home = subscribed(await seededHome({ title: TITLE, body: BODY, actions: ACTIONS }));
-    const drafts = draftStandIn([]);
+    const seededCard = (
+      home["inf:cards:list"] as { id: string; lifecycleId?: string }[] | undefined
+    )?.find((item) => item.id === CARD_ID);
+    const drafts = draftStandIn(
+      seededCard?.lifecycleId
+        ? [
+            {
+              cardId: CARD_ID,
+              lifecycle: seededCard.lifecycleId,
+              revision: 0,
+              answers: [],
+              words: "",
+              notes: [],
+            },
+          ]
+        : [],
+    );
     const bridge = fakeBridge(home);
     bridge.answer("inf:cards:seen-update", { ok: true });
     bridge.answer("inf:cards:draft", drafts.change);
@@ -366,7 +384,23 @@ test("Ctrl+Z undoes and Ctrl+Shift+Z/Ctrl+Y redoes card form selections while pr
         canaryMarkPicked: true,
       });
 
-    // Section 4: Live draft sync for another question does not clobber unrelated undo step.
+    // Section 4: Live draft sync for another question does not clobber unrelated undo step,
+    // and live skipped sync resets a touched optional question back to untouched Default.
+    // Wait for local debounced draft sync to flush so DraftSync accepts remote updates for checks.
+    await expect
+      .poll(() =>
+        bridge
+          .requests("inf:cards:draft")
+          .some(([, req]) =>
+            req?.answers?.some(
+              (answer) => answer.name === "strategy" && answer.values.includes("canary"),
+            ),
+          ),
+      )
+      .toBe(true);
+    // Let DraftSync settle the resolved send promise and clear its in-flight set.
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
     const syncedRegion: FrameAnswer = {
       name: "region",
       values: ["ap-south"],
@@ -375,6 +409,63 @@ test("Ctrl+Z undoes and Ctrl+Shift+Z/Ctrl+Y redoes card form selections while pr
     };
     bridge.push("inf:cards:draft", drafts.elsewhere(CARD_ID, { answers: [syncedRegion] }));
     await expect.poll(async () => (await readFormState()).region).toBe("ap-south");
+
+    const syncedChecksPicked: FrameAnswer = {
+      name: "checks",
+      values: ["smoke", "notify"],
+      labels: ["Run smoke tests", "Notify release channel"],
+      changed: true,
+    };
+    bridge.push("inf:cards:draft", drafts.elsewhere(CARD_ID, { answers: [syncedChecksPicked] }));
+    await expect
+      .poll(() => readFormState())
+      .toMatchObject({
+        checks: ["smoke", "notify"],
+        smokeRing: false,
+      });
+
+    // Another window undoes the skippable checkbox question back to untouched (skipped: true).
+    const syncedChecksUndone: FrameAnswer = {
+      name: "checks",
+      values: ["smoke"],
+      labels: ["Run smoke tests"],
+      changed: false,
+      skipped: true,
+    };
+    bridge.push("inf:cards:draft", drafts.elsewhere(CARD_ID, { answers: [syncedChecksUndone] }));
+    await expect
+      .poll(() => readFormState())
+      .toMatchObject({
+        checks: [],
+        smokeRing: true,
+        strategy: "canary",
+        region: "ap-south",
+      });
+    await expect.poll(footerCount).toContain("1 default");
+
+    // Non-QWERTY Latin layouts honor event.key over physical event.code:
+    // AZERTY Ctrl+W (code KeyZ) and Dvorak Ctrl+F (code KeyY) must not undo or redo;
+    // QWERTZ Ctrl+Z (key "z", code KeyY) undoes, and QWERTZ Ctrl+Y (key "y", code KeyZ) redoes.
+    await pressInBody("#region-select", { key: "w", code: "KeyZ", ctrlKey: true });
+    await pressInBody("#region-select", { key: "f", code: "KeyY", ctrlKey: true });
+    expect((await readFormState()).strategy).toBe("canary");
+
+    await pressInBody("#region-select", { key: "z", code: "KeyY", ctrlKey: true });
+    await expect
+      .poll(() => readFormState())
+      .toMatchObject({
+        strategy: "blue-green",
+        canaryMarkPicked: false,
+        region: "ap-south",
+      });
+
+    await pressInBody("#region-select", { key: "y", code: "KeyZ", ctrlKey: true });
+    await expect
+      .poll(() => readFormState())
+      .toMatchObject({
+        strategy: "canary",
+        canaryMarkPicked: true,
+      });
 
     // Undoing strategy reverts canary -> blue-green while keeping synced region ("ap-south") intact!
     await ctrlZ();
@@ -416,5 +507,99 @@ test("Ctrl+Z undoes and Ctrl+Shift+Z/Ctrl+Y redoes card form selections while pr
     expect(bridge.unanswered).toEqual([]);
   } finally {
     document.documentElement.removeAttribute(PLATFORM_ATTRIBUTE);
+  }
+});
+
+async function scriptHash(script: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(script));
+  return `sha256-${btoa(String.fromCharCode(...new Uint8Array(digest)))}`;
+}
+
+test("a card body script calling preventDefault on document or window keeps its own Ctrl+Z handler", async () => {
+  const frameName = "body-script-undo-guard";
+  const bodyScript = `
+    window.__bodyUndoCount = 0;
+    window.addEventListener("keydown", function (event) {
+      if (event.ctrlKey && event.key.toLowerCase() === "z") {
+        window.__bodyUndoCount += 1;
+        event.preventDefault();
+      }
+    });
+  `;
+  const frameDocument = buildFrameDocument({
+    csp: frameCsp([await scriptHash(bodyScript)]),
+    theme: "dark",
+    style: "body{font:14px sans-serif;color:#ddd;background:#111}",
+    html: `<fieldset data-inf-options-only>
+      <legend>Strategy</legend>
+      <label><input type="radio" name="strategy" value="a"> Option A</label>
+      <label><input type="radio" name="strategy" value="b"> Option B</label>
+    </fieldset>`,
+    script: bodyScript,
+  });
+  const frame = document.createElement("iframe");
+  frame.name = frameName;
+  frame.setAttribute("sandbox", "allow-scripts");
+  frame.style.cssText = "width:600px;height:300px;border:0";
+  let ready = false;
+  const onMessage = (event: MessageEvent) => {
+    if (event.source !== frame.contentWindow) return;
+    const data = event.data as { type?: string; document?: unknown };
+    if (data.type === "ready") {
+      frame.contentWindow?.postMessage(
+        { fm: FRAME_BRIDGE_VERSION, type: "form", fill: null, keySystem: "ctrl" },
+        "*",
+      );
+      frame.contentWindow?.postMessage(
+        { fm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
+        "*",
+      );
+      ready = true;
+    }
+  };
+  addEventListener("message", onMessage);
+  try {
+    frame.srcdoc = frameDocument;
+    document.body.replaceChildren(frame);
+    await expect.poll(() => ready).toBe(true);
+
+    const readBody = () =>
+      commands.evaluateInFrame(
+        frameName,
+        (() => ({
+          strategy:
+            (document.querySelector('input[name="strategy"]:checked') as HTMLInputElement | null)
+              ?.value ?? null,
+          bodyUndoCount: (window as unknown as { __bodyUndoCount?: number }).__bodyUndoCount ?? 0,
+        })).toString(),
+      ) as Promise<{ strategy: string | null; bodyUndoCount: number }>;
+
+    await commands.evaluateInFrame(
+      frameName,
+      (() => {
+        (document.querySelector('input[name="strategy"][value="b"]') as HTMLInputElement).click();
+      }).toString(),
+    );
+    await expect.poll(readBody).toEqual({ strategy: "b", bodyUndoCount: 0 });
+
+    await commands.evaluateInFrame(
+      frameName,
+      (() => {
+        const target = document.querySelector('input[name="strategy"][value="b"]') as HTMLElement;
+        target.focus();
+        target.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: "z",
+            code: "KeyZ",
+            ctrlKey: true,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      }).toString(),
+    );
+    await expect.poll(readBody).toEqual({ strategy: "b", bodyUndoCount: 1 });
+  } finally {
+    removeEventListener("message", onMessage);
   }
 });

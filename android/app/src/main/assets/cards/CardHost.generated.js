@@ -207775,19 +207775,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var platform = navigator.platform || navigator.userAgent || "";
     return /Mac|iPhone|iPad|iPod/i.test(platform);
   }
+  function formHistoryLetter(event) {
+    if (typeof event.key === "string" && /^[a-z]$/i.test(event.key)) return event.key.toLowerCase();
+    var match = typeof event.code === "string" ? /^Key([A-Z])$/.exec(event.code) : null;
+    return match ? match[1].toLowerCase() : "";
+  }
   function formHistoryDirection(event) {
     if (event.isComposing || event.keyCode === 229 || event.altKey) return "";
-    var key = typeof event.key === "string" ? event.key.toLowerCase() : "";
-    var isZ = key === "z" || event.code === "KeyZ";
-    var isY = key === "y" || event.code === "KeyY";
+    var letter = formHistoryLetter(event);
     if (isMacKeySystem()) {
-      if (!event.metaKey || event.ctrlKey || !isZ) return "";
+      if (!event.metaKey || event.ctrlKey || letter !== "z") return "";
       return event.shiftKey ? "redo" : "undo";
     }
     if (!event.ctrlKey || event.metaKey) return "";
-    if (isZ) return event.shiftKey ? "redo" : "undo";
-    if (isY && !event.shiftKey) return "redo";
+    if (letter === "z") return event.shiftKey ? "redo" : "undo";
+    if (letter === "y" && !event.shiftKey) return "redo";
     return "";
+  }
+  function hasSelectionControls() {
+    if (form.history.undo.length > 0 || form.history.redo.length > 0) return true;
+    var current = form.history.current;
+    if (!current) return false;
+    for (var name in current) {
+      if (Object.prototype.hasOwnProperty.call(current, name)) return true;
+    }
+    return false;
   }
   function captureSelectionState() {
     var state = {};
@@ -207963,17 +207975,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return false;
   }
-  // After the body's own handlers: undo or redo form selection changes when
-  // focus is outside text-editing controls, preventing Chromium from silently
-  // reverting an unfocused text input elsewhere on the card.
-  document.addEventListener("keydown", function (event) {
+  // Registered on window in bubble phase inside startForm(), after the body's
+  // own scripts have registered their document/window listeners: undo or redo
+  // form selection changes when focus is outside text-editing controls,
+  // preventing Chromium from silently reverting an unfocused text input
+  // elsewhere on the card.
+  function handleFormHistoryKey(event) {
     if (!form.on || form.locked || event.defaultPrevented) return;
     var direction = formHistoryDirection(event);
     if (!direction) return;
     if (isTextEditingTarget(event.target)) return;
+    if (!hasSelectionControls()) return;
     event.preventDefault();
     stepFormHistory(direction, false);
-  });`;
+  }`;
   const FRAME_QUESTION_SCRIPT = `  // Moving between the body's questions (docs/keyboard.md, "Moving between a
   // card's questions"): each question with a control a person can reach, in
   // the order the body asks them. A preview's staged settings have none.
@@ -208634,6 +208649,7 @@ ${FRAME_QUESTION_SCRIPT}
     var touched = [];
     var applied = [];
     var unshown = false;
+    var resetSkipped = false;
     answers.forEach(function (answer) {
       if (!answer || !Array.isArray(answer.values)) return;
       var group = byName[answer.name];
@@ -208664,10 +208680,64 @@ ${FRAME_QUESTION_SCRIPT}
         return;
       }
       delete form.unshown[answer.name];
-      // A skip is the card's own proposal: a live form leaves the question
-      // untouched, so it still shows and sends its Default; a past card
-      // draws the Default the skip sent.
-      if (answer.skipped && !form.locked) return;
+      // A skip is the card's own proposal: on initial load a live form leaves
+      // the question untouched so it keeps its Default; on live draft sync
+      // another window undid the question back to untouched, so clear its
+      // touched flag and controls; a past card draws the Default the skip sent.
+      if (answer.skipped && !form.locked) {
+        if (!live) return;
+        var wasTouched = form.touched[answer.name] === true;
+        delete form.touched[answer.name];
+        var cleared = false;
+        group.controls.forEach(function (control) {
+          var kind = kindOf(control);
+          if (kind === "radio" || kind === "checkbox") {
+            var initialChecked = Boolean(control.defaultChecked);
+            if (control.checked !== initialChecked) {
+              control.checked = initialChecked;
+              touched.push(control);
+              cleared = true;
+            }
+          } else if (kind === "select") {
+            var hadDefault = false;
+            var selectChanged = false;
+            for (var i = 0; i < control.options.length; i++) {
+              if (control.options[i].defaultSelected) hadDefault = true;
+            }
+            if (hadDefault) {
+              for (var j = 0; j < control.options.length; j++) {
+                if (control.options[j].selected !== control.options[j].defaultSelected) {
+                  control.options[j].selected = control.options[j].defaultSelected;
+                  selectChanged = true;
+                }
+              }
+            } else if (!control.multiple) {
+              var blankIndex = control.options.length > 0 && control.options[0].value === "" ? 0 : -1;
+              if (control.selectedIndex !== blankIndex) {
+                control.selectedIndex = blankIndex;
+                selectChanged = true;
+              }
+            } else {
+              for (var k = 0; k < control.options.length; k++) {
+                if (control.options[k].selected) {
+                  control.options[k].selected = false;
+                  selectChanged = true;
+                }
+              }
+            }
+            if (selectChanged) {
+              touched.push(control);
+              cleared = true;
+            }
+          } else if (control.value !== control.defaultValue) {
+            control.value = control.defaultValue;
+            touched.push(control);
+            cleared = true;
+          }
+        });
+        if (wasTouched || cleared) resetSkipped = true;
+        return;
+      }
       if (!live && !answer.changed && group.controls.every(function (control) { var kind = kindOf(control); return kind === "text" || kind === "hidden"; })) return;
       var values = answer.values.map(String);
       // A restored change the captain made is still the captain's: an
@@ -208733,7 +208803,10 @@ ${FRAME_QUESTION_SCRIPT}
     } finally {
       form.applying = false;
     }
-    if ((applied.length > 0 || unshown) && form.on) readForm();
+    if ((applied.length > 0 || unshown || resetSkipped) && form.on) {
+      if (resetSkipped) dressForm();
+      readForm();
+    }
     if (live && form.on) syncSelectionBaseline();
   }
 ${FRAME_TAG_SCRIPT}
@@ -208879,6 +208952,7 @@ ${FRAME_FORM_HISTORY_SCRIPT}
       // Focus leaves on the next turn, once the next element holds it.
       document.addEventListener("focusout", function () { setTimeout(settleWaiting, 0); });
       window.addEventListener("blur", settleWaiting);
+      window.addEventListener("keydown", handleFormHistoryKey);
       // Visibility can change without changing a draft, including on an ancestor of a question.
       var visibility = ["hidden", "class", "style", "open", "inert"];
       new MutationObserver(function (changes) {
@@ -211444,7 +211518,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-KPC2K+ZtRGAxF0Sn0jbII89dx8Ar1uQ7KgOyvbskb5s=";
+  const FRAME_BRIDGE_SHA256 = "sha256-/M6ErEKU9QTX9HmTTeSFvdH1iy1p6XVekghxphWUTzQ=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";

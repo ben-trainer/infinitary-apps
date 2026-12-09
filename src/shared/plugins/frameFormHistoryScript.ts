@@ -30,19 +30,31 @@ export const FRAME_FORM_HISTORY_SCRIPT = `  var FORM_HISTORY_STEPS = 200;
     var platform = navigator.platform || navigator.userAgent || "";
     return /Mac|iPhone|iPad|iPod/i.test(platform);
   }
+  function formHistoryLetter(event) {
+    if (typeof event.key === "string" && /^[a-z]$/i.test(event.key)) return event.key.toLowerCase();
+    var match = typeof event.code === "string" ? /^Key([A-Z])$/.exec(event.code) : null;
+    return match ? match[1].toLowerCase() : "";
+  }
   function formHistoryDirection(event) {
     if (event.isComposing || event.keyCode === 229 || event.altKey) return "";
-    var key = typeof event.key === "string" ? event.key.toLowerCase() : "";
-    var isZ = key === "z" || event.code === "KeyZ";
-    var isY = key === "y" || event.code === "KeyY";
+    var letter = formHistoryLetter(event);
     if (isMacKeySystem()) {
-      if (!event.metaKey || event.ctrlKey || !isZ) return "";
+      if (!event.metaKey || event.ctrlKey || letter !== "z") return "";
       return event.shiftKey ? "redo" : "undo";
     }
     if (!event.ctrlKey || event.metaKey) return "";
-    if (isZ) return event.shiftKey ? "redo" : "undo";
-    if (isY && !event.shiftKey) return "redo";
+    if (letter === "z") return event.shiftKey ? "redo" : "undo";
+    if (letter === "y" && !event.shiftKey) return "redo";
     return "";
+  }
+  function hasSelectionControls() {
+    if (form.history.undo.length > 0 || form.history.redo.length > 0) return true;
+    var current = form.history.current;
+    if (!current) return false;
+    for (var name in current) {
+      if (Object.prototype.hasOwnProperty.call(current, name)) return true;
+    }
+    return false;
   }
   function captureSelectionState() {
     var state = {};
@@ -218,14 +230,17 @@ export const FRAME_FORM_HISTORY_SCRIPT = `  var FORM_HISTORY_STEPS = 200;
     }
     return false;
   }
-  // After the body's own handlers: undo or redo form selection changes when
-  // focus is outside text-editing controls, preventing Chromium from silently
-  // reverting an unfocused text input elsewhere on the card.
-  document.addEventListener("keydown", function (event) {
+  // Registered on window in bubble phase inside startForm(), after the body's
+  // own scripts have registered their document/window listeners: undo or redo
+  // form selection changes when focus is outside text-editing controls,
+  // preventing Chromium from silently reverting an unfocused text input
+  // elsewhere on the card.
+  function handleFormHistoryKey(event) {
     if (!form.on || form.locked || event.defaultPrevented) return;
     var direction = formHistoryDirection(event);
     if (!direction) return;
     if (isTextEditingTarget(event.target)) return;
+    if (!hasSelectionControls()) return;
     event.preventDefault();
     stepFormHistory(direction, false);
-  });`;
+  }`;
