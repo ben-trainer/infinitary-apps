@@ -1248,9 +1248,7 @@ export class CrewSessions {
     source: InterruptSource = { actor: "firstmate", via: "tool", decision: null },
     closingSentence?: string,
   ): Promise<{ approvalEnded?: true; stopped?: true }> {
-    // `stopped` answers whether a turn was asked to stop: an opening, a
-    // background job or a closed row is no turn, and a caller that says it
-    // stopped one reads this, never the busy state (docs/card-threads.md).
+    // `stopped` is true only when a live turn was asked to stop (docs/card-threads.md).
     const ended = (outcome: { revoked: boolean; stopped: boolean }) => ({
       ...(outcome.revoked ? { approvalEnded: true as const } : {}),
       ...(outcome.stopped ? { stopped: true as const } : {}),
@@ -1281,8 +1279,7 @@ export class CrewSessions {
     source: InterruptSource,
   ): Promise<{ revoked: boolean; stopped: boolean }> {
     let revoked = false;
-    // The effects that mean a turn was asked to stop, as opposed to an
-    // opening, a background job or a row that had already ended.
+    // Only requested/aborted-turn mean a live turn was asked to stop.
     let stopped = false;
     const note = (effect: InterruptEventData["effect"], error?: string) => {
       if (effect === "requested" || effect === "aborted-turn") stopped = true;

@@ -66,7 +66,7 @@ import { CardForgeSignIns } from "./cardForgeSignIns";
 import type { CardService } from "./cardService";
 import {
   chromeValue,
-  forCrewmate,
+  crewmateChoiceWake,
   gestureSchema,
   interactionOf,
   type KeptCarried,
@@ -1372,12 +1372,8 @@ export class CardActions {
           card.taskId,
           {
             facts: {
-              kind: "card-choice",
-              to: "crewmate",
-              card: { title: card.title, id: card.id },
-              choice: forCrewmate(choice),
+              ...crewmateChoiceWake(card, choice, this.core.options.cardStore.undos),
               automatic,
-              ...(this.core.options.cardStore.undos.cardUndoOf(card.id) ? { tookBack: true } : {}),
             },
           },
           { ...SUPERVISOR_STEER, cardId: card.id },
@@ -1494,16 +1490,12 @@ export class CardActions {
         taskId,
         {
           facts: {
-            kind: "card-choice",
-            to: "crewmate",
-            source,
-            card: { title: card.title, id: card.id },
             // Its pictures ride the steer, kept on the lane row by reference.
-            choice: forCrewmate(choice),
+            ...crewmateChoiceWake(card, choice, this.core.options.cardStore.undos),
+            source,
             ...(source === "chrome" ? this.captainFrom() : {}),
             ...(browserGone ? { browserGone } : {}),
             ...(carriedOut ? { carriedOut } : {}),
-            ...(this.core.options.cardStore.undos.cardUndoOf(card.id) ? { tookBack: true } : {}),
           },
         },
         source === "chrome" ? "captain" : "firstmate",

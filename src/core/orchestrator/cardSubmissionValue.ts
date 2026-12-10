@@ -132,6 +132,21 @@ export function forCrewmate(choice: WakeChoice): WakeChoice {
     : choice;
 }
 
+/** Shared fields of a crewmate's card-choice wake, marking when a prior answer was undone. */
+export function crewmateChoiceWake(
+  card: { id: string; title: string },
+  choice: WakeChoice,
+  undos: { cardUndoOf(cardId: string): unknown },
+) {
+  return {
+    kind: "card-choice" as const,
+    to: "crewmate" as const,
+    card: { title: card.title, id: card.id },
+    choice: forCrewmate(choice),
+    ...(undos.cardUndoOf(card.id) ? { tookBack: true as const } : {}),
+  };
+}
+
 /** A choice without anything the field sent besides its words. */
 export function withoutCarried(choice: WakeChoice): WakeChoice {
   const { carried: _carried, ...plain } = choice;
