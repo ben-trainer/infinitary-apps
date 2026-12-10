@@ -67,6 +67,7 @@ import type { CardService } from "./cardService";
 import {
   chromeValue,
   crewmateChoiceWake,
+  forCrewmate,
   gestureSchema,
   interactionOf,
   type KeptCarried,
