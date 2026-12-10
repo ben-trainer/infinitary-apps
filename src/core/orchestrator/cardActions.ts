@@ -1502,6 +1502,8 @@ export class CardActions {
             ...(source === "chrome" ? this.captainFrom() : {}),
             ...(browserGone ? { browserGone } : {}),
             ...(carriedOut ? { carriedOut } : {}),
+            // A choice after an undo tells its author the old one still counted (wake `tookBack`).
+            ...(this.core.options.cardStore.undos.cardUndoOf(card.id) ? { tookBack: true } : {}),
           },
         },
         source === "chrome" ? "captain" : "firstmate",

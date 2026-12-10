@@ -734,16 +734,17 @@ export function LastTurn() {
     [turn, seq, page],
   );
   const strip = useMemo(() => (cardUp ? fullStrip.slice(-1) : fullStrip), [fullStrip, cardUp]);
-  // The card the captain just answered stands as the strip's newest round: its
-  // undo control goes with the minute, then a render takes it away.
-  const newestRound = fullStrip.at(-1);
-  const undoAsk = undoableCard(newestRound, Date.now(), thisMac);
+  // The card the captain just answered keeps its undo control on its own row
+  // for the minute, even once a later message joins the strip above it; a
+  // render takes it away when the minute ends.
+  const newestChoice = [...fullStrip].reverse().find((round) => round.kind === "choice");
+  const undoAsk = undoableCard(newestChoice, Date.now(), thisMac);
   useEffect(() => {
-    const wait = undoableFor(newestRound, Date.now());
+    const wait = undoableFor(newestChoice, Date.now());
     if (wait === null) return;
     const id = window.setTimeout(() => setTick((tick) => tick + 1), wait);
     return () => window.clearTimeout(id);
-  }, [newestRound]);
+  }, [newestChoice]);
   const key = fadeKey(fullStrip);
   const newestKey = fullStrip.at(-1)?.key;
   // Only a message's reply is read out, and only while that message is the newest round.

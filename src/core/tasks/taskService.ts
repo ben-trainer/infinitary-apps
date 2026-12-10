@@ -1,6 +1,8 @@
 import type { ChangeRecord } from "@shared/change";
 import { type DecisionCards, decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
 import type { OverridableHold } from "@shared/holds";
+import { inLanguage } from "@shared/i18n/current";
+import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
 import type { ReasoningChoice } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
@@ -1393,7 +1395,9 @@ export class TaskService {
         at,
         actor,
         kind: "status",
-        text: m.taskUndoReopened(),
+        // Saved English beside the fact (docs/i18n.md, "Saved facts"); the
+        // window words it when shown, as a taken-back message's line does.
+        text: inLanguage(SOURCE_LANGUAGE, () => m.taskUndoReopened()),
         data: {
           status: input.to,
           reopenedFrom: { status: record.status, reason: record.closedReason },

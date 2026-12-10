@@ -1,5 +1,7 @@
 import type { Card, CardAnswer, ChoiceCarriedRecord } from "@shared/cards";
 import { CARD_UNDO_WINDOW_MS, type CardUndoResult } from "@shared/cardUndo";
+import { inLanguage } from "@shared/i18n/current";
+import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
 import type { CardStore, CardUndoRecord } from "../storage/cardStore";
 import { FIRSTMATE_RECIPIENT, type InboxStore } from "../storage/inboxStore";
@@ -7,6 +9,7 @@ import type { TaskClosedReason, TaskGate, TaskRecord } from "../storage/taskReco
 import { TaskService } from "../tasks/taskService";
 import type { CardDrafts } from "./cardDrafts";
 import type { CardService } from "./cardService";
+import { deliverableOf } from "./workShape";
 
 /**
  * Taking back a card the captain just answered (docs/card-threads.md,
@@ -28,10 +31,8 @@ export type CardUndoHost = {
   tasks: TaskService;
   drafts: Pick<CardDrafts, "seed">;
   inbox: Pick<InboxStore, "allFor" | "inFlight" | "withdraw">;
-  /** Whether the task's crewmate still holds a live conversation, whatever its row now reads. */
-  liveTurn: (taskId: string) => boolean;
-  /** Stop the task's running turn without closing it or dropping its worktree. */
-  interrupt: (taskId: string) => Promise<unknown>;
+  /** Stop the task's running turn without closing it or dropping its worktree; true when one was stopped. */
+  interrupt: (taskId: string) => Promise<boolean>;
   /** Cancel a running child task, as Stop does. */
   cancel: (taskId: string) => Promise<unknown>;
 };
@@ -69,7 +70,16 @@ function reopenTarget(
 ): { to: "open" | "active"; gate: TaskGate | null } | undefined {
   if (!task || !TaskService.isClosed(task)) return undefined;
   const reason: TaskClosedReason | null = task.closedReason;
-  if (reason === "answered") return { to: "active", gate: null };
+  // Only the answer task this choice delivered comes back active; a decision
+  // row comes back open and waiting on the captain who answered it.
+  if (reason === "answered") {
+    if (deliverableOf(task) === "answer")
+      return {
+        to: "active",
+        gate: task.kind === "decision" ? { kind: "captain", ref: cardId } : null,
+      };
+    return { to: "open", gate: task.kind === "decision" ? { kind: "captain", ref: cardId } : null };
+  }
   if (
     (task.kind === "decision" || task.kind === "operation") &&
     (reason === "superseded" || reason === "cancelled" || reason === null)
@@ -160,21 +170,12 @@ export class CardUndo {
     const waiting = recipients.flatMap((lane) =>
       this.host.inbox.allFor(lane).filter((row) => carriesCard(row.facts, card.id)),
     );
-    const running = recipients.some((lane) =>
-      this.host.inbox.inFlight(lane).some((row) => carriesCard(row.facts, card.id)),
-    );
     const withdrawn = this.host.inbox.withdraw(waiting.map((row) => row.id)).length > 0;
     // A choice that closed its own task already moved the row off "running",
     // while its crewmate's conversation is still live and would act on the
-    // answer the captain just took back.
-    const interrupted = Boolean(
-      cardTask &&
-        (running ||
-          cardTask.activity === "running" ||
-          cardTask.activity === "starting" ||
-          this.host.liveTurn(cardTask.id)),
-    );
-    if (interrupted && cardTask) await this.host.interrupt(cardTask.id);
+    // answer the captain just took back. The host answers whether a turn was
+    // really stopped, so the words beside the card never claim one that was not.
+    const interrupted = cardTask ? await this.host.interrupt(cardTask.id) : false;
 
     // Child tasks this answer spawned: an unstarted one closes, a running
     // one whose work has not left the computer is cancelled.
@@ -186,7 +187,8 @@ export class CardUndo {
           status: "dropped",
           reason: "cancelled",
           actor: "captain",
-          text: m.taskUndoClosedChild(),
+          // Saved English beside the fact (docs/i18n.md, "Saved facts").
+          text: inLanguage(SOURCE_LANGUAGE, () => m.taskUndoClosedChild()),
         });
       } else {
         await this.host.cancel(child.id);

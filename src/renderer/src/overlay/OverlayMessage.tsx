@@ -1,7 +1,9 @@
 import type { LastTurn } from "@shared/lastTurn";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { CardUndoNotice } from "../app/CardUndoNotice";
 import { ComposerNotice } from "../app/ComposerNotice";
 import { mainInputHeld } from "../app/composer";
+import { offerNotTypingKey } from "../app/focusLanding";
 import { inputPlaceholder, useReturnToMessageKey } from "../app/HomePrompt";
 import { LastTurnRound } from "../app/LastTurn";
 import { useShellStore } from "../app/store";
@@ -159,6 +161,9 @@ export function OverlayMessage({ alone }: { alone: boolean }) {
         onCaretChange={setInputCaret}
         files={fileIntake}
         onRecall={recallLastSent}
+        // An untouched empty message hands the undo key to the window here
+        // too, so a card answered in the overlay can be taken back.
+        onEmptyUndo={(press) => offerNotTypingKey(press)}
         replacing={replacing}
         onChange={(e) => setInputText(e.target.value)}
         onKeystroke={keystroke}
@@ -167,6 +172,7 @@ export function OverlayMessage({ alone }: { alone: boolean }) {
         maxHeight={Math.round(window.innerHeight / 3)}
       />
       <ComposerNotice width="100%" />
+      <CardUndoNotice width="100%" />
     </div>
   );
 }

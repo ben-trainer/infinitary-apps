@@ -122,6 +122,12 @@ export type CaptainFacts =
        */
       carriedOut?: true;
       /**
+       * The captain took an earlier answer to this same card back and chose
+       * again (`docs/card-threads.md`, "Taking back a card"): the crewmate is
+       * told the choice it replaced is undone before it acts on this one.
+       */
+      tookBack?: true;
+      /**
        * The captain's Decline on a card for a step only they can do dropped
        * that step's task (INF-7234), with the steps still waiting on it.
        */
@@ -375,6 +381,14 @@ export const DECLINE_WORDS =
 /** What the first mate hears beside `DECLINE_WORDS` when that Decline dropped a step (INF-7234). */
 // i18n-exempt: a wake served to the first mate, never shown to a person
 export const DECLINED_STEP_WORDS = "The app dropped the step's task and closed its card.";
+
+/**
+ * What a crewmate hears when its card's earlier answer was taken back and the
+ * captain chose again (docs/card-threads.md, "Taking back a card").
+ */
+// i18n-exempt: served to the crewmate, never shown to a person
+export const TOOK_BACK_WORDS =
+  "The captain took their earlier answer to this card back before choosing again: that answer is undone, so anything this task did because of it should be read again, redo it only as this choice says, and say in your reply what the earlier answer had caused.";
 
 /** The steps waiting on a declined one, which its drop never clears (INF-7234, revised INF-9684). */
 function declinedStepText(
@@ -916,7 +930,7 @@ export const CAPTAIN_WORDS: KindWords<CaptainFacts> = {
     }
     if (facts.browserGone) return renderBrowserGone(facts);
     if (facts.automatic) return renderAutomaticChoice(facts, facts.automatic);
-    return `Card "${facts.card.title}": ${facts.source === "frame" ? "a script" : "the user"} chose "${facts.choice.label}" (${facts.choice.id}).${fromText(facts.from, "chose it")}${declined}${facts.carriedOut ? ` ${CARRIED_OUT_ASKER_WORDS}` : ""}${valueText(facts.choice)}${answersText(facts.choice, facts.source)}${carriedText(facts.choice.carried)}`;
+    return `Card "${facts.card.title}": ${facts.source === "frame" ? "a script" : "the user"} chose "${facts.choice.label}" (${facts.choice.id}).${fromText(facts.from, "chose it")}${declined}${facts.carriedOut ? ` ${CARRIED_OUT_ASKER_WORDS}` : ""}${facts.tookBack ? ` ${TOOK_BACK_WORDS}` : ""}${valueText(facts.choice)}${answersText(facts.choice, facts.source)}${carriedText(facts.choice.carried)}`;
   },
   "card-closed": (facts) =>
     facts.duplicateOf

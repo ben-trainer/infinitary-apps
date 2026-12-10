@@ -463,13 +463,17 @@ export class CrewSupervisor {
         seed: (cardId, lifecycle, draft) => options.seedCardDraft?.(cardId, lifecycle, draft),
       },
       inbox: options.inbox,
-      liveTurn: (taskId) => this.sessions.conversationBusy(taskId),
-      interrupt: (taskId) =>
-        this.sessions.interruptCrewmate(taskId, "interrupt", {
+      interrupt: async (taskId) => {
+        // Only a live conversation is stopped, and the card's words claim a
+        // stopped turn only when this answered true (docs/card-threads.md).
+        if (!this.sessions.conversationBusy(taskId)) return false;
+        await this.sessions.interruptCrewmate(taskId, "interrupt", {
           actor: "captain",
           via: "shell",
           decision: null,
-        }),
+        });
+        return true;
+      },
       cancel: (taskId) =>
         this.sessions.interruptCrewmate(taskId, "cancel", {
           actor: "captain",

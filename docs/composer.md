@@ -94,7 +94,7 @@ The Edit menu's Redo item reaches the page only when the platform has something 
 
 A press of the undo key on the main message when it holds no words and its own history has nothing to step back to is not the field's: the field hands it to the window (`onEmptyUndo`, `offerNotTypingKey`), which takes the card the captain just answered back (`cards.undo`, `docs/card-threads.md` "Taking back a card").
 Focus lands in the main message as a card closes (`landLostFocus`), so the key the captain presses just after answering works there.
-A field holding words, or one whose typing was undone back to empty, keeps the key for its own undo.
+A field whose typing was undone back to empty hands the next press on the same way; a field holding words keeps the key for its own undo.
 
 ## Growth and reflow
 

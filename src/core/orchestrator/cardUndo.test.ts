@@ -38,9 +38,10 @@ function harness() {
     tasks: h.tasks,
     drafts: { seed: (cardId, lifecycle, draft) => drafts.seed(cardId, lifecycle, draft) },
     inbox,
-    liveTurn: (taskId) => live.has(taskId),
     interrupt: async (taskId) => {
+      if (!live.has(taskId)) return false;
       interrupted.push(taskId);
+      return true;
     },
     cancel: async (taskId) => {
       cancelled.push(taskId);
@@ -134,6 +135,7 @@ describe("taking a card back", () => {
       task.id,
     );
     h.press(card, "yes", [answer("continue", ["yes"])]);
+    h.live.add(task.id);
 
     const result = await h.undo.undo(card.id);
 

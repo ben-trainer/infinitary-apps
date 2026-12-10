@@ -270,8 +270,9 @@ export type ComposerFieldProps = Omit<
   /**
    * The empty main message with nothing to step back: its undo key goes to
    * the window, which takes the card just answered back from there
-   * (docs/card-threads.md, "Taking back a card"). A field with words, or
-   * one whose typing was undone to empty, keeps the key for its own undo.
+   * (docs/card-threads.md, "Taking back a card"). A field whose typing was
+   * undone to empty hands the next press on the same way; a field with words
+   * keeps the key for its own undo.
    */
   onEmptyUndo?: (press: KeyPress) => void;
   /** Returns false when the key should keep its native editing behavior. */
