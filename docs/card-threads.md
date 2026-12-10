@@ -100,7 +100,8 @@ The captain presses the undo control at the bottom left of the newest card round
   The reopened card starts a new lifecycle with the `restore` cause (`CardService.put`), its picks, write-in and notes seeded into `card_drafts`, and every open window shows it at once.
   The undone round in the conversation reads `Reverted`, as a taken-back message does.
   A turn that had already made file edits keeps them; the choice that replaces the undone one tells its crewmate the earlier answer was taken back.
-  A first mate's own choice that a live turn holds, or that a turn already read and ended, is answered with one `card-choice-undone` wake on its lane (`src/core/orchestrator/captainWakes.ts`), telling it the answer was undone and what to redo; a choice still waiting is withdrawn and nothing acted, so it hears nothing.
+  A first mate's own choice that a live turn holds is steered into that turn with the `card-choice-undone` words (`src/core/orchestrator/captainWakes.ts`), and the turn's spawn and file tools answer a refusal until it ends, so it cannot act on the answer again; a steer the turn ends before reading is queued on its lane as the same wake.
+  A choice a turn already read and ended is answered with that wake on its lane, telling it the answer was undone and what to redo; a choice still waiting is withdrawn and nothing acted, so it hears nothing.
   The undo never claims a stopped turn it did not stop.
 
 ## When a card reaches the stage

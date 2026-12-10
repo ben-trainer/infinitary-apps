@@ -160,6 +160,12 @@ export class FirstmateAgent {
   private recoverySteers = new Set<string>();
   /** Cards whose choice this turn read and the captain took back: its spawn and file tools are refused (docs/card-threads.md, "Taking back a card"). */
   private undoneCardChoices = new Set<string>();
+  /**
+   * Each take-back steer the app sent this turn, by its text: a turn that
+   * ends before reading one queues the same wake, so the first mate still
+   * hears the choice was taken back (`redeliverUndeliveredSteers`).
+   */
+  private takeBackSteers = new Map<string, Extract<WakeFacts, { kind: "card-choice-undone" }>>();
   private appDispatch?: CoreDispatch;
   /** Which account and model answer, and how the seat pauses, moves and comes back. */
   private readonly seat: FirstmateSeat;
@@ -786,10 +792,15 @@ export class FirstmateAgent {
     this.acceptedSteers = [];
     // A fold's recovery steer is the app's own: an unread one leaves the
     // recovery set for the next input instead.
-    const undelivered = session
-      .takeUndeliveredSteers()
-      .filter((text) => !this.recoverySteers.has(text));
+    const handedBack = session.takeUndeliveredSteers();
+    const undelivered = handedBack.filter((text) => !this.recoverySteers.has(text));
     this.recoverySteers.clear();
+    // A take-back steer the turn never read is not dropped: the words go back
+    // on the lane, so the next turn hears the choice was taken back.
+    for (const [text, facts] of this.takeBackSteers) {
+      if (handedBack.includes(text)) this.notifyOp({ facts }, "supervision");
+    }
+    this.takeBackSteers.clear();
     if (undelivered.length === 0) return accepted;
     // Each text handed back is the steer it was sent as, oldest first: a
     // session may refuse one steer and take a later one. A text matching
@@ -1489,10 +1500,13 @@ export class FirstmateAgent {
     this.undoneCardChoices.add(facts.card.id);
     if (!this.running || !this.seat.session) return false;
     const words = CAPTAIN_WORDS["card-choice-undone"](facts, { ways: [], text: "" });
-    this.appSteer(
-      servedTurn(this.context.forTurn(), [], { kind: "wake", body: words, origin: "supervision" }),
-      true,
-    );
+    const input = servedTurn(this.context.forTurn(), [], {
+      kind: "wake",
+      body: words,
+      origin: "supervision",
+    });
+    this.takeBackSteers.set(input.framed.text, facts);
+    this.appSteer(input, true);
     return true;
   }
 

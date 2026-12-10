@@ -25,6 +25,7 @@ import { piToolsOf } from "../pi/toolSpec";
 import { parseAnswerPage } from "../session/answerPages";
 import { FIRSTMATE_TOOLS } from "../session/tools";
 import { CardStore } from "../storage/cardStore";
+import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { keepHandoverFiles } from "../tasks/handoverFiles";
 import { seedTask } from "../tasks/seedTask";
 import { queryTasks, taskResolutionBody } from "../tasks/taskQuery";
@@ -104,6 +105,30 @@ describe("a card choice the captain took back", () => {
         card: { id: "card-z", title: "x" },
       }),
     ).toBe(false);
+  });
+
+  it("queues the words when the turn ends before reading a take-back steer", async () => {
+    const f = setup();
+    await f.agent.converse("read the launch card and carry on");
+    // The session holds the steer, so this turn never reads it.
+    f.session.holdSteers();
+    f.agent.takeBackCardChoice({
+      kind: "card-choice-undone",
+      card: { id: "card-u", title: "Which launch?" },
+    });
+    await finish(f);
+    // The words go back on the lane: still queued, or served as the next turn's input.
+    const lane = () => {
+      const inbox = new InboxStore(f.db);
+      return [...inbox.allFor(FIRSTMATE_RECIPIENT), ...inbox.inFlight(FIRSTMATE_RECIPIENT)];
+    };
+    await vi.waitFor(() => {
+      expect(lane().some((row) => row.facts?.kind === "card-choice-undone")).toBe(true);
+    });
+    expect(lane().find((row) => row.facts?.kind === "card-choice-undone")?.facts).toEqual({
+      kind: "card-choice-undone",
+      card: { id: "card-u", title: "Which launch?" },
+    });
   });
 });
 

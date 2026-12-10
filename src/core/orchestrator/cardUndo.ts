@@ -36,8 +36,10 @@ export type CardUndoHost = {
   /** Cancel a running child task, as Stop does. */
   cancel: (taskId: string) => Promise<unknown>;
   /**
-   * Tell the first mate's lane that a choice on its own card was taken back,
-   * for the turn that already read it: the same typed wake the lane drains.
+   * Take back a choice on the first mate's own card: a live turn is steered
+   * with the words and refused its spawn and file tools, and an idle first
+   * mate hears one typed wake on its lane. Answers whether a live turn took
+   * the words; false means the wake was queued instead.
    */
   wakeFirstmate: (wake: TypedWake, ref?: string) => void;
 };
