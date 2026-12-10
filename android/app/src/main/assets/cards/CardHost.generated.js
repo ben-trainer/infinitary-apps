@@ -38077,37 +38077,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Nothing to take back. A card can be taken back for a minute after you answer it.`;
   }
-  function cardUndoNotCaptain() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لم تُغلق تلك البطاقة بإجابتك، لذا لا يمكن التراجع عنها.`;
-      case "de":
-        return `Diese Karte wurde nicht durch deine Antwort geschlossen und lässt sich daher nicht zurücknehmen.`;
-      case "es":
-        return `Tu respuesta no cerró esa tarjeta, así que no se puede deshacer.`;
-      case "fr":
-        return `Cette carte n'a pas été fermée par votre réponse, elle ne peut donc pas être annulée.`;
-      case "ja":
-        return `このカードはあなたの回答で閉じられたものではないため、元に戻せません。`;
-      case "ko":
-        return `이 카드는 내 답으로 닫힌 것이 아니어서 되돌릴 수 없습니다.`;
-      case "pt-BR":
-        return `Esse cartão não foi fechado pela sua resposta, então não pode ser desfeito.`;
-      case "ru":
-        return `Эта карточка закрыта не вашим ответом, поэтому её нельзя отменить.`;
-      case "vi":
-        return `Thẻ đó không được đóng bởi câu trả lời của bạn, nên không thể hoàn tác.`;
-      case "zh-Hans":
-        return `那张卡片不是你的回答关闭的，所以无法撤销。`;
-      case "zh-Hant":
-        return `那張卡片不是你的回答關閉的，所以無法復原。`;
-      case "en-XA":
-        return `[Ţĥáţ çáŕð ŵášñ'ţ çļöšéð ƀý ýöûŕ áñšŵéŕ, šö îţ çáñ'ţ ƀé ţáķéñ ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮That card wasn't closed by your answer, so it can't be taken back.‬`;
-    }
-    return `That card wasn't closed by your answer, so it can't be taken back.`;
-  }
   function cardUndoPastWindow() {
     switch (currentLanguage()) {
       case "ar":
@@ -198718,7 +198687,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardUndoFailed,
     cardUndoGranted,
     cardUndoNone,
-    cardUndoNotCaptain,
     cardUndoPastWindow,
     cardUndoReopened,
     cardUndoSettled,
@@ -204394,7 +204362,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardUndoFailed": [],
     "cardUndoGranted": [],
     "cardUndoNone": [],
-    "cardUndoNotCaptain": [],
     "cardUndoPastWindow": [],
     "cardUndoReopened": ["title"],
     "cardUndoSettled": ["task"],

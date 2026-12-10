@@ -1329,7 +1329,6 @@
     <string name="cardUndoFailed">Не удалось отменить эту карточку. Попробуйте ещё раз.</string>
     <string name="cardUndoGranted">Эту карточку нельзя отменить: её выбор выдал разрешение.</string>
     <string name="cardUndoNone">Отменять нечего. Карточку можно отменить в течение минуты после ответа.</string>
-    <string name="cardUndoNotCaptain">Эта карточка закрыта не вашим ответом, поэтому её нельзя отменить.</string>
     <string name="cardUndoPastWindow">Ответ на эту карточку дан больше минуты назад, поэтому её нельзя отменить.</string>
     <string name="cardUndoReopened">«%1$s» открыта снова.</string>
     <string name="cardUndoSettled">Эту карточку нельзя отменить: %1$s уже слита или закрыта.</string>

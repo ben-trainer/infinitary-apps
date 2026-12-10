@@ -589,7 +589,6 @@
   "cardUndoFailed": "Could not take that card back. Please try again.",
   "cardUndoGranted": "That card can't be taken back: its choice gave a permission.",
   "cardUndoNone": "Nothing to take back. A card can be taken back for a minute after you answer it.",
-  "cardUndoNotCaptain": "That card wasn't closed by your answer, so it can't be taken back.",
   "cardUndoPastWindow": "That card was answered more than a minute ago, so it can't be taken back.",
   "cardUndoReopened": "Reopened “{title}”.",
   "cardUndoSettled": "That card can't be taken back: {task} has already merged or closed.",

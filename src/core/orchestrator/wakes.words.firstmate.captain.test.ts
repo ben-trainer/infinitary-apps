@@ -374,6 +374,19 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         '[fm-op] The captain took back their message ask-23, sent 2026-11-05T18:32:08.000Z. Their words, verbatim: "Start a task to delete the old logs". Do not carry out what it asked. The app recorded nothing it caused. Close with one line for the captain saying what you undid and what you cannot undo, such as a message already sent elsewhere or a merge already made.',
     },
   ],
+  "card-choice-undone": [
+    {
+      name: "a choice the turn already read, taken back",
+      wake: {
+        facts: {
+          kind: "card-choice-undone",
+          card: { id: "card-fm-a1b2c3", title: "Which reading should the plan use?" },
+        },
+      },
+      words:
+        'The captain took back their choice on card "Which reading should the plan use?" (card-fm-a1b2c3) within the undo minute, so that answer no longer stands. Read again what you did after it: keep what still holds, undo what the choice alone caused, and say in your reply what you undid. Do not choose again on your own; the card is back for the captain to answer.',
+    },
+  ],
 };
 
 pinWakeWords("the first mate's wakes of the captain's moves, byte for byte", CASES);

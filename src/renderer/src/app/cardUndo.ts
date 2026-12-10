@@ -31,7 +31,6 @@ export function cardUndoRefusal(result: Refused): string {
     "past-window": () => m.cardUndoPastWindow(),
     effect: () => m.cardUndoEffect(),
     granted: () => m.cardUndoGranted(),
-    "not-captain": () => m.cardUndoNotCaptain(),
     settled: () =>
       result.taskKey === undefined
         ? m.cardUndoSettledItself()

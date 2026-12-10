@@ -1047,7 +1047,6 @@ object PhoneMessages {
     fun `cardUndoFailed`(): String = PhoneWords.format("cardUndoFailed", listOf())
     fun `cardUndoGranted`(): String = PhoneWords.format("cardUndoGranted", listOf())
     fun `cardUndoNone`(): String = PhoneWords.format("cardUndoNone", listOf())
-    fun `cardUndoNotCaptain`(): String = PhoneWords.format("cardUndoNotCaptain", listOf())
     fun `cardUndoPastWindow`(): String = PhoneWords.format("cardUndoPastWindow", listOf())
     fun `cardUndoReopened`(`title`: String): String = PhoneWords.format("cardUndoReopened", listOf(`title`))
     fun `cardUndoSettled`(`task`: String): String = PhoneWords.format("cardUndoSettled", listOf(`task`))

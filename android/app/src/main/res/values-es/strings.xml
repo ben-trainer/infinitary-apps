@@ -1272,7 +1272,6 @@
     <string name="cardUndoFailed">No se pudo deshacer esa tarjeta. Inténtalo de nuevo.</string>
     <string name="cardUndoGranted">Esa tarjeta no se puede deshacer: su elección concedió un permiso.</string>
     <string name="cardUndoNone">No hay nada que deshacer. Una tarjeta se puede deshacer durante un minuto después de tu respuesta.</string>
-    <string name="cardUndoNotCaptain">Tu respuesta no cerró esa tarjeta, así que no se puede deshacer.</string>
     <string name="cardUndoPastWindow">Esa tarjeta se respondió hace más de un minuto, así que no se puede deshacer.</string>
     <string name="cardUndoReopened">«%1$s» reabierta.</string>
     <string name="cardUndoSettled">Esa tarjeta no se puede deshacer: %1$s ya se fusionó o se cerró.</string>

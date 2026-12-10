@@ -1158,7 +1158,6 @@
     <string name="cardUndoFailed">無法復原那張卡片。請再試一次。</string>
     <string name="cardUndoGranted">無法復原這張卡片：這個選擇授予了權限。</string>
     <string name="cardUndoNone">沒有可復原的內容。卡片在你回答後一分鐘內可以復原。</string>
-    <string name="cardUndoNotCaptain">那張卡片不是你的回答關閉的，所以無法復原。</string>
     <string name="cardUndoPastWindow">那張卡片是一分鐘前回答的，所以無法復原。</string>
     <string name="cardUndoReopened">已重新開啟「%1$s」。</string>
     <string name="cardUndoSettled">無法復原這張卡片：%1$s 已經合併或關閉。</string>

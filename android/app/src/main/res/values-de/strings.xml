@@ -1215,7 +1215,6 @@
     <string name="cardUndoFailed">Die Karte konnte nicht zurückgenommen werden. Versuch es noch einmal.</string>
     <string name="cardUndoGranted">Diese Karte lässt sich nicht zurücknehmen: ihre Auswahl hat eine Berechtigung erteilt.</string>
     <string name="cardUndoNone">Es gibt nichts zurückzunehmen. Eine Karte lässt sich eine Minute nach deiner Antwort zurücknehmen.</string>
-    <string name="cardUndoNotCaptain">Diese Karte wurde nicht durch deine Antwort geschlossen und lässt sich daher nicht zurücknehmen.</string>
     <string name="cardUndoPastWindow">Diese Karte wurde vor mehr als einer Minute beantwortet und lässt sich daher nicht zurücknehmen.</string>
     <string name="cardUndoReopened">„%1$s“ wieder geöffnet.</string>
     <string name="cardUndoSettled">Diese Karte lässt sich nicht zurücknehmen: %1$s wurde bereits zusammengeführt oder geschlossen.</string>

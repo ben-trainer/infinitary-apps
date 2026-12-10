@@ -1158,7 +1158,6 @@
     <string name="cardUndoFailed">このカードを元に戻せませんでした。もう一度お試しください。</string>
     <string name="cardUndoGranted">このカードは元に戻せません。選択によって許可が与えられました。</string>
     <string name="cardUndoNone">元に戻せるものはありません。カードは回答してから 1 分間だけ元に戻せます。</string>
-    <string name="cardUndoNotCaptain">このカードはあなたの回答で閉じられたものではないため、元に戻せません。</string>
     <string name="cardUndoPastWindow">このカードは 1 分以上前に回答されたため、元に戻せません。</string>
     <string name="cardUndoReopened">「%1$s」を開き直しました。</string>
     <string name="cardUndoSettled">このカードは元に戻せません。%1$s はすでにマージまたはクローズされています。</string>

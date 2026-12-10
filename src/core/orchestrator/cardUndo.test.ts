@@ -12,7 +12,7 @@
 import { ANYTHING_ELSE_ANSWER, type Card, type CardAnswer } from "@shared/cards";
 import { describe, expect, it } from "vitest";
 import { setup } from "../../../tests/helpers/cardServiceHarness";
-import { InboxStore } from "../storage/inboxStore";
+import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { CardDrafts } from "./cardDrafts";
 import { CardUndo } from "./cardUndo";
 
@@ -31,6 +31,7 @@ function harness() {
   const interrupted: string[] = [];
   const cancelled: string[] = [];
   const live = new Set<string>();
+  const woken: { wake: unknown; ref?: string }[] = [];
   const undo = new CardUndo({
     now: () => now,
     cards,
@@ -45,6 +46,9 @@ function harness() {
     },
     cancel: async (taskId) => {
       cancelled.push(taskId);
+    },
+    wakeFirstmate: (wake, ref) => {
+      woken.push({ wake, ...(ref === undefined ? {} : { ref }) });
     },
   });
   const put = (id: string, actions: Card["actions"], taskId?: string, at = now): Card => {
@@ -75,6 +79,7 @@ function harness() {
     inbox,
     undo,
     live,
+    woken,
     interrupted,
     cancelled,
     put,
@@ -172,6 +177,207 @@ describe("taking a card back", () => {
 
     expect(h.interrupted).toEqual([task.id]);
     expect(result).toMatchObject({ outcome: "undone", stopped: ["turn"] });
+    // The answer closed its own task: that task runs again, where it stood.
+    expect(h.tasks.get(task.id)?.status).toBe("active");
+    expect(h.tasks.get(task.id)?.gate).toBeNull();
+  });
+
+  it("tells the first mate the choice its own turn already read was taken back, and its decision row waits again", async () => {
+    const h = harness();
+    const row = h.tasks.create({
+      id: "decision-reading",
+      kind: "decision",
+      title: "Which reading should the plan use?",
+      prompt: "which reading should the plan use",
+      repoId: null,
+      status: "active",
+      activity: "running",
+    });
+    // A first mate's own card: its choice steers the turn that asked it.
+    h.cards.put({
+      id: "card-fm-reading",
+      taskId: row.id,
+      title: "Which reading should the plan use?",
+      meta: "the first mate",
+      body: "<p>The short or the long one.</p>",
+      actions: [
+        { id: "short", label: "Use the short reading" },
+        { id: "long", label: "Use the long reading" },
+      ],
+      author: "firstmate",
+      priority: 1,
+      status: "ready",
+      createdAt: NOW,
+    });
+    const card = h.cards.get("card-fm-reading");
+    if (!card) throw new Error("the card did not go up");
+    h.press(card, "long");
+    // The first mate's decision row closed on the choice it was waiting for.
+    h.tasks.close(row.id, { status: "done", reason: "answered", actor: "captain" });
+    // The turn claimed the choice and has not acked it: it may already be acting.
+    const claimed = h.inbox.enqueueWake(
+      FIRSTMATE_RECIPIENT,
+      {
+        facts: {
+          kind: "card-choice",
+          to: "firstmate",
+          card: { title: card.title, id: card.id },
+          choice: { id: "long", label: "Use the long reading" },
+        },
+      },
+      "supervision",
+    );
+    if (claimed === null) throw new Error("the choice was not queued");
+    h.inbox.markDelivered([claimed]);
+
+    const result = await h.undo.undo(card.id);
+
+    expect(result).toMatchObject({ outcome: "undone" });
+    // Its own row waits on the captain again, rather than running unasked.
+    expect(h.tasks.get(row.id)?.status).toBe("open");
+    expect(h.tasks.get(row.id)?.gate).toEqual({ kind: "captain", ref: card.id });
+    expect(h.woken).toHaveLength(1);
+    expect(h.woken[0]?.wake).toMatchObject({
+      facts: { kind: "card-choice-undone", card: { id: card.id } },
+    });
+  });
+
+  it("wakes the first mate when its choice already left the lane and its turn may have acted", async () => {
+    const h = harness();
+    const row = h.tasks.create({
+      id: "fm-row-ended",
+      kind: "decision",
+      title: "Which reading should the checklist use?",
+      prompt: "which reading should the checklist use",
+      repoId: null,
+      status: "active",
+      activity: "running",
+    });
+    h.cards.put({
+      id: "card-fm-ended",
+      taskId: row.id,
+      title: "Which reading should the checklist use?",
+      meta: "the first mate",
+      body: "<p>The short or the long one.</p>",
+      actions: [
+        { id: "short", label: "Use the short reading" },
+        { id: "long", label: "Use the long reading" },
+      ],
+      author: "firstmate",
+      priority: 1,
+      status: "ready",
+      createdAt: NOW,
+    });
+    const card = h.cards.get("card-fm-ended");
+    if (!card) throw new Error("the card did not go up");
+    h.press(card, "short");
+    h.tasks.close(row.id, { status: "done", reason: "answered", actor: "captain" });
+    // The turn read the choice and ended before the undo: nothing is in flight.
+    const ended = h.inbox.enqueueWake(
+      FIRSTMATE_RECIPIENT,
+      {
+        facts: {
+          kind: "card-choice",
+          to: "firstmate",
+          card: { title: card.title, id: card.id },
+          choice: { id: "short", label: "Use the short reading" },
+        },
+      },
+      "supervision",
+    );
+    if (ended === null) throw new Error("the choice was not queued");
+    h.inbox.markDelivered([ended]);
+    h.inbox.ack([ended]);
+
+    const result = await h.undo.undo(card.id);
+
+    expect(result).toMatchObject({ outcome: "undone" });
+    expect(h.woken).toHaveLength(1);
+    expect(h.woken[0]?.wake).toMatchObject({
+      facts: { kind: "card-choice-undone", card: { id: card.id } },
+    });
+  });
+
+  it("withdraws a first-mate choice still waiting and wakes nothing", async () => {
+    const h = harness();
+    const row = h.tasks.create({
+      id: "fm-row-waiting",
+      kind: "decision",
+      title: "Which reading should the plan use?",
+      prompt: "which reading should the plan use",
+      repoId: null,
+      status: "active",
+      activity: "running",
+    });
+    h.cards.put({
+      id: "card-fm-waiting",
+      taskId: row.id,
+      title: "Which reading should the plan use?",
+      meta: "the first mate",
+      body: "<p>The short or the long one.</p>",
+      actions: [
+        { id: "short", label: "Use the short reading" },
+        { id: "long", label: "Use the long reading" },
+      ],
+      author: "firstmate",
+      priority: 1,
+      status: "ready",
+      createdAt: NOW,
+    });
+    const card = h.cards.get("card-fm-waiting");
+    if (!card) throw new Error("the card did not go up");
+    h.press(card, "short");
+    h.tasks.close(row.id, { status: "done", reason: "answered", actor: "captain" });
+    // The choice waits on the lane: no turn has read it, so nothing acted.
+    const waiting = h.inbox.enqueueWake(
+      FIRSTMATE_RECIPIENT,
+      {
+        facts: {
+          kind: "card-choice",
+          to: "firstmate",
+          card: { title: card.title, id: card.id },
+          choice: { id: "short", label: "Use the short reading" },
+        },
+      },
+      "supervision",
+    );
+    if (waiting === null) throw new Error("the choice was not queued");
+
+    const result = await h.undo.undo(card.id);
+
+    expect(result).toMatchObject({ outcome: "undone" });
+    expect(h.inbox.allFor(FIRSTMATE_RECIPIENT)).toHaveLength(0);
+    expect(h.woken).toHaveLength(0);
+  });
+
+  it("reopens a host card's operation row waiting on the captain, like a decision row", async () => {
+    const h = harness();
+    const row = h.tasks.create({
+      id: "operation-launch",
+      kind: "operation",
+      title: "Which launch window should the checklist use?",
+      prompt: "which launch window should the checklist use",
+      repoId: null,
+      status: "active",
+      activity: "running",
+      gate: { kind: "captain", ref: "card-host-launch" },
+    });
+    const card = h.put(
+      "card-host-launch",
+      [
+        { id: "morning", label: "Tomorrow morning" },
+        { id: "evening", label: "Tomorrow evening" },
+      ],
+      row.id,
+    );
+    h.press(card, "evening");
+    h.tasks.close(row.id, { status: "done", reason: "answered", actor: "captain" });
+
+    const result = await h.undo.undo(card.id);
+
+    expect(result).toMatchObject({ outcome: "undone" });
+    expect(h.tasks.get(row.id)?.status).toBe("open");
+    expect(h.tasks.get(row.id)?.gate).toEqual({ kind: "captain", ref: card.id });
   });
 
   it("cancels a child task the answer filed and could still undo, and refuses once that child has finished", async () => {

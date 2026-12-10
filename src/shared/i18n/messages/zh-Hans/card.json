@@ -556,7 +556,6 @@
   "cardUndoFailed": "无法撤销那张卡片。请再试一次。",
   "cardUndoGranted": "无法撤销这张卡片：这个选择授予了权限。",
   "cardUndoNone": "没有可撤销的内容。卡片在你回答后一分钟内可以撤销。",
-  "cardUndoNotCaptain": "那张卡片不是你的回答关闭的，所以无法撤销。",
   "cardUndoPastWindow": "那张卡片是一分钟前回答的，所以无法撤销。",
   "cardUndoReopened": "已重新打开“{title}”。",
   "cardUndoSettled": "无法撤销这张卡片：{task} 已经合并或关闭。",

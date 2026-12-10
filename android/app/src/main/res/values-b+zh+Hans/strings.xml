@@ -1158,7 +1158,6 @@
     <string name="cardUndoFailed">无法撤销那张卡片。请再试一次。</string>
     <string name="cardUndoGranted">无法撤销这张卡片：这个选择授予了权限。</string>
     <string name="cardUndoNone">没有可撤销的内容。卡片在你回答后一分钟内可以撤销。</string>
-    <string name="cardUndoNotCaptain">那张卡片不是你的回答关闭的，所以无法撤销。</string>
     <string name="cardUndoPastWindow">那张卡片是一分钟前回答的，所以无法撤销。</string>
     <string name="cardUndoReopened">已重新打开“%1$s”。</string>
     <string name="cardUndoSettled">无法撤销这张卡片：%1$s 已经合并或关闭。</string>

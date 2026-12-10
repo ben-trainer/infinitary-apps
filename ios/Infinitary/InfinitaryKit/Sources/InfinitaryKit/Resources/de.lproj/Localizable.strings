@@ -985,7 +985,6 @@
 "cardUndoFailed" = "Die Karte konnte nicht zurückgenommen werden. Versuch es noch einmal.";
 "cardUndoGranted" = "Diese Karte lässt sich nicht zurücknehmen: ihre Auswahl hat eine Berechtigung erteilt.";
 "cardUndoNone" = "Es gibt nichts zurückzunehmen. Eine Karte lässt sich eine Minute nach deiner Antwort zurücknehmen.";
-"cardUndoNotCaptain" = "Diese Karte wurde nicht durch deine Antwort geschlossen und lässt sich daher nicht zurücknehmen.";
 "cardUndoPastWindow" = "Diese Karte wurde vor mehr als einer Minute beantwortet und lässt sich daher nicht zurücknehmen.";
 "cardUndoReopened" = "„%1$@“ wieder geöffnet.";
 "cardUndoSettled" = "Diese Karte lässt sich nicht zurücknehmen: %1$@ wurde bereits zusammengeführt oder geschlossen.";

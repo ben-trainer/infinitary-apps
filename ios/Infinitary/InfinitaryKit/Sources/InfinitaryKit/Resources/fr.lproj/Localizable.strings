@@ -985,7 +985,6 @@
 "cardUndoFailed" = "Impossible d'annuler cette carte. Réessayez.";
 "cardUndoGranted" = "Cette carte ne peut pas être annulée : son choix a accordé une autorisation.";
 "cardUndoNone" = "Rien à annuler. Une carte peut être annulée pendant une minute après votre réponse.";
-"cardUndoNotCaptain" = "Cette carte n'a pas été fermée par votre réponse, elle ne peut donc pas être annulée.";
 "cardUndoPastWindow" = "Cette carte a reçu une réponse il y a plus d'une minute, elle ne peut donc pas être annulée.";
 "cardUndoReopened" = "« %1$@ » rouverte.";
 "cardUndoSettled" = "Cette carte ne peut pas être annulée : %1$@ a déjà été fusionnée ou fermée.";

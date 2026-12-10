@@ -85,21 +85,23 @@ The captain presses the undo control at the bottom left of the newest card round
 `CardUndo` (`src/core/orchestrator/cardUndo.ts`) is the one owner; every window asks it through `inf:cards:undo`, and a paired window asks from a home that lists `card-undo`.
 
 - **What it names.**
-  The card a past round's control passes, else the newest captain answer not yet taken back (`CardStore.undoableClosings`).
+  The card a past round's control passes, else the newest captain answer not yet taken back (`CardStore.undos.undoableClosings`).
   Only a card the captain closed with a recognized action is a candidate, so a script's click, the host's automatic choice, an author's withdrawal and a put-off's own change are not.
 - **What it will not take back.**
   A choice that carried an `effect` (a merge, a discard, a request write, a host action) is refused, naming the effect; so is a choice that granted an allowance or a live-validation permission, a card whose task has since merged, landed, released, been discarded or dropped, and a card whose answer filed a child task that has already started its work.
   The refusal names the typed fact, never a guess from the card's words, and the undo never skips back to an older card.
 - **What it stops.**
-  The choice's own row in the first mate's inbox or the card's task lane is withdrawn before anything runs; a turn already holding it is interrupted without closing the task or dropping its worktree (`CrewSessions.interruptCrewmate`, actor captain, via card-undo).
+  The choice's own row in the first mate's inbox or the card's task lane is withdrawn before anything runs; a turn already holding it is interrupted without closing the task or dropping its worktree (`CrewSessions.interruptCrewmate`, actor captain, via `shell`), which answers whether a turn was really asked to stop so the words never claim one that was not.
   Child tasks the answer filed are closed unstarted, or cancelled when running, when their work has not left this computer.
   A put-off's Automation rule is cancelled (`PutOffs.dropFor`).
-  The task the answer closed returns: an answer task as active, a decision card's task as open and waiting on the captain again.
+  The task the answer closed returns: an answer task and a crewmate's own task as active, a decision or operation row as open and waiting on the captain again, its captain gate naming the card.
 - **What it leaves.**
   `card_observations` stays append-only: the undo is its own row in `card_undos`, keyed by the closing observation, with the card, its lifecycle, when, the outcome and the cancelled tasks.
-  The reopened card starts a new lifecycle with the `restore` cause (`CardEvidence.stamp`), its picks, write-in and notes seeded into `card_drafts`, and every open window shows it at once.
+  The reopened card starts a new lifecycle with the `restore` cause (`CardService.put`), its picks, write-in and notes seeded into `card_drafts`, and every open window shows it at once.
   The undone round in the conversation reads `Reverted`, as a taken-back message does.
   A turn that had already made file edits keeps them; the choice that replaces the undone one tells its crewmate the earlier answer was taken back.
+  A first mate's own choice that a live turn holds, or that a turn already read and ended, is answered with one `card-choice-undone` wake on its lane (`src/core/orchestrator/captainWakes.ts`), telling it the answer was undone and what to redo; a choice still waiting is withdrawn and nothing acted, so it hears nothing.
+  The undo never claims a stopped turn it did not stop.
 
 ## When a card reaches the stage
 

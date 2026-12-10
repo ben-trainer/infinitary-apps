@@ -174,7 +174,6 @@ function CardUndoControl({ onUndo }: { onUndo: () => void }) {
       aria-keyshortcuts={keys["aria-keyshortcuts"]}
       size={18}
       className="undo"
-      style={{ opacity: undefined, color: undefined, transition: undefined }}
       data-last-turn-undo=""
       onClick={(event) => {
         event.stopPropagation();

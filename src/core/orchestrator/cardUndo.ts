@@ -9,7 +9,7 @@ import type { TaskClosedReason, TaskGate, TaskRecord } from "../storage/taskReco
 import { TaskService } from "../tasks/taskService";
 import type { CardDrafts } from "./cardDrafts";
 import type { CardService } from "./cardService";
-import { deliverableOf } from "./workShape";
+import type { TypedWake } from "./wakes";
 
 /**
  * Taking back a card the captain just answered (docs/card-threads.md,
@@ -30,11 +30,16 @@ export type CardUndoHost = {
   cardStore: CardStore;
   tasks: TaskService;
   drafts: Pick<CardDrafts, "seed">;
-  inbox: Pick<InboxStore, "allFor" | "inFlight" | "withdraw">;
+  inbox: Pick<InboxStore, "allFor" | "withdraw">;
   /** Stop the task's running turn without closing it or dropping its worktree; true when one was stopped. */
   interrupt: (taskId: string) => Promise<boolean>;
   /** Cancel a running child task, as Stop does. */
   cancel: (taskId: string) => Promise<unknown>;
+  /**
+   * Tell the first mate's lane that a choice on its own card was taken back,
+   * for the turn that already read it: the same typed wake the lane drains.
+   */
+  wakeFirstmate: (wake: TypedWake, ref?: string) => void;
 };
 
 /** The facts a lane row names a card by, wherever the choice or the close rides. */
@@ -59,39 +64,6 @@ function carriesCard(facts: unknown, cardId: string): boolean {
   return named.card?.id === cardId || named.handoff?.card?.id === cardId;
 }
 
-/**
- * How a closed row comes back, or undefined when its close was not this
- * answer: only a row closed as answered, or a decision or operation row
- * whose question is back, returns.
- */
-function reopenTarget(
-  task: TaskRecord | undefined,
-  cardId: string,
-): { to: "open" | "active"; gate: TaskGate | null } | undefined {
-  if (!task || !TaskService.isClosed(task)) return undefined;
-  const reason: TaskClosedReason | null = task.closedReason;
-  // Only the answer task this choice delivered comes back active; a decision
-  // row comes back open and waiting on the captain who answered it.
-  if (reason === "answered") {
-    if (deliverableOf(task) === "answer")
-      return {
-        to: "active",
-        gate: task.kind === "decision" ? { kind: "captain", ref: cardId } : null,
-      };
-    return { to: "open", gate: task.kind === "decision" ? { kind: "captain", ref: cardId } : null };
-  }
-  if (
-    (task.kind === "decision" || task.kind === "operation") &&
-    (reason === "superseded" || reason === "cancelled" || reason === null)
-  ) {
-    return {
-      to: "open",
-      gate: task.kind === "decision" ? { kind: "captain", ref: cardId } : null,
-    };
-  }
-  return undefined;
-}
-
 /** Whether a child's work already left this computer, which the undo may not take back. */
 function childPushed(child: {
   status: string;
@@ -102,6 +74,26 @@ function childPushed(child: {
   if (child.closedReason === "merged" || child.closedReason === "landed") return true;
   if (child.closedReason === "released") return true;
   return Boolean(child.delivery?.headSha);
+}
+
+/**
+ * How a closed row comes back, or undefined when its close was not this
+ * answer: a decision or operation row whose question is back comes back open
+ * and waiting on the captain who answered it, and every other row the answer
+ * closed comes back active, running the work it was on.
+ */
+function reopenTarget(
+  task: TaskRecord | undefined,
+  cardId: string,
+): { to: "open" | "active"; gate: TaskGate | null } | undefined {
+  if (!task || !TaskService.isClosed(task)) return undefined;
+  const reason: TaskClosedReason | null = task.closedReason;
+  const cardRow = task.kind === "decision" || task.kind === "operation";
+  const questionBack = reason === "superseded" || reason === "cancelled" || reason === null;
+  if (reason !== "answered" && !(cardRow && questionBack)) return undefined;
+  return cardRow
+    ? { to: "open", gate: { kind: "captain", ref: cardId } }
+    : { to: "active", gate: null };
 }
 
 export class CardUndo {
@@ -196,6 +188,17 @@ export class CardUndo {
       cancelled.push({ key: child.key, title: child.title });
     }
 
+    // The first mate's own card, answered into a turn that may have acted on
+    // it: it hears the choice undone once, on the lane its turn reads. A
+    // choice still waiting is withdrawn and nothing acted, so it hears
+    // nothing; one a turn claimed, or that already left the lane, may have
+    // been acted on, so it does.
+    if (card.author === "firstmate" && !withdrawn) {
+      this.host.wakeFirstmate(
+        { facts: { kind: "card-choice-undone", card: { id: card.id, title: card.title } } },
+        card.taskId,
+      );
+    }
     const reopenedTask =
       cardTask && reopenable ? this.host.tasks.reopen(cardTask.id, reopenable) : false;
     this.host.cards.putOffs.dropFor(card.id);
@@ -212,7 +215,13 @@ export class CardUndo {
       cardId: card.id,
       lifecycleId: closing.lifecycleId,
       undoneAt: now,
-      outcome: interrupted ? "interrupted" : withdrawn ? "withdrawn" : "reopened",
+      outcome: interrupted
+        ? "interrupted"
+        : withdrawn
+          ? "withdrawn"
+          : card.author === "firstmate"
+            ? "woken"
+            : "reopened",
       cancelledTasks: cancelled.map((entry) => entry.key),
     };
     this.host.cardStore.undos.recordCardUndo({ ...record, at: record.undoneAt });

@@ -985,7 +985,6 @@
 "cardUndoFailed" = "Não foi possível desfazer esse cartão. Tente de novo.";
 "cardUndoGranted" = "Não é possível desfazer esse cartão: a escolha concedeu uma permissão.";
 "cardUndoNone" = "Não há nada para desfazer. Um cartão pode ser desfeito por um minuto depois da sua resposta.";
-"cardUndoNotCaptain" = "Esse cartão não foi fechado pela sua resposta, então não pode ser desfeito.";
 "cardUndoPastWindow" = "Esse cartão foi respondido há mais de um minuto, então não pode ser desfeito.";
 "cardUndoReopened" = "“%1$@” reaberto.";
 "cardUndoSettled" = "Não é possível desfazer esse cartão: %1$@ já foi mesclada ou fechada.";

@@ -985,7 +985,6 @@
 "cardUndoFailed" = "이 카드를 되돌리지 못했습니다. 다시 시도해 주세요.";
 "cardUndoGranted" = "이 카드는 되돌릴 수 없습니다. 선택으로 권한이 부여되었습니다.";
 "cardUndoNone" = "되돌릴 것이 없습니다. 카드는 답한 뒤 1분 동안 되돌릴 수 있습니다.";
-"cardUndoNotCaptain" = "이 카드는 내 답으로 닫힌 것이 아니어서 되돌릴 수 없습니다.";
 "cardUndoPastWindow" = "이 카드는 1분이 지나 답했기 때문에 되돌릴 수 없습니다.";
 "cardUndoReopened" = "“%1$@” 카드를 다시 열었습니다.";
 "cardUndoSettled" = "이 카드는 되돌릴 수 없습니다. %1$@ 작업이 이미 병합되었거나 닫혔습니다.";

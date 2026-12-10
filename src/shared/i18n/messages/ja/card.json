@@ -556,7 +556,6 @@
   "cardUndoFailed": "このカードを元に戻せませんでした。もう一度お試しください。",
   "cardUndoGranted": "このカードは元に戻せません。選択によって許可が与えられました。",
   "cardUndoNone": "元に戻せるものはありません。カードは回答してから 1 分間だけ元に戻せます。",
-  "cardUndoNotCaptain": "このカードはあなたの回答で閉じられたものではないため、元に戻せません。",
   "cardUndoPastWindow": "このカードは 1 分以上前に回答されたため、元に戻せません。",
   "cardUndoReopened": "「{title}」を開き直しました。",
   "cardUndoSettled": "このカードは元に戻せません。{task} はすでにマージまたはクローズされています。",

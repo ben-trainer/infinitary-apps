@@ -1158,7 +1158,6 @@
     <string name="cardUndoFailed">Không hoàn tác được thẻ đó. Hãy thử lại.</string>
     <string name="cardUndoGranted">Không thể hoàn tác thẻ này: lựa chọn đã cấp một quyền.</string>
     <string name="cardUndoNone">Không có gì để hoàn tác. Có thể hoàn tác một thẻ trong vòng một phút sau khi bạn trả lời.</string>
-    <string name="cardUndoNotCaptain">Thẻ đó không được đóng bởi câu trả lời của bạn, nên không thể hoàn tác.</string>
     <string name="cardUndoPastWindow">Thẻ đó đã được trả lời hơn một phút trước, nên không thể hoàn tác.</string>
     <string name="cardUndoReopened">Đã mở lại “%1$s”.</string>
     <string name="cardUndoSettled">Không thể hoàn tác thẻ này: %1$s đã được hợp nhất hoặc đã đóng.</string>

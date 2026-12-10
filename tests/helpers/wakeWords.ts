@@ -111,6 +111,7 @@ export type FirstmateWakeKind =
   | "model-unasked"
   | "seat-moved"
   | "taken-back"
+  | "card-choice-undone"
   | "directions-to-confirm";
 
 /**

@@ -1247,8 +1247,14 @@ export class CrewSessions {
     mode: "interrupt" | "cancel",
     source: InterruptSource = { actor: "firstmate", via: "tool", decision: null },
     closingSentence?: string,
-  ): Promise<{ approvalEnded?: true }> {
-    const ended = (revoked: boolean) => (revoked ? { approvalEnded: true as const } : {});
+  ): Promise<{ approvalEnded?: true; stopped?: true }> {
+    // `stopped` answers whether a turn was asked to stop: an opening, a
+    // background job or a closed row is no turn, and a caller that says it
+    // stopped one reads this, never the busy state (docs/card-threads.md).
+    const ended = (outcome: { revoked: boolean; stopped: boolean }) => ({
+      ...(outcome.revoked ? { approvalEnded: true as const } : {}),
+      ...(outcome.stopped ? { stopped: true as const } : {}),
+    });
     if (mode !== "cancel" || !closingSentence)
       return ended(await this.interruptOnce(taskId, mode, source));
     // The first mate's cancel carries its sentence to the close it brings
@@ -1256,16 +1262,16 @@ export class CrewSessions {
     // record the close names.
     const id = this.core.options.tasks.resolve(taskId)?.id ?? taskId;
     this.core.settling.closing.expectClosingSentence(id, closingSentence);
-    let revoked: boolean;
+    let outcome: { revoked: boolean; stopped: boolean };
     try {
-      revoked = await this.interruptOnce(taskId, mode, source);
+      outcome = await this.interruptOnce(taskId, mode, source);
     } catch (caught) {
       this.core.settling.closing.forgetClosingSentence(id);
       throw caught;
     }
     // With no turn left to end, no later close will take it.
     if (!this.core.tasks.has(id)) this.core.settling.closing.forgetClosingSentence(id);
-    return ended(revoked);
+    return ended(outcome);
   }
 
   /** True when this stop or cancel is what revoked the task's kept merge approval. */
@@ -1273,13 +1279,17 @@ export class CrewSessions {
     taskId: string,
     mode: "interrupt" | "cancel",
     source: InterruptSource,
-  ): Promise<boolean> {
+  ): Promise<{ revoked: boolean; stopped: boolean }> {
     let revoked = false;
+    // The effects that mean a turn was asked to stop, as opposed to an
+    // opening, a background job or a row that had already ended.
+    let stopped = false;
     const note = (effect: InterruptEventData["effect"], error?: string) => {
+      if (effect === "requested" || effect === "aborted-turn") stopped = true;
       if (this.recordInterrupt(taskId, mode, source, effect, error)) revoked = true;
     };
     await this.stopOrCancel(taskId, mode, source, note);
-    return revoked;
+    return { revoked, stopped };
   }
 
   private async stopOrCancel(

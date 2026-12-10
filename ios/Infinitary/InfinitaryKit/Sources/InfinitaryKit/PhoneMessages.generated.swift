@@ -1047,7 +1047,6 @@ public enum PhoneMessages {
     public static func `cardUndoFailed`() -> String { PhoneWords.format("cardUndoFailed", []) }
     public static func `cardUndoGranted`() -> String { PhoneWords.format("cardUndoGranted", []) }
     public static func `cardUndoNone`() -> String { PhoneWords.format("cardUndoNone", []) }
-    public static func `cardUndoNotCaptain`() -> String { PhoneWords.format("cardUndoNotCaptain", []) }
     public static func `cardUndoPastWindow`() -> String { PhoneWords.format("cardUndoPastWindow", []) }
     public static func `cardUndoReopened`(`title`: String) -> String { PhoneWords.format("cardUndoReopened", [`title`]) }
     public static func `cardUndoSettled`(`task`: String) -> String { PhoneWords.format("cardUndoSettled", [`task`]) }
@@ -8011,7 +8010,6 @@ extension PhoneWords {
         "cardUndoFailed": [],
         "cardUndoGranted": [],
         "cardUndoNone": [],
-        "cardUndoNotCaptain": [],
         "cardUndoPastWindow": [],
         "cardUndoReopened": ["title"],
         "cardUndoSettled": ["task"],

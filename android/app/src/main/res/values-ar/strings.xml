@@ -1443,7 +1443,6 @@
     <string name="cardUndoFailed">تعذّر التراجع عن تلك البطاقة. حاول مرة أخرى.</string>
     <string name="cardUndoGranted">لا يمكن التراجع عن هذه البطاقة: الاختيار منح إذنًا.</string>
     <string name="cardUndoNone">لا شيء للتراجع عنه. يمكن التراجع عن البطاقة خلال دقيقة بعد إجابتك.</string>
-    <string name="cardUndoNotCaptain">لم تُغلق تلك البطاقة بإجابتك، لذا لا يمكن التراجع عنها.</string>
     <string name="cardUndoPastWindow">أُجيب عن تلك البطاقة قبل أكثر من دقيقة، لذا لا يمكن التراجع عنها.</string>
     <string name="cardUndoReopened">أُعيد فتح «%1$s».</string>
     <string name="cardUndoSettled">لا يمكن التراجع عن هذه البطاقة: %1$s دُمجت أو أُغلقت بالفعل.</string>

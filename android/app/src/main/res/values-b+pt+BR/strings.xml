@@ -1272,7 +1272,6 @@
     <string name="cardUndoFailed">Não foi possível desfazer esse cartão. Tente de novo.</string>
     <string name="cardUndoGranted">Não é possível desfazer esse cartão: a escolha concedeu uma permissão.</string>
     <string name="cardUndoNone">Não há nada para desfazer. Um cartão pode ser desfeito por um minuto depois da sua resposta.</string>
-    <string name="cardUndoNotCaptain">Esse cartão não foi fechado pela sua resposta, então não pode ser desfeito.</string>
     <string name="cardUndoPastWindow">Esse cartão foi respondido há mais de um minuto, então não pode ser desfeito.</string>
     <string name="cardUndoReopened">“%1$s” reaberto.</string>
     <string name="cardUndoSettled">Não é possível desfazer esse cartão: %1$s já foi mesclada ou fechada.</string>

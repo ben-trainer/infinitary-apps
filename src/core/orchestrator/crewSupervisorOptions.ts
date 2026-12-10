@@ -127,6 +127,14 @@ export type FirstmateHooks = {
   firstmateCannotAnswer?: () => string | undefined;
   /** An actual footer click, never a script-fired choice. */
   notifyCaptainChoice?: (wake: TypedWake, ref?: string) => void;
+  /**
+   * The captain took back a choice on one of the first mate's own cards
+   * (`docs/card-threads.md`, "Taking back a card"): a live turn is told in
+   * this turn, before it acts on the answer, and its spawn and file tools
+   * are refused until the turn ends. Answers true when a live turn took the
+   * words; false, or absent, queues the ordinary wake instead.
+   */
+  takeBackCardChoice?: (facts: Extract<WakeFacts, { kind: "card-choice-undone" }>) => boolean;
   /** Premium serveability at this moment; an absent reading is not exhausted. */
   premiumCanServe?: () => boolean;
   /** Retry the last failed Firstmate turn (the error card's action). */

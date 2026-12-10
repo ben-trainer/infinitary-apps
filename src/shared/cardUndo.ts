@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { TAKE_BACK_WINDOW_MS } from "./takeBack";
+
 /**
  * Taking back a card the captain just answered (`docs/card-threads.md`,
  * "Taking back a card"): Ctrl+Z/Cmd+Z outside a text field, the newest card
@@ -9,8 +11,11 @@ import { z } from "zod";
  * word a person reads comes from the catalog.
  */
 
-/** How long after a card closes the captain may take it back, matching message take-back. */
-export const CARD_UNDO_WINDOW_MS = 60_000;
+/**
+ * How long after a card closes the captain may take it back: one minute, the
+ * same window a sent message may be taken back in (`TAKE_BACK_WINDOW_MS`).
+ */
+export const CARD_UNDO_WINDOW_MS = TAKE_BACK_WINDOW_MS;
 
 /**
  * Why nothing came back. Each is a closed typed fact, never read from a
@@ -25,8 +30,6 @@ export const CARD_UNDO_REFUSALS = [
   "effect",
   /** The choice granted an allowance or a live-validation permission. */
   "granted",
-  /** Something other than the captain closed the card: a script, the app, or its author. */
-  "not-captain",
   /** The work the card answered is settled: merged, discarded, landed, released or purged. */
   "settled",
   /** Work the answer started has already merged, pushed or run. */

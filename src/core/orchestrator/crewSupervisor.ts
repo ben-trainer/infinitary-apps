@@ -464,15 +464,17 @@ export class CrewSupervisor {
       },
       inbox: options.inbox,
       interrupt: async (taskId) => {
-        // Only a live conversation is stopped, and the card's words claim a
-        // stopped turn only when this answered true (docs/card-threads.md).
+        // Only a live conversation is reached at all, and the card's words
+        // claim a stopped turn only when a turn was really asked to stop: an
+        // opening, a background job or a row that already ended answers false
+        // (docs/card-threads.md).
         if (!this.sessions.conversationBusy(taskId)) return false;
-        await this.sessions.interruptCrewmate(taskId, "interrupt", {
+        const outcome = await this.sessions.interruptCrewmate(taskId, "interrupt", {
           actor: "captain",
           via: "shell",
           decision: null,
         });
-        return true;
+        return outcome.stopped === true;
       },
       cancel: (taskId) =>
         this.sessions.interruptCrewmate(taskId, "cancel", {
@@ -480,6 +482,14 @@ export class CrewSupervisor {
           via: "shell",
           decision: null,
         }),
+      // The first mate's lane is the one its own turn reads: a live turn is
+      // told now and has its spawn and file tools refused, and an idle first
+      // mate meets the same words as a typed wake on its lane.
+      wakeFirstmate: (wake, ref) => {
+        const facts = wake.facts;
+        if (facts.kind === "card-choice-undone" && this.hooks.takeBackCardChoice?.(facts)) return;
+        this.hooks.notifyOp(wake, "supervision", ref);
+      },
     });
     this.askEnding = askEndingOf(
       options.tasks,

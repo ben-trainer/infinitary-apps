@@ -640,6 +640,35 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
       words: 'Card "Guardrails ready": the user chose "Keep going" (keep).',
     },
     {
+      name: "a captain's choice that replaced a taken-back answer",
+      wake: {
+        facts: {
+          kind: "card-choice",
+          to: "crewmate",
+          card: { title: "Guardrails ready", id: "card-a" },
+          choice: { id: "keep", label: "Keep going" },
+          tookBack: true,
+        },
+      },
+      words:
+        'Card "Guardrails ready": the user chose "Keep going" (keep). The captain took their earlier answer to this card back before choosing again: that earlier answer is undone, so anything this task did because of it should be read again, redo it only as this choice says, and say in your reply what the earlier answer had caused.',
+    },
+    {
+      name: "an automatic choice that replaced a taken-back answer",
+      wake: {
+        facts: {
+          kind: "card-choice",
+          to: "crewmate",
+          card: { title: "Guardrails ready", id: "card-a" },
+          choice: { id: "keep", label: "Keep going" },
+          automatic: { setting: "choose", source: "task" },
+          tookBack: true,
+        },
+      },
+      words:
+        'Card "Guardrails ready": the app chose "Keep going" (keep) automatically under this task\'s Decision cards setting, with every recommended answer; the user did not pick it. A note tells the user what was chosen, and the user may reply to change course: carry on with this choice until they do. The captain took their earlier answer to this card back before the app chose again: that earlier answer is undone, so anything this task did because of it should be read again, redo it only as this choice says, and say in your reply what the earlier answer had caused.',
+    },
+    {
       name: "a script's choice to a crewmate",
       wake: {
         facts: {

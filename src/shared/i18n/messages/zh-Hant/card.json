@@ -556,7 +556,6 @@
   "cardUndoFailed": "無法復原那張卡片。請再試一次。",
   "cardUndoGranted": "無法復原這張卡片：這個選擇授予了權限。",
   "cardUndoNone": "沒有可復原的內容。卡片在你回答後一分鐘內可以復原。",
-  "cardUndoNotCaptain": "那張卡片不是你的回答關閉的，所以無法復原。",
   "cardUndoPastWindow": "那張卡片是一分鐘前回答的，所以無法復原。",
   "cardUndoReopened": "已重新開啟「{title}」。",
   "cardUndoSettled": "無法復原這張卡片：{task} 已經合併或關閉。",

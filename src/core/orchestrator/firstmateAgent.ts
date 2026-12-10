@@ -29,6 +29,7 @@ import { FIRSTMATE_RECIPIENT, INBOX_ATTEMPT_MAX } from "../storage/inboxStore";
 import type { DeliveryNote } from "./answerDelivery";
 import { AnswerDeliveryCheck, cardLookups } from "./answerDeliveryCheck";
 import { AskCapture } from "./askCapture";
+import { CAPTAIN_WORDS, undoneChoiceRefusal } from "./captainWakes";
 import { DecisionCapture, type ServedInput } from "./decisionCapture";
 import { FirstmateContext } from "./firstmateContext";
 import { captainWordsOf, FirstmateLane, servedTurn } from "./firstmateLane";
@@ -63,7 +64,14 @@ import { digestEntry, digestFor, keepDigest } from "./seatDigest";
 import { SourceFactsRead } from "./sourceFactsRead";
 import type { TagSuggestionFacts } from "./tagSuggestionNote";
 import { receiptOf, TakeBacks } from "./takeBack";
-import { batchWakeKind, captainTurn, captainTurnRef, renderWake, type TypedWake } from "./wakes";
+import {
+  batchWakeKind,
+  captainTurn,
+  captainTurnRef,
+  renderWake,
+  type TypedWake,
+  type WakeFacts,
+} from "./wakes";
 
 /** The inbox ref of a captain turn parked on the firstmate lane (`./wakes`). */
 export { CAPTAIN_TURN_REF } from "./wakes";
@@ -150,6 +158,8 @@ export class FirstmateAgent {
   private contextRecoveryAttempted = false;
   /** The app's own steers into a running turn (a fold's recovery, a take back): never a captain's words to redeliver. */
   private recoverySteers = new Set<string>();
+  /** Cards whose choice this turn read and the captain took back: its spawn and file tools are refused (docs/card-threads.md, "Taking back a card"). */
+  private undoneCardChoices = new Set<string>();
   private appDispatch?: CoreDispatch;
   /** Which account and model answer, and how the seat pauses, moves and comes back. */
   private readonly seat: FirstmateSeat;
@@ -373,6 +383,7 @@ export class FirstmateAgent {
       cardPlaced: () => this.delivery.withdrawNotices(),
       firstmateCannotAnswer: () => this.cannotAnswerNow(),
       notifyCaptainChoice: (wake, ref) => this.notifyCaptainChoice(wake, ref),
+      takeBackCardChoice: (facts) => this.takeBackCardChoice(facts),
       premiumCanServe: () => premiumCanServe(this.options),
       askAgain: (askId) => this.askAgain(askId),
       retryConverse: () => {
@@ -1023,6 +1034,7 @@ export class FirstmateAgent {
       unreadSteers: () => this.unreadSteers(),
       replyEmote: (emote) => this.replyEmote(emote),
       sessionFile: () => this.sessionFile(),
+      undoRefusal: () => this.undoRefusal(),
     };
   }
 
@@ -1091,6 +1103,7 @@ export class FirstmateAgent {
     typed: boolean,
   ): Promise<void> {
     this.running = true;
+    this.undoneCardChoices.clear();
     beginTurn(this.turn, asked, typed);
     // The captain's live words ride no row (`liveCaptain`); a parked copy is typed the same.
     this.events.wokenBy = this.turn.liveCaptain
@@ -1466,6 +1479,32 @@ export class FirstmateAgent {
   private drainInbox(): Promise<void> {
     return this.lane.drainInbox();
   }
+  /**
+   * A choice on the first mate's own card was taken back. A live turn is
+   * told now, ahead of the next input, and its spawn and file tools are
+   * refused until the turn ends, so it cannot act on the answer again; an
+   * idle first mate hears the ordinary wake instead.
+   */
+  takeBackCardChoice(facts: Extract<WakeFacts, { kind: "card-choice-undone" }>): boolean {
+    this.undoneCardChoices.add(facts.card.id);
+    if (!this.running || !this.seat.session) return false;
+    const words = CAPTAIN_WORDS["card-choice-undone"](facts, { ways: [], text: "" });
+    this.appSteer(
+      servedTurn(this.context.forTurn(), [], { kind: "wake", body: words, origin: "supervision" }),
+      true,
+    );
+    return true;
+  }
+
+  /**
+   * Why a spawn or file call is refused now: the choice on this card was
+   * taken back after this turn read it.
+   */
+  undoRefusal(): string | undefined {
+    const cardId = [...this.undoneCardChoices].at(-1);
+    return cardId === undefined ? undefined : undoneChoiceRefusal(cardId);
+  }
+
   /** The app's own steer. Not queued, a fold's recovery stays set and a take back's gate holds alone. */
   private appSteer(input: ServedInput, first = false): void {
     const session = this.seat.session;

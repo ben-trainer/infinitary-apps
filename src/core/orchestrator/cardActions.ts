@@ -1377,6 +1377,7 @@ export class CardActions {
               card: { title: card.title, id: card.id },
               choice: forCrewmate(choice),
               automatic,
+              ...(this.core.options.cardStore.undos.cardUndoOf(card.id) ? { tookBack: true } : {}),
             },
           },
           { ...SUPERVISOR_STEER, cardId: card.id },
@@ -1502,7 +1503,6 @@ export class CardActions {
             ...(source === "chrome" ? this.captainFrom() : {}),
             ...(browserGone ? { browserGone } : {}),
             ...(carriedOut ? { carriedOut } : {}),
-            // A choice after an undo tells its author the old one still counted (wake `tookBack`).
             ...(this.core.options.cardStore.undos.cardUndoOf(card.id) ? { tookBack: true } : {}),
           },
         },

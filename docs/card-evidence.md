@@ -19,7 +19,7 @@ The evidence table below is what keeps those apart.
 
 A captain's answer can be taken back inside the minute (`docs/card-threads.md`, "Taking back a card").
 That leaves the evidence as it is: `card_undos` holds one row per taken-back interaction, keyed by the closing observation's sequence, with the card, the lifecycle it was answered in, when it was taken back, the outcome and the tasks it cancelled.
-`CardStore.undoableClosings` reads the captain's closing actions with no row there, and the conversation's read left-joins the table so an undone round reads `Reverted`.
+`CardStore.undos.undoableClosings` reads the captain's closing actions with no row there, and the conversation's read left-joins the table so an undone round reads `Reverted`.
 
 ## The one table
 
